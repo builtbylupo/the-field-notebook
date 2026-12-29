@@ -1,6 +1,6 @@
 # Smart Project Analysis. The Field Notebook
 
-**Repository:** [localwolfpackai/the-field-notebook](https://github.com/localwolfpackai/the-field-notebook)  
+**Repository:** [builtbylupo/the-field-notebook](https://github.com/builtbylupo/the-field-notebook)  
 **Scan date:** 2026-10-17  
 **Page:** [health-dashboard.html](./health-dashboard.html)
 
