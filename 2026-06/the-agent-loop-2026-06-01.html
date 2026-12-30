@@ -276,18 +276,6 @@
       padding: 1.6rem clamp(1.1rem, 2vw, 2rem);
       position: relative;
     }
-    .loop-map::before {
-      content: 'the whole idea';
-      position: absolute;
-      top: -13px; left: 1.6rem;
-      background: oklch(0.78 0.13 68 / 0.55);
-      padding: 0.16em 0.8em;
-      font-family: 'Caveat', cursive;
-      font-size: 1.05rem;
-      color: var(--ink);
-      border-radius: 2px;
-      transform: rotate(-1.5deg);
-    }
     .loop-map h3 { font-size: 1.25rem; margin-bottom: 1rem; }
     .loop-flow {
       display: flex;
@@ -602,70 +590,67 @@
     <section class="intro">
       <div>
         <p class="lede">
-          I avoided building agents for way too long because the word sounded
-          like a thing you needed a degree for. Then I read the actual loop and
-          felt a little robbed &mdash; it's about fifteen lines. The model talks,
-          you notice it asked for a tool, you run the tool, you hand the result
-          back, you let it talk again. Repeat until it stops asking. That loop
-          <em>is</em> the agent.
+        I avoided building agents for way too long because the word sounded like
+        something you needed a degree for. Then I read the actual loop and felt a
+        little robbed. It's about fifteen lines. The model asks for a tool, you run
+        the tool, you hand the result back, and it talks again. Repeat until it stops
+        asking. That loop <em>is</em> the agent.
         </p>
         <p>
-          So this is me re-teaching it the way I wish someone had taught me:
-          smallest possible pieces, real code you can paste, and a local scratch
-          script at every step so you can watch it work before you trust it. By
-          the end you'll have a tiny agent that can read files, do math, and tell
-          you what it did &mdash; and you'll know exactly where every decision happens.
+        This is how I wish someone had taught me: small pieces, real code you can
+        paste, and a script at every step so you can watch it work before you trust
+        it. You'll end up with a tiny agent that reads files, does math, and tells
+        you what it did.
         </p>
         <p>
-          Examples are Python with the Claude API because that's my daily driver,
-          but the shape is identical in TypeScript or with any model that does
-          tool calling. Steal the loop. The language is a detail.
+        Examples are Python with the Claude API because that's my daily driver. The
+        loop is the same in TypeScript, or with any model that does tool calling.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The build order</h3>
         <ol>
-          <li><a href="#s1">The mental model: agent = loop + tools</a></li>
-          <li><a href="#s2">Hello, model — your first call</a></li>
-          <li><a href="#s3">Define a tool the model can ask for</a></li>
-          <li><a href="#s4">The loop — run the tool, hand it back</a></li>
-          <li><a href="#s5">Let it chain — multi-step on its own</a></li>
-          <li><a href="#s6">Stop conditions — no runaway loops</a></li>
-          <li><a href="#s7">Structured output you can trust</a></li>
-          <li><a href="#s8">The open notebook — a test harness</a></li>
-          <li><a href="#s9">Stream it so it feels alive</a></li>
-          <li><a href="#s10">Wrap it as a CLI &amp; ship</a></li>
+          <li><a href="#s1">An agent is a loop with tools</a></li>
+          <li><a href="#s2">Make your first call</a></li>
+          <li><a href="#s3">Define a tool</a></li>
+          <li><a href="#s4">Run the tool, hand it back</a></li>
+          <li><a href="#s5">Turn the if into a while</a></li>
+          <li><a href="#s6">Stop runaway loops</a></li>
+          <li><a href="#s7">Get JSON you can parse</a></li>
+          <li><a href="#s8">Keep a test script open</a></li>
+          <li><a href="#s9">Stream the answer</a></li>
+          <li><a href="#s10">Wrap it as a CLI</a></li>
         </ol>
       </aside>
     </section>
 
     <!-- MENTAL MODEL -->
     <div class="loop-map" id="s1">
-      <h3>Before any code: the picture in your head.</h3>
+      <h3>An agent is a loop with tools</h3>
       <div class="loop-flow" role="img" aria-label="Agent loop: you send a message, model replies, if it asks for a tool you run it and feed the result back, otherwise you're done">
         <div class="node">
-          <span class="n-k">you</span>
+          <span class="n-k">You</span>
           <span class="n-t">send message</span>
-          <span class="n-d">a task + the list of tools</span>
+          <span class="n-d">task + list of tools</span>
         </div>
         <span class="arrow">→</span>
         <div class="node">
-          <span class="n-k">model</span>
+          <span class="n-k">Model</span>
           <span class="n-t">replies</span>
           <span class="n-d">text, or "use this tool"</span>
         </div>
         <span class="arrow">→</span>
         <div class="node loopback">
-          <span class="n-k">you</span>
+          <span class="n-k">You</span>
           <span class="n-t">run the tool</span>
-          <span class="n-d">feed result back → loop</span>
+          <span class="n-d">feed the result back</span>
         </div>
         <span class="arrow">→</span>
         <div class="node">
-          <span class="n-k">model</span>
+          <span class="n-k">Model</span>
           <span class="n-t">done</span>
-          <span class="n-d">final answer, no tool ask</span>
+          <span class="n-d">final answer</span>
         </div>
       </div>
       <p class="scribble" style="margin-top:1rem;">the dashed box is the only part you write. everything else is the API.</p>
@@ -675,17 +660,17 @@
     <article class="hack" id="s2">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Hello, model &mdash; the one call everything is built on.</h2>
+        <h2>Make your first call</h2>
         <p>
-          Before tools, before loops, get one round-trip working. Install the SDK,
-          set your key, send a message, print the reply. If this runs, you have
-          everything you need &mdash; the rest is just wrapping this call in logic.
+        Get one round trip working before you add tools. Install the SDK, set your
+        key, send a message, print the reply. Everything after this wraps logic
+        around that one call.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">setup</span>
+            <span class="label">Setup</span>
           </div>
 <pre><span class="prompt">$</span> pip install anthropic
 <span class="prompt">$</span> export ANTHROPIC_API_KEY=<span class="str">sk-ant-...</span>   <span class="cmt"># keep this out of your code</span></pre>
@@ -712,20 +697,17 @@ resp = client.messages.<span class="fn">create</span>(
         </div>
 
         <p>
-          Two things to notice that trip up newcomers. The reply is a
-          <em>list</em> of content blocks, not a string &mdash; that's why it's
-          <code>resp.content[0].text</code>. And the conversation is stateless: the
-          API remembers nothing between calls. <b>You</b> carry the history. Hold
-          that thought &mdash; it's the entire reason the loop in step 04 looks the
-          way it does.
+        Two things trip up newcomers. The reply is a <em>list</em> of content blocks,
+        so you read it with <code>resp.content[0].text</code>. And the API remembers
+        nothing between calls. <b>You</b> carry the history, which is why the loop
+        further down looks the way it does.
         </p>
 
         <div class="tryit">
-          <span class="badge">try</span>
+          <span class="badge">Try it</span>
           <div>
-            Run it. Then change the model to <code>claude-opus-4-8</code> and ask
-            something genuinely hard. Same code, different brain. That swap is
-            most of "tuning" in practice.
+          Run it. Then change the model to <code>claude-opus-4-8</code> and ask
+          something hard. That swap is most of "tuning" in practice.
           </div>
         </div>
       </div>
@@ -735,12 +717,11 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s3">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Define a tool &mdash; teach the model what it's allowed to ask for.</h2>
+        <h2>Define a tool</h2>
         <p>
-          A "tool" is just a function you've described in JSON so the model knows
-          it exists. You're not giving the model your code &mdash; you're giving it a
-          menu. It reads the description, decides if it's relevant, and asks you to
-          run it with specific arguments. The schema is the contract.
+        A "tool" is a function you've described in JSON so the model knows it exists.
+        The model never sees your code. It gets a menu, decides if anything on it is
+        relevant, and asks you to run it with specific arguments.
         </p>
 
         <div class="term">
@@ -774,20 +755,18 @@ DISPATCH = {<span class="str">"calculate"</span>: calculate}</pre>
         </div>
 
         <p>
-          The description field is doing more work than it looks like. The model
-          decides whether to call a tool based almost entirely on that sentence.
-          Vague description, and it'll guess or skip it; sharp description with a
-          "use this when…" hint, and it reaches for the right tool at the right
-          time. Treat tool descriptions like prompt engineering, because they are.
+        The model decides whether to call a tool almost entirely from the description
+        field. If it's vague, the model guesses or skips the tool. A sharp one with a
+        "use this when…" hint gets the right tool at the right time, so write it as
+        carefully as a prompt.
         </p>
 
         <div class="heads-up">
-          <span class="badge">caution</span>
+          <span class="badge">Heads up</span>
           <div>
-            <code>eval</code> is fine for a toy. The instant a tool touches the real
-            world &mdash; files, shell, HTTP &mdash; validate the input yourself before
-            running it. The model proposes; <b>your code disposes</b>. Never run a
-            tool argument you wouldn't run by hand.
+          <code>eval</code> is fine for a toy. Once a tool touches files, shell, or
+          HTTP, <b>validate the input yourself</b> before running it. Never run a tool
+          argument you wouldn't run by hand.
           </div>
         </div>
       </div>
@@ -797,14 +776,12 @@ DISPATCH = {<span class="str">"calculate"</span>: calculate}</pre>
     <article class="hack" id="s4">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>The loop &mdash; run the tool, hand the result back.</h2>
+        <h2>Run the tool, hand it back</h2>
         <p>
-          Here's the heart of it. You send the message <em>with</em> the tools
-          attached. If the model just answers, you're done. If it asks for a tool,
-          its reply comes back with <code>stop_reason == "tool_use"</code>. You find
-          the tool-use blocks, run them, and append the results as a new
-          <code>user</code> message. Then you call again. That append-and-call-again
-          is the loop.
+        Send the message <em>with</em> the tools attached. If the model just answers,
+        you're done. If it wants a tool, the reply comes back with
+        <code>stop_reason == "tool_use"</code>. Find the tool-use blocks, run them,
+        append the results as a new <code>user</code> message, and call again.
         </p>
 
         <div class="term">
@@ -848,15 +825,12 @@ resp = client.messages.<span class="fn">create</span>(
         </div>
 
         <p>
-          Read step 1 again, because it's the bug everyone hits: you have to append
-          the model's <em>own</em> tool-request turn to the history before you append
-          your results. Skip it and the API rejects the next call &mdash; a
-          <code>tool_result</code> has to answer a <code>tool_use</code> that's
-          actually in the transcript. The <code>tool_use_id</code> is the thread that
-          ties them together.
+        Read comment 1 in that code again, because everyone hits this bug. You have to
+        append the model's <em>own</em> tool request to the history before your
+        results. Skip it and the API rejects the next call, because every
+        <code>tool_result</code> has to answer a <code>tool_use</code> already in the
+        transcript. The <code>tool_use_id</code> ties the two together.
         </p>
-
-        <p class="scribble">that's a working agent. one tool, one round-trip. everything after this is making it loop and behave.</p>
       </div>
     </article>
 
@@ -864,13 +838,12 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s5">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Let it chain &mdash; turn the if into a while.</h2>
+        <h2>Turn the if into a while</h2>
         <p>
-          Step 03 handled one tool call. Real tasks need several in a row &mdash;
-          read a file, <em>then</em> count something, <em>then</em> answer. The fix is
-          almost too simple: replace the <code>if</code> with a <code>while</code>.
-          Keep calling and feeding results back until the model stops asking for
-          tools. Now it can plan its own multi-step path.
+        That handled one tool call. Real tasks need several in a row: read a file,
+        count something, then answer. Replace the <code>if</code> with a
+        <code>while</code> and keep feeding results back until the model stops asking.
+        Now it can work out its own steps.
         </p>
 
         <div class="term">
@@ -908,19 +881,17 @@ resp = client.messages.<span class="fn">create</span>(
         </div>
 
         <p>
-          That <code>print</code> line is doing a lot for fifty characters. Watching
-          the tool calls scroll by is how you learn what the model is actually
-          reasoning about &mdash; and it's the first thing you'll reach for when an
-          agent does something weird. Cheap observability beats clever debugging.
+        Keep that <code>print</code> line. Watching the tool calls scroll by shows you
+        what the model is up to, and it's the first thing you'll check when an agent
+        does something weird.
         </p>
 
         <div class="tryit">
-          <span class="badge">try</span>
+          <span class="badge">Try it</span>
           <div>
-            Add a second tool &mdash; a <code>read_file(path)</code> &mdash; to your
-            <code>TOOLS</code> list and <code>DISPATCH</code>. Then ask:
-            <i>"How many import lines are in agent.py?"</i> Watch it read, then count.
-            That two-step with zero extra orchestration is the whole point.
+          Add a second tool, <code>read_file(path)</code>, to <code>TOOLS</code> and
+          <code>DISPATCH</code>. Then ask:
+          <i>"How many import lines are in agent.py?"</i> Watch it read, then count.
           </div>
         </div>
       </div>
@@ -930,27 +901,27 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s6">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Stop conditions &mdash; because <code>while True</code> is a loaded gun.</h2>
+        <h2>Stop runaway loops</h2>
         <p>
-          An unbounded loop plus a model that can get confused equals a meter that
-          spins forever. Three guardrails turn the toy into something you'd
-          actually leave running: a hard step cap, a missing-tool guard so a typo'd
-          tool name doesn't crash you, and a try/except so one broken tool becomes
-          feedback instead of a stack trace.
+        An unbounded loop plus a confused model is a meter that spins forever. Three
+        guardrails make it safe to leave running: a hard step cap, a check for unknown
+        tool names so a typo doesn't crash you, and a try/except so a broken tool
+        sends back feedback instead of a stack trace.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">guardrails</span>
+            <span class="label">Guardrails</span>
           </div>
-<pre><span class="key">def</span> <span class="fn">run_agent</span>(task: str, max_steps: int = <span class="amb">10</span>) -> str:
+<pre><span class="key">def</span> <span class="fn">run_agent</span>(task: str, system: str = <span class="str">"You are a helpful assistant."</span>,
+              max_steps: int = <span class="amb">10</span>) -> str:
     messages = [{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: task}]
 
     <span class="key">for</span> step <span class="key">in</span> <span class="fn">range</span>(max_steps):           <span class="cmt"># ← hard cap, not while True</span>
         resp = client.messages.<span class="fn">create</span>(
             model=<span class="str">"claude-sonnet-4-6"</span>, max_tokens=<span class="amb">1024</span>,
-            tools=TOOLS, messages=messages,
+            system=system, tools=TOOLS, messages=messages,
         )
         <span class="key">if</span> resp.stop_reason != <span class="str">"tool_use"</span>:
             <span class="key">return</span> resp.content[<span class="amb">0</span>].text
@@ -976,11 +947,9 @@ resp = client.messages.<span class="fn">create</span>(
         </div>
 
         <p>
-          The quietly clever bit: when a tool throws, you don't crash &mdash; you pass
-          the error message back as the tool result. The model reads
-          <i>"Error: file not found"</i> and adjusts, often retrying with a corrected
-          path. Errors become part of the conversation. That single habit is what
-          makes agents feel resilient instead of brittle.
+        When a tool throws, the error message goes back as the tool result. The model
+        reads <i>"Error: file not found"</i> and adjusts, often retrying with a
+        corrected path.
         </p>
       </div>
     </article>
@@ -989,13 +958,12 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s7">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Structured output &mdash; get JSON you can actually parse.</h2>
+        <h2>Get JSON you can parse</h2>
         <p>
-          Sometimes you don't want a chat &mdash; you want clean data. The reliable way
-          isn't "please reply in JSON" and hope. It's to define a tool whose schema
-          <em>is</em> your data shape, then force the model to call it with
-          <code>tool_choice</code>. Now the SDK hands you a validated object every
-          time, not a string you have to regex.
+        Sometimes you want clean data instead of a chat. Asking "please reply in JSON"
+        is a gamble. Define a tool whose schema <em>is</em> your data shape, then
+        force the model to call it with <code>tool_choice</code>. You get an object
+        back every time, with no string to regex.
         </p>
 
         <div class="term">
@@ -1031,11 +999,9 @@ data = resp.content[<span class="amb">0</span>].input   <span class="cmt"># alre
         </div>
 
         <p>
-          This is the move that turns an LLM into a parser you can wire into real
-          pipelines &mdash; messy email in, typed record out. Same trick scales to
-          classification, data cleanup, pulling fields out of PDFs. Whenever you
-          catch yourself about to write "respond only with JSON," reach for a
-          forced tool instead.
+        Messy email in, typed record out. The same trick handles classification, data
+        cleanup, and pulling fields out of PDFs. Whenever you're about to write
+        "respond only with JSON," use a forced tool instead.
         </p>
       </div>
     </article>
@@ -1044,12 +1010,11 @@ data = resp.content[<span class="amb">0</span>].input   <span class="cmt"># alre
     <article class="hack" id="s8">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The open notebook &mdash; a scratch harness you keep open.</h2>
+        <h2>Keep a test script open</h2>
         <p>
-          This is the habit that made me actually fast: a tiny test file I run on
-          every change, with a few fixed prompts and a clock. Not a unit-test
-          suite &mdash; a notebook. It tells me at a glance whether a tweak to a tool
-          description helped or quietly broke something. Cheap, ugly, indispensable.
+        This habit made me fast: a tiny file I run on every change, with a few fixed
+        prompts and a clock. It's cheap and ugly, and it tells me at a glance whether
+        a tweak to a tool description helped or broke something.
         </p>
 
         <div class="term">
@@ -1085,20 +1050,17 @@ CASES = [
         </div>
 
         <p>
-          Run this after every change. When a "tiny" edit to a tool description
-          flips a <code>✓</code> to <code>✗</code>, you'll catch it in seconds instead
-          of in production. The timer column is a bonus &mdash; it's how you notice
-          you accidentally put the slow model on the hot path. Keep the notebook
-          open in a split pane and let it be your conscience.
+        When a "tiny" edit flips a <code>✓</code> to <code>✗</code>, you catch it in
+        seconds instead of in production. The timer also shows when you've put the
+        slow model somewhere that needs to be fast. I keep mine open in a split pane.
         </p>
 
         <div class="heads-up">
-          <span class="badge">caution</span>
+          <span class="badge">Heads up</span>
           <div>
-            Models aren't perfectly deterministic, so an occasional flake is normal
-            &mdash; don't chase a single <code>✗</code> on a fuzzy case. Watch the
-            <i>pattern</i> across runs, and reserve hard assertions for the cases
-            that genuinely should be stable (like the math).
+          Models vary from run to run, so don't chase a single <code>✗</code> on a fuzzy
+          case. Watch the pattern across runs, and save hard assertions for answers that
+          should be stable, like the math.
           </div>
         </div>
       </div>
@@ -1108,18 +1070,17 @@ CASES = [
     <article class="hack" id="s9">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Stream it &mdash; make the wait feel like thinking, not lag.</h2>
+        <h2>Stream the answer</h2>
         <p>
-          A four-second silent pause feels broken. The same four seconds with text
-          appearing word by word feels alive. Streaming is a one-line change to how
-          you read the response &mdash; use <code>messages.stream()</code> and print the
-          text deltas as they arrive.
+        Four seconds of silence feels broken. The same four seconds with words
+        appearing feels alive. Use <code>messages.stream()</code> and print the text
+        as it arrives.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">streaming a reply</span>
+            <span class="label">Streaming a reply</span>
           </div>
 <pre><span class="key">with</span> client.messages.<span class="fn">stream</span>(
     model=<span class="str">"claude-sonnet-4-6"</span>, max_tokens=<span class="amb">1024</span>,
@@ -1132,15 +1093,11 @@ final = stream.<span class="fn">get_final_message</span>()      <span class="cmt
         </div>
 
         <p>
-          For a tool-using agent you mostly stream the <em>final</em> answer &mdash; the
-          one after the tools have run &mdash; while keeping the intermediate
-          tool-handling exactly as before. <code>get_final_message()</code> hands you
-          the same complete object the non-streaming call returned, so the loop
-          logic from step 05 doesn't change at all. You're only changing how the
-          last turn is rendered.
+        With a tool-using agent, you mostly stream the <em>final</em> answer, after
+        the tools have run. <code>get_final_message()</code> gives you the same
+        complete object as the non-streaming call, so your loop logic doesn't change.
         </p>
-
-        <p class="scribble">streaming is pure UX. the model isn't faster — it just stops feeling stuck.</p>
+        <p class="scribble">same speed. it just stops feeling stuck.</p>
       </div>
     </article>
 
@@ -1148,12 +1105,11 @@ final = stream.<span class="fn">get_final_message</span>()      <span class="cmt
     <article class="hack" id="s10">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Wrap it as a CLI &mdash; from script to thing you actually use.</h2>
+        <h2>Wrap it as a CLI</h2>
         <p>
-          The last yard is making it runnable without editing the file. Forty lines
-          of glue: a system prompt that sets the agent's job, an input loop, and a
-          way to quit. This is the version that lives in my <code>~/bin</code> and gets
-          used on real Tuesdays.
+        The last step is running it without editing the file. You need a system prompt
+        that sets the agent's job, an input loop, and a way to quit. This version
+        lives in my <code>~/bin</code> and gets used on real Tuesdays.
         </p>
 
         <div class="term">
@@ -1186,22 +1142,19 @@ SYSTEM = (
         </div>
 
         <p>
-          Pass that <code>system</code> string into your <code>messages.create</code>
-          calls via the <code>system=</code> parameter &mdash; it's the agent's job
-          description and the cheapest lever you have on behavior. Then
-          <code>chmod +x</code>, drop a shebang on top, symlink it into your path, and
-          you've got a personal agent you built end to end and understand every
-          line of.
+        Pass that <code>system</code> string into your <code>messages.create</code>
+        calls with the <code>system=</code> parameter. It's the agent's job
+        description and the cheapest way to change its behavior. Then
+        <code>chmod +x</code>, put a shebang on top, and symlink it into your path.
         </p>
 
         <div class="heads-up">
-          <span class="badge">caution</span>
+          <span class="badge">Heads up</span>
           <div>
-            Once this is a habit, add <b>prompt caching</b>: mark your big static
-            system prompt and tool definitions with
-            <code>"cache_control": {"type": "ephemeral"}</code>. The model re-reads
-            them every loop turn &mdash; caching makes that cheap and fast. It's the
-            single highest-leverage optimization for a chatty agent.
+          Once you use this a lot, add <b>prompt caching</b>. The model re-reads your
+          system prompt and tool definitions on every turn, so mark them with
+          <code>"cache_control": {"type": "ephemeral"}</code> to make that cheap and
+          fast.
           </div>
         </div>
       </div>
@@ -1209,50 +1162,50 @@ SYSTEM = (
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
-          <h4>The mental model</h4>
+          <h4>The pieces</h4>
           <ul>
             <li><code>agent</code><span>= while loop + tools</span></li>
-            <li><code>you</code><span>carry the message history</span></li>
-            <li><code>tool</code><span>= a JSON-described function</span></li>
+            <li><code>you</code><span>carry the history</span></li>
+            <li><code>tool</code><span>= a function described in JSON</span></li>
             <li><code>tool_use</code><span>model asks; you run it</span></li>
-            <li><code>tool_result</code><span>your answer, back to it</span></li>
+            <li><code>tool_result</code><span>your answer back</span></li>
             <li><code>stop_reason</code><span>not "tool_use" → done</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>The loop, in order</h4>
+          <h4>The loop</h4>
           <ul>
             <li><code>1</code><span>send task + tools</span></li>
-            <li><code>2</code><span>tool_use? append assistant turn</span></li>
+            <li><code>2</code><span>tool_use? append the model's turn</span></li>
             <li><code>3</code><span>run tools, collect results</span></li>
             <li><code>4</code><span>append results as user turn</span></li>
-            <li><code>5</code><span>call again — repeat</span></li>
+            <li><code>5</code><span>call again, repeat</span></li>
             <li><code>6</code><span>else: return the text</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>Don't-skip guardrails</h4>
+          <h4>Guardrails</h4>
           <ul>
-            <li><code>max_steps</code><span>cap the loop, never while True</span></li>
-            <li><code>try/except</code><span>errors → feedback, not crash</span></li>
-            <li><code>.get(name)</code><span>guard unknown tool names</span></li>
+            <li><code>max_steps</code><span>cap the loop</span></li>
+            <li><code>try/except</code><span>errors become feedback</span></li>
+            <li><code>.get(name)</code><span>catch unknown tools</span></li>
             <li><code>validate</code><span>check args before running</span></li>
             <li><code>print 🔧</code><span>log every tool call</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>Level-ups</h4>
+          <h4>Next upgrades</h4>
           <ul>
-            <li><code>tool_choice</code><span>force structured JSON out</span></li>
-            <li><code>scratch.py</code><span>a notebook you run every change</span></li>
-            <li><code>.stream()</code><span>make waits feel alive</span></li>
+            <li><code>tool_choice</code><span>force structured JSON</span></li>
+            <li><code>scratch.py</code><span>run on every change</span></li>
+            <li><code>.stream()</code><span>text as it arrives</span></li>
             <li><code>system=</code><span>the agent's job description</span></li>
             <li><code>cache_control</code><span>cache prompt + tools</span></li>
           </ul>
@@ -1266,7 +1219,7 @@ SYSTEM = (
         <small>The Mess is the Method · Field Notebook · 2026-06-01</small>
       </div>
       <div class="end">
-        next entry · <code>giving your agent memory</code> →
+        Next: <code>giving your agent memory</code> →
       </div>
     </footer>
   </div>

@@ -595,45 +595,22 @@
 
     <section class="intro">
       <div>
-        <p class="lede">
-          Here's the number that reframed everything for me. Three usage reports,
-          stacked: Phase 1 was 39 sessions of survival &mdash; long, interrupted,
-          one thing at a time. Phase 2 was system-building. Phase 3 was 100
-          sessions, 979 messages, and a daily volume that doubled. What changed
-          wasn't the model. It was that I'd quietly stopped being the one doing the
-          work and become the one handing it out.
-        </p>
-        <p>
-          The official name for this is "sub-agents" or "multi-agent
-          orchestration," which sounds like something you need a platform team for.
-          It isn't. The core idea is small: instead of asking one agent to do six
-          things in a row, you spawn six agents that each do one thing
-          <em>at the same time</em>, and you read the conclusions instead of the
-          work. The slow loop &mdash; ask, wait, ask, wait &mdash; is where my hours
-          used to die.
-        </p>
-        <p>
-          Below: the mental model, the pattern that makes it concrete, and an
-          honest section on when <em>not</em> to do this &mdash; because the failure
-          mode here isn't "it breaks," it's "it feels impressive and produces
-          nothing." Each move gets a claim, a real example, and a try-it crumb.
-        </p>
+        <p class="lede">Three usage reports tell the story. Phase 1 was 39 sessions of survival: long, interrupted, one thing at a time. Phase 2 was system-building. Phase 3 was 100 sessions, 979 messages, and a daily volume that doubled. Somewhere in there I stopped doing the work myself and started handing it out.</p>
+        <p>The official name is "sub-agents" or "multi-agent orchestration," which sounds like it needs a platform team. The idea is small. Instead of asking one agent to do six things in a row, you spawn six agents that each do one thing <em>at the same time</em>, and you read their conclusions. The slow loop of ask, wait, ask, wait is where my hours used to die.</p>
+        <p>A fleet can also feel impressive and produce nothing, so the last move covers when to skip it.</p>
       </div>
 
       <aside class="fleet" aria-label="The orchestrator shape">
         <h3>The shape</h3>
-        <div class="director">YOU — the director (one context)</div>
+        <div class="director">You, the director (one context)</div>
         <div class="stem" aria-hidden="true"></div>
         <div class="workers">
-          <div class="worker"><b>agent 1</b>audit repo&nbsp;A</div>
-          <div class="worker"><b>agent 2</b>audit repo&nbsp;B</div>
-          <div class="worker"><b>agent 3</b>draft README</div>
-          <div class="worker"><b>agent 4</b>find dead links</div>
+          <div class="worker"><b>Agent 1</b>audit repo&nbsp;A</div>
+          <div class="worker"><b>Agent 2</b>audit repo&nbsp;B</div>
+          <div class="worker"><b>Agent 3</b>draft README</div>
+          <div class="worker"><b>Agent 4</b>find dead links</div>
         </div>
-        <p class="note">
-          They run in parallel. Each returns a conclusion, not a transcript.
-          You keep the summary, not the noise.
-        </p>
+        <p class="note">They run in parallel. Each one returns a short conclusion, and that's all you read.</p>
       </aside>
     </section>
 
@@ -641,34 +618,22 @@
     <article class="move" id="m1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Notice which loop you're stuck in.</h2>
-        <p>
-          Before any tooling, the diagnosis. The single-agent loop has a tell:
-          you're sitting there waiting. You ask, it works, you read, you ask the
-          next thing. Each step is fine on its own. The waste is the gaps between
-          them &mdash; you idling while one agent grinds through work that has nothing
-          to do with the next thing you'll ask.
-        </p>
-        <p>
-          The reframe is dumb-simple: <b>are these steps actually dependent, or
-          did I just line them up because that's how I think?</b> "Audit these four
-          folders" is four independent jobs wearing a trench coat. "Fix the bug,
-          then write the test for the fix" is genuinely sequential. The first one
-          should fan out. The second one shouldn't.
-        </p>
+        <h2>Notice which loop you're in</h2>
+        <p>The single-agent loop has a tell: you're sitting there waiting. You ask, it works, you read, you ask the next thing. The waste is in the gaps, where you idle while one agent grinds through work that has nothing to do with your next question.</p>
+        <p>So ask yourself: <b>do these steps depend on each other, or did I just line them up because that's how I think?</b> "Audit these four folders" is four independent jobs wearing a trench coat, so fan it out. "Fix the bug, then write the test for the fix" has to happen in order.</p>
 
         <div class="pick-grid">
           <div class="pick yes">
-            <code>fan out ✓</code>
-            <div class="when"><b>Independent + repeated.</b> Same job across many targets — audit 40 repos, summarize 12 docs, check links on 8 pages.</div>
+            <code>Fan out ✓</code>
+            <div class="when"><b>Independent and repeated.</b> Same job, many targets: audit 40 repos, summarize 12 docs, check links on 8 pages.</div>
           </div>
           <div class="pick yes">
-            <code>fan out ✓</code>
-            <div class="when"><b>Different angles, one thing.</b> Three agents review the same PR for bugs / security / clarity, then you merge their verdicts.</div>
+            <code>Fan out ✓</code>
+            <div class="when"><b>Different angles, one thing.</b> Three agents review the same PR for bugs, security and clarity, then you merge their verdicts.</div>
           </div>
           <div class="pick no">
-            <code>keep serial ✗</code>
-            <div class="when"><b>Each step needs the last one's output.</b> Design → build → test on the same file. A fleet here just collides with itself.</div>
+            <code>Keep serial ✗</code>
+            <div class="when"><b>Each step needs the last one's output.</b> Design, build, then test on the same file. A fleet here just collides with itself.</div>
           </div>
         </div>
 
@@ -680,25 +645,14 @@
     <article class="move" id="m2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Spawn workers that hand back a conclusion, not a diary.</h2>
-        <p>
-          The thing that makes a fleet worth running is what comes <em>back</em>.
-          A sub-agent gets its own fresh context window, does its job in private,
-          and returns one message to you. That return is the whole point: you want
-          the verdict, not the forty tool calls it took to get there. Done right,
-          the director's context stays clean while the messy work happens
-          off-screen.
-        </p>
-        <p>
-          In practice you describe the fleet in one breath and let the orchestrator
-          dispatch it. The trick is writing each task so the agent knows exactly
-          what to report &mdash; "tell me the conclusion" beats "go look around."
-        </p>
+        <h2>Ask for the conclusion only</h2>
+        <p>A sub-agent gets its own fresh context window, does its job there, and sends one message back to you. You want the verdict in that message, without the forty tool calls it took to get there. Your own context stays clean.</p>
+        <p>You can describe the whole fleet in one prompt. Tell each agent exactly what to report. "Tell me the conclusion" beats "go look around."</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">one prompt → four workers</span>
+            <span class="label">One prompt, four workers</span>
           </div>
 <pre><span class="cmt"># the director prompt — note the shape:</span>
 <span class="cmt"># N independent jobs, each told what to RETURN</span>
@@ -717,21 +671,11 @@
 <span class="cmt"># four reports. one context. zero waiting between them.</span></pre>
         </div>
 
-        <p>
-          The phrase doing the heavy lifting is <code>return ONLY</code>. Without
-          it, each agent dumps its full reasoning back into your window and you've
-          recreated the exact noise problem the fleet was supposed to solve. Tell
-          them what to bring home.
-        </p>
+        <p>The phrase that matters is <code>return ONLY</code>. Without it, each agent dumps its full reasoning into your window and you're back to the noise you were trying to avoid.</p>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Pick any folder with 3+ sub-projects. Ask for one agent per
-            sub-project to <b>summarize what it does in two sentences</b> and return
-            only that. You'll get a map of your own work in the time it used to take
-            to read one folder.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Pick any folder with 3+ sub-projects. Ask for one agent per sub-project to <b>summarize what it does in two sentences</b> and return only that. You'll get a map of your own work in the time it used to take to read one folder.</div>
         </div>
       </div>
     </article>
@@ -740,27 +684,14 @@
     <article class="move" id="m3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Use the panel trick — same target, different lenses.</h2>
-        <p>
-          Fan-out isn't only for "many targets." The sharper move is <b>one target,
-          many perspectives</b>. Instead of asking a single agent "is this PR good?"
-          &mdash; a question so broad it gets a mushy answer &mdash; you run a small
-          panel. One agent hunts correctness bugs. One reads it for security. One
-          asks "would a tired teammate understand this at 5pm?" Then you read three
-          focused verdicts instead of one averaged shrug.
-        </p>
-        <p>
-          This works because narrow questions get sharp answers. A reviewer told to
-          <em>only</em> find security holes finds more of them than a generalist
-          trying to cover everything at once. The same logic powers the
-          "adversarial verify" pattern &mdash; spawn skeptics whose entire job is to
-          try to <em>refute</em> a finding before you trust it.
-        </p>
+        <h2>Same target, different lenses</h2>
+        <p>You can also point several agents at one thing. "Is this PR good?" is so broad it gets a mushy answer, so run a small panel instead. One agent hunts correctness bugs. One reads for security. One asks "would a tired teammate understand this at 5pm?" You get three focused verdicts instead of one averaged shrug.</p>
+        <p>A reviewer told to <em>only</em> find security holes finds more of them than a generalist covering everything at once. The "adversarial verify" pattern works the same way: spawn skeptics whose entire job is to refute a finding before you trust it.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the review panel</span>
+            <span class="label">The review panel</span>
           </div>
 <pre><span class="prompt">&gt;</span> Review this diff with three agents, each one lens only:
     <span class="key">1.</span> correctness — logic bugs, edge cases, off-by-ones
@@ -775,7 +706,6 @@
 <span class="cmt"># 2× FIX, 0× BLOCK → you know exactly what to do next</span></pre>
         </div>
 
-        <p class="scribble">a vague question gets averaged. a narrow one gets answered.</p>
       </div>
     </article>
 
@@ -783,39 +713,16 @@
     <article class="move" id="m4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Give parallel writers their own room.</h2>
-        <p>
-          Reading in parallel is free. <em>Writing</em> in parallel is where people
-          get burned. If four agents all edit files in the same folder at the same
-          time, they trample each other &mdash; two of them "fix" the same line,
-          a third reverts a change it never saw. The result looks like work and is
-          actually a merge conflict you have to untangle by hand.
-        </p>
-        <p>
-          The fix is isolation. When agents mutate files concurrently, each one
-          gets its own working copy (a git worktree) so their edits can't collide.
-          They do their thing in separate rooms; you review the diffs and decide
-          what comes back. It's a little more setup, so I only reach for it when
-          agents are genuinely writing &mdash; not when they're just reading and
-          reporting.
-        </p>
+        <h2>Give parallel writers their own room</h2>
+        <p>Reading in parallel is free. <em>Writing</em> in parallel is where people get burned. If four agents edit the same folder at the same time, they trample each other. Two of them "fix" the same line, a third reverts a change it never saw, and you get a merge conflict to untangle by hand.</p>
+        <p>The fix is isolation. Give each writing agent its own working copy (a git worktree) so their edits can't collide, then review the diffs and decide what comes back. It's a little more setup, so I skip it when agents are only reading and reporting.</p>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            The rule I burned myself on: <b>read-only fleets can be big and casual;
-            write fleets must be isolated and small.</b> A dozen agents auditing in
-            parallel is fine. A dozen agents editing the same repo in parallel is
-            a Saturday you won't get back.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>I burned myself on this one: <b>read-only fleets can be big and casual, write fleets must be isolated and small.</b> A dozen agents auditing in parallel is fine. A dozen agents editing the same repo is a Saturday you won't get back.</div>
         </div>
 
-        <p>
-          Same energy as the old "archive, never delete" lesson &mdash; the cost of
-          a wrong parallel write is way higher than the cost of one extra setup
-          step. Default to read-heavy fleets that <em>propose</em>, and let yourself
-          be the one who applies.
-        </p>
+        <p>A wrong parallel write costs way more than one extra setup step. Default to fleets that read and <em>propose</em>, and apply the changes yourself.</p>
       </div>
     </article>
 
@@ -823,68 +730,45 @@
     <article class="move" id="m5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Earn the complexity — don't cosplay it.</h2>
-        <p>
-          Now the honest part, because my own notes argue with each other on this
-          one and the argument is the lesson. One side of my strategy docs says
-          build the big stack: multi-agent orchestration, layered memory, the whole
-          authority ladder. The other side warns against "speculative
-          infrastructure" and "building before observing" &mdash; <em>earn complexity
-          gradually.</em>
-        </p>
-        <p>
-          Both are right, and the way to hold them together is a ladder. Start at
-          the bottom. Only climb a rung when the friction you're actually hitting
-          justifies it. A fleet of twelve agents is genuinely impressive and
-          genuinely useless if the job was a five-minute single-agent ask. The tell
-          that you've over-built: it <em>feels</em> like a lot is happening and the
-          output is thin.
-        </p>
+        <h2>Earn the complexity</h2>
+        <p>My own notes argue with each other on this one. One side of my strategy docs says build the big stack: multi-agent orchestration, layered memory, the whole authority ladder. The other side warns against "speculative infrastructure" and "building before observing," and says to <em>earn complexity gradually.</em></p>
+        <p>Both are right if you treat it as a ladder. Start at the bottom, and only climb a rung when the friction you're actually hitting justifies it. Twelve agents are no use if the job was a five-minute ask. You've over-built when it feels like a lot is happening and the output is thin.</p>
 
         <div class="ladder">
           <div class="rung">
-            <span class="lv">rung 1</span>
+            <span class="lv">Rung 1</span>
             <div class="what"><b>Just ask.</b> One agent, one question. Most days end here.</div>
           </div>
           <div class="rung">
-            <span class="lv">rung 2</span>
-            <div class="what"><b>A saved skill.</b> The same ask, twice — encode it so you stop retyping.</div>
+            <span class="lv">Rung 2</span>
+            <div class="what"><b>A saved skill.</b> You've asked the same thing twice, so save it and stop retyping.</div>
           </div>
           <div class="rung">
-            <span class="lv">rung 3</span>
-            <div class="what"><b>Fan out.</b> Independent work × many targets — the move this whole notebook is about.</div>
+            <span class="lv">Rung 3</span>
+            <div class="what"><b>Fan out.</b> Independent work across many targets.</div>
           </div>
           <div class="rung">
-            <span class="lv">rung 4</span>
-            <div class="what"><b>A real workflow.</b> Fan-out + verify + synthesize, run as one repeatable pipeline.</div>
+            <span class="lv">Rung 4</span>
+            <div class="what"><b>A real workflow.</b> Fan out, verify and synthesize, run as one repeatable pipeline.</div>
           </div>
           <div class="rung peak">
-            <span class="lv">rung 5</span>
-            <div class="what"><b>Full architecture.</b> Memory, hooks, orchestration as a system — <em>only</em> when observed friction demands it.</div>
+            <span class="lv">Rung 5</span>
+            <div class="what"><b>Full architecture.</b> Memory, hooks and orchestration as a system, <em>only</em> when friction you've seen demands it.</div>
           </div>
         </div>
 
-        <p>
-          I live on rungs 1&ndash;3 most weeks and visit 4 when a task is big enough
-          to repeat. Rung 5 is a destination you arrive at by being forced there,
-          not a place you start. The harness compounds &mdash; but only the parts of
-          it you actually had a reason to build.
-        </p>
+        <p>I live on rungs 1&ndash;3 most weeks and visit 4 when a task is big enough to repeat. Get to rung 5 by being forced there. The harness compounds, but only the parts you had a reason to build.</p>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Next time you reach for a fleet, say the rung out loud first.
-            "This is a rung 3 because it's four independent audits." If you can't
-            name why it's not a rung 1, it's probably a rung 1.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Next time you reach for a fleet, say the rung out loud first: "This is a rung 3 because it's four independent audits." If you can't name why it's above a rung 1, it's probably a rung 1.</div>
         </div>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
@@ -902,10 +786,10 @@
           <h4>The prompt shape</h4>
           <ul>
             <li><code>N×</code><span>one agent per target</span></li>
-            <li><code>job</code><span>narrow, single-purpose each</span></li>
-            <li><code>return ONLY</code><span>verdict, not transcript</span></li>
-            <li><code>format</code><span>tell them the exact shape</span></li>
-            <li><code>read-first</code><span>propose, don't auto-edit</span></li>
+            <li><code>job</code><span>one narrow job each</span></li>
+            <li><code>return ONLY</code><span>the verdict</span></li>
+            <li><code>format</code><span>spell out the exact shape</span></li>
+            <li><code>read-first</code><span>propose, don't edit</span></li>
           </ul>
         </div>
 
@@ -913,10 +797,10 @@
           <h4>Guardrails</h4>
           <ul>
             <li><code>read</code><span>big fleets fine</span></li>
-            <li><code>write</code><span>isolate (worktrees), keep small</span></li>
-            <li><code>panel</code><span>narrow lens = sharp answer</span></li>
+            <li><code>write</code><span>small, isolated in worktrees</span></li>
+            <li><code>panel</code><span>one narrow lens each</span></li>
             <li><code>verify</code><span>spawn skeptics to refute</span></li>
-            <li><code>you</code><span>apply the changes yourself</span></li>
+            <li><code>you</code><span>apply the changes</span></li>
           </ul>
         </div>
 
@@ -927,7 +811,7 @@
             <li><code>2</code><span>saved skill</span></li>
             <li><code>3</code><span>fan out</span></li>
             <li><code>4</code><span>real workflow</span></li>
-            <li><code>5</code><span>full architecture (earned)</span></li>
+            <li><code>5</code><span>full architecture, if earned</span></li>
           </ul>
         </div>
       </div>
@@ -938,9 +822,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-08</small>
       </div>
-      <div class="end">
-        next entry · <code>mcp — wiring tools into the model</code> →
-      </div>
+      <div class="end">Next entry · <code>mcp: wiring tools into the model</code> →</div>
     </footer>
   </div>
 </body>

@@ -770,42 +770,41 @@
     <section class="intro">
       <div>
         <p class="lede">
-          The most expensive bug I ever shipped looked perfect in the one example I tried.
-          A support-reply generator &mdash; warm, helpful, fluent. I clicked "looks good,"
-          merged it, and went to bed. By morning it had confidently invented a refund policy
-          that didn't exist, in three real conversations. The output read great. It was just
-          <em>wrong</em>, and I had no way to have known, because my entire test suite was
-          one happy click.
+          The most expensive bug I ever shipped looked perfect in the one
+          example I tried. It was a support-reply generator, warm and fluent.
+          I clicked "looks good," merged it, and went to bed. By morning it
+          had confidently invented a refund policy that didn't exist, in three
+          real conversations. I had no way of knowing, because my entire test
+          suite was one happy click.
         </p>
         <p>
-          That's the gap an eval fills. A regular test asks "did the function return 4?" An
-          eval asks "is this <em>generated</em> answer good enough to show a human?" &mdash;
-          a fuzzier question with no single right string. The trick is to make it answerable
-          anyway: write down what "good" means as a <strong>rubric</strong>, run the model
-          against a handful of <strong>golden cases</strong>, and score each one. You're not
-          chasing perfection. You're building a number that drops when you break something.
+          An eval fills that gap. A regular test asks "did the function return
+          4?" An eval asks "is this answer good enough to show a human?" and
+          there's no single right string for that. So you write down what
+          "good" means as a <strong>rubric</strong>, run the model against a
+          handful of golden cases, and score each one. You end up with a
+          number that drops when you break something.
         </p>
         <p>
-          Below, ten moves get you from zero to a gate. Each has a number, a one-line claim,
-          real code, and a try-it crumb. The panel under this intro is live &mdash; pick a
-          model answer, hit <em>Grade</em>, and watch the rubric mark it pass or fail, one
-          criterion at a time. That's the whole loop: <strong>output in, verdict out.</strong>
+          Ten moves get you from zero to a gate, each with real code. To see
+          the loop first, pick a model answer in the panel below and watch the
+          rubric grade it, one criterion at a time.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><a href="#h1">An eval is just a graded vibe-check</a></li>
-          <li><a href="#h2">Write five golden cases, not five hundred</a></li>
-          <li><a href="#h3">Turn "good" into a rubric you can score</a></li>
-          <li><a href="#h4">The cheap checks run first (no model)</a></li>
-          <li><a href="#h5">Claude as judge — separate doer from grader</a></li>
-          <li><a href="#h6">Gemini as judge — same job, cheaper batch</a></li>
-          <li><a href="#h7">Score the set, set a pass bar</a></li>
-          <li><a href="#h8">Gate the release in CI</a></li>
-          <li><a href="#h9">Every prod bug becomes a new case</a></li>
-          <li><a href="#h10">The trust test — would you ship unread?</a></li>
+          <li><a href="#h1">Write down your gut check</a></li>
+          <li><a href="#h2">Start with five golden cases</a></li>
+          <li><a href="#h3">Turn "good" into a rubric</a></li>
+          <li><a href="#h4">Run the free checks first</a></li>
+          <li><a href="#h5">Claude as judge</a></li>
+          <li><a href="#h6">Gemini as judge</a></li>
+          <li><a href="#h7">Score the set, set a bar</a></li>
+          <li><a href="#h8">Block bad releases in CI</a></li>
+          <li><a href="#h9">Turn every bug into a case</a></li>
+          <li><a href="#h10">Would you ship it unread?</a></li>
         </ol>
       </aside>
     </section>
@@ -813,24 +812,24 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="output to rubric verdict demo">
       <div class="demo-bar">
-        <span>the loop · output in → verdict out</span>
-        <span class="live"><i></i> live</span>
+        <span>Output in, verdict out</span>
+        <span class="live"><i></i> Live</span>
       </div>
       <div class="demo-split">
         <div class="sample" id="sample">
-          <span class="lab">model answer under test</span>
+          <span class="lab">Model answer under test</span>
           <div class="txt" id="sampleTxt">Pick an answer below, then hit Grade →</div>
         </div>
         <div class="verdict" id="verdict">
-          <span class="lab">rubric verdict</span>
-          <div class="empty" id="vEmpty">the rubric grades here ↑<br>criterion by criterion</div>
+          <span class="lab">Rubric verdict</span>
+          <div class="empty" id="vEmpty">The grades show up here</div>
         </div>
       </div>
       <div class="demo-foot">
         <button id="grade">▶ Grade the good answer</button>
         <button class="ghost" id="gradeBad">Grade the bad one</button>
         <button class="ghost" id="reset">Reset</button>
-        <span class="hint">same rubric, every answer ↑</span>
+        <span class="hint">Same rubric for both ↑</span>
       </div>
     </div>
 
@@ -838,24 +837,22 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>An eval is just a graded vibe-check &mdash; you already do it by hand, ten times a day, badly.</h2>
+        <h2>Write down your gut check</h2>
         <p>
-          Every time you read a model's output and think "yeah, ship it," you ran an eval.
-          The problem isn't that you judge &mdash; it's that you judge once, on one example,
-          from memory, with no record. Change the prompt next week and you have no idea
-          whether you made it better or quietly broke the thing that worked.
+          Every time you read a model's output and think "yeah, ship it," you
+          ran an eval. But you did it once, on one example, from memory, with
+          no record. Change the prompt next week and you can't tell whether
+          you made it better or broke the thing that worked.
         </p>
         <p>
-          An eval harness is that same judgment, written down and made repeatable. You fix
-          the inputs (the cases), fix the standard (the rubric), and let a script produce a
-          score you can compare across versions. Nothing exotic &mdash; it's a test suite
-          for outputs that don't have one exact right answer.
+          An eval harness is that same judgment, written down and repeatable.
+          The inputs stay fixed (the cases), the standard stays fixed (the
+          rubric), and a script produces a score you can compare across
+          versions.
         </p>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Don't confuse this with a unit test. A unit test asserts <code>sum(2,2) === 4</code>.
-          An eval asks <b>"is this answer good?"</b> &mdash; graded, not asserted. You'll use
-          both: deterministic checks where you can, judged checks where you can't.</div>
+          <span class="badge">Heads up</span>
+          <div>You'll still want unit tests. A unit test asserts that <code>sum(2,2) === 4</code>. An eval <b>grades</b> an answer. Use fixed checks where you can and judged checks where you can't.</div>
         </div>
       </div>
     </article>
@@ -864,13 +861,13 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Write five golden cases, not five hundred &mdash; a tiny set you trust beats a huge one you don't.</h2>
+        <h2>Start with five golden cases</h2>
         <p>
-          The blank-page fear is "I need a thousand examples." You don't. Start with five to
-          ten <em>golden cases</em> &mdash; an input and a note on what a great answer looks
-          like. Cover the boring happy path, then the two or three places you already know
-          the model gets weird: the empty input, the hostile user, the question it should
-          refuse. Those edges are where regressions hide.
+          You don't need a thousand examples. Start with five to ten
+          <em>golden cases</em>, each one an input and a note on what a great
+          answer looks like. Cover the boring happy path, then the two or
+          three places the model gets weird: the empty input, the hostile
+          user, the question it should refuse. Most regressions hide there.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -901,10 +898,8 @@
 ];</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Seed the file from your <b>own worst moments</b>. The fastest way to a useful eval
-          set is to write down the three outputs that have already embarrassed you. Those are
-          worth more than fifty synthetic prompts.</div>
+          <span class="badge">Try it</span>
+          <div>Write down the three outputs that have already embarrassed you, and make those <b>your first cases</b>. They're worth more than fifty synthetic prompts.</div>
         </div>
       </div>
     </article>
@@ -913,14 +908,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Turn "good" into a rubric &mdash; vague taste becomes a checklist a machine can run.</h2>
+        <h2>Turn "good" into a rubric</h2>
         <p>
-          "Is it good?" is unanswerable. "Does it cite a real order number? Does it avoid
-          inventing policy? Is it under 120 words? Is the tone calm?" &mdash; those are four
-          yes/no questions, and four yes/no questions are a <em>rubric</em>. The move is to
-          decompose the fuzzy whole into specific, independent criteria. Grade each one on
-          its own; never ask for a single holistic vibe-score, because that's just the
-          original problem in a trench coat.
+          Nobody can score "is it good?" But you can answer "does it cite a
+          real order number?", "does it avoid inventing policy?", "is it under
+          120 words?" and "is the tone calm?" Those four yes/no questions are
+          a rubric. Grade each one on its own. A single overall score puts you
+          back at the original problem.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -934,7 +928,7 @@
 ];
 <span class="cmt">// each one is independently true/false. that's the whole design.</span></pre>
         </div>
-        <p class="scribble">one fuzzy score hides failures. five sharp ones expose exactly which one broke.</p>
+        <p class="scribble">one fuzzy score hides failures. five sharp ones show you which part broke.</p>
       </div>
     </article>
 
@@ -942,12 +936,12 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>The cheap checks run first &mdash; half your rubric needs no model at all.</h2>
+        <h2>Run the free checks first</h2>
         <p>
-          Before you spend a single token on a judge, run the criteria a plain function can
-          answer. Length, format, banned phrases, "does it contain the order number that was
-          in the input," valid JSON, no leaked system prompt &mdash; these are deterministic,
-          instant, and free. Code-graded checks are faster and more reliable than any LLM
+          Before you spend a token on a judge, run everything a plain function
+          can answer: length, format, banned phrases, valid JSON, no leaked
+          system prompt, "does it contain the order number from the input."
+          These checks are instant, free, and more reliable than any LLM
           judge, so push everything you can down to this layer.
         </p>
         <div class="term">
@@ -966,10 +960,8 @@
 <span class="cmt">// you don't need to pay a model to tell you it's verbose.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Sort your rubric into two piles: <b>code-graded</b> (length, format, contains-X) and
-          <b>judge-graded</b> (grounded, on-task, tone). Anything that can be a regex should
-          never be a model call.</div>
+          <span class="badge">Try it</span>
+          <div>Sort your rubric into two piles: <b>code-graded</b> (length, format, contains X) and <b>judge-graded</b> (grounded, on-task, tone). If a regex can do it, don't pay a model to.</div>
         </div>
       </div>
     </article>
@@ -978,14 +970,14 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Claude as judge &mdash; the model that wrote it can't grade it, so bring in a second one.</h2>
+        <h2>Claude as judge</h2>
         <p>
-          For the fuzzy criteria, you let a model grade the answer &mdash; "LLM-as-judge."
-          The one rule that makes it work: <em>separate the doer from the grader.</em> A model
-          will happily praise its own output even when it's mediocre, so the judge gets only
-          the rubric and the answer, never the ego of having authored it. Force a structured
-          verdict (one boolean per criterion) so you get data, not a paragraph. That's last
-          entry's whole trick, pointed at quality control.
+          For the fuzzy criteria, let a model grade the answer. It works if
+          you <em>separate the doer from the grader.</em> A model will happily
+          praise its own mediocre output, so the judge sees only the rubric
+          and the answer, and gets told it didn't write it. Force a structured
+          verdict, one boolean per criterion, so you get data instead of a
+          paragraph (Vol. 23 covers how).
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1021,7 +1013,6 @@
   <span class="key">return</span> msg.content.find(b =&gt; b.type === <span class="str">"tool_use"</span>)!.input;  <span class="cmt">// typed verdict</span>
 }</pre>
         </div>
-        <p class="scribble">"you did not write this answer" — one line that kills the self-praise problem.</p>
       </div>
     </article>
 
@@ -1029,13 +1020,14 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Gemini as judge &mdash; same contract, and a flash model is cheap enough to grade the whole set.</h2>
+        <h2>Gemini as judge</h2>
         <p>
-          The judge doesn't have to be expensive. Grading is a smaller job than generating,
-          so a fast, cheap model is usually the right call &mdash; you're running it across
-          every case on every commit. Gemini takes the rubric the same way last entry's cards
-          did: a <code>responseSchema</code> that forces one boolean per criterion, parsed
-          once. Pick whichever judge you trust; the harness around it never changes.
+          Grading is a smaller job than generating, so a fast, cheap model is
+          usually the right call when you're running it across every case on
+          every commit. Gemini takes the rubric as a
+          <code>responseSchema</code> that forces one boolean per criterion.
+          Pick whichever judge you trust. The harness around it stays the
+          same.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1066,14 +1058,13 @@
         <div class="compare">
           <div class="col claude">
             <h4><span class="dot"></span>Claude judge</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Tool-forced verdict + a reason per criterion. Reach for it when the call is <b>subtle</b> &mdash; tone, nuance, "is this subtly wrong."</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">A verdict plus a reason for each criterion. Use it when the call is <b>subtle</b>: tone, nuance, "is this slightly wrong."</p>
           </div>
           <div class="col gemini">
             <h4><span class="dot"></span>Gemini judge</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema-forced booleans, flash-cheap. Reach for it for <b>volume</b> &mdash; grading hundreds of cases on every commit without a bill spike.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Plain booleans, very cheap. Use it for <b>volume</b>: hundreds of cases on every commit without a bill spike.</p>
           </div>
         </div>
-        <p class="scribble">the harness doesn't care who judges. swap the model, keep the loop.</p>
       </div>
     </article>
 
@@ -1081,13 +1072,13 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Score the set, set a pass bar &mdash; one number you can watch move.</h2>
+        <h2>Score the set, set a bar</h2>
         <p>
-          Now roll it up. Run every case through the code checks and the judge, count the
-          criteria that passed, divide by the total. That's your score. Pick a bar &mdash;
-          say 90% &mdash; below which a build does not ship. The number itself matters less
-          than the <em>direction</em>: when you change a prompt and the score drops, you just
-          caught a regression before a user did. That's the entire payoff.
+          Run every case through the code checks and the judge, count the
+          criteria that passed, and divide by the total. That's your score.
+          Pick a bar, say 90%, below which a build does not ship. Watch the
+          direction more than the number. When you change a prompt and the
+          score drops, you caught a regression before a user did.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1113,10 +1104,8 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
 <span class="key">if</span> (score &lt; <span class="amb">0.9</span>) process.exit(<span class="amb">1</span>);   <span class="cmt">// ← the bar. fail the build.</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Watch the <b>per-criterion failures</b>, not just the headline number. "Score dropped
-          to 82%" is a shrug; "<code>grounded</code> failed on the refund case" is a bug report
-          that tells you exactly what to fix.</div>
+          <span class="badge">Heads up</span>
+          <div>Read the <b>per-criterion failures</b> too. "Score dropped to 82%" is a shrug. "<code>grounded</code> failed on the refund case" is a bug report that tells you what to fix.</div>
         </div>
       </div>
     </article>
@@ -1125,13 +1114,12 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Gate the release in CI &mdash; an eval nobody runs is a journal entry, not a guardrail.</h2>
+        <h2>Block bad releases in CI</h2>
         <p>
-          The harness only protects you if it runs without you remembering to run it. Wire
-          it into the same place your tests live &mdash; a GitHub Actions step on every pull
-          request. Because <code>run-evals</code> exits non-zero below the bar, a regression
-          turns the check red and blocks the merge. The eval stops being something you do and
-          becomes something the repo enforces.
+          The harness only protects you if it runs without you remembering.
+          Wire it in where your tests live, as a GitHub Actions step on every
+          pull request. <code>run-evals</code> exits with an error below the
+          bar, so a regression turns the check red and can block the merge.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1152,10 +1140,8 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Add <b>required status checks</b> on your main branch so the eval job has to pass before
-          anyone can merge. Now "the score went down" isn't a Slack message someone might miss
-          &mdash; it's a wall.</div>
+          <span class="badge">Try it</span>
+          <div>Turn on <b>required status checks</b> for your main branch, so nobody can merge until the eval job passes.</div>
         </div>
       </div>
     </article>
@@ -1164,14 +1150,13 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Every prod bug becomes a new case &mdash; the set grows from reality, not imagination.</h2>
+        <h2>Turn every bug into a case</h2>
         <p>
-          Here's the habit that compounds. When something slips through to a user &mdash; the
-          invented refund policy, the weird tone, the truncated answer &mdash; don't just fix
-          it. Add it to <code>cases.ts</code> first, watch the eval fail, <em>then</em> fix
-          until it passes. Now that exact failure can never come back silently. Your golden
-          set stops being a guess about what might break and becomes a memory of everything
-          that already did.
+          When something slips through to a user, like the invented refund
+          policy or a truncated answer, add it to <code>cases.ts</code> before
+          you fix it. Watch the eval fail, then fix until it passes. If that
+          failure ever comes back, you'll see it. Over time your golden set
+          becomes a record of everything that has already broken.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1185,7 +1170,6 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
   regression: <span class="key">true</span>,   <span class="cmt">// ← born from a real incident</span>
 },</pre>
         </div>
-        <p class="scribble">this is the loop that makes the harness smarter than you are. let it.</p>
       </div>
     </article>
 
@@ -1193,21 +1177,20 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The trust test &mdash; would you let this feature answer a real user without you reading it first?</h2>
+        <h2>Would you ship it unread?</h2>
         <p>
-          That's the whole bar, same as last entry, pointed one level up. If your golden set
-          covers the ways it fails, your rubric grades the things that matter, and the gate
-          blocks a bad score from shipping &mdash; then yes, you can let it run unwatched,
-          because the harness is watching. If you still feel the need to read every output by
-          hand before it goes live, you've found the criterion your rubric is missing. Go add
-          it as a case.
+          If your golden set covers the ways it fails, your rubric grades what
+          matters, and the gate blocks bad scores, you can let the feature run
+          unwatched. If you still need to read every output by hand before it
+          goes live, your rubric is missing a criterion. Work out which one
+          and add it.
         </p>
         <div class="phone-wrap">
           <div class="phone" aria-label="mobile preview of an eval run dashboard">
             <div class="screen">
               <div class="notch"></div>
               <div class="s-head">
-                <div class="k">evals · run #214</div>
+                <div class="k">Eval run #214</div>
                 <div class="t">Support replies</div>
                 <div class="meter"><i></i></div>
               </div>
@@ -1237,12 +1220,10 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
           </div>
           <div class="phone-cap">
             <p>
-              One red row out of four, and the build is blocked &mdash; exactly as it should
-              be. The dashboard isn't the point; the <em>exit code</em> is. But seeing
-              <code>no-such-policy</code> drop to 3/5 tells you in one glance which case
-              regressed and why. That's the difference between a number and a guardrail.
+              One red row out of four, and the build is blocked, as it should
+              be. Seeing <code>no-such-policy</code> at 3/5 tells you in one
+              glance which case regressed.
             </p>
-            <p class="scribble">86% overall, but one case failed the bar. red. good. that's the system working.</p>
           </div>
         </div>
       </div>
@@ -1250,13 +1231,13 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>One-page cheat sheet ✦</h3>
+      <h3>One-page cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>The harness</h4>
           <ul>
-            <li><code>1</code><span>golden cases (5–10, hand-picked)</span></li>
-            <li><code>2</code><span>rubric: fuzzy "good" → yes/no list</span></li>
+            <li><code>1</code><span>5 to 10 golden cases</span></li>
+            <li><code>2</code><span>a yes/no rubric</span></li>
             <li><code>3</code><span>code checks first, judge second</span></li>
             <li><code>4</code><span>score the set, set a bar</span></li>
             <li><code>5</code><span>gate the merge in CI</span></li>
@@ -1265,19 +1246,19 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
         <div class="cheat-col">
           <h4>Claude judge</h4>
           <ul>
-            <li><code>tool</code><span>verdict shape as <code>input_schema</code></span></li>
-            <li><code>force</code><span><code>tool_choice</code> — no prose</span></li>
+            <li><code>tool</code><span>verdict shape in <code>input_schema</code></span></li>
+            <li><code>force</code><span>set <code>tool_choice</code></span></li>
             <li><code>sep</code><span>"you did not write this"</span></li>
-            <li><code>use</code><span>subtle / nuanced calls</span></li>
+            <li><code>use</code><span>for subtle calls</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Gemini judge</h4>
           <ul>
-            <li><code>flash</code><span><code>gemini-3.5-flash-lite</code> = cheap</span></li>
+            <li><code>flash</code><span>cheap enough for every case</span></li>
             <li><code>schema</code><span>booleans in <code>responseSchema</code></span></li>
-            <li><code>read</code><span><code>JSON.parse(res.text)</code></span></li>
-            <li><code>use</code><span>volume / every-commit runs</span></li>
+            <li><code>read</code><span>parse the text once</span></li>
+            <li><code>use</code><span>for volume, every commit</span></li>
           </ul>
         </div>
         <div class="cheat-col">
@@ -1285,9 +1266,9 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
           <ul>
             <li><code>doer≠judge</code><span>never grade your own</span></li>
             <li><code>per-crit</code><span>read which one failed</span></li>
-            <li><code>exit 1</code><span>below bar → red build</span></li>
+            <li><code>exit 1</code><span>below the bar, red build</span></li>
             <li><code>bug→case</code><span>every incident, a new case</span></li>
-            <li><code>ship</code><span>run unread? then it's done</span></li>
+            <li><code>ship</code><span>when you'd run it unread</span></li>
           </ul>
         </div>
       </div>
@@ -1360,8 +1341,8 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
 
         // show the answer under test
         sampleEl.className = "sample " + (which === "good" ? "good" : "bad");
-        txtEl.innerHTML = '<span class="lab" style="display:block;margin-bottom:.4rem;">answer · ' +
-          (which === "good" ? "candidate A" : "candidate B") + '</span>' + s.text;
+        txtEl.innerHTML = '<span class="lab" style="display:block;margin-bottom:.4rem;">' +
+          (which === "good" ? "Candidate A" : "Candidate B") + '</span>' + s.text;
 
         // clear the verdict pane
         verdictEl.querySelectorAll(".crit, .score").forEach(function (n) { n.remove(); });

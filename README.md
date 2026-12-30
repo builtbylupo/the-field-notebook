@@ -35,7 +35,7 @@ This agent wants to refund $340. It can't until you say so.
     <td width="50%" valign="top">
       <a href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html"><img src="readme/prompt.webp" alt="Two versions of a prompt scored side by side on the same test cases" /></a>
       <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html">Race two prompts</a></b>
-      <br />The new one fixes a bug and quietly breaks something else. The tests catch it.
+      <br />The new one fixes a bug and breaks something else. The tests catch it.
     </td>
   </tr>
   <tr>
@@ -85,7 +85,7 @@ Then the upkeep started. Different agents took different jobs, and every change 
 | Jules | [audited the whole design](AUDIT.md) |
 | Lupo | sets the direction and owns the taste |
 
-Agents drift. Left alone they invent new colors and cram sentences into tiny labels. So the [house rules](AGENTS.md) are written down, and small scripts flag any pull request that breaks them.
+Left alone, agents invent new colors and cram sentences into tiny labels. The [house rules](AGENTS.md) are written down, and small scripts flag any pull request that breaks them.
 
 Guides go stale too. Every Monday a script compares them with the live model pages and writes up what changed. Then an agent fixes one thing at a time. [How the upkeep works](upkeep/README.md).
 
@@ -93,17 +93,16 @@ Found something wrong? [Tell me](https://github.com/builtbylupo/the-field-notebo
 
 ## Build log
 
-- **Dec 30, 2026.** The notebook started checking its own facts. The first run found five guides teaching something that has since been replaced.
-- **Dec 23.** The gradient headers came off the index and 14 guides. A cost chart that had never shown its bars got fixed.
+- **Dec 30, 2026.** Every page got shorter and calmer. The contents list, squashed on 25 guides, is readable again.
+- **Dec 30.** The notebook started checking its own facts. The first run found five out-of-date guides, now fixed.
+- **Dec 23.** The gradient headers came off the index and 14 guides.
 - **Dec 22.** This README, with real screenshots. The old one never mentioned the demos.
-- **Dec 11 to 22.** Six guides moved off one-off brand colors and onto the notebook palette.
-- **Dec 15.** One command now runs every check.
-- **Nov 12.** A single check covers the label colors on every guide, so a new page can't bring the old ones back.
 - **Oct 11.** Phone fixes. A rubber stamp had been sitting on top of a headline.
 - **Oct 4 to 8.** Jules audited the design. Cursor fixed the spacing and the missing keyboard focus.
 - **Jul 25.** All 34 guides went public.
 
-**Still messy:** a few guides still wear the old label colors, and most still lean on em dashes.
+**Still messy:** nine guides use a Claude model that's only guaranteed until February 17, 2027.
+
 
 ## Run it yourself
 

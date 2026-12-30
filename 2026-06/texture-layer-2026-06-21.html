@@ -755,39 +755,21 @@
 
     <section class="intro">
       <div>
-        <p class="lede">
-          Here's the pattern I kept hitting. I'd ask Claude or Gemini for a landing
-          page, and the structure would come back genuinely good &mdash; clean hierarchy,
-          sane padding, a real grid. Then I'd put it next to something off
-          Apple's site and feel the gap instantly without being able to name it.
-        </p>
-        <p>
-          The gap is texture. Models reach for structure because structure is
-          describable in language &mdash; "two columns, card grid, sticky header."
-          Texture lives below language. It's the way a blur ramps instead of
-          slams, the way light catches a 1px edge, the way a list fades at the
-          rail instead of ending in a hard scrollbar. Nobody prompts for that
-          because nobody has the words for it.
-        </p>
-        <p>
-          So I stopped prompting for it. I keep a drawer of seven effects and
-          paste them in <em>after</em> the model gets the bones right. Each one is a
-          named class, a copy-paste block, and a knob or two. This is that drawer
-          &mdash; with the demos running live right here on the page so you can see the
-          before/after without opening a thing.
-        </p>
+        <p class="lede">Whenever I asked Claude or Gemini for a landing page, the structure came back genuinely good: clean hierarchy, sane padding, a real grid. Then I'd put it next to something off Apple's site and feel the gap instantly without being able to name it.</p>
+        <p>The gap is texture. Models reach for structure because you can describe it: "two columns, card grid, sticky header." Texture is harder to put into words. It's how a blur ramps, how light catches a 1px edge, how a list fades at the rail instead of ending in a hard scrollbar. So nobody prompts for it.</p>
+        <p>I stopped prompting for it too. I keep a drawer of effects and paste them in <em>after</em> the model gets the bones right. Each one is a named class, a copy-paste block, and a knob or two, and most have a demo running live on this page.</p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>What's inside</h3>
         <ol>
-          <li><a href="#h1">Progressive blur (the feathered fade)</a></li>
-          <li><a href="#h2">Gradient border (specular 1px edge)</a></li>
-          <li><a href="#h3">Edge masks (fade, don't cut)</a></li>
-          <li><a href="#h4">Scroll-in float (focus into place)</a></li>
-          <li><a href="#h5">Noise overlay (kill the flat plastic)</a></li>
-          <li><a href="#h6">Liquid glass (real refraction)</a></li>
-          <li><a href="#h7">The prompt that asks for all of it</a></li>
+          <li><a href="#h1">Progressive blur</a></li>
+          <li><a href="#h2">Gradient border</a></li>
+          <li><a href="#h3">Edge masks</a></li>
+          <li><a href="#h4">Scroll-in float</a></li>
+          <li><a href="#h5">Noise overlay</a></li>
+          <li><a href="#h6">Liquid glass</a></li>
+          <li><a href="#h7">Ask for texture by name</a></li>
         </ol>
       </aside>
     </section>
@@ -795,16 +777,16 @@
     <!-- mental model -->
     <div class="model" aria-label="Mental model">
       <div class="cell">
-        <div class="k">what the model gives</div>
-        <div class="v"><b>Structure.</b> Grid, spacing, type scale, color tokens. Describable in words, so it's reliable.</div>
+        <div class="k">What the model gives</div>
+        <div class="v"><b>Structure.</b> Grid, spacing, type scale, color tokens. Easy to describe, so it's reliable.</div>
       </div>
       <div class="cell">
-        <div class="k">what you paste in after</div>
-        <div class="v"><b>Texture.</b> Blur ramps, light edges, soft fades. Lives below language &mdash; so you carry the snippets.</div>
+        <div class="k">What you paste in after</div>
+        <div class="v"><b>Texture.</b> Blur ramps, light edges, soft fades. Hard to describe, so you carry the snippets.</div>
       </div>
       <div class="cell">
-        <div class="k">the order that works</div>
-        <div class="v"><b>Bones first.</b> Let the model nail layout, then layer effects on top. Never the reverse.</div>
+        <div class="k">The order that works</div>
+        <div class="v"><b>Bones first.</b> Let the model nail layout, then layer effects on top.</div>
       </div>
     </div>
 
@@ -812,18 +794,11 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Progressive blur &mdash; the fade that feathers instead of slamming.</h2>
-        <p>
-          The single biggest "this looks designed" upgrade, and the one models
-          never reach for. A plain <code>backdrop-filter: blur(20px)</code> gives you a
-          hard line where sharp content meets blur. iOS doesn't do that &mdash; it
-          <em>ramps</em> the blur across a gradient so content recedes into fog. You get
-          there by stacking layers, each with a heavier blur and a mask that only
-          shows its own slice.
-        </p>
+        <h2>Progressive blur</h2>
+        <p>This is the biggest "this looks designed" upgrade, and models never reach for it. A plain <code>backdrop-filter: blur(20px)</code> gives you a hard line where sharp content meets blur. iOS <em>ramps</em> the blur across a gradient so content recedes into fog. You get there by stacking layers, each with a heavier blur and a mask that only shows its own slice.</p>
 
         <div class="demo">
-          <span class="demo-label">live · scroll-sheet footer</span>
+          <span class="demo-label">Live · scroll-sheet footer</span>
           <div class="demo-blur">
             <div class="ticker" aria-hidden="true">
               <span class="chip">asset_0142.png</span><span class="chip">hero-v3.fig</span>
@@ -844,12 +819,7 @@
           </div>
         </div>
 
-        <p>
-          See how the chips dissolve into the footer instead of getting chopped by
-          a line? That's eight stacked layers from <code>blur(0.5px)</code> up to
-          <code>blur(64px)</code>, each masked to a 12.5% band. Here's the shape &mdash; just
-          the top three layers; the pattern repeats:
-        </p>
+        <p>The chips dissolve into the footer instead of getting chopped by a line. The full version is eight stacked layers from <code>blur(0.5px)</code> up to <code>blur(64px)</code>, each masked to a 12.5% band. These are the first layers, and the pattern repeats:</p>
 
         <div class="term">
           <div class="bar">
@@ -876,12 +846,8 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Want it at the <b>top</b> instead (sticky header)? Flip every
-            <code>to bottom</code> to <code>to top</code> and set
-            <code>inset: 0 0 auto 0</code>. Same six <code>&lt;div&gt;</code>s. That's the whole change.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Want it at the <b>top</b> instead, for a sticky header? Flip every <code>to bottom</code> to <code>to top</code> and set <code>inset: 0 0 auto 0</code>. Same six <code>&lt;div&gt;</code>s.</div>
         </div>
       </div>
     </article>
@@ -890,17 +856,11 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Gradient border &mdash; the 1px specular edge Apple uses everywhere.</h2>
-        <p>
-          Solid borders read as "web." Real products use a hairline that looks
-          like light catching the edge of a physical object &mdash; brighter on one
-          side, fading to nothing on the other. The trick is a 1px
-          <code>::before</code> with a diagonal gradient, clipped to a ring with
-          <code>mask-composite</code> so only the border shows.
-        </p>
+        <h2>Gradient border</h2>
+        <p>Solid borders read as "web." Real products use a hairline that looks like light catching the edge of a physical object, brighter on one side and fading to nothing on the other. It's a 1px <code>::before</code> with a diagonal gradient, clipped to a ring with <code>mask-composite</code> so only the border shows.</p>
 
         <div class="demo">
-          <span class="demo-label">live · dark cards</span>
+          <span class="demo-label">Live · dark cards</span>
           <div class="demo-cards">
             <div class="gcard"><div class="dot"></div><div class="t">Refraction</div><div class="s">--fx-filter</div></div>
             <div class="gcard"><div class="dot"></div><div class="t">Specular</div><div class="s">225deg</div></div>
@@ -908,11 +868,7 @@
           </div>
         </div>
 
-        <p>
-          Look at the top-left of each card &mdash; that faint bright edge isn't a
-          shadow, it's a masked gradient. On a dark surface it makes a card look
-          milled out of aluminum. Here's the entire snippet:
-        </p>
+        <p>The faint bright edge at the top-left of each card is that masked gradient. On a dark surface it makes a card look milled out of aluminum. Here's the entire snippet:</p>
 
         <div class="term">
           <div class="bar">
@@ -948,17 +904,11 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Edge masks &mdash; let content fade, not cut.</h2>
-        <p>
-          The cheapest effect in the drawer and one of the highest-leverage. Any
-          time content runs off the edge of a container &mdash; a horizontal carousel,
-          a long sidebar, a logo strip &mdash; a hard cutoff screams "scrollable region."
-          Fading the edges to transparent signals "there's more" without an ugly
-          scrollbar. It's two lines of inline CSS, no wrapper needed.
-        </p>
+        <h2>Edge masks</h2>
+        <p>The cheapest effect in the drawer. When content runs off the edge of a container, like a carousel, a long sidebar or a logo strip, a hard cutoff screams "scrollable region." Fading the edges to transparent signals "there's more" without an ugly scrollbar. It's two lines of inline CSS, no wrapper needed.</p>
 
         <div class="demo">
-          <span class="demo-label">live · drag the rail sideways →</span>
+          <span class="demo-label">Live · drag the rail sideways →</span>
           <div class="demo-mask">
             <div class="rail">
               <div class="swatch" style="background:oklch(0.80 0.13 264)">264</div>
@@ -973,15 +923,12 @@
           </div>
         </div>
 
-        <p>
-          The swatches dissolve at both rails instead of hitting a wall. That's a
-          single <code>mask-image</code> on the scroll container:
-        </p>
+        <p>The swatches dissolve at both rails. That's a single <code>mask-image</code> on the scroll container:</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">alpha-mask · inline on any element</span>
+            <span class="label">Edge mask · inline on any element</span>
           </div>
 <pre><span class="cmt">/* horizontal — fade left + right rails */</span>
 mask-image: linear-gradient(to right,
@@ -995,12 +942,8 @@ mask-image: linear-gradient(to bottom,
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            Always ship both <code>mask-image</code> <b>and</b> <code>-webkit-mask-image</code>.
-            Safari and a lot of in-app browsers still need the prefixed one, and
-            without it the effect silently does nothing.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Always ship both <code>mask-image</code> and <code>-webkit-mask-image</code>. Safari and a lot of in-app browsers still need the prefixed one, and without it the effect silently does nothing.</div>
         </div>
       </div>
     </article>
@@ -1009,29 +952,19 @@ mask-image: linear-gradient(to bottom,
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Scroll-in float &mdash; content focuses into place.</h2>
-        <p>
-          Apple landing pages almost never dump everything at once. Sections
-          float up and sharpen as you reach them &mdash; opacity, a small
-          <code>translateY</code>, and a blur clearing to zero, all at once. It reads as
-          "premium weight": the content gets <em>developed</em> onto the screen rather
-          than just appearing. One keyframe plus a tiny
-          <code>IntersectionObserver</code> so it only fires when you actually scroll there.
-        </p>
+        <h2>Scroll-in float</h2>
+        <p>On Apple landing pages, sections float up and sharpen as you reach them. Opacity, a small <code>translateY</code>, and a blur clearing to zero, all at once. It looks like the content is being <em>developed</em> onto the screen. You need one keyframe plus a tiny <code>IntersectionObserver</code> so it only fires when you scroll there.</p>
 
         <div class="demo">
-          <span class="demo-label">live · these floated in on view</span>
+          <span class="demo-label">Live · these floated in on view</span>
           <div class="demo-float" id="float-demo">
             <div class="floater"><b>Row one.</b> Faded up, slid 22px, blur cleared to zero.</div>
-            <div class="floater"><b>Row two.</b> Same transition — the eye reads it as focus.</div>
-            <div class="floater"><b>Row three.</b> Staggered by 90ms so it cascades, not snaps.</div>
+            <div class="floater"><b>Row two.</b> Same transition. The eye reads it as focus.</div>
+            <div class="floater"><b>Row three.</b> Staggered by 90ms so it cascades.</div>
           </div>
         </div>
 
-        <p>
-          The keyframe is the whole aesthetic; the observer is just the trigger.
-          Here's both:
-        </p>
+        <p>The keyframe sets the look and the observer is the trigger. Here's both:</p>
 
         <div class="term">
           <div class="bar">
@@ -1059,12 +992,8 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
         </div>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Stagger it: give each item <code>animation-delay: calc(var(--i) * 90ms)</code>
-            and set <code>--i</code> per element. Now the section <b>cascades</b> in instead of
-            firing all at once. The demo above does exactly this.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Stagger it. Give each item <code>animation-delay: calc(var(--i) * 90ms)</code> and set <code>--i</code> per element, so the section <b>cascades</b> in instead of firing all at once. The demo above uses the same 90ms.</div>
         </div>
       </div>
     </article>
@@ -1073,20 +1002,13 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Noise overlay &mdash; the cure for flat plastic.</h2>
-        <p>
-          Pure flat fills are the most reliable AI-slop tell. Real surfaces have
-          grain. A faint field of noise blended over a solid color is what turns
-          "default Tailwind card" into "frosted glass with a matte finish." You can
-          do a quick version with a tiling PNG, but the snippet in my drawer
-          generates it on a <code>&lt;canvas&gt;</code> and blends it through an SVG filter, so
-          it scales to any element size without a texture asset.
-        </p>
+        <h2>Noise overlay</h2>
+        <p>Pure flat fills are the most reliable AI-slop tell. Real surfaces have grain. A faint field of noise over a solid color turns "default Tailwind card" into "frosted glass with a matte finish." You can do a quick version with a tiling PNG. The snippet in my drawer generates it on a <code>&lt;canvas&gt;</code> and blends it through an SVG filter, so it scales to any element size without a texture asset.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">noise</span>
+            <span class="label">Noise</span>
           </div>
 <pre><span class="cmt">/* QUICK: one tiling SVG noise, blended at low opacity */</span>
 .grain::after {
@@ -1104,19 +1026,11 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
 <span class="cmt">/* saturation 0 = grayscale grain, 1 = chromatic */</span></pre>
         </div>
 
-        <p>
-          For 90% of artifacts the <code>::after</code> + <code>feTurbulence</code> version is all
-          you need, and it's zero JavaScript. Reach for the canvas engine only when
-          you want the grain to react to resize or pair with the glass effect below.
-        </p>
+        <p>For 90% of artifacts the <code>::after</code> + <code>feTurbulence</code> version is all you need, and it's zero JavaScript. Use the canvas engine when you want the grain to react to resize or pair with the glass effect below.</p>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            Noise is a <em>seasoning</em>, not a sauce. Above <code>0.06</code> opacity it stops
-            reading as texture and starts reading as a broken JPEG. When in doubt,
-            turn it down until you're not sure it's there &mdash; that's the right amount.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Above <code>0.06</code> opacity it stops reading as texture and starts reading as a broken JPEG. When in doubt, turn it down until you're not sure it's there.</div>
         </div>
       </div>
     </article>
@@ -1125,21 +1039,13 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Liquid glass &mdash; actual refraction, not just blur.</h2>
-        <p>
-          This is the deep end, and the one I reserve for a hero element &mdash; one
-          card, one nav bar, not the whole page. Standard <code>backdrop-filter:
-          blur()</code> just smears what's behind. Real glass <em>bends</em> light at its
-          edges. The drawer's <code>FxFilter</code> engine draws a displacement map on a
-          canvas, feeds it to an SVG <code>&lt;feDisplacementMap&gt;</code>, and warps the
-          backdrop the way a thick pane of glass actually would &mdash; chromatic
-          aberration on the edges and all.
-        </p>
+        <h2>Liquid glass</h2>
+        <p>This is the deep end, and I reserve it for one hero element, like a card or a nav bar. Standard <code>backdrop-filter: blur()</code> smears what's behind. Real glass <em>bends</em> light at its edges. The drawer's <code>FxFilter</code> engine draws a displacement map on a canvas, feeds it to an SVG <code>&lt;feDisplacementMap&gt;</code>, and warps the backdrop the way a thick pane of glass would, chromatic aberration and all.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">liquid-glass</span>
+            <span class="label">Liquid glass</span>
           </div>
 <pre><span class="cmt">// 1. paste the FxFilter engine once (it self-inits)</span>
 <span class="cmt">//    it scans for --fx-filter and injects the SVG for you</span>
@@ -1156,23 +1062,11 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
 <span class="cmt">/*                        chromatic on ↑ — splits R/G/B at edges */</span></pre>
         </div>
 
-        <p>
-          The engine tracks each element's size and border-radius and regenerates
-          the displacement map when they change &mdash; so it survives responsive
-          resizing without you wiring anything up. The cost is real, though:
-          it's a <code>requestAnimationFrame</code> loop scanning the DOM. Which is exactly
-          why it's a hero-only move.
-        </p>
+        <p>The engine regenerates the displacement map when an element's size or border-radius changes, so it survives responsive resizing without you wiring anything up. The cost is a <code>requestAnimationFrame</code> loop scanning the DOM, which is why it's hero-only.</p>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            Don't carpet-bomb a page with this. One refracting element is jewelry;
-            ten is a space heater. If you need glassy-but-cheap on many elements,
-            use plain <code>backdrop-filter: blur()</code> + the <b>noise</b> from #5 + the
-            <b>gradient border</b> from #2. That combo gets you 80% of the look for 5%
-            of the cost.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>One refracting element is jewelry. Ten is a space heater. For a glassy look on many elements, use plain <code>backdrop-filter: blur()</code> + the noise from #5 + the gradient border from #2. That combo gets you <b>80% of the look for 5% of the cost</b>.</div>
         </div>
       </div>
     </article>
@@ -1181,19 +1075,13 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The prompt that asks for all of it &mdash; by name.</h2>
-        <p>
-          Here's the meta-move. Once you have the vocabulary &mdash; <em>progressive blur,
-          specular border, edge mask, scroll-in float, noise grain</em> &mdash; you can hand
-          it back to the model. The reason Claude didn't reach for these isn't that
-          it can't write them; it's that "make it look nice" doesn't name them. Name
-          them and it builds them in on the first pass.
-        </p>
+        <h2>Ask for texture by name</h2>
+        <p>Once you have the vocabulary (<em>progressive blur, specular border, edge mask, scroll-in float, noise grain</em>), hand it back to the model. Claude can write all of these, but "make it look nice" doesn't name them. Name them and it builds them in on the first pass.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the texture-pass prompt</span>
+            <span class="label">The texture-pass prompt</span>
           </div>
 <pre><span class="prompt">you&gt;</span> The layout's right. Now do a <span class="key">texture pass</span>, no layout changes:
 
@@ -1210,31 +1098,25 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
 <span class="out">claude&gt; Done. Texture applied, layout untouched. Notes on each ↓</span></pre>
         </div>
 
-        <p>
-          That's the actual workflow: structure from the model, vocabulary from
-          this notebook, texture pass back to the model with the effects named and
-          their knobs set. You're not asking it to have taste. You're handing it
-          yours, in terms it can compile.
-        </p>
+        <p>So the model does the structure first. Then you send it back for a texture pass, with each effect named and its knobs set. The taste comes from you.</p>
 
-        <p class="scribble">this is the whole game. the model has the hands. you bring the words it doesn't have yet.</p>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
-          <h4>The seven, by cost</h4>
+          <h4>The effects, by cost</h4>
           <ul>
-            <li><code>edge-mask</code><span>cheapest · 2 lines inline</span></li>
-            <li><code>gradient-border</code><span>cheap · one ::before</span></li>
-            <li><code>noise ::after</code><span>cheap · feTurbulence</span></li>
-            <li><code>scroll-float</code><span>cheap · 1 keyframe + IO</span></li>
-            <li><code>progressive-blur</code><span>mid · 8 masked layers</span></li>
-            <li><code>liquid-glass</code><span>spendy · hero-only</span></li>
+            <li><code>edge-mask</code><span>2 lines inline</span></li>
+            <li><code>gradient-border</code><span>one ::before</span></li>
+            <li><code>noise ::after</code><span>feTurbulence</span></li>
+            <li><code>scroll-float</code><span>1 keyframe + observer</span></li>
+            <li><code>progressive-blur</code><span>8 masked layers</span></li>
+            <li><code>liquid-glass</code><span>spendy, hero only</span></li>
           </ul>
         </div>
 
@@ -1244,7 +1126,7 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
             <li><code>225deg</code><span>border light source</span></li>
             <li><code>15% / 85%</code><span>edge-mask fade points</span></li>
             <li><code>blur(8px→0)</code><span>float focus amount</span></li>
-            <li><code>0.04</code><span>noise opacity ceiling</span></li>
+            <li><code>0.04</code><span>noise opacity</span></li>
             <li><code>liquid-glass(2,10,1)</code><span>refract, offset, chroma</span></li>
           </ul>
         </div>
@@ -1253,10 +1135,10 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
           <h4>Gotchas</h4>
           <ul>
             <li><code>-webkit-mask</code><span>always ship the prefix</span></li>
-            <li><code>remove border</code><span>before adding gradient one</span></li>
+            <li><code>remove border</code><span>before adding the gradient</span></li>
             <li><code>noise &lt; 0.06</code><span>or it reads as broken</span></li>
-            <li><code>glass × 1</code><span>hero only, never tile it</span></li>
-            <li><code>reduced-motion</code><span>kill the float for a11y</span></li>
+            <li><code>glass × 1</code><span>hero only</span></li>
+            <li><code>reduced-motion</code><span>turn the float off</span></li>
           </ul>
         </div>
 
@@ -1267,7 +1149,7 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
             <li><code>2. words</code><span>name the effects you want</span></li>
             <li><code>3. texture pass</code><span>hand them back, knobs set</span></li>
             <li><code>4. one hero</code><span>spend the glass budget once</span></li>
-            <li><code>5. ship</code><span>now it doesn't look generated</span></li>
+            <li><code>5. ship</code><span>it stops looking generated</span></li>
           </ul>
         </div>
       </div>
@@ -1278,9 +1160,7 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-21</small>
       </div>
-      <div class="end">
-        next entry · <code>oklch palettes that don't clash</code> →
-      </div>
+      <div class="end">Next entry · <code>oklch palettes that don't clash</code> →</div>
     </footer>
   </div>
 

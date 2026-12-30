@@ -810,37 +810,29 @@
     <section class="intro">
       <div>
         <p class="lede">
-          There is a specific kind of quiet panic that hits the first time you paste your working AI app onto a
-          real URL and text it to a friend. It works, and then you realize you have <em>no idea</em> what
-          happens next. Is the key exposed? Can they spam it? What stops the bill? For most people the honest
-          answer is nothing, and they find out the expensive way.
+          There is a specific panic that hits the first time you paste your working AI app onto a real URL and text it to a friend. It works, and then you realize you have <em>no idea</em> what happens next. Is the key exposed? Can they spam it? What stops the bill? Usually nothing does, and people find out the expensive way.
         </p>
         <p>
-          Going live is a different job from running locally. Locally, you are the only user and you trust yourself.
-          Publicly, every request is from a stranger, and a few of those strangers are bots. Shipping means putting
-          a small number of <em>guards</em> between those strangers and your wallet. Four boring guards, and every
-          one of them is a two-minute change.
+          Locally, you are the only user and you trust yourself. Publicly, every request comes from a stranger, and some of those strangers are bots. So you put four boring guards between them and your wallet. Each one is a two-minute change.
         </p>
         <p>
-          Ten moves below, in the order you would actually do them: move the key off the browser, wrap it in a
-          serverless route, rate-limit the door, cap the daily spend, add a timeout, deploy in one command, then
-          watch it. None of it requires being a real backend engineer. It requires a checklist, which is what this is.
+          The ten moves are in the order you would do them. You don’t need to be a backend engineer. You need a checklist.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><span class="toc-line"><span class="pill read">read</span> <a href="#h1">See the danger. The key in the browser</a></span></li>
+          <li><span class="toc-line"><span class="pill read">read</span> <a href="#h1">See the key in the browser</a></span></li>
           <li><span class="toc-line"><span class="pill setup">setup</span> <a href="#h2">Move the call to a serverless route</a></span></li>
-          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h3">Put the key in an env var, never a file</a></span></li>
+          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h3">Put the key in an env var</a></span></li>
           <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h4">Rate-limit the door</a></span></li>
-          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h5">Cap the spend before it caps you</a></span></li>
-          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h6">Add a timeout and a max-tokens ceiling</a></span></li>
+          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h5">Cap the spend</a></span></li>
+          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h6">Add a timeout and token ceiling</a></span></li>
           <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h7">Deploy in one command</a></span></li>
-          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h8">Wire the secret in the dashboard, not the repo</a></span></li>
-          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h9">Watch it. Logs, spend, and a status ping</a></span></li>
-          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h10">Run the pre-ship gate before you send the link</a></span></li>
+          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h8">Set the secret in the dashboard</a></span></li>
+          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h9">Watch the logs and spend</a></span></li>
+          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h10">Run the pre-ship gate</a></span></li>
         </ol>
       </aside>
     </section>
@@ -848,7 +840,7 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="deploy readiness gate demo">
       <div class="demo-bar">
-        <span>four guards between a stranger and your wallet · flip them on</span>
+        <span>Four guards between a stranger and your wallet. Flip them on.</span>
         <span class="live"><i></i> live</span>
       </div>
 
@@ -876,7 +868,7 @@
           <div class="deploy-card" id="dc">
             <div class="dc-head">
               <span class="dc-dot"></span>
-              <span>deploy readiness</span>
+              <span>Deploy readiness</span>
               <span class="dc-url">your-app.vercel.app</span>
             </div>
             <div class="dc-body">
@@ -889,7 +881,7 @@
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Right now you&rsquo;re exposed.</b> The key&rsquo;s in the browser, the endpoint is open, there&rsquo;s no ceiling on spend. Flip all four guards and the gate goes green. That is the difference between a local demo and something safe to hand to a stranger.</span>
+        <span class="verdict-line" id="verdict"><b>Right now you are exposed.</b> The key is in the browser, the endpoint is open, and nothing limits the spend. Flip all four guards and the gate goes green.</span>
         <span class="hint">flip me ↑</span>
       </div>
     </div>
@@ -898,32 +890,21 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the danger. The key is in the browser.</h2>
+        <h2>See the key in the browser</h2>
         <p>
-          Almost every first AI app makes the same call: the browser hits the model API directly,
-          with the key in the frontend code. On <code>localhost</code> that is invisible and harmless. The
-          second it is deployed, that key is shipped to every visitor. It is in the Network tab, in
-          the bundle, one right-click away. Someone copies it, points it at their own script, and your key is now
-          funding their side project until you notice the bill.
+          Almost every first AI app makes the same call: the browser hits the model API directly, with the key in the frontend code. On <code>localhost</code> that is harmless. Once it is deployed, every visitor gets the key. It is in the Network tab and in the bundle, one right-click away. Someone copies it into their own script, and you fund their side project until you notice the bill.
         </p>
         <p>
-          This is not a hypothetical you can defer. A leaked key gets scraped by bots within hours.
-          There are crawlers watching public deploys for exactly this. The fix is the spine of everything
-          below: <strong>the browser never sees the key.</strong> The browser talks to <em>your</em> server. Your
-          server talks to the model.
+          It happens fast. Crawlers watch public deploys for exactly this, and a leaked key gets scraped within hours. So the rule behind every move below is that <strong>the browser never sees the key.</strong> The browser talks to your server, and your server talks to the model.
         </p>
         <div class="anat" aria-label="exposed versus shipped">
           <div class="blk bad">
-            <div class="tag"><span class="dot"></span>exposed</div>
-            <p><em>The browser calls the model. The key ships to every visitor.</em> <code>fetch(anthropic, { headers: { key }})</code> in
-            frontend code means the secret is in the bundle. Free to steal, impossible to un-ship. This is the
-            default, and it is the one thing you must never deploy.</p>
+            <div class="tag"><span class="dot"></span>Exposed</div>
+            <p><em>The browser calls the model.</em> <code>fetch(anthropic, { headers: { key }})</code> in frontend code puts the secret in the bundle. It is free to steal and impossible to un-ship. This is the default, and the one thing you must never deploy.</p>
           </div>
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>shipped</div>
-            <p><em>The browser calls your server. The key lives only on the server.</em> Browser to your <code>/api/chat</code> route, then the model.
-            The stranger can see your route all day. The key stays behind it. This one move removes about 80 percent of the
-            risk.</p>
+            <div class="tag"><span class="dot"></span>Shipped</div>
+            <p><em>The browser calls your server.</em> The request goes to your <code>/api/chat</code> route, then the model. Strangers can see the route, but the key stays behind it. This one move removes about 80 percent of the risk.</p>
           </div>
         </div>
       </div>
@@ -933,17 +914,13 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Move the call to a serverless route.</h2>
+        <h2>Move the call to a serverless route</h2>
         <p>
-          You do not need a server you rent and babysit. A <strong>serverless function</strong> is one file
-          that runs on demand. A folder called <code>api/</code> with a <code>chat.js</code> in it is a
-          working backend on Vercel, Netlify, and Cloudflare. Ashi&rsquo;s modular habit applies here: this route
-          is one small, self-contained piece that does exactly one thing. Take a message, call the model,
-          return the answer.
+          You do not need to rent and babysit a server. A <strong>serverless function</strong> is one file that runs on demand. A folder called <code>api/</code> with a <code>chat.js</code> in it is a working backend on Vercel, Netlify, and Cloudflare. This is Ashi’s modular habit: the route does one thing. It takes a message, calls the model, and returns the answer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js, the whole backend, one file</span></div>
+            <span class="label">api/chat.js, the whole backend</span></div>
 <pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">'@anthropic-ai/sdk'</span>;
 
 <span class="cmt">// the key is read from the environment, never hard-coded</span>
@@ -962,11 +939,8 @@
 }</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>The frontend change is tiny: swap the direct model call for <code>fetch('/api/chat', &#123; method:
-          'POST', body: JSON.stringify(&#123; text &#125;) &#125;)</code>. Same app, same UI. The only
-          difference is the request now goes to <b>your</b> door first. Hand this whole move to a coding agent and
-          it is a five-minute refactor.</div>
+          <span class="badge">Try it</span>
+          <div>In the frontend, swap the direct model call for <code>fetch('/api/chat', &#123; method: 'POST', body: JSON.stringify(&#123; text &#125;) &#125;)</code>. The UI stays the same. Hand this whole move to a coding agent and it is a five-minute refactor.</div>
         </div>
       </div>
     </article>
@@ -975,17 +949,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Put the key in an env var. Never in a file you commit.</h2>
+        <h2>Put the key in an env var</h2>
         <p>
-          Now the key lives on the server, but <em>how</em> it gets there matters. The rule is absolute:
-          the key is an <strong>environment variable</strong>, and it is <strong>never</strong> written into any
-          file that goes to git. The classic disaster is hard-coding it just for now, committing,
-          and pushing. Git remembers forever, even after you delete the line. Bots scan public repos for
-          exactly this pattern.
+          The key is an <strong>environment variable</strong>, and it never goes in a file that git tracks. The classic disaster is hard-coding it “just for now,” committing, and pushing. Git remembers it even after you delete the line, and bots scan public repos for exactly this.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">.env.local (dev) + .gitignore, keep the secret out of git</span></div>
+            <span class="label">Keep the secret out of git</span></div>
 <pre><span class="cmt"># .env.local, used only on your machine, LISTED in .gitignore</span>
 <span class="amb">ANTHROPIC_API_KEY</span>=<span class="str">sk-ant-•••••••••••••••••••</span>
 
@@ -997,11 +967,8 @@
 <span class="hit">  .env.local   (ignored, good, it will NOT be pushed)</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>If you <em>already</em> committed a key once, deleting it is not enough. It is in
-          the git history. <b>Rotate it.</b> Go to the console, revoke the old key, generate a new one. Treat any
-          key that ever touched a commit as burned. This is the one panic where Vol. 07&rsquo;s undo book
-          does not save you. The fix is a new key, not a rewind.</div>
+          <span class="badge">Heads up</span>
+          <div>If you already committed a key once, deleting it is not enough, because it is in the git history. <b>Rotate it.</b> Go to the console, revoke the old key, and generate a new one. The undo book in Vol. 07 can’t save you here.</div>
         </div>
       </div>
     </article>
@@ -1010,17 +977,13 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Rate-limit the door.</h2>
+        <h2>Rate-limit the door</h2>
         <p>
-          The key is safe now, but the <em>route</em> is wide open. Anyone can hit
-          <code>/api/chat</code> in a loop, and each hit costs you money. A <strong>rate limit</strong> is the
-          bouncer: N requests per minute per visitor, and the next one gets a polite <code>429</code> instead of a
-          model call. Dray&rsquo;s AI-engineer framing: you are not calling the model on every request.
-          You are calling it on every <em>allowed</em> request, and you decide what allowed means.
+          The key is safe now, but the <em>route</em> is wide open. Anyone can hit <code>/api/chat</code> in a loop, and each hit costs you money. A <strong>rate limit</strong> is the bouncer: each visitor gets N requests per minute, and the next one gets a polite <code>429</code> instead of a model call. As Dray puts it, you only call the model on <em>allowed</em> requests, and you decide what allowed means.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js, a small in-memory limiter (per IP)</span></div>
+            <span class="label">api/chat.js, a small in-memory limiter per IP</span></div>
 <pre><span class="key">const</span> hits = <span class="key">new</span> Map();  <span class="cmt">// ip → [timestamps]</span>
 <span class="key">const</span> LIMIT = <span class="amb">10</span>, WINDOW = <span class="amb">60_000</span>;  <span class="cmt">// 10 / minute</span>
 
@@ -1037,11 +1000,8 @@
   <span class="key">return</span> res.status(<span class="red">429</span>).json({ error: <span class="str">'slow down'</span> });</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>The in-memory version resets whenever the function goes cold. Fine for a demo or a small
-          launch. For anything real, back it with a shared store (Upstash Redis has a drop-in
-          <code>@upstash/ratelimit</code> that is a few lines). Start with the Map, upgrade when you have
-          actual traffic to protect.</div>
+          <span class="badge">Try it</span>
+          <div>The in-memory version resets whenever the function goes cold, which is fine for a demo or a small launch. Once you have real traffic, back it with a shared store. Upstash Redis has <code>@upstash/ratelimit</code>, which drops in with a few lines.</div>
         </div>
       </div>
     </article>
@@ -1050,17 +1010,13 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Cap the spend before it caps you.</h2>
+        <h2>Cap the spend</h2>
         <p>
-          Rate-limiting slows one attacker. A <strong>spend cap</strong> is the circuit breaker for everything
-          else: a bug that loops, a launch that goes viral, ten users who each hit the limit. It is the
-          same instinct as the budget in Vol. 25 (<a href="../2026-06/cost-and-latency-two-dials-2026-06-25.html">The
-          Two Dials</a>), moved up to the account level. Two layers: a hard limit in the console (belt) and a
-          rough per-day counter in your route (suspenders).
+          Rate-limiting slows one attacker. A <strong>spend cap</strong> catches everything else: a bug that loops, a launch that goes viral, ten users who each hit the limit. It is the budget idea from Vol. 25 (<a href="../2026-06/cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a>), moved up to the account level. You want two layers: a hard limit in the console, and a rough per-day counter in your route.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">two layers of spend protection</span></div>
+            <span class="label">Two layers of spend protection</span></div>
 <pre><span class="cmt"># LAYER 1, the account belt (do this first, in the console):</span>
 <span class="cmt"># Anthropic Console, Billing, set a monthly usage limit + alerts.</span>
 <span class="cmt"># This is the hard stop nothing in your code can override.</span>
@@ -1075,10 +1031,8 @@ spentToday += estimateCost(msg.usage);
   <span class="key">return</span> res.status(<span class="red">503</span>).json({ error: <span class="str">'daily budget reached'</span> });</pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>The console limit is the one that actually saves you. Set it <b>today</b>, before you deploy
-          anything. The in-app counter is approximate and resets on cold starts. Treat it as a courtesy brake, not
-          the real one. Belt first, suspenders second. Never ship with neither.</div>
+          <span class="badge">Heads up</span>
+          <div>The console limit is the one that saves you. Set it <b>today</b>, before you deploy anything. The in-app counter is approximate and resets on cold starts, so treat it as a backup.</div>
         </div>
       </div>
     </article>
@@ -1087,17 +1041,13 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Add a timeout and a max-tokens ceiling.</h2>
+        <h2>Add a timeout and token ceiling</h2>
         <p>
-          The last guard is about a single request going wrong instead of a stranger being malicious. A prompt can
-          trigger a very long generation; a network hiccup can leave a call hanging. Without a
-          <strong>timeout</strong> and a <strong>max-tokens</strong> ceiling, one bad request can hold a function
-          open (you pay for the wall-clock) and stream out far more than you meant to (you pay for the tokens).
-          Both are one line.
+          The last guard covers a single request going wrong. A prompt can trigger a very long generation, or a network hiccup can leave a call hanging. Without a <strong>timeout</strong> and a <strong>max-tokens</strong> ceiling, you pay for the time the function sits open and for far more tokens than you meant to. Each one is a single line.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">two ceilings on a single request</span></div>
+            <span class="label">Two ceilings on a single request</span></div>
 <pre><span class="key">const</span> msg = <span class="key">await</span> client.messages.create(
   {
     model: <span class="str">'claude-sonnet-5'</span>,
@@ -1111,10 +1061,8 @@ spentToday += estimateCost(msg.usage);
 <span class="key">function</span> <span class="vio">clean</span>(t) { <span class="key">return</span> String(t || <span class="str">''</span>).slice(<span class="amb">0</span>, <span class="amb">4000</span>); }</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Trimming the <b>input</b> is the quiet one people skip. A user (or a bot) can paste a novel into your
-          text box. Without a <code>.slice()</code> you are paying to send all of it to the model. Cap what
-          comes in <em>and</em> what goes out. Both ends of the request have a ceiling.</div>
+          <span class="badge">Try it</span>
+          <div>People forget to cap the <b>input</b>. A user or a bot can paste a novel into your text box, and without a <code>.slice()</code> you pay to send all of it to the model.</div>
         </div>
       </div>
     </article>
@@ -1123,16 +1071,13 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Deploy in one command.</h2>
+        <h2>Deploy in one command</h2>
         <p>
-          Here is the part that feels like it should be hard and is not. With the guards in place, going
-          live is a single command. Bailey&rsquo;s whole prototyping ethos is that the distance from
-          &ldquo;runs locally&rdquo; to &ldquo;has a URL&rdquo; should be seconds, not a DevOps project. Vercel,
-          Netlify, and Cloudflare Pages all detect the framework, build it, and hand you a live HTTPS URL.
+          With the guards in place, going live is a single command. Bailey’s rule for prototypes is that getting from “runs locally” to “has a URL” should take seconds. Vercel, Netlify, and Cloudflare Pages all detect the framework, build it, and hand you a live HTTPS URL.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">localhost to the internet, one command</span></div>
+            <span class="label">From localhost to the internet</span></div>
 <pre><span class="prompt">$</span> npm i -g vercel
 <span class="prompt">$</span> vercel
 <span class="out">? Set up and deploy? yes</span>
@@ -1145,11 +1090,8 @@ spentToday += estimateCost(msg.usage);
 <span class="prompt">$</span> vercel --prod</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Connect the repo to Vercel once and every <code>git push</code> auto-deploys. That is the
-          real reason &ldquo;we aren&rsquo;t pushing to git yet, but it&rsquo;s coming&rdquo; matters. The moment
-          this notebook is a repo, shipping a new entry becomes: commit, push, done. The deploy pipeline is waiting
-          for the git step.</div>
+          <span class="badge">Try it</span>
+          <div>Connect the repo to Vercel once and every <code>git push</code> deploys on its own. After that, shipping a change is commit, push, done.</div>
         </div>
       </div>
     </article>
@@ -1158,16 +1100,13 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Wire the secret in the dashboard, not the repo.</h2>
+        <h2>Set the secret in the dashboard</h2>
         <p>
-          Your <code>.env.local</code> stays on your machine (Move 3), so the deployed function has no key
-          unless you give it one, in the right place. Every host has an <strong>Environment Variables</strong>
-          panel in the project dashboard. That is where the production key goes. It is encrypted, it is
-          never in the code, and you can rotate it without touching a line.
+          Your <code>.env.local</code> stays on your machine (Move 03), so the deployed function has no key until you give it one. Every host has an <strong>Environment Variables</strong> panel in the project dashboard. The production key goes there. It is encrypted, it stays out of the code, and you can rotate it without touching a line.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">set the production secret, CLI or dashboard</span></div>
+            <span class="label">Set the production secret, by CLI or dashboard</span></div>
 <pre><span class="cmt"># option A, one command:</span>
 <span class="prompt">$</span> vercel env add <span class="amb">ANTHROPIC_API_KEY</span> production
 <span class="out">? Value:  sk-ant-••••••••••••  (paste; hidden)</span>
@@ -1180,10 +1119,8 @@ spentToday += estimateCost(msg.usage);
 <span class="prompt">$</span> vercel --prod   <span class="cmt"># redeploy so the function picks it up</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Setting the env var does <b>not</b> apply to the already-live build. You have to redeploy
-          after adding it, or the function still has no key and every call 500s. First-deploy checklist: add the
-          secret, <em>then</em> ship. If your live app throws auth errors, this is almost always why.</div>
+          <span class="badge">Heads up</span>
+          <div>Setting the env var does <b>not</b> change the build that is already live. Redeploy after adding it, or every call 500s. If your live app throws auth errors, this is almost always why.</div>
         </div>
       </div>
     </article>
@@ -1192,16 +1129,13 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Watch it. Logs, spend, and a one-line status ping.</h2>
+        <h2>Watch the logs and spend</h2>
         <p>
-          Shipped is not done. Shipped is when you start <em>watching</em>. Cal&rsquo;s open-notebook
-          habit is the right one here: keep the logs open for the first day like a diary and actually read what
-          real traffic does to your assumptions. Three things to watch, all free: the function logs, the billing
-          dashboard, and a dead-simple health endpoint.
+          Once it is live, start watching. Do what Cal does with his notebook: keep the logs open for the first day and read what real traffic does to your assumptions. There are three things to watch, all free: the function logs, the billing dashboard, and a simple health endpoint.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the three things you watch on day one</span></div>
+            <span class="label">What to watch on day one</span></div>
 <pre><span class="cmt"># 1, live function logs (tail them like a heartbeat):</span>
 <span class="prompt">$</span> vercel logs your-app.vercel.app --follow
 <span class="out">POST /api/chat  200  1.2s   (real user)</span>
@@ -1214,11 +1148,8 @@ spentToday += estimateCost(msg.usage);
 <span class="key">export default</span> (req, res) =&gt; res.json({ ok: <span class="key">true</span>, ts: Date.now() });</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>The <code>429</code>s in your logs are <b>good news</b>. That is a guard doing its job,
-          logged in real time. The first time you see one fire against actual traffic instead of your own test, that
-          abstract rate limit becomes a real thing you built that is protecting a real wallet.
-          That is the moment it stops being a tutorial.</div>
+          <span class="badge">Try it</span>
+          <div>The <code>429</code>s in your logs are <b>good news</b>. Each one is your rate limit turning away real traffic.</div>
         </div>
       </div>
     </article>
@@ -1227,12 +1158,9 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Run the pre-ship gate before you send the link.</h2>
+        <h2>Run the pre-ship gate</h2>
         <p>
-          Same discipline as grading model output on a rubric (Vol. 24). Do not <em>feel</em> ready.
-          <em>Check</em> ready. Before you paste that URL into a text, run the four guards as a literal checklist.
-          It takes ninety seconds and it is the difference between a clean launch and a story that starts with
-          waking up to an email from Anthropic.
+          Before you paste that URL into a text, run the four guards as a literal checklist, the same way you would grade model output on a rubric (Vol. 24). It takes ninety seconds, and it beats waking up to an email from Anthropic.
         </p>
         <div class="table-wrap">
         <table class="ptable" aria-label="pre-ship gate">
@@ -1248,7 +1176,6 @@ spentToday += estimateCost(msg.usage);
           </tbody>
         </table>
         </div>
-        <p class="scribble">four green checks, then send the link. Not before.</p>
       </div>
     </article>
 
@@ -1263,33 +1190,30 @@ spentToday += estimateCost(msg.usage);
           </div>
           <div class="s-body">
             <div>
-              <div class="label-mini">guards</div>
+              <div class="label-mini">Guards</div>
               <div class="srow"><span class="st"></span><span class="nm">Key server-side</span><span class="vl">/api</span></div>
               <div class="srow"><span class="st"></span><span class="nm">Rate limit</span><span class="vl">10/min</span></div>
               <div class="srow"><span class="st"></span><span class="nm">Spend cap</span><span class="vl">$5/day</span></div>
               <div class="srow"><span class="st"></span><span class="nm">Timeout</span><span class="vl">20s</span></div>
             </div>
             <div>
-              <div class="label-mini">today</div>
+              <div class="label-mini">Today</div>
               <div class="metric">
                 <div class="mv">$0.41</div>
-                <div class="ml">spend · 47 requests · 3 blocked</div>
+                <div class="ml">Spend · 47 requests · 3 blocked</div>
               </div>
             </div>
           </div>
         </div>
       </div>
       <div class="phone-cap">
-        <p>This is what done looks like: four green guards, a real URL, and a spend number you can
-        glance at from your phone. <strong>The app is not safe because it is clever.</strong>
-        It is safe because four boring checks are standing between a stranger and your bill.</p>
-        <p class="scribble">the guards are the product. The model call was the easy part.</p>
+        <p>This is what done looks like: four green guards, a real URL, and a spend number you can check from your phone.</p>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet ✂</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Hide the key</h4>
@@ -1315,13 +1239,13 @@ spentToday += estimateCost(msg.usage);
             <li><code>vercel</code><span>one command, live URL</span></li>
             <li><code>env add … prod</code><span>secret in dashboard</span></li>
             <li><code>vercel --prod</code><span>redeploy to apply</span></li>
-            <li><code>git push</code><span>auto-deploy (soon)</span></li>
+            <li><code>git push</code><span>auto-deploys</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Watch it</h4>
           <ul>
-            <li><code>vercel logs -f</code><span>tail the heartbeat</span></li>
+            <li><code>vercel logs -f</code><span>read them live</span></li>
             <li><code>Console → Usage</code><span>check spend daily</span></li>
             <li><code>api/health</code><span>free status ping</span></li>
             <li><code>4/4 gate</code><span>then send the link</span></li>
@@ -1337,8 +1261,7 @@ spentToday += estimateCost(msg.usage);
         <small>The Mess is the Method · Field Notebook · Vol. 32 · localhost to live</small>
       </div>
       <div class="end">
-        built on the <code>ship-it</code> checklist<br />
-        four guards · one command · watch it<br /></div>
+        Four guards, one command, then watch it</div>
     </footer>
   </div>
 
@@ -1354,11 +1277,11 @@ spentToday += estimateCost(msg.usage);
       var verdict = document.getElementById('verdict');
 
       var messages = {
-        0: '<b>Right now you are exposed.</b> The key is in the browser, the endpoint is open, there is no ceiling on spend. Flip all four guards and the gate goes green. That is the difference between a local demo and something safe to hand to a stranger.',
-        1: '<b>One guard down, three to go.</b> Better, but a single guard is not a launch. A safe deploy is the whole set, not the best one.',
+        0: '<b>Right now you are exposed.</b> The key is in the browser, the endpoint is open, and nothing limits the spend. Flip all four guards and the gate goes green.',
+        1: '<b>One guard down, three to go.</b> Better, but a safe deploy needs the whole set.',
         2: '<b>Halfway.</b> The key and the door might be handled, but an open spend cap or a missing timeout is still a bill waiting to happen.',
-        3: '<b>So close.</b> Three guards up. The one you skipped is exactly the gap a bot or a bug walks through. Do not ship at 3 of 4.',
-        4: '<b>Green. Ship it.</b> Key server-side, door rate-limited, spend capped, requests bounded. This is the difference between a demo and something you can safely hand to a stranger. Send the link.'
+        3: '<b>So close.</b> Three guards up. The one you skipped is the gap a bot or a bug walks through.',
+        4: '<b>Green. Ship it.</b> Key server-side, door rate-limited, spend capped, requests bounded. Send the link.'
       };
 
       function paint() {

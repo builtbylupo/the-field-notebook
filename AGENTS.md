@@ -9,7 +9,8 @@ Agents operating within this repository must adhere strictly to these structural
 
 ## 2. Design Constraints
 - **Adhere to `DESIGN.md`:** All color values must use the defined OKLCH `:root` variables. Do not use hex codes or standard CSS colors (e.g., `red`, `#FFFFFF`) unless unavoidable.
-- **Typography:** You must respect the established font families: `Geist` (headings), `Inter` (body), `Geist Mono` (code/tags), and `Caveat` (accents).
+- **Typography:** You must respect the established font families: `Geist` (headings), `Inter` (body), `Geist Mono` (code only), and `Caveat` (accents).
+- **Calm pages:** No colored stripe down the left of a box, no code font outside code, no label row above a title, no em dashes in copy. `scripts/check-clutter.py` fails on these. The reasons are in `.cursor/rules/calm-pages.mdc`.
 - **Density Rules:** Badges, tags, and pills must contain exactly ONE word, number, or category. Do not insert phrases into pills (e.g., `<span class="pill">machine learning</span>` is invalid; it should be `<span class="pill">ml</span>`).
 
 ## 3. Creating New Entries
@@ -24,7 +25,7 @@ Agents operating within this repository must adhere strictly to these structural
 - Avoid introducing inline styles. Use the documented class utility structure (e.g., `.hack`, `.toc`, `.term`).
 
 ## 5. Reviewing Output
-- Check for regression in visual spacing. Specifically, verify that lists (like `.toc ol`) have adequate breathing room for pill badges without crowding lines.
+- Check for regression in visual spacing. The contents list (`.toc`) holds links only. A pill in it takes the wide column and squashes the link.
 - Always check that responsive layout breakpoints (`760px`, `640px`) collapse cleanly into `1fr` single-column layouts for mobile.
 
 ## 6. Branches and Pull Requests
@@ -83,7 +84,7 @@ Use only these. If none fits, say so in the description instead of making a new 
 ## 11. Gotchas
 - Every page carries its own copy of the `:root` tokens. Changing a token means changing it in each file you touch. There is no shared stylesheet to edit.
 - The checks are path-filtered. A pull request only runs the checks for the files it touches, so a green pull request does not mean every check ran. Run `scripts/check.sh`.
-- `check-chips.py` keeps two lists, DONE and LEGACY. When you restyle a guide's chips, move its line from LEGACY to DONE with the chip colors in order, or the check fails.
+- `check-clutter.py` reads the CSS in each page. If it says a selector uses the code font and the thing really is code, add that class to `CODE` in the script.
 - `check-entry-chrome.py` and `check-field-stamp.py` each watch named files only. `check-dashboard.py` fails on old phrases coming back to the dashboard, so do not paste stale counts or dates into it.
 - The link check runs on every `.html` and `.md` change. A broken link in a doc fails the pull request. What it skips is in `lychee.toml`.
 - Never swap a model name in a guide without reading the official page. Newer models drop old settings, so the code around the name can break. Steps: `upkeep/README.md`.

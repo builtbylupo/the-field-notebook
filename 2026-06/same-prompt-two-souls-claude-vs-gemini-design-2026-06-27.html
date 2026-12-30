@@ -616,6 +616,7 @@
     @media (max-width: 720px) { .phone-wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .phone-wrap .phone-cap { grid-column: 1 / -1; } }
     @media (max-width: 460px) { .phone-wrap { grid-template-columns: 1fr; justify-items: center; } }
     .phone {
+      position: relative;
       width: 192px;
       background: oklch(0.16 0.01 60);
       border-radius: 28px;
@@ -793,41 +794,35 @@
     <section class="intro">
       <div>
         <p class="lede">
-          I ran an experiment that should be boring and isn't: I pasted the <em>exact</em> same
-          prompt &mdash; "build me a dashboard for a coffee subscription business" &mdash; into
-          Claude and into Gemini, changed nothing, and put the two results next to each other.
-          They didn't look like two versions of one idea. They looked like two designers with
-          different temperaments solving the same brief.
+          I pasted the exact same prompt, "build me a dashboard for a coffee subscription business,"
+          into Claude and into Gemini, changed nothing, and put the two results next to each other.
+          They looked like the work of two designers with different temperaments.
         </p>
         <p>
-          Claude gave me air. Big editorial headline, one metric per row, serif numerals you could
-          read across the room, a palette that felt like a print magazine. Gemini gave me a
-          cockpit. A tight grid of stat tiles, deltas in green, monospace everywhere, six numbers
-          where Claude showed three. Claude wants you to <em>feel</em> the data; Gemini wants you to
-          <em>scan</em> it.
+          Claude gave me air: a big editorial headline, one metric per row, serif numerals you could
+          read across the room, colors from a print magazine. Gemini gave me a cockpit: a tight grid
+          of stat tiles, changes in green, monospace everywhere, six numbers where Claude showed three.
         </p>
         <p>
-          That difference is a tool, not a verdict. Once you can name the split &mdash; warmth vs.
-          density &mdash; you stop fighting whichever model you're in and start <em>steering</em> it.
-          Ten moves below, each with the trait, a real prompt phrase, and a try-it. The panel under
-          this intro is live: drag one slider from Claude's instincts to Gemini's and watch the same
-          card morph between the two souls.
+          Once you can name that split, warmth vs. density, you can steer either model along it.
+          Each move below has a trait or a prompt to use. The panel under this intro is live:
+          drag the slider from Claude's defaults to Gemini's and watch the same card change.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><a href="#h1">Run the same prompt twice — the experiment itself</a></li>
+          <li><a href="#h1">Run the same prompt twice</a></li>
           <li><a href="#h2">Name the split: warmth vs. density</a></li>
-          <li><a href="#h3">Read the padding — it's the loudest tell</a></li>
-          <li><a href="#h4">Read the type — serif editorial vs. mono data</a></li>
-          <li><a href="#h5">Read the color — earthy warmth vs. signal blue</a></li>
-          <li><a href="#h6">Steer Claude toward data when you need density</a></li>
-          <li><a href="#h7">Steer Gemini toward warmth when you need soul</a></li>
-          <li><a href="#h8">Hand both a token spec — kill the house style</a></li>
-          <li><a href="#h9">Pick the right model for the job, not the hype</a></li>
-          <li><a href="#h10">Steal from both — the remix is the move</a></li>
+          <li><a href="#h3">Read the padding first</a></li>
+          <li><a href="#h4">Read the type</a></li>
+          <li><a href="#h5">Read the color</a></li>
+          <li><a href="#h6">Steer Claude toward density</a></li>
+          <li><a href="#h7">Steer Gemini toward warmth</a></li>
+          <li><a href="#h8">Hand both the same tokens</a></li>
+          <li><a href="#h9">Pick the model for the job</a></li>
+          <li><a href="#h10">Steal from both</a></li>
         </ol>
       </aside>
     </section>
@@ -835,15 +830,15 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="warmth-to-density knob demo">
       <div class="demo-bar">
-        <span>one card · drag from Claude's soul to Gemini's</span>
-        <span class="live"><i></i> live</span>
+        <span>One card, from Claude's defaults to Gemini's</span>
+        <span class="live"><i></i> Live</span>
       </div>
 
       <div class="knob-wrap">
         <div class="knob-row">
-          <span class="end claude">◀ Claude · warm</span>
+          <span class="end claude">◀ Claude, warm</span>
           <input id="knob" type="range" min="0" max="100" value="15" aria-label="warmth to density" />
-          <span class="end gem">dense · Gemini ▶</span>
+          <span class="end gem">Gemini, dense ▶</span>
         </div>
       </div>
 
@@ -856,8 +851,8 @@
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>This is Claude's instinct.</b> Roomy padding, a serif headline, three metrics with breathing space — designed to be felt, not just scanned.</span>
-        <span class="hint">drag me right ↑</span>
+        <span class="verdict-line" id="verdict"><b>Claude's default.</b> Roomy padding, a serif headline, three metrics with space around them.</span>
+        <span class="hint">drag the slider right ↑</span>
       </div>
     </div>
 
@@ -865,13 +860,12 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Run the same prompt twice &mdash; the cheapest design study you'll ever do.</h2>
+        <h2>Run the same prompt twice</h2>
         <p>
-          Before you theorize about which model is "better at design," do the experiment. Open
-          Claude (Artifacts) and Gemini (Canvas) side by side, paste the <em>identical</em> prompt
-          into both, and change nothing. The point isn't to crown a winner &mdash; it's to see, in
-          your own brief, how each model fills the gaps you left open. Every prompt has a thousand
-          unstated decisions; the model's defaults are its personality, and this is how you meet it.
+          Before you decide which model is "better at design," open Claude (Artifacts) and Gemini
+          (Canvas) side by side and paste the identical prompt into both. Any prompt leaves a
+          thousand decisions open. You're looking at how each model fills them in on your own
+          brief, because those defaults are its personality.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -883,10 +877,9 @@ Show this month's revenue, active subscribers, and churn.
 Make it look good.</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Run it now with <em>your</em> product. Screenshot both. Put them side by side in a slide.
-          The gap between the two screenshots is the entire lesson &mdash; and it's worth more than
-          any blog post (this one included) telling you what the gap "should" be.</div>
+          <span class="badge">Try it</span>
+          <div>Run it with your own product, screenshot both, and put them side by side on a slide.
+          Your two screenshots will teach you more than any blog post, this one included.</div>
         </div>
       </div>
     </article>
@@ -895,13 +888,12 @@ Make it look good.</pre>
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Name the split &mdash; almost every difference rolls up to <em>warmth vs. density</em>.</h2>
+        <h2>Name the split: warmth vs. density</h2>
         <p>
-          Once you've stared at a few side-by-sides, a single axis explains most of what you see.
-          Claude defaults toward <strong>warmth</strong>: generous whitespace, fewer elements per
-          screen, editorial type, a human tone. Gemini defaults toward <strong>density</strong>:
-          tight grids, more data visible at once, functional type, a tool-like tone. Same brief,
-          opposite ends of one dial.
+          Compare a few of these and one axis explains most of what you see. Claude leans
+          <strong>warm</strong>: lots of whitespace, fewer things per screen, editorial type, a
+          human tone. Gemini leans <strong>dense</strong>: tight grids, more data at once, plain
+          functional type, the feel of a tool.
         </p>
         <table class="ptable" aria-label="warmth versus density traits">
           <thead>
@@ -915,7 +907,7 @@ Make it look good.</pre>
             <tr><td class="trait">Reads as</td><td class="cl">made by a person</td><td class="ge">built by a system</td></tr>
           </tbody>
         </table>
-        <p class="scribble">neither end is "correct." a hospital monitor wants density. a landing page wants warmth.</p>
+        <p class="scribble">a hospital monitor wants density. a landing page wants warmth.</p>
       </div>
     </article>
 
@@ -923,19 +915,15 @@ Make it look good.</pre>
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Read the padding first &mdash; spacing is the loudest tell of all.</h2>
+        <h2>Read the padding first</h2>
         <p>
-          If you only learn to read one signal, make it <strong>spacing</strong>. Claude reaches
-          for big, consistent padding and large gaps between elements &mdash; the layout feels like
-          it can exhale. Gemini compresses: smaller padding, tighter gaps, more packed into the same
-          viewport. You can spot which model made a screen from across the room, before you read a
-          single word, just by how much air is in it.
+          If you only learn one signal, make it <strong>spacing</strong>. You can guess which
+          model made a screen from across the room, before you read a word, by how much air is in it.
         </p>
         <div class="compare">
           <div class="col claude">
-            <h4><span class="dot"></span>Claude · roomy</h4>
-            <p>Defaults to large padding tokens and wide gaps. One idea per region. The layout
-            breathes; nothing is fighting for space.</p>
+            <h4><span class="dot"></span>Claude, roomy</h4>
+            <p>Big, consistent padding and wide gaps. One idea per region.</p>
             <ul>
               <li>~24–32px section padding</li>
               <li>one metric per row, lots of gutter</li>
@@ -943,9 +931,8 @@ Make it look good.</pre>
             </ul>
           </div>
           <div class="col gemini">
-            <h4><span class="dot"></span>Gemini · packed</h4>
-            <p>Defaults to compact padding and tight gaps. Multiple ideas per region. Maximizes
-            information density, minimizes scroll.</p>
+            <h4><span class="dot"></span>Gemini, packed</h4>
+            <p>Compact padding and tight gaps. Several ideas per region, less scrolling.</p>
             <ul>
               <li>~8–12px tile padding</li>
               <li>2–3 column stat grids</li>
@@ -954,10 +941,9 @@ Make it look good.</pre>
           </div>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Don't mistake "more air" for "better." Claude's roominess can waste a power-user's
-          screen; Gemini's density can overwhelm a casual one. The <b>right</b> spacing is the one
-          your <em>user's task</em> wants &mdash; that's the call only you can make.</div>
+          <span class="badge">Heads up</span>
+          <div>More air can still be wrong. Claude's roominess can waste a power user's
+          screen, and Gemini's density can overwhelm a casual visitor. Go by <b>what your user came to do</b>.</div>
         </div>
       </div>
     </article>
@@ -966,37 +952,35 @@ Make it look good.</pre>
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Read the type &mdash; serif editorial vs. monospace data.</h2>
+        <h2>Read the type</h2>
         <p>
-          The second tell is typography. Claude likes to introduce contrast &mdash; a serif or a
-          heavier display weight for headlines, set big, treated like a magazine masthead. It uses
-          type to create <em>hierarchy you feel</em>. Gemini stays functional and even: clean
-          sans throughout, monospace for numbers, smaller sizes that let more fit. One designs a
-          cover; the other designs a readout.
+          Claude likes contrast: a serif or a heavy display weight for headlines, set big like a
+          magazine masthead. Gemini stays even: clean sans throughout, monospace for numbers,
+          smaller sizes so more fits. The numbers show it best. Claude sets a big revenue figure
+          like a hero. Gemini puts it in mono, in a tile.
         </p>
         <div class="bank">
           <div class="set warm">
-            <h5><span class="dot"></span>Claude's type instincts</h5>
+            <h5><span class="dot"></span>Claude's type</h5>
             <div class="chips">
-              <span class="chip">serif headline</span>
-              <span class="chip">display size</span>
-              <span class="chip">high contrast</span>
+              <span class="chip">serif</span>
+              <span class="chip">large</span>
+              <span class="chip">contrast</span>
               <span class="chip">editorial</span>
-              <span class="chip">balanced wrap</span>
+              <span class="chip">balanced</span>
             </div>
           </div>
           <div class="set dense">
-            <h5><span class="dot"></span>Gemini's type instincts</h5>
+            <h5><span class="dot"></span>Gemini's type</h5>
             <div class="chips">
-              <span class="chip">sans throughout</span>
-              <span class="chip">mono numerals</span>
-              <span class="chip">smaller sizes</span>
-              <span class="chip">even hierarchy</span>
+              <span class="chip">sans</span>
+              <span class="chip">mono</span>
+              <span class="chip">small</span>
+              <span class="chip">even</span>
               <span class="chip">functional</span>
             </div>
           </div>
         </div>
-        <p class="scribble">watch the *numbers*. claude sets a big revenue figure like a hero. gemini sets it in mono, in a tile.</p>
       </div>
     </article>
 
@@ -1004,13 +988,12 @@ Make it look good.</pre>
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Read the color &mdash; earthy warmth vs. signal blue.</h2>
+        <h2>Read the color</h2>
         <p>
-          Palette is the third giveaway, and it tracks the same axis. Claude tends toward warmer,
-          earthier defaults &mdash; clays, creams, muted accents that feel hand-picked. Gemini tends
-          toward cooler, brighter, signal-style color &mdash; blues, greens-for-up, reds-for-down,
-          the language of a status board. Claude colors a <em>brand</em>; Gemini colors a
-          <em>system</em> where color carries meaning.
+          Color follows the same axis. Claude tends toward warm, earthy defaults: clays, creams,
+          muted accents that feel hand-picked. Gemini tends toward cooler, brighter status-board
+          color: blues, green for up, red for down. Claude colors a brand. Gemini uses color to
+          carry meaning.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1027,10 +1010,10 @@ Make it look good.</pre>
 <span class="key">--down</span>:   <span class="vio">oklch(0.58 0.18 25)</span>;   <span class="cmt">/* red delta */</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Sample the hexes out of both screenshots with any color picker and drop them on a row.
-          You'll <em>see</em> the temperature split &mdash; warm hues clustering on Claude's side, cool
-          on Gemini's. It's the fastest way to make the difference undeniable to a skeptical teammate.</div>
+          <span class="badge">Try it</span>
+          <div>Pull the colors out of both screenshots with any color picker and line them up in a
+          row. Warm hues pile up on Claude's side, cool on Gemini's. It's the fastest way to
+          convince a skeptical teammate.</div>
         </div>
       </div>
     </article>
@@ -1039,12 +1022,11 @@ Make it look good.</pre>
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Steer Claude toward data &mdash; ask for density in its own language.</h2>
+        <h2>Steer Claude toward density</h2>
         <p>
-          Claude's warmth is a default, not a ceiling. When you genuinely need a packed,
-          information-dense view, you have to <em>ask</em> &mdash; and ask in spatial, concrete
-          words, because vague requests just get you more warmth. Name the grid, name the count,
-          name the compactness. Claude will happily build a cockpit; it just won't volunteer one.
+          Claude will happily build a cockpit, but you have to ask. Use <strong>words about space
+          and number</strong>, because vague requests like "make it denser" just get you more
+          warmth. Name the grid, the number of columns, how tight the padding is.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1055,12 +1037,6 @@ Use a <span class="str">compact 3-column grid</span> of stat tiles, tight paddin
 Show <span class="str">deltas</span> (▲ / ▼ vs last month) on every metric.
 Numbers in <span class="str">monospace</span>. Minimize whitespace. No big hero.</pre>
         </div>
-        <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>"Make it denser" alone rarely works &mdash; it's too abstract. The phrases that land are
-          <b>spatial and countable</b>: <em>"3-column grid," "tight padding," "show deltas," "no hero."</em>
-          Give the model the layout decision, not the vibe.</div>
-        </div>
       </div>
     </article>
 
@@ -1068,12 +1044,11 @@ Numbers in <span class="str">monospace</span>. Minimize whitespace. No big hero.
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Steer Gemini toward warmth &mdash; ask for soul in <em>its</em> own language.</h2>
+        <h2>Steer Gemini toward warmth</h2>
         <p>
-          The reverse holds. Gemini can absolutely produce a warm, editorial, breathing layout
-          &mdash; you just have to counter its density default explicitly. Ask for the air, the
-          serif, the brand palette, the one-thing-per-screen focus. The trick is the same as
-          steering Claude: don't say "make it prettier," say exactly which knob to turn.
+          The reverse works too. Gemini can make a warm, editorial layout if you push against its
+          density directly. Skip "make it prettier" and ask for the air, the serif, the brand
+          palette, and one thing per screen.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1085,10 +1060,9 @@ A <span class="str">serif display font</span> for headings, warm earthy palette.
 Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not count.</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Run Move 06 and Move 07 back to back on the <em>same</em> model. Watch one model produce
-          both souls on command. That's the real lesson: the personality is a <b>starting point you can
-          override</b>, not a wall &mdash; once you know the words.</div>
+          <span class="badge">Try it</span>
+          <div>Run Move 06 and Move 07 back to back on the same model. You'll get both
+          personalities out of it.</div>
         </div>
       </div>
     </article>
@@ -1097,14 +1071,12 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Hand both a token spec &mdash; the surest way to erase the house style.</h2>
+        <h2>Hand both the same tokens</h2>
         <p>
-          Prompts steer; <strong>tokens decide</strong>. The most reliable way to get matching
-          output from two different models is to stop describing taste in prose and start handing
-          over the actual values &mdash; your spacing scale, your type, your palette. Give both
-          models the same <code>tokens.css</code> and tell them to use only those, and the
-          warmth-vs-density gap mostly collapses. They diverge in the gaps you leave; close the
-          gaps. (This is exactly the move from <a href="claude-design-partner-2026-06-02.html">Vol. 11</a>.)
+          The surest way to get matching output from two models is to stop describing taste and
+          hand over <strong>the actual values</strong>: your spacing, your type, your palette. Give
+          both the same <code>tokens.css</code>, tell them to use only those, and most of the gap
+          closes. They only drift where you leave a decision open. (Same move as <a href="claude-design-partner-2026-06-02.html">Vol. 11</a>.)
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1118,7 +1090,6 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
   <span class="key">--radius</span>: <span class="amb">12px</span>;
 }</pre>
         </div>
-        <p class="scribble">prompts argue with the model's taste. tokens replace it. when consistency matters, ship the tokens.</p>
       </div>
     </article>
 
@@ -1126,13 +1097,12 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Pick the model for the <em>job</em> &mdash; the default soul is a feature when it fits.</h2>
+        <h2>Pick the model for the job</h2>
         <p>
-          Here's the practical payoff: when you don't want to fight defaults, just start with the
-          model whose soul already matches the job. Marketing page, brand site, anything that needs
-          to <em>feel</em> human on first glance? Start in Claude &mdash; you're rowing with the
-          current. Internal admin panel, analytics view, anything where users scan dozens of numbers
-          fast? Start in Gemini. You can always steer, but starting aligned is free.
+          If you don't want to fight defaults, start with the model that already leans your way.
+          For a marketing page, a brand site, anything that has to feel human at first glance,
+          start in Claude. For an admin panel or an analytics view, where people scan dozens of
+          numbers fast, start in Gemini. You can still steer from there.
         </p>
         <div class="phone-wrap">
           <div class="phone cl" aria-label="Claude's warm, editorial mobile layout">
@@ -1175,12 +1145,11 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
 
           <div class="phone-cap">
             <p>
-              Same three numbers, same brief, two souls. Claude turns the revenue figure into a
-              headline and shows three things with room to breathe. Gemini packs four tiles plus a
-              detail list above the fold, every metric carrying a delta. Pick the one whose instinct
-              already matches what your user came to do.
+              Same brief, same three numbers. Claude turns revenue into a headline and shows three
+              things with room around them. Gemini fits four tiles and a detail list above the
+              fold, with a change on every tile.
             </p>
-            <p class="scribble">when in doubt: warm for humans deciding, dense for operators scanning.</p>
+            <p class="scribble">when in doubt: warm for people deciding, dense for people scanning.</p>
           </div>
         </div>
       </div>
@@ -1190,14 +1159,12 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Steal from both &mdash; the best output is usually a remix of the two souls.</h2>
+        <h2>Steal from both</h2>
         <p>
-          The endgame isn't picking a team. It's running both, then cherry-picking. Take Claude's
-          editorial headline and spacing, take Gemini's delta tiles and scannable grid, and tell
-          either model to combine them. "Claude's warmth on the hero, Gemini's density in the
-          stats" is a real, buildable instruction once you can name the parts. The models gave you
-          two strong drafts for the price of one prompt &mdash; your taste is the editor that fuses
-          them.
+          The best result is usually a mix. Run both, then take Claude's headline and spacing and
+          Gemini's change tiles and grid, and tell either model to combine them. "Claude's warmth
+          on the hero, Gemini's density in the stats" is an instruction a model can build from,
+          once you can name the parts.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1210,20 +1177,19 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
 <span class="cmt"># One screen, both souls, on purpose.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>This is the whole notebook's thesis in one move: the model is a fast draft engine, and
-          <b>you are the director</b>. Two souls, one editor. Run both, name what you love in each,
-          and ask for the fusion. That output beats either default &mdash; because it has your taste in it.</div>
+          <span class="badge">Try it</span>
+          <div>Run both, write down what you love in each, and ask for the combination. It beats
+          either default because <b>your taste</b> is in it.</div>
         </div>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>One-page cheat sheet ✦</h3>
+      <h3>Cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
-          <h4>Read the soul</h4>
+          <h4>Tell them apart</h4>
           <ul>
             <li><code>padding</code><span>roomy = Claude, tight = Gemini</span></li>
             <li><code>type</code><span>serif hero vs. mono tiles</span></li>
@@ -1232,7 +1198,7 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>Steer Claude → dense</h4>
+          <h4>Make Claude dense</h4>
           <ul>
             <li><code>grid</code><span>"compact 3-column tiles"</span></li>
             <li><code>deltas</code><span>"▲/▼ on every metric"</span></li>
@@ -1241,7 +1207,7 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>Steer Gemini → warm</h4>
+          <h4>Make Gemini warm</h4>
           <ul>
             <li><code>air</code><span>"generous whitespace"</span></li>
             <li><code>serif</code><span>"serif display headline"</span></li>
@@ -1250,12 +1216,12 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>The tiebreakers</h4>
+          <h4>Either model</h4>
           <ul>
-            <li><code>tokens</code><span>same tokens.css → same look</span></li>
-            <li><code>job</code><span>warm for humans, dense for ops</span></li>
-            <li><code>remix</code><span>steal the best of each</span></li>
-            <li><code>you</code><span>your taste is the editor</span></li>
+            <li><code>tokens</code><span>same file, same look</span></li>
+            <li><code>job</code><span>warm to decide, dense to scan</span></li>
+            <li><code>remix</code><span>take the best of each</span></li>
+            <li><code>you</code><span>you pick what stays</span></li>
           </ul>
         </div>
       </div>
@@ -1267,7 +1233,7 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
         <small>The Mess is the Method · Field Notebook · Vol. 27 · 2026-06-27</small>
       </div>
       <div class="end">
-        next entry · <code>tools &gt; talk: letting the agent do the thing, not describe it</code> →
+        Next: <code>tools &gt; talk: letting the agent do the thing, not describe it</code> →
       </div>
     </footer>
   </div>
@@ -1340,11 +1306,11 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
         body.style.gridTemplateColumns = t > 0.6 ? "1fr 1fr" : "1fr";
 
         if (t < 0.33) {
-          verdict.innerHTML = '<b>This is Claude\'s instinct.</b> Roomy padding, a serif headline, three metrics with breathing space — designed to be felt, not just scanned.';
+          verdict.innerHTML = '<b>Claude\'s default.</b> Roomy padding, a serif headline, three metrics with space around them.';
         } else if (t < 0.66) {
-          verdict.innerHTML = '<b>The handoff zone.</b> Padding tightens, the headline shrinks, a fourth metric appears — the card is leaving warmth and heading for the cockpit.';
+          verdict.innerHTML = '<b>In between.</b> Padding tightens, the headline shrinks, more metrics appear.';
         } else {
-          verdict.innerHTML = '<b>This is Gemini\'s instinct.</b> Tight grid, mono numerals, six metrics packed in — designed to be scanned fast, not admired.';
+          verdict.innerHTML = '<b>Gemini\'s default.</b> Tight grid, mono numerals, up to six metrics, built to scan fast.';
         }
       }
 

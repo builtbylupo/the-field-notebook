@@ -48,8 +48,9 @@ Color values are strictly set in `:root` variables using `oklch()`. Do not devia
   - Body size uses a fluid scale: `clamp(1rem, 0.96rem + 0.18vw, 1.08rem)`.
   - `line-height: 1.62`.
   - Max width constraint is strictly maintained on paragraphs using `--measure` (`68ch`).
-- **Code, Metadata, & Small UI:** `Geist Mono`, `monospace`
-  - Used for tags, pills, dates, and code snippets.
+- **Small text (dates, labels, pills, captions):** `Inter`, sentence case, `0.8rem` or larger. Numbers use `font-variant-numeric: tabular-nums`.
+- **Code:** `Geist Mono`, `monospace`
+  - Code, commands and keys only. Never a label, a date or a caption.
 - **Accents (The "Red Pen"):** `Caveat`, cursive
   - Used sparingly for handwritten annotations, step numbers (`.hack .nbr`), and specific badges (`.tryit .badge`).
 
@@ -75,12 +76,13 @@ Other rhythm that stays:
   - `--radius-lg`: `18px`
 - **Borders:** Paper cards use `1px solid var(--line)`. Entry cards use `var(--line-strong)`; a hovered card uses `var(--line-hot)`. Do not paste the raw `oklch()` value again, and do not swap in a hex color.
 - **Shadows:** Cards use deep, soft, colorful shadows (e.g., `0 12px 28px -20px oklch(0.40 0.06 80 / 0.4)` on `.toc`).
-- **Texture:** The `.page` background implements CSS gradients to simulate ruled notebook lines.
+- **Texture:** The page background is faint ruled lines (`--rule-soft`). No vertical margin line. It ran through the first letter of every heading.
+- **Boxes:** No colored stripe down the left side. Three kinds of box, each with its own look: `.tryit` is a dashed outline, like something to cut out and use. `.heads-up` is a soft red wash with no border. A state (good, bad, live) is a full one-pixel outline in its color.
 - **Flat surfaces:** Cards, card headers, and demo panels use `var(--paper)` or `var(--paper-alt)`. No gradient band across the top of a card and no pastel blobs behind it. Color goes on the thing it explains: a chip, a button, a label. The ruled page lines and the highlighter behind a title stay.
 
 ## 5. Specific Components
-- **`.toc` (Table of Contents):** Styled like an attached sticky note, complete with a pseudo-element "tape" (`.toc::before`) and a slight rotation (`transform: rotate(-0.4deg)`). The list inside breathes at `0.6rem`.
-- **`.sbadge` (Title chips):** One class per token: `margin`, `accent`, `sage`, `amber`, `violet`. One word per chip; the rest of the label goes in the sentence under the row. Each class sets `border-left-color: var(--x)` with the matching `-wash` or `-soft` background, for example `.sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }`. No hex and no `--pill-c`. `scripts/check-chips.py` holds the finished guides and the ones still on hex.
+- **`.toc` (Table of Contents):** Styled like an attached sticky note, complete with a pseudo-element "tape" (`.toc::before`) and a slight rotation (`transform: rotate(-0.4deg)`). The list inside breathes at `0.6rem` and holds links only, no pills.
+- **Masthead:** A back link, the title, one subtitle (`.deck`, 30 words or fewer), a byline with the volume, date and reading time, then what the guide uses and assumes. No label row above the title and no chip row.
 
 ## 6. Keyboard focus
 Every page includes this, placed with the reset so a tab stop is visible on cream paper:
@@ -98,10 +100,10 @@ Every page includes this, placed with the reset so a tab stop is visible on crea
 `ship-2026-07-25-launch/social-card.html` is a 1200×630 artboard, not a flowing page. Pixel sizes stay on the board so a screenshot of `.card` is the social image. `.stage` uses `aspect-ratio: 1200 / 630` and `container-type: inline-size`. The card is `position: absolute` inside that stage and scaled with `scale(calc(100cqw / 1200px))`, so the unscaled 1200px box does not widen the page and a phone shows the whole card. Colors on that file are the tokens above. Tape and shadow are the same hues at partial opacity (`oklch(... / 0.55)`), not a new palette and not hex.
 
 ## 8. Where the styles live
-The look in one line: cream notebook paper with ruled lines, ink-colored text, a red-pen margin, and an electric blue for actions.
+The look in one line: cream notebook paper with ruled lines, ink-colored text, red-pen notes, and an electric blue for actions.
 
 - Every page keeps its CSS in one `<style>` block in its own `<head>`. There is no shared stylesheet.
 - The tokens in section 1 sit in each page's `:root`. `index.html` defines the spacing scale in section 3. Guides also carry the code-block tokens. When a page is missing a token, copy it from the latest guide or the index, never retype the value.
 - New guides start from the latest guide in the newest `YYYY-MM/` folder (see `AGENTS.md` section 3), so they inherit the same block.
 - The launch card's styles live in `ship-2026-07-25-launch/social-card.html` (section 7).
-- The scripts in `scripts/` hold the rules that are checked: chips, index density, focus rings, phone breakpoints. `.cursor/rules/` repeats them for Cursor.
+- The scripts in `scripts/` hold the rules that are checked: clutter, index density, focus rings, phone breakpoints. `.cursor/rules/` repeats them for Cursor.

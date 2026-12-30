@@ -824,40 +824,29 @@
     <section class="intro">
       <div>
         <p class="lede">
-          There&rsquo;s a file in your app that decides every single answer it gives, and for most beginners it lives as
-          a giant backtick string wedged between two functions, edited live, tweaked by vibe, and shipped with a commit
-          message that says <code>fix prompt</code>. It is the highest-leverage code you own and you treat it worse than
-          a CSS margin.
+          One piece of text decides every answer your app gives. For most beginners it’s a giant backtick string wedged between two functions, edited live, tweaked by vibe, and shipped with a commit message that says <code>fix prompt</code>. You treat it worse than a CSS margin.
         </p>
         <p>
-          Here&rsquo;s how the trap springs. You catch a bad answer from Vol. 34. You open the prompt, add a line
-          &mdash; &ldquo;always confirm the order number before cancelling&rdquo; &mdash; and redeploy. It fixes that
-          one case. But you have <em>no idea</em> what it did to the other forty things the prompt was already handling
-          well. A week later a different answer gets worse and you can&rsquo;t even tell which edit caused it, because
-          there was never a version to compare against. This is prompt-whack-a-mole, and every non-dev builder plays it.
+          Say you catch a bad answer in the logs from Vol. 34. You add a line to the prompt, “always confirm the order number before cancelling,” and redeploy. It fixes that one case, but you have <em>no idea</em> what it did to the other forty things the prompt was handling well. A week later a different answer gets worse, and you can’t tell which edit caused it because there was never a version to compare against. Every non-dev builder plays this whack-a-mole.
         </p>
         <p>
-          The escape is boring and it works: <strong>treat the prompt like code.</strong> Code got version control,
-          diffs, tests, and one-command rollback for exactly this reason &mdash; so a change is a thing you can see,
-          measure, and undo. The ten moves below give your prompt all four. By the end, &ldquo;let me try a new prompt&rdquo;
-          stops meaning &ldquo;pray and redeploy&rdquo; and starts meaning &ldquo;score the challenger against the champion,
-          ship the winner behind a flag, and keep the receipt.&rdquo;
+          The boring fix works: <strong>treat the prompt like code.</strong> Code gets version control, diffs, tests, and one-command rollback, so you can see a change, measure it, and undo it. The ten moves give your prompt all four.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><a href="#h1">See the trap — the file you edit by feel</a></li>
+          <li><a href="#h1">Stop editing the prompt by feel</a></li>
           <li><a href="#h2">Pull the prompt out of the code</a></li>
           <li><a href="#h3">Give it a version number</a></li>
           <li><a href="#h4">Log which version answered</a></li>
           <li><a href="#h5">Diff two versions like a PR</a></li>
-          <li><a href="#h6">Score the challenger against evals</a></li>
-          <li><a href="#h7">A/B it on real traffic</a></li>
+          <li><a href="#h6">Score both versions against evals</a></li>
+          <li><a href="#h7">A/B test on real traffic</a></li>
           <li><a href="#h8">Ship the winner behind a flag</a></li>
           <li><a href="#h9">Roll back in one line</a></li>
-          <li><a href="#h10">Keep a changelog the model can't</a></li>
+          <li><a href="#h10">Keep a changelog</a></li>
         </ol>
       </aside>
     </section>
@@ -865,13 +854,13 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="prompt A/B bench demo">
       <div class="demo-bar">
-        <span>the support bot's prompt · champion v2 vs challenger v3 &mdash; run both against the eval set</span>
+        <span>The support bot’s prompt. Score champion v2 against challenger v3.</span>
         <span class="live"><i></i> bench</span>
       </div>
 
       <div class="bench">
         <div class="versions" id="versions">
-          <div class="versions-lbl">pick the challenger →</div>
+          <div class="versions-lbl">Pick the challenger →</div>
           <button class="ver-card sel" data-v="b" data-c="v3-cancel-guard" aria-pressed="true">
             <div class="vhead"><span class="vtag">v3</span><span class="vname">Added a cancel-confirm rule</span></div>
             <div class="vline"><span class="plus">+ confirm order # before cancelling</span></div>
@@ -888,7 +877,7 @@
             <div class="vline"><span class="minus">− over-refuses real asks</span></div>
           </button>
 
-          <button class="run-btn" id="runBtn">▶ run A/B against evals</button>
+          <button class="run-btn" id="runBtn">▶ Run A/B against evals</button>
         </div>
 
         <div class="board" id="board">
@@ -901,14 +890,14 @@
             <div class="case-row"><span class="cn">handles a real cancel ask</span><span class="mark a pending" data-k="c5a">v2</span><span class="mark b pending" data-k="c5b">v3</span></div>
           </div>
           <div class="scoreline">
-            <div class="score a" id="scoreA"><div class="sv" id="svA">—</div><div class="sl">v2 champion</div></div>
-            <div class="score b" id="scoreB"><div class="sv" id="svB">—</div><div class="sl" id="slB">v3 challenger</div></div>
+            <div class="score a" id="scoreA"><div class="sv" id="svA">?</div><div class="sl">v2 champion</div></div>
+            <div class="score b" id="scoreB"><div class="sv" id="svB">?</div><div class="sl" id="slB">v3 challenger</div></div>
           </div>
         </div>
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Pick a challenger, then hit run.</b> Every version gets scored against the same ten golden cases before a single real user sees it &mdash; so &ldquo;is the new prompt better?&rdquo; becomes a number, not a hunch.</span>
+        <span class="verdict-line" id="verdict"><b>Pick a challenger, then hit run.</b> Every version gets scored against the same golden cases before a real user sees it, so “is the new prompt better?” gets a number.</span>
         <span class="hint">run it ↑</span>
       </div>
     </div>
@@ -917,33 +906,21 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the trap &mdash; the file you edit by feel.</h2>
+        <h2>Stop editing the prompt by feel</h2>
         <p>
-          Every AI feature has a control surface, and it&rsquo;s the system prompt. Change one sentence in it and the
-          behaviour of the whole app shifts &mdash; tone, accuracy, what it refuses, how long the answers run. That is an
-          <em>enormous</em> amount of leverage sitting inside one string. And here&rsquo;s the quiet disaster: because it
-          lives inside your code as a big backtick blob, you edit it the same careless way you&rsquo;d fix a typo, with
-          none of the safety rails you&rsquo;d demand for anything else this important.
+          Change one sentence in the system prompt and the whole app shifts: tone, accuracy, what it refuses, how long the answers run. But because it lives in your code as a big backtick blob, you edit it as carelessly as a typo, with none of the safety rails you’d want for something this important.
         </p>
         <p>
-          Dray&rsquo;s AI-engineer framing cuts to it: a prompt is a <em>dependency</em>, not a comment. Your app&rsquo;s
-          output depends on it the way it depends on a library version. You&rsquo;d never bump a library from v2 to v3 in
-          production with no changelog, no diff, and no way back &mdash; but that&rsquo;s exactly what &ldquo;let me just
-          tweak the prompt&rdquo; does. This whole volume is about giving the most important dependency in your app the
-          same respect as the least important one in your <code>package.json</code>.
+          Dray calls a prompt a <em>dependency</em>, because your app’s output depends on it the way it depends on a library version. You’d never bump a library from v2 to v3 in production with no changelog, no diff, and no way back. “Let me just tweak the prompt” does exactly that.
         </p>
         <div class="anat" aria-label="buried prompt versus versioned prompt">
           <div class="blk bad">
-            <div class="tag"><span class="dot"></span>buried</div>
-            <p><em>A prompt edited by feel &mdash; one string, no history.</em> It lives between two functions, gets tweaked live, and ships as
-            <code>fix prompt</code>. When an answer gets worse you can&rsquo;t see what changed, can&rsquo;t compare it to
-            last week, and can&rsquo;t roll back. Every edit is a <strong>coin flip you can&rsquo;t undo.</strong></p>
+            <div class="tag"><span class="dot"></span>Buried</div>
+            <p><em>A prompt edited by feel.</em> It lives between two functions, gets tweaked live, and ships as <code>fix prompt</code>. When an answer gets worse you can’t see what changed, compare it to last week, or roll back.</p>
           </div>
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>versioned</div>
-            <p><em>A prompt treated like code &mdash; a file with a number.</em> <code>v2</code> is running, <code>v3</code> is a diff you can read, both get
-            scored against your evals, and the loser never ships. When something breaks, you roll back to <code>v2</code>
-            in one line. The prompt is now <strong>a decision you can see and reverse</strong> &mdash; not a mystery.</p>
+            <div class="tag"><span class="dot"></span>Versioned</div>
+            <p><em>A prompt treated like code.</em> <code>v2</code> is running, <code>v3</code> is a diff you can read, both get scored against your evals, and the loser never ships. When something breaks, you roll back to <code>v2</code> in one line.</p>
           </div>
         </div>
       </div>
@@ -953,13 +930,9 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Pull the prompt out of the code.</h2>
+        <h2>Pull the prompt out of the code</h2>
         <p>
-          The first move is the one that unlocks all the others, and it takes five minutes: get the prompt out of the
-          function body and into its own file. A string wedged in <code>api/chat.js</code> can&rsquo;t be diffed cleanly,
-          can&rsquo;t be swapped without a redeploy of logic, and can&rsquo;t be pointed at by a version number. A
-          standalone file can. Ashi&rsquo;s modular instinct: separate the <em>thing that changes often</em> (the words)
-          from the <em>thing that changes rarely</em> (the plumbing).
+          This takes five minutes, and every later move depends on it. A string wedged in <code>api/chat.js</code> can’t be diffed cleanly, can’t be swapped without redeploying the logic, and can’t have a version number. A standalone file can. It’s Ashi’s modular instinct again: keep the words, which change often, apart from the plumbing, which rarely does.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -979,10 +952,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 });</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Bonus you get for free: a stable system prompt in its own constant is the exact <b>cacheable prefix</b> from
-          Vol. 30. Pull it out once and you&rsquo;ve set up versioning <em>and</em> teed up a ~90%-off cache marker on the
-          same line. Two wins, one refactor.</div>
+          <span class="badge">Try it</span>
+          <div>You also get caching out of this. A stable system prompt in its own constant is the <b>cacheable prefix</b> from Vol. 30, so it’s ready for a cache marker that takes about 90% off.</div>
         </div>
       </div>
     </article>
@@ -991,13 +962,9 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Give it a version number.</h2>
+        <h2>Give it a version number</h2>
         <p>
-          Now name your versions on purpose. Not <code>promptFinal</code>, <code>promptFinal2</code>,
-          <code>promptFinalREAL</code> &mdash; a real integer that goes up by one every time the words change. A registry
-          object with a single <code>ACTIVE</code> pointer means switching which prompt runs is a <em>one-line</em> change,
-          and everything downstream (logs, evals, rollback) can refer to a version by name instead of by &ldquo;the one I
-          think I deployed on Tuesday.&rdquo;
+          Skip <code>promptFinal</code>, <code>promptFinal2</code>, and <code>promptFinalREAL</code>. Use a real integer that goes up by one every time the words change. Keep the versions in one registry object with a single <code>ACTIVE</code> pointer, and switching prompts is a <em>one-line</em> change. Your logs, evals, and rollbacks can then name a version instead of “the one I think I deployed on Tuesday.”
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1015,10 +982,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 <span class="key">const</span> system = PROMPTS[ACTIVE];   <span class="cmt">// resolve the active version at request time</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Version the <b>words</b>, not the whole call. Model name, temperature, and max-tokens are their own knobs
-          (Vol. 25) &mdash; keep them separate so a prompt diff is <em>only</em> a prompt diff. If you change the model and
-          the prompt in the same version, you&rsquo;ll never know which one moved the metric.</div>
+          <span class="badge">Heads up</span>
+          <div>Version only the <b>words</b>. Model name, temperature, and max-tokens are their own knobs (Vol. 25). If you change the model and the prompt in the same version, you’ll never know which one moved the metric.</div>
         </div>
       </div>
     </article>
@@ -1027,12 +992,9 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Log which version answered.</h2>
+        <h2>Log which version answered</h2>
         <p>
-          Remember the one structured log line from Vol. 34? Add one field to it: <code>promptVersion</code>. This is the
-          hinge that connects everything &mdash; the day an answer goes bad, the trace tells you <em>which prompt version
-          produced it.</em> Without this field, a regression is a mystery; with it, it&rsquo;s a lookup. Cal&rsquo;s
-          notebook habit: write down which experiment you were running, or you can&rsquo;t trust the result.
+          Add one field to the structured log line from Vol. 34: <code>promptVersion</code>. When an answer goes bad, the trace tells you <em>which prompt version produced it</em>, so tracking down a regression is a lookup. Cal does the same in his notebook. Write down which experiment you were running, or you can’t trust the result.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1047,11 +1009,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 <span class="cmt">// now "every 👎 since Tuesday" and "every 👎 on v3" are the same one-line filter</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Combine this with the Vol. 34 thumbs. Filter your feedback by <code>promptVersion</code> and you get the
-          single most useful chart in the whole stack: <b>👎-rate per prompt version.</b> If v3&rsquo;s thumbs-down rate is
-          higher than v2&rsquo;s, you have proof the &ldquo;improvement&rdquo; made things worse &mdash; before you have to
-          argue about it.</div>
+          <span class="badge">Try it</span>
+          <div>Filter your Vol. 34 thumbs by <code>promptVersion</code> and you get the most useful chart in the stack: <b>👎-rate per prompt version.</b> If v3’s rate is higher than v2’s, the “improvement” made things worse.</div>
         </div>
       </div>
     </article>
@@ -1060,13 +1019,9 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Diff two versions like a PR.</h2>
+        <h2>Diff two versions like a PR</h2>
         <p>
-          Because the prompt is now a file, <code>git diff</code> just works &mdash; and a prompt diff is one of the most
-          clarifying things you can look at. It forces the vague &ldquo;I made it better&rdquo; into a concrete
-          &ldquo;I added this line and removed that one.&rdquo; Half the time you&rsquo;ll catch a silent regression
-          you didn&rsquo;t mean to make: you added the cancel rule <em>and accidentally deleted &ldquo;be concise,&rdquo;</em>
-          and now every answer is a paragraph longer.
+          Now that the prompt is a file, <code>git diff</code> just works. It turns a vague “I made it better” into “I added this line and removed that one.” Half the time you’ll catch a change you didn’t mean to make. You added the cancel rule and accidentally deleted “be concise,” and now every answer is a paragraph longer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1079,10 +1034,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 <span class="add">+ order number back to the user first.</span>          <span class="cmt">// ← the intended change</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Make prompt changes a real <b>pull request</b>, even solo. Open a branch, edit the version, and read the
-          diff before you merge. It takes two minutes and it&rsquo;s the cheapest quality gate you own &mdash; you review
-          the words that run your product with the same eyes you&rsquo;d give a database migration.</div>
+          <span class="badge">Try it</span>
+          <div>Make prompt changes a real <b>pull request</b>, even solo. Open a branch, edit the version, and read the diff before you merge. It takes two minutes and it’s the cheapest quality check you have.</div>
         </div>
       </div>
     </article>
@@ -1091,13 +1044,9 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Score the challenger against evals.</h2>
+        <h2>Score both versions against evals</h2>
         <p>
-          Here&rsquo;s where Vol. 24 pays off. You built a little eval harness &mdash; golden cases, a judge, a pass bar.
-          Now point it at <em>both</em> prompt versions and let it settle the argument with a number. Run v2 through the
-          ten cases, run v3 through the same ten, compare the scores. &ldquo;Is v3 better?&rdquo; stops being a taste
-          debate and becomes <code>v3: 9/10 vs v2: 8/10</code> &mdash; or, just as valuable, <code>v3: 7/10</code>, which
-          tells you the improvement quietly broke two things.
+          Take the eval harness you built in Vol. 24 (golden cases, a judge, a pass bar) and point it at <em>both</em> versions. Run v2 through the ten cases, run v3 through the same ten, and compare. You might get <code>v3: 9/10 vs v2: 8/10</code>. You might get <code>v3: 7/10</code>, which is just as useful, because it tells you the improvement broke something.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1118,11 +1067,8 @@ console.log(<span class="str">'v2'</span>, <span class="key">await</span> score(
 console.log(<span class="str">'v3'</span>, <span class="key">await</span> score(<span class="str">'v3'</span>));   <span class="hit">// v3 9  ← ship it</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>A one-case win is noise. Models are non-deterministic (Vol. 34), so run each version <b>a few times</b> and
-          compare the totals, not a single lucky pass. And make sure a case you just fixed by hand is <em>in</em> the
-          golden set &mdash; otherwise you&rsquo;re grading v3 on a test that doesn&rsquo;t include the thing you changed
-          it for.</div>
+          <span class="badge">Heads up</span>
+          <div>A one-case win is noise. Answers vary from run to run (Vol. 34), so run each version <b>a few times</b> and compare the totals. And make sure the case you wrote v3 to fix is in the golden set, or you’re not testing the change.</div>
         </div>
       </div>
     </article>
@@ -1131,12 +1077,9 @@ console.log(<span class="str">'v3'</span>, <span class="key">await</span> score(
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>A/B it on real traffic.</h2>
+        <h2>A/B test on real traffic</h2>
         <p>
-          Evals catch the obvious wins and the obvious breaks, but the golden set is small and the real world is weird
-          (that&rsquo;s the whole reason Vol. 34 exists). So for a change you&rsquo;re unsure about, let real traffic vote:
-          send a slice of users to v3, keep the rest on v2, and compare the thumbs-down rate. Bailey&rsquo;s prototyping
-          move &mdash; it&rsquo;s a coin flip on the <code>rid</code>, five lines, no experimentation platform required.
+          Evals catch the obvious wins and breaks, but the golden set is small and real users are weird. When you’re unsure about a change, send a slice of users to v3, keep the rest on v2, and compare the thumbs-down rate. This is Bailey’s prototyping move: five lines in the route, no experimentation platform required.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1152,10 +1095,8 @@ console.log(<span class="str">'v3'</span>, <span class="key">await</span> score(
 console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit">// compare 👎-rate per version later</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Start the challenger slice <b>small</b> &mdash; 5-10%. If v3 has a problem your evals missed, only a handful
-          of users hit it, and your per-version 👎-rate (move #4) surfaces it fast. This is a canary, not a coin toss:
-          you&rsquo;re risking a sliver of traffic to buy proof, then rolling the winner out wide.</div>
+          <span class="badge">Try it</span>
+          <div>Start the challenger slice <b>small</b>, 5 to 10%. If v3 has a problem your evals missed, only a handful of users hit it, and your per-version 👎-rate (Move 04) shows it fast. Then roll the winner out wide.</div>
         </div>
       </div>
     </article>
@@ -1164,17 +1105,13 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Ship the winner behind a flag.</h2>
+        <h2>Ship the winner behind a flag</h2>
         <p>
-          When v3 wins &mdash; better eval score, lower 👎-rate on the canary &mdash; promote it. But do it through a flag,
-          not a code edit, so the switch is <em>config, not a deploy.</em> An environment variable that sets
-          <code>ACTIVE</code> means promoting v3 (or reverting to v2) is a dashboard toggle that takes effect on the next
-          request, with no build, no wait, and &mdash; crucially &mdash; the ability to flip it back the second something
-          looks wrong.
+          When v3 wins, with a better eval score and a lower 👎-rate on the canary slice, promote it with a flag. An environment variable sets <code>ACTIVE</code>, so promoting v3 or going back to v2 is a dashboard toggle that takes effect on the next request, with no build and no wait. You can flip it back the second something looks wrong.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the active version is config, so promoting = flipping an env var</span></div>
+            <span class="label">The active version comes from an env var</span></div>
 <pre><span class="cmt">// prompts/support.js — active version comes from the environment</span>
 <span class="key">export</span> <span class="key">const</span> ACTIVE = process.env.PROMPT_VERSION ?? <span class="str">'v2'</span>;   <span class="hit">// default = last known-good</span>
 
@@ -1183,11 +1120,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
 <span class="prompt">$</span> vercel env pull        <span class="out"># takes effect next request — no rebuild of logic</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>The flag defaulting to <code>'v2'</code> matters more than it looks: if the env var is ever missing,
-          empty, or fat-fingered, you fall back to the <b>last known-good version</b>, not to a crash or an undefined
-          prompt. A safe default is the difference between &ldquo;a config typo&rdquo; and &ldquo;the bot answered with an
-          empty system prompt for an hour.&rdquo;</div>
+          <span class="badge">Heads up</span>
+          <div>Default the flag to <code>'v2'</code>. If the env var is ever missing, empty, or fat-fingered, you fall back to the <b>last known-good version</b>. Without that, a config typo means the bot answers with an empty system prompt for an hour.</div>
         </div>
       </div>
     </article>
@@ -1196,13 +1130,9 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Roll back in one line.</h2>
+        <h2>Roll back in one line</h2>
         <p>
-          This is the move that makes all the risk of shipping a new prompt disappear. Because &ldquo;which prompt is
-          live&rdquo; is one config value, and every old version still sits in the registry, undoing a bad prompt is
-          <em>instant</em> &mdash; not &ldquo;revert the commit, wait for the build, redeploy, pray.&rdquo; The moment your
-          per-version 👎-rate spikes or an eval alarm from Vol. 34 fires, you flip the flag back and the whole app returns
-          to the last version you trusted, on the very next request.
+          Which prompt is live is one config value, and every old version still sits in the registry. So undoing a bad prompt is <em>instant</em>. You don’t revert a commit or wait for a build. When your per-version 👎-rate spikes or an alarm from Vol. 34 fires, flip the flag back, and the next request runs on the last version you trusted.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1214,11 +1144,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
 <span class="hit"># through a 400-line string trying to remember what you changed.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Never delete an old version. Keep <code>v1</code>, <code>v2</code>, <code>v3</code> all in the registry
-          forever &mdash; they cost nothing and each one is a <b>safe harbour</b> you can jump back to. A prompt you can
-          roll back to in one line is a prompt you can afford to be brave with. That&rsquo;s the whole trade: cheap undo
-          buys bold iteration.</div>
+          <span class="badge">Try it</span>
+          <div>Never delete an old version. Keep <code>v1</code>, <code>v2</code>, and <code>v3</code> in the registry forever. They cost nothing, and you can jump back to any of them. When undo is this cheap, you can afford bolder changes.</div>
         </div>
       </div>
     </article>
@@ -1227,13 +1154,9 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Keep a changelog the model can&rsquo;t.</h2>
+        <h2>Keep a changelog</h2>
         <p>
-          The last move is the one future-you will thank you for. A version number tells you <em>that</em> the prompt
-          changed; a one-line changelog tells you <em>why.</em> Three months from now you&rsquo;ll stare at v3 and have no
-          memory of what problem it solved &mdash; unless you left a note. Tie each version to the eval or the trace that
-          justified it, and your prompt history becomes a story you can actually read: every line earned its place because
-          a real answer went wrong.
+          A version number tells you <em>that</em> the prompt changed. A one-line changelog tells you <em>why.</em> Three months from now you’ll stare at v3 with no memory of what problem it solved unless you left a note. Tie each version to the eval or the trace that justified it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1250,11 +1173,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
   <span class="cmt">why: the "ships to Canada" hallucination. still the fallback.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>This closes the loop that started in Vol. 34. A bad answer became a trace, the trace became an eval case,
-          the eval case justified a prompt version, and the changelog remembers all of it. <b>Observe → catch → eval →
-          new prompt version → measured → shipped or rolled back.</b> That&rsquo;s not prompt-whacking anymore &mdash;
-          that&rsquo;s a product with a memory.</div>
+          <span class="badge">Try it</span>
+          <div>This finishes the loop from Vol. 34. A bad answer became a trace, the trace became an eval case, the eval case justified a prompt version, and the changelog remembers why.</div>
         </div>
       </div>
     </article>
@@ -1263,25 +1183,23 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack">
       <div class="nbr">✳</div>
       <div class="body">
-        <h2>When is a prompt change actually &ldquo;a new version&rdquo;?</h2>
+        <h2>What counts as a new version?</h2>
         <p>
-          Not every keystroke needs a version bump &mdash; that way lies a registry with forty entries and no signal. The
-          line is simple: <strong>if it could change behaviour a user would notice, it&rsquo;s a version.</strong> If
-          it&rsquo;s a typo fix in a comment nobody reads, it isn&rsquo;t. Here&rsquo;s the quick call.
+          Not every keystroke needs a version bump, or you end up with a registry of forty entries nobody can read. <strong>If it could change behaviour a user would notice, it’s a version.</strong>
         </p>
         <table class="ptable">
           <thead>
             <tr><th>The change</th><th>New version?</th><th>Why</th></tr>
           </thead>
           <tbody>
-            <tr><td class="trait">Added / removed a rule</td><td class="yes">yes</td><td>Changes what it does — must be scored against evals before it ships.</td></tr>
-            <tr><td class="trait">Reworded a rule for clarity</td><td class="yes">yes</td><td>Wording <em>is</em> the behaviour with an LLM — a subtle reword can move the metric.</td></tr>
-            <tr><td class="trait">Changed tone / persona</td><td class="yes">yes</td><td>Users feel tone immediately; A/B it (move #7) before going wide.</td></tr>
-            <tr><td class="trait">Fixed a typo in a comment</td><td class="no">no</td><td>No behavioural surface — just commit it.</td></tr>
-            <tr><td class="trait">Bumped the model or temperature</td><td class="no">no*</td><td>Real change, but it&rsquo;s a <em>different knob</em> (Vol. 25) — version it separately so the diff stays clean.</td></tr>
+            <tr><td class="trait">Added / removed a rule</td><td class="yes">yes</td><td>Changes what it does. Score it against evals before it ships.</td></tr>
+            <tr><td class="trait">Reworded a rule for clarity</td><td class="yes">yes</td><td>With an LLM the wording is the behaviour. A subtle reword can move the metric.</td></tr>
+            <tr><td class="trait">Changed tone / persona</td><td class="yes">yes</td><td>Users feel tone immediately. A/B it (Move 07) before going wide.</td></tr>
+            <tr><td class="trait">Fixed a typo in a comment</td><td class="no">no</td><td>Nothing the model sees changed. Just commit it.</td></tr>
+            <tr><td class="trait">Bumped the model or temperature</td><td class="no">no</td><td>A real change, but a different knob (Vol. 25). Version it separately so the diff stays clean.</td></tr>
           </tbody>
         </table>
-        <p class="scribble">when in doubt, bump the number — versions are free, mystery regressions aren&rsquo;t.</p>
+        <p class="scribble">when in doubt, bump the number. Versions are free.</p>
       </div>
     </article>
 
@@ -1295,21 +1213,21 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
             <div class="t">Which version is live</div>
           </div>
           <div class="s-body">
-            <div class="label-mini">active pointer · one line</div>
+            <div class="label-mini">Active version</div>
             <div class="lrow live">
-              <div class="lt">v2 — concise, no invented policies</div>
+              <div class="lt">v2: concise, no invented policies</div>
               <div class="lm">👎 3% · eval 8/10 · known-good</div>
-              <div class="lx on">● LIVE — 90% of traffic</div>
+              <div class="lx on">● Live, 90% of traffic</div>
             </div>
             <div class="lrow">
-              <div class="lt">v3 — + cancel-confirm rule</div>
+              <div class="lt">v3: cancel-confirm rule</div>
               <div class="lm">👎 2% · eval 9/10 · canary</div>
-              <div class="lx off">◐ canary — 10% of traffic</div>
+              <div class="lx off">◐ Canary, 10% of traffic</div>
             </div>
             <div class="lrow rolled">
-              <div class="lt">v3&Prime; — stricter refusals</div>
-              <div class="lm">over-refused · eval 6/10</div>
-              <div class="lx back">↩ rolled back · kept in registry</div>
+              <div class="lt">v3&Prime;: stricter refusals</div>
+              <div class="lm">Over-refused · eval 6/10</div>
+              <div class="lx back">↩ Rolled back, kept in registry</div>
             </div>
             <div class="metric">
               <div class="mv">1 line</div>
@@ -1319,22 +1237,18 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         </div>
       </div>
       <div class="phone-cap">
-        <p>This is what &ldquo;the prompt is the product&rdquo; looks like from your phone: three versions in the registry,
-        one pointer deciding which is live, a canary earning its promotion, and a loser that was rolled back in a single
-        line &mdash; <strong>but never deleted.</strong> The most important file in your app finally has a version, a
-        score, and an undo button.</p>
-        <p class="scribble">you'd never ship code with no version. stop shipping prompts that way.</p>
+        <p>This is the whole setup on your phone: three versions in the registry, one pointer deciding which is live, a canary earning its promotion, and a loser that was rolled back in one line but <strong>never deleted.</strong></p>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet ✂</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Pull it out</h4>
           <ul>
-            <li><code>prompts/support.js</code><span>words, not plumbing</span></li>
+            <li><code>prompts/support.js</code><span>just the words</span></li>
             <li><code>PROMPTS = { v1, v2 }</code><span>a registry object</span></li>
             <li><code>ACTIVE = 'v2'</code><span>one pointer to switch</span></li>
             <li><code>system: PROMPTS[ACTIVE]</code><span>resolve at request time</span></li>
@@ -1353,7 +1267,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <h4>Ship it safe</h4>
           <ul>
             <li><code>hash(id) % 10 === 0</code><span>10% canary</span></li>
-            <li><code>PROMPT_VERSION=v3</code><span>flag, not a deploy</span></li>
+            <li><code>PROMPT_VERSION=v3</code><span>flip the flag to promote</span></li>
             <li><code>?? 'v2'</code><span>safe default = known-good</span></li>
             <li><code>env rm → v2</code><span>roll back in one line</span></li>
           </ul>
@@ -1363,8 +1277,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <ul>
             <li><code>CHANGELOG.md</code><span>one line per version</span></li>
             <li><code>why: trace #c7d</code><span>tie it to the reason</span></li>
-            <li><code>keep old versions</code><span>each is a safe harbour</span></li>
-            <li><code>bump if behaviour moves</code><span>versions are free</span></li>
+            <li><code>keep old versions</code><span>so you can jump back</span></li>
+            <li><code>bump if behaviour moves</code><span>if a user would notice</span></li>
           </ul>
         </div>
       </div>
@@ -1377,8 +1291,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         <small>The Mess is the Method · Field Notebook · Vol. 35 · prompt as code</small>
       </div>
       <div class="end">
-        built on the <code>pull out → version → diff → score → ship → roll back</code> loop<br />
-        the prompt is the product · give it a number · keep the receipt<br /></div>
+        Pull it out, number it, score it, keep the old ones</div>
     </footer>
   </div>
 
@@ -1408,19 +1321,19 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           tag: 'v3', name: 'cancel-confirm',
           B: [true, true, true, false, true],    // fixes cancel, but dropped "concise" → fails c4
           a: 4, b: 4, win: 'tie',
-          line: '<b>A wash — and that&rsquo;s the point.</b> v3 fixed the cancel case (c1) but dropping &ldquo;be concise&rdquo; broke the length check (c4). Net <code>4–4</code>. The eval caught a silent regression the diff (move #5) would&rsquo;ve warned you about. Add the concise line back and re-run.'
+          line: '<b>A wash.</b> v3 fixed the cancel case, but dropping “be concise” broke the length check. Net <code>4–4</code>. The eval caught a regression the diff (Move 05) would’ve warned you about. Add the concise line back and re-run.'
         },
         'v3-tone': {
           tag: "v3'", name: 'warmer tone',
           B: [true, true, true, false, false],   // chattier → fails concise AND fumbles a strict cancel
           a: 4, b: 3, win: 'a',
-          line: '<b>Champion holds.</b> The warmer, chattier tone reads nicely but blows the concise check and rambles past the cancel confirmation. <code>v2 4 – v3&rsquo; 3</code>. Ship this and your 👎-rate on long answers climbs. Keep v2 live.'
+          line: '<b>Champion holds.</b> The chattier tone reads nicely but blows the concise check and rambles past the cancel confirmation. <code>v2 4 – v3’ 3</code>. Ship this and your 👎-rate on long answers climbs. Keep v2 live.'
         },
         'v3-strict': {
           tag: 'v3″', name: 'stricter refusals',
           B: [true, true, true, true, false],    // never invents policy, but over-refuses the real cancel
           a: 4, b: 4, win: 'tie',
-          line: '<b>Trades one flaw for another.</b> Stricter rules nail the &ldquo;never invent a policy&rdquo; cases, but now it over-refuses a legitimate cancel (c5) — the exact Vol. 33 failure in reverse. <code>4–4</code>, different holes. Not a clean win; iterate before you canary.'
+          line: '<b>No clean win.</b> Stricter rules nail the “never invent a policy” cases, but it over-refuses a legitimate cancel, the exact Vol. 33 failure in reverse. <code>4–4</code>. Iterate before you canary.'
         }
       };
 
@@ -1430,7 +1343,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           m.classList.add('pending');
           m.textContent = m.classList.contains('a') ? 'v2' : 'v3';
         });
-        svA.textContent = '—'; svB.textContent = '—';
+        svA.textContent = '?'; svB.textContent = '?';
         scoreA.classList.remove('winner'); scoreB.classList.remove('winner');
         scored.textContent = 'not run';
         var c = challengers[current];
@@ -1442,7 +1355,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         card.classList.add('sel'); card.setAttribute('aria-pressed', 'true');
         current = card.getAttribute('data-c');
         reset();
-        verdict.innerHTML = '<b>Challenger set to ' + challengers[current].tag + '.</b> Hit run to score it against the same ten golden cases v2 already passes.';
+        verdict.innerHTML = '<b>Challenger set to ' + challengers[current].tag + '.</b> Hit run to score it against the same golden cases as v2.';
       }
 
       function fillMark(m, pass, whichLabel) {
@@ -1454,7 +1367,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
       function run() {
         var c = challengers[current];
         runBtn.classList.add('running');
-        runBtn.textContent = 'running evals…';
+        runBtn.textContent = 'Running evals…';
         reset();
         scored.textContent = 'running…';
 
@@ -1478,7 +1391,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           scoreB.classList.toggle('winner', c.win === 'b');
           verdict.innerHTML = c.line;
           runBtn.classList.remove('running');
-          runBtn.textContent = '▶ run A/B again';
+          runBtn.textContent = '▶ Run A/B again';
         }, step * pairs.length + (reduced ? 0 : 180));
       }
 

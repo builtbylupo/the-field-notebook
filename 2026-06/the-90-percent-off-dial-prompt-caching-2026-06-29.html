@@ -796,38 +796,36 @@
       <div>
         <p class="lede">
           The first time I watched a token bill for an agent that re-sent a 6,000-token system prompt on every
-          single turn, I felt physically ill. The agent was good. It was also paying to re-read its own
-          instructions, its own tool list, and a wall of documentation &mdash; word for word &mdash; a hundred
-          times an hour. None of that changed between turns. I was buying the same book over and over because I
-          kept forgetting I owned it.
+          single turn, I felt physically ill. It was paying to re-read its own instructions, its tool list, and
+          a wall of documentation, word for word, a hundred times an hour. I was buying the same book over and
+          over because I kept forgetting I owned it.
         </p>
         <p>
-          Prompt caching is the fix, and it's almost embarrassingly simple. You tell the provider: <em>this
-          chunk is stable, store it.</em> The next call that starts with the exact same chunk gets a
-          <strong>cache hit</strong> &mdash; the model skips re-reading it and you pay roughly a tenth of the
-          price for those tokens. Only the genuinely new part, the user's latest message, pays full freight.
+          Prompt caching fixes that. You tell the provider to store a chunk that doesn't change. The next call
+          that starts with the exact same chunk gets a <strong>cache hit</strong>: the model skips re-reading it
+          and you pay about a tenth of the price for those tokens. Only the new part, usually the user's latest
+          message, costs full price.
         </p>
         <p>
-          It is not a new endpoint and not a new model. It's one marker &mdash; <code>cache_control</code> on
-          Claude, a cached-content handle on Gemini &mdash; plus one discipline: <strong>put the stable stuff
-          first, the volatile stuff last.</strong> Get the order right and the cache lands. Get it wrong and you
-          quietly pay full price forever. Ten moves below to land it on purpose.
+          You add one marker (<code>cache_control</code> on Claude, a cached-content handle on Gemini) and follow
+          one rule: <strong>stable stuff first, changing stuff last.</strong> Get the order wrong and you keep
+          paying full price without any warning.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><a href="#h1">Mark the stable prefix — one marker</a></li>
-          <li><a href="#h2">Read the shape — write once, read cheap</a></li>
-          <li><a href="#h3">Order it: stable first, volatile last</a></li>
-          <li><a href="#h4">Read the hit — the four usage counters</a></li>
+          <li><a href="#h1">Mark the stable part</a></li>
+          <li><a href="#h2">Write once, read cheap</a></li>
+          <li><a href="#h3">Put stable text first</a></li>
+          <li><a href="#h4">Check the usage counters</a></li>
           <li><a href="#h5">Cache the system prompt and tools</a></li>
-          <li><a href="#h6">Cache a big document, ask many questions</a></li>
-          <li><a href="#h7">Mind the TTL — the cache is a fridge</a></li>
-          <li><a href="#h8">Don't cache the thing that always changes</a></li>
-          <li><a href="#h9">The break-even — when it pays for itself</a></li>
-          <li><a href="#h10">Verify the hit — log the ratio, gate on it</a></li>
+          <li><a href="#h6">Cache one big document</a></li>
+          <li><a href="#h7">Watch the expiry time</a></li>
+          <li><a href="#h8">Don't cache what changes</a></li>
+          <li><a href="#h9">When it pays for itself</a></li>
+          <li><a href="#h10">Test the hit ratio</a></li>
         </ol>
       </aside>
     </section>
@@ -835,46 +833,46 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="cache ledger demo">
       <div class="demo-bar">
-        <span>same prompt, two ways to pay · flip cold → warm</span>
-        <span class="live"><i></i> live</span>
+        <span>Same prompt, two ways to pay</span>
+        <span class="live"><i></i> Live</span>
       </div>
 
       <div class="ledger" id="ledger">
         <div class="stack" aria-hidden="true">
           <div class="row cacheable">
-            <div class="rl">system prompt</div>
+            <div class="rl">System prompt</div>
             <div class="rt">Role, rules, tone, output format</div>
-            <div class="rtok">2,400 tokens · never changes</div>
+            <div class="rtok">2,400 tokens, never changes</div>
           </div>
           <div class="row cacheable">
-            <div class="rl">tool definitions</div>
+            <div class="rl">Tool definitions</div>
             <div class="rt">12 tools, full JSON schemas</div>
-            <div class="rtok">1,800 tokens · never changes</div>
+            <div class="rtok">1,800 tokens, never changes</div>
           </div>
           <div class="row cacheable">
-            <div class="rl">retrieved docs</div>
+            <div class="rl">Retrieved docs</div>
             <div class="rt">Knowledge base chunks for this session</div>
-            <div class="rtok">3,200 tokens · stable this session</div>
+            <div class="rtok">3,200 tokens, stable this session</div>
           </div>
-          <div class="cut"><hr>cache breakpoint<hr></div>
+          <div class="cut"><hr>Cache breakpoint<hr></div>
           <div class="row fresh">
-            <div class="rl">user turn</div>
+            <div class="rl">User turn</div>
             <div class="rt">"Okay, now summarize that as a tweet."</div>
-            <div class="rtok">40 tokens · new every call</div>
+            <div class="rtok">40 tokens, new every call</div>
           </div>
         </div>
 
         <div class="meters">
           <div class="meter">
-            <div class="mh"><span>cost / call</span><b id="m-cost">$0.0228</b></div>
+            <div class="mh"><span>Cost per call</span><b id="m-cost">$0.0228</b></div>
             <div class="track"><span class="fill" id="f-cost" style="width:100%"></span></div>
           </div>
           <div class="meter">
-            <div class="mh"><span>time to first token</span><b id="m-lat">2,400 ms</b></div>
+            <div class="mh"><span>Time to first token</span><b id="m-lat">2,400 ms</b></div>
             <div class="track"><span class="fill" id="f-lat" style="width:100%"></span></div>
           </div>
           <div class="meter">
-            <div class="mh"><span>tokens charged full price</span><b id="m-tok">7,440</b></div>
+            <div class="mh"><span>Tokens at full price</span><b id="m-tok">7,440</b></div>
             <div class="track"><span class="fill" id="f-tok" style="width:100%"></span></div>
           </div>
         </div>
@@ -882,11 +880,11 @@
 
       <div class="demo-foot">
         <span class="toggle" role="group" aria-label="cold or warm">
-          <button data-m="cold" class="on">❄ cold call</button>
-          <button data-m="warm">♨ warm hit</button>
+          <button data-m="cold" class="on">❄ Cold call</button>
+          <button data-m="warm">♨ Warm hit</button>
         </span>
-        <span class="verdict-line" id="verdict"><b>Cold call — full freight.</b> First time through, every block pays full price and the model reads all 7,440 tokens before it answers. This is what you pay on every call <em>without</em> caching.</span>
-        <span class="hint">flip me ↑</span>
+        <span class="verdict-line" id="verdict"><b>Cold call, full price.</b> The model reads all 7,440 tokens before it answers. Without caching, every call looks like this.</span>
+        <span class="hint">flip it to warm ↑</span>
       </div>
     </div>
 
@@ -894,12 +892,11 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Mark the stable prefix &mdash; it's one marker on a block you already send.</h2>
+        <h2>Mark the stable part</h2>
         <p>
-          No new endpoint, no special model. You take the chunk that doesn't change between calls &mdash; the
-          system prompt, usually &mdash; and hang a <code>cache_control</code> marker on it. That tells the
-          provider: store everything up to and including this block. The next request that opens with the exact
-          same bytes gets to skip re-reading them.
+          Take the chunk that doesn't change between calls, usually the system prompt, and put a
+          <code>cache_control</code> marker on it. That tells the provider to store everything up to and
+          including this block. The next request that opens with the exact same text skips re-reading it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -922,10 +919,10 @@ response = client.messages.create(
 )</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Run that exact call <b>twice in a row</b>. The first one writes the cache; the second one hits it.
-          Then print <code>response.usage</code> on both and watch <code>cache_read_input_tokens</code> jump from
-          <b>0</b> to the size of your system prompt. That number is the dial moving.</div>
+          <span class="badge">Try it</span>
+          <div>Run that exact call <b>twice in a row</b>. The first writes the cache and the second hits it.
+          Print <code>response.usage</code> both times and watch <code>cache_read_input_tokens</code> jump from
+          0 to the size of your system prompt.</div>
         </div>
       </div>
     </article>
@@ -934,27 +931,24 @@ response = client.messages.create(
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Read the shape &mdash; you pay a little to write, almost nothing to read.</h2>
+        <h2>Write once, read cheap</h2>
         <p>
-          Caching has two prices, and they're the whole mental model. The <strong>first</strong> call that stores
-          a chunk pays a small <em>premium</em> on those tokens &mdash; a cache <em>write</em>, slightly more than
-          normal. Every call <strong>after</strong> that reuses it pays a cache <em>read</em> &mdash; roughly a
-          tenth of the normal token price. So the trade is: pay a hair more once, pay almost nothing forever
-          after. The break-even lands fast (Move 9 does the math).
+          Caching has <strong>two prices</strong>. The first call pays a little more than normal to store the
+          chunk. That's a cache write. Every call after that reuses it for about a tenth of the normal price.
+          That's a cache read. It pays off fast (Move 9 does the math).
         </p>
         <div class="anat" aria-label="the two prices of caching">
           <div class="blk volatile">
-            <div class="tag"><span class="dot"></span>write</div>
-            <p><em>The first call — a small premium.</em> The provider reads your big chunk and stores it. You pay normal price
-            plus a little &mdash; the one-time cost of putting the book on the shelf.</p>
+            <div class="tag"><span class="dot"></span>Write</div>
+            <p><em>The first call.</em> The provider reads your big chunk and stores it. You pay the normal price
+            plus a little, once.</p>
           </div>
           <div class="blk stable">
-            <div class="tag"><span class="dot"></span>read</div>
-            <p><em>Every call after — about 10% of normal.</em> Same chunk, recognized, replayed. The model doesn't re-read it from
-            scratch &mdash; which is also why it answers <strong>faster</strong>, not just cheaper.</p>
+            <div class="tag"><span class="dot"></span>Read</div>
+            <p><em>Every call after.</em> About 10% of the normal price. The model doesn't start from scratch, so it
+            answers <strong>faster</strong> too.</p>
           </div>
         </div>
-        <p class="scribble">cheaper AND faster — caching buys back latency too, not just dollars.</p>
       </div>
     </article>
 
@@ -962,33 +956,31 @@ response = client.messages.create(
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Order it: stable first, volatile last &mdash; this is the whole game.</h2>
+        <h2>Put stable text first</h2>
         <p>
-          The cache matches on the <strong>prefix</strong> &mdash; it works left to right and stops the instant
-          something differs. So one rule governs everything: <strong>put what never changes at the front, what
-          changes every call at the back.</strong> System prompt, then tool schemas, then session documents, then
-          &mdash; last &mdash; the user's new message. Slip one volatile token (a timestamp, a request ID) up
-          near the top and you've poisoned the prefix: nothing after it can ever hit.
+          The cache reads your prompt from the start and stops at the first difference. That matching opening
+          part is called the <strong>prefix</strong>. So put what never changes at the front and what changes
+          every call at the back: system prompt, then tool schemas, then session documents, then the user's new
+          message. If something near the top changes, nothing after it can hit.
         </p>
         <div class="anat" aria-label="prompt order for caching">
           <div class="blk stable">
-            <div class="tag"><span class="dot"></span>front</div>
-            <p><em>Cache this — system prompt → tools → stable docs.</em> Byte-for-byte identical across calls. This is the
-            prefix the cache stores and replays.</p>
+            <div class="tag"><span class="dot"></span>Front</div>
+            <p><em>Cache this.</em> System prompt, tools, stable docs. Exactly the same on every call, down to the
+            byte.</p>
           </div>
-          <div class="cutline"><hr>put the cache breakpoint here<hr></div>
+          <div class="cutline"><hr>Cache breakpoint goes here<hr></div>
           <div class="blk volatile">
-            <div class="tag"><span class="dot"></span>back</div>
-            <p><em>Always fresh — the user's latest turn.</em> Different every call by definition. It pays full price &mdash;
-            but it's tiny next to the prefix you just stopped re-paying for.</p>
+            <div class="tag"><span class="dot"></span>Back</div>
+            <p><em>Always fresh.</em> The user's latest message. It pays full price, but it's tiny next to the
+            prefix.</p>
           </div>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>The killer is a <b>moving token near the top</b>. A "current time: 14:32:07" line in the system
-          prompt, a per-request <code>trace_id</code>, a freshly-shuffled examples list &mdash; any of them
-          changes the prefix and the cache misses <em>every single time</em>. If it has to be there, push it
-          <em>below</em> the breakpoint.</div>
+          <span class="badge">Heads up</span>
+          <div>Look for <b>anything near the top that moves</b>: a "current time: 14:32:07" line, a per-request
+          <code>trace_id</code>, a list of examples in shuffled order. Any of them makes the cache miss every
+          time. If you need it, put it below the breakpoint.</div>
         </div>
       </div>
     </article>
@@ -997,13 +989,12 @@ response = client.messages.create(
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Read the hit &mdash; four counters tell you the whole story.</h2>
+        <h2>Check the usage counters</h2>
         <p>
-          You don't guess whether caching worked &mdash; the response tells you. Every reply carries a
-          <code>usage</code> block with four token counters. Two are new and they're the ones that matter:
-          <code>cache_creation_input_tokens</code> (what you just wrote) and
+          Every reply carries a <code>usage</code> block with four token counters. Two of them tell you if caching
+          worked: <code>cache_creation_input_tokens</code> (what you just wrote) and
           <code>cache_read_input_tokens</code> (what you got for cheap). On a cold call the read is 0. On a warm
-          call your whole prefix should show up in the read.
+          call your whole prefix should show up there.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1019,10 +1010,10 @@ response = client.messages.create(
 <span class="hit">cache_read_input_tokens:      7400   # ~10% of full price ✓</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Compute a one-line <b>hit ratio</b> and print it: <code>read / (read + fresh + creation)</code>.
-          Anything north of ~0.8 on a steady workload means the cache is doing its job. If it's stuck near 0,
-          you have a moving token in your prefix &mdash; go re-read Move 3.</div>
+          <span class="badge">Try it</span>
+          <div>Print a one-line <b>hit ratio</b>: <code>read / (read + fresh + creation)</code>. Above about 0.8
+          on steady traffic is healthy. Stuck near 0 means something in your prefix keeps changing, so go back
+          to Move 3.</div>
         </div>
       </div>
     </article>
@@ -1031,13 +1022,13 @@ response = client.messages.create(
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Cache the system prompt and the tool list &mdash; the agent tax.</h2>
+        <h2>Cache the system prompt and tools</h2>
         <p>
-          Agents are the textbook win. A real agent (<a href="the-agent-loop-2026-06-01.html">Vol. 10</a>) loops
-          dozens of times per task, and on every loop it re-sends the same fat system prompt and the same wall of
-          tool schemas (<a href="give-the-agent-hands-mcp-2026-06-19.html">Vol. 19</a> &mdash; MCP tool defs are
-          <em>big</em>). That's the part that never changes within a run. Mark the end of the tools block and the
-          entire instruction-plus-tools preamble caches as one prefix.
+          <strong>Agents</strong> gain the most. One (<a href="the-agent-loop-2026-06-01.html">Vol. 10</a>) loops
+          dozens of times per task and re-sends the same system prompt and the same wall of tool schemas each time
+          (<a href="give-the-agent-hands-mcp-2026-06-19.html">Vol. 19</a>; MCP tool definitions are big). None of
+          that changes within a run. Mark the end of the tools block and the instructions and tools cache as one
+          prefix.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1055,10 +1046,9 @@ response = client.messages.create(
 <span class="cmt"># everything up to the last tool is now one cached prefix.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Marking the <b>last</b> tool caches all the tools before it too &mdash; the breakpoint stores
-          everything up to that point. On a 20-turn agent run, this is the difference between paying for your
-          tool schemas <b>once</b> versus <b>twenty times</b>. It's the single biggest line-item you can delete.</div>
+          <span class="badge">Try it</span>
+          <div>Mark just the <b>last</b> tool in the list, because that covers every tool before it. On a 20-turn agent
+          run you pay full price for your tool schemas once instead of twenty times.</div>
         </div>
       </div>
     </article>
@@ -1067,12 +1057,12 @@ response = client.messages.create(
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Cache a big document, then ask it ten questions.</h2>
+        <h2>Cache one big document</h2>
         <p>
-          The other classic: you have one large thing &mdash; a contract, a transcript, a codebase dump, the
-          retrieved chunks from <a href="retrieval-without-the-hype-2026-06-26.html">Vol. 26</a> &mdash; and you
-          want to interrogate it from a dozen angles. Don't re-send the document on every question. Put it in the
-          prefix, cache it once, and let each new question be the only thing that pays full price.
+          Say you have one large thing, like a contract, a transcript, a codebase dump, or the retrieved chunks
+          from <a href="retrieval-without-the-hype-2026-06-26.html">Vol. 26</a>, and a dozen questions about it.
+          Put the document in the prefix and <strong>cache it once</strong>. After that, only each new question
+          pays full price.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1094,11 +1084,9 @@ ask(<span class="str">"Any auto-renewal traps?"</span>)         <span class="cmt
 ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt"># hits cache</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Caching has a <b>minimum size</b> &mdash; the cacheable chunk has to clear a token floor (roughly a
-          thousand-ish, model-dependent) or the provider won't bother storing it. Tiny prompts aren't worth
-          caching and the API will quietly ignore the marker. This move only pays off on <em>genuinely big,
-          reused</em> context.</div>
+          <span class="badge">Heads up</span>
+          <div>Caching has a <b>minimum size</b>, roughly a thousand tokens depending on the model. Below that the
+          API ignores the marker and doesn't tell you.</div>
         </div>
       </div>
     </article>
@@ -1107,22 +1095,22 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Mind the TTL &mdash; the cache is a fridge, not a freezer.</h2>
+        <h2>Watch the expiry time</h2>
         <p>
-          A cache entry doesn't live forever. The default lifetime is short &mdash; on the order of a few minutes
-          &mdash; and every <em>hit</em> refreshes the timer. So a busy endpoint keeps its cache warm just by
-          being busy, while a quiet one lets it go cold and the next call pays the write premium again. If you
-          need it to survive longer gaps, some providers offer a longer TTL tier for a bigger write premium.
+          A cache entry lasts a few minutes by default (the docs call this the <strong>TTL</strong>, time to
+          live), and every hit resets the timer. A busy endpoint stays warm on its own. A slow one goes cold, and
+          the next call pays the write premium again. If you have longer gaps, some providers sell a longer TTL
+          for a bigger write premium.
         </p>
         <table class="ptable" aria-label="cache lifetime cheatsheet">
           <thead><tr><th>Situation</th><th>What the cache does</th><th>Move</th></tr></thead>
           <tbody>
-            <tr><td class="trait">Steady traffic</td><td>stays warm — each hit resets the clock</td><td class="yes">just cache it</td></tr>
-            <tr><td class="trait">Bursty, then idle</td><td>goes cold between bursts; re-writes on return</td><td class="no">consider a longer TTL</td></tr>
-            <tr><td class="trait">One call, then never</td><td>writes, never reads — pure premium</td><td class="no">don't cache</td></tr>
+            <tr><td class="trait">Steady traffic</td><td>stays warm</td><td class="yes">just cache it</td></tr>
+            <tr><td class="trait">Bursty, then idle</td><td>goes cold, then writes again</td><td class="no">consider a longer TTL</td></tr>
+            <tr><td class="trait">One call, then never</td><td>writes, never reads</td><td class="no">don't cache</td></tr>
           </tbody>
         </table>
-        <p class="scribble">a hit resets the timer. keep it busy and it stays warm for free.</p>
+        <p class="scribble">think fridge, not freezer.</p>
       </div>
     </article>
 
@@ -1130,22 +1118,20 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Don't cache the thing that always changes &mdash; you'll lose money.</h2>
+        <h2>Don't cache what changes</h2>
         <p>
-          Caching is not free to write. If you hang a marker on a chunk that's <em>different every call</em>, you
-          pay the write premium <strong>every time</strong> and never collect a single read &mdash; strictly
-          worse than not caching at all. The skill is sorting your prompt into "stable" and "volatile" honestly,
-          and only marking the stable part. When in doubt, look at the <code>cache_read</code> counter: if it
-          never climbs, you cached the wrong thing.
+          Put the marker on a chunk that's different every call and you pay the write premium
+          <strong>every time</strong> with no cheap reads, which costs more than not caching at all. If the
+          <code>cache_read</code> counter never climbs, you cached the wrong thing.
         </p>
         <table class="ptable" aria-label="what to cache">
           <thead><tr><th>Block</th><th>Cache it?</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td class="trait">System prompt</td><td class="yes">yes</td><td>stable across the whole app</td></tr>
             <tr><td class="trait">Tool / function schemas</td><td class="yes">yes</td><td>fixed for the session</td></tr>
-            <tr><td class="trait">Retrieved docs (this session)</td><td class="yes">yes</td><td>reused across the turn's questions</td></tr>
-            <tr><td class="trait">The user's latest message</td><td class="no">no</td><td>new every call — leave it fresh</td></tr>
-            <tr><td class="trait">A live timestamp / request id</td><td class="no">no</td><td>poisons the prefix; never repeats</td></tr>
+            <tr><td class="trait">Retrieved docs (this session)</td><td class="yes">yes</td><td>reused across questions</td></tr>
+            <tr><td class="trait">The user's latest message</td><td class="no">no</td><td>new every call</td></tr>
+            <tr><td class="trait">A live timestamp / request id</td><td class="no">no</td><td>never repeats, breaks the prefix</td></tr>
           </tbody>
         </table>
       </div>
@@ -1155,12 +1141,11 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>The break-even &mdash; when caching has paid for itself.</h2>
+        <h2>When it pays for itself</h2>
         <p>
-          Here's the back-of-napkin that makes it obvious. The write costs you a small premium <em>once</em>; each
-          read saves you roughly 90% of that chunk's price. So the cache pays for its own write premium after just
-          a <strong>handful of hits</strong> &mdash; and everything after that is pure savings. For anything you
-          call more than two or three times with the same prefix, caching is a no-brainer.
+          You pay the small write premium once, and each read saves about 90% of that chunk's price. After a
+          <strong>handful of hits</strong> the cache has paid for itself. If you call the same prefix more than two
+          or three times, cache it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1176,10 +1161,10 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
 <span class="hit"># ≈ 89% fewer prefix tokens billed. the dial, turned.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Plug <em>your</em> numbers into that napkin before you optimize anything else. The biggest prefix
-          you re-send the most often is where the money is &mdash; usually the agent system prompt. Cache that one
-          block and you've likely captured 80% of the available savings in five minutes of work.</div>
+          <span class="badge">Try it</span>
+          <div>Plug your own numbers into that napkin first. The money is in the biggest prefix you re-send most
+          often, usually the agent system prompt. Caching <b>that one block</b> likely gets you 80% of the savings
+          in five minutes of work.</div>
         </div>
       </div>
     </article>
@@ -1188,13 +1173,13 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Verify the hit &mdash; log the ratio, gate on it.</h2>
+        <h2>Test the hit ratio</h2>
         <p>
-          Caching fails <em>silently</em>. Someone adds a timestamp to the system prompt, refactors the tool order,
-          tweaks one byte of the preamble &mdash; and your hit ratio quietly drops to zero while the bill creeps
-          back up. Nothing errors. So treat it like any other metric from <a href="cost-and-latency-two-dials-2026-06-25.html">Vol.
-          25</a>: log <code>cache_read</code> on every call, watch the ratio, and let your <a href="grade-it-before-they-do-evals-2026-06-24.html">Vol.
-          24</a> harness fail the build if it regresses.
+          When caching breaks, <strong>nothing errors</strong>. Someone adds a timestamp to the system prompt or
+          reorders the tools, the hit ratio drops to zero, and the bill creeps back up. So log
+          <code>cache_read</code> on every call like any other metric from <a href="cost-and-latency-two-dials-2026-06-25.html">Vol.
+          25</a>, and let your <a href="grade-it-before-they-do-evals-2026-06-24.html">Vol.
+          24</a> tests fail the build if it drops.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1210,10 +1195,9 @@ u = ask(<span class="str">"real question"</span>).usage
 <span class="key">assert</span> hit_ratio(u) &gt; <span class="amb">0.8</span>, <span class="str">"cache regressed — check the prefix!"</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Add that one assert to CI. The day someone slips a moving token into the system prompt, the test
-          goes red <b>before</b> the bill does. A cache you don't monitor is a cache that's already broken &mdash;
-          you just don't know it yet.</div>
+          <span class="badge">Try it</span>
+          <div>Add that one assert to CI, the checks that run on every change. When someone slips a timestamp into
+          the system prompt, the test goes red <b>before</b> the bill does.</div>
         </div>
       </div>
     </article>
@@ -1224,34 +1208,32 @@ u = ask(<span class="str">"real question"</span>).usage
         <div class="screen">
           <div class="notch" aria-hidden="true"></div>
           <div class="s-head">
-            <div class="k">caching · cost ledger</div>
+            <div class="k">Cost ledger</div>
             <div class="t">Same prefix, two turns</div>
           </div>
           <div class="s-body">
             <div class="turn cold">
-              <div class="th">turn 1 · cold <span class="pc">write</span></div>
+              <div class="th">Turn 1, cold <span class="pc">write</span></div>
               <div class="tbar"><i></i></div>
-              <div class="tprice">7,440 tok billed · <b>$0.0228</b></div>
+              <div class="tprice">7,440 tokens billed, <b>$0.0228</b></div>
             </div>
             <div class="turn warm">
-              <div class="th">turn 2 · warm <span class="pc">hit ✓</span></div>
+              <div class="th">Turn 2, warm <span class="pc">hit ✓</span></div>
               <div class="tbar"><i></i></div>
-              <div class="tprice">7,400 read @ 10% · <b>$0.0029</b></div>
+              <div class="tprice">7,400 read at 10%, <b>$0.0029</b></div>
             </div>
           </div>
         </div>
       </div>
       <div class="phone-cap">
-        <p>The pattern that ships everywhere: <strong>warm once, hit forever</strong>. Turn one writes the cache
-        and pays a small premium. Turn two reuses the same 7,400-token prefix for a tenth of the price &mdash; and
-        answers faster, because the model didn't have to re-read it.</p>
-        <p class="scribble">the prefix is the product — the new turn is the only thing you pay for.</p>
+        <p>Turn one writes the cache and pays a small premium. Turn two reuses the same 7,400-token prefix for
+        <strong>a tenth of the price</strong> and answers faster.</p>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Mark it</h4>
@@ -1268,11 +1250,11 @@ u = ask(<span class="str">"real question"</span>).usage
             <li><code>system →</code><span>stable, front</span></li>
             <li><code>tools →</code><span>stable, next</span></li>
             <li><code>docs →</code><span>stable this session</span></li>
-            <li><code>user msg</code><span>volatile, last</span></li>
+            <li><code>user msg</code><span>changes, last</span></li>
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>Read the hit</h4>
+          <h4>Check it</h4>
           <ul>
             <li><code>cache_read</code><span>what you saved</span></li>
             <li><code>cache_creation</code><span>what you wrote</span></li>
@@ -1281,12 +1263,12 @@ u = ask(<span class="str">"real question"</span>).usage
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>Stay honest</h4>
+          <h4>Keep it working</h4>
           <ul>
-            <li><code>no timestamps</code><span>up top — they poison it</span></li>
-            <li><code>min size</code><span>tiny prompts skip</span></li>
+            <li><code>no timestamps</code><span>near the top</span></li>
+            <li><code>min size</code><span>tiny prompts don't cache</span></li>
             <li><code>short TTL</code><span>hits keep it warm</span></li>
-            <li><code>gate on it</code><span>CI fails if it breaks</span></li>
+            <li><code>gate on it</code><span>fail the build if it drops</span></li>
           </ul>
         </div>
       </div>
@@ -1299,8 +1281,7 @@ u = ask(<span class="str">"real question"</span>).usage
         <small>The Mess is the Method · Field Notebook · Vol. 30 · prompt caching</small>
       </div>
       <div class="end">
-        built from the <code>caching</code> cookbook<br />
-        one marker · stop re-paying<br /></div>
+        Built from the <code>caching</code> cookbook</div>
     </footer>
   </div>
 
@@ -1316,13 +1297,13 @@ u = ask(<span class="str">"real question"</span>).usage
           cost: '$0.0228', costW: 100,
           lat:  '2,400 ms', latW: 100,
           tok:  '7,440',    tokW: 100,
-          copy: '<b>Cold call — full freight.</b> First time through, every block pays full price and the model reads all 7,440 tokens before it answers. This is what you pay on every call <em>without</em> caching.'
+          copy: '<b>Cold call, full price.</b> The model reads all 7,440 tokens before it answers. Without caching, every call looks like this.'
         },
         warm: {
           cost: '$0.0029', costW: 13,
           lat:  '~600 ms',  latW: 25,
           tok:  '40',       tokW: 6,
-          copy: '<b>Warm hit — the dial, turned.</b> The 7,400-token prefix is recognized and replayed at ~10% price. Only the 40-token new turn pays full freight — so cost drops ~87%, and time-to-first-token falls because the model skipped re-reading the prefix.'
+          copy: '<b>Warm hit.</b> The 7,400-token prefix costs about 10%, and only the 40 new tokens pay full price. The bill drops about 87%, and the answer starts sooner.'
         }
       };
 

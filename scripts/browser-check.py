@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Open every page in a real browser and fail on what only a browser can see.
 
-Two things: a page that scrolls sideways, and a page whose script throws an
-error. Each page loads at phone, tablet and desktop widths, then every demo
+Three things: a page that scrolls sideways, a link or line of text squashed
+into a column too thin to read, and a page whose script throws an error. Each page loads at phone, tablet and desktop widths, then every demo
 button gets clicked once and the page is measured again.
 
     python3 scripts/browser-check.py           needs Chrome or Chromium
@@ -55,6 +55,12 @@ async function check(page) {
       await wait(60);
       const over = doc.documentElement.scrollWidth - doc.documentElement.clientWidth;
       if (over > 0) bad.push(`${page}: scrolls sideways by ${over}px on a ${w}px screen${when}`);
+      const thin = [...doc.querySelectorAll('li a, li, p, h2, h3')].filter(e => {
+        const box = e.getBoundingClientRect();
+        return e.textContent.trim().length > 25 && box.width > 0 && box.width < 75 && box.height > 90
+          && win.getComputedStyle(e).display !== 'inline';
+      });
+      if (thin.length) bad.push(`${page}: ${thin.length} lines squashed into a thin column on a ${w}px screen, first: ${thin[0].textContent.trim().slice(0, 40)}`);
     }
   };
   await measure('');

@@ -475,34 +475,32 @@
 
     <!-- ─── masthead ─── -->
     <header class="masthead">
-      <span class="stamp" aria-hidden="true">Field Notes</span>
-      <p class="meta">Vol. 03 · 2026-05-28 · —Lupo · The Mess is the Method</p>
-      <h1>GitHub Field Notebook — <span class="accent">twelve habits</span> that actually stick.</h1>
-      <p class="dek">Open notebook. Daily-driver workflows. Real commands, not abstractions. Written for the non-developer who already lives inside Claude Code and just wants GitHub to stop feeling like a wall of menus.</p>
-      <p class="byline">— scribbled by <strong>Lupo</strong>, somewhere between coffee #2 and the first commit of the day.</p>
+      <h1>GitHub <span class="accent">field notebook</span></h1>
+      <p class="dek">Twelve everyday GitHub habits, with the exact commands, for people who live in Claude Code and don't write code for a living.</p>
+      <p class="byline">&mdash;Lupo · Vol. 03 · May 28, 2026</p>
     </header>
 
     <!-- ─── intro ─── -->
     <section class="intro-grid">
       <div class="intro-body">
-        <p>I'm not a developer. I orchestrate. The first time I opened the GitHub dashboard I saw seventeen tabs and closed the tab. That was 2024. Now I push code daily and the only command I actually type by hand is <code>gh pr create</code>. Everything else gets delegated.</p>
-        <p>What follows is the field notebook — the twelve habits that took me from <em>refusing to look at it</em> to <em>shipping pull requests in a week</em>. Each one is short. Each one comes with the exact command. No theory unless the theory unblocks the move.</p>
-        <p>I write it casual because that's how I learned it — from Cal's open notebooks, Ashi's modular breakdowns, Bailey's step-by-step prototyping. So this is mine, in that lineage. Steal what works.</p>
+        <p>I'm not a developer. I orchestrate. The first time I opened the GitHub dashboard I saw seventeen tabs and closed it. That was 2024. Now I push code daily, and the only command I type by hand is <code>gh pr create</code>. Everything else gets delegated.</p>
+        <p>These twelve habits took me from refusing to look at GitHub to shipping pull requests in a week. Each one is short and comes with the exact command.</p>
+        <p>I learned this from Cal's open notebooks, Ashi's modular breakdowns, and Bailey's step-by-step prototyping. Steal what works.</p>
       </div>
 
       <aside class="toc-card" aria-label="Table of contents">
-        <h4>Today's pages</h4>
+        <h4>What's inside</h4>
         <ol>
           <li><a href="#h1">Install the CLI, skip the web</a></li>
-          <li><a href="#h2">Auth once, forget forever</a></li>
-          <li><a href="#h3">Clone like a grown-up</a></li>
+          <li><a href="#h2">Log in once</a></li>
+          <li><a href="#h3">Clone with the CLI</a></li>
           <li><a href="#h4">Branches are scratch paper</a></li>
           <li><a href="#h5">Commit small, commit often</a></li>
-          <li><a href="#h6">The status / diff / log triad</a></li>
-          <li><a href="#h7">PRs from the terminal</a></li>
+          <li><a href="#h6">Status, diff, and log</a></li>
+          <li><a href="#h7">Open PRs from the terminal</a></li>
           <li><a href="#h8">Let Claude write the PR body</a></li>
-          <li><a href="#h9">.gitignore before your first push</a></li>
-          <li><a href="#h10">Stash beats panic</a></li>
+          <li><a href="#h9">Add .gitignore before your first push</a></li>
+          <li><a href="#h10">Stash when you get interrupted</a></li>
           <li><a href="#h11">Aliases for the lazy</a></li>
           <li><a href="#h12">Read the diff before you ship</a></li>
         </ol>
@@ -513,18 +511,18 @@
     <article class="entry" id="h1">
       <header class="entry-head">
         <span class="entry-num">01</span>
-        <h2>Install the CLI, skip the web.</h2>
+        <h2>Install the CLI, skip the web</h2>
         <span class="entry-tag">setup</span>
       </header>
       <div class="entry-body">
-        <p>The browser dashboard is a museum. The CLI is the workshop. Install <code>gh</code> once and 80% of the buttons disappear.</p>
+        <p>The CLI is GitHub without the website. Install <code>gh</code> once and 80% of the buttons disappear.</p>
         <div class="term" role="region" aria-label="Install gh CLI on macOS">
 <pre><span class="prompt">$</span> brew install gh
 <span class="cmt"># …a few seconds later…</span>
 <span class="prompt">$</span> gh --version
 <span class="out">gh version 2.62.0</span></pre>
         </div>
-        <p>That's it. You now have a tiny machine that talks to GitHub on your behalf. Everything below builds on it.</p>
+        <p>Everything below builds on this.</p>
       </div>
     </article>
 
@@ -532,11 +530,11 @@
     <article class="entry" id="h2">
       <header class="entry-head">
         <span class="entry-num">02</span>
-        <h2>Auth once, then forget about it forever.</h2>
+        <h2>Log in once</h2>
         <span class="entry-tag">setup</span>
       </header>
       <div class="entry-body">
-        <p>Personal access tokens, SSH keys, browser logins — three different rabbit holes. Skip them. <code>gh auth login</code> bundles all of it into one walkthrough.</p>
+        <p>Personal access tokens, SSH keys, and browser logins are three different rabbit holes. <code>gh auth login</code> bundles them into one walkthrough.</p>
         <div class="term">
 <pre><span class="prompt">$</span> gh auth login
 <span class="out">? Where do you use GitHub?</span>  GitHub.com
@@ -547,8 +545,8 @@
 <span class="ok">✓ Logged in as your-username</span></pre>
         </div>
         <div class="note sage">
-          <span class="label" aria-hidden="true">why this matters →</span>
-          You just told <em>both</em> the CLI and <code>git</code> itself how to push. No more "permission denied" errors at the worst possible moment.
+          <span class="label" aria-hidden="true">Why it matters</span>
+          This tells <em>both</em> the CLI and <code>git</code> how to push, so you stop getting "permission denied" errors at the worst possible moment.
         </div>
       </div>
     </article>
@@ -557,18 +555,18 @@
     <article class="entry" id="h3">
       <header class="entry-head">
         <span class="entry-num">03</span>
-        <h2>Clone like a grown-up.</h2>
+        <h2>Clone with the CLI</h2>
         <span class="entry-tag">setup</span>
       </header>
       <div class="entry-body">
-        <p>Stop copy-pasting URLs. Use the CLI to grab any repo you can see. You can also clone with HTTPS or SSH without remembering which is which — <code>gh</code> figures it out.</p>
+        <p>Use the CLI to grab any repo you can see. You don't need the URL, and <code>gh</code> sorts out HTTPS or SSH for you.</p>
         <div class="term">
 <pre><span class="prompt">$</span> gh repo clone anthropics/anthropic-cookbook
 <span class="prompt">$</span> cd anthropic-cookbook
 <span class="prompt">$</span> ls
 <span class="out">README.md  misc/  multimodal/  skills/  third_party/ …</span></pre>
         </div>
-        <p>For your own repos: <code>gh repo create my-experiment --public --clone</code> creates and clones in one shot. The next paragraph of your morning is a working folder.</p>
+        <p>For your own repos, <code>gh repo create my-experiment --public --clone</code> creates and clones in one shot.</p>
       </div>
     </article>
 
@@ -576,11 +574,11 @@
     <article class="entry" id="h4">
       <header class="entry-head">
         <span class="entry-num">04</span>
-        <h2>Branches are scratch paper.</h2>
+        <h2>Branches are scratch paper</h2>
         <span class="entry-tag sage">daily</span>
       </header>
       <div class="entry-body">
-        <p>Mental model: <code>main</code> is the published version of the book. A branch is a sticky note you slap on the desk while you try things. If the experiment works, you fold it back into the book. If it doesn't, you throw the sticky note away — the book is fine.</p>
+        <p><code>main</code> is the published version of the book. A branch is a sticky note you slap on the desk while you try things. If the experiment works, you fold it back in. If it doesn't, you throw the note away and the book is fine.</p>
         <div class="flow" aria-hidden="true">
           <span class="pill live">main</span>
           <span class="arrow">→</span>
@@ -599,8 +597,8 @@
 <span class="prompt">$</span> git branch -D feature/landing-tweak  <span class="cmt"># throw the sticky note away</span></pre>
         </div>
         <div class="note">
-          <span class="label" aria-hidden="true">rule of thumb →</span>
-          One branch per <em>thought</em>, not per feature. If you change direction halfway through, start a new branch. It's free.
+          <span class="label" aria-hidden="true">Rule of thumb</span>
+          One branch per <em>thought</em>. If you change direction halfway through, start a new one. It's free.
         </div>
       </div>
     </article>
@@ -609,26 +607,26 @@
     <article class="entry" id="h5">
       <header class="entry-head">
         <span class="entry-num">05</span>
-        <h2>Commit small, commit often.</h2>
+        <h2>Commit small, commit often</h2>
         <span class="entry-tag sage">daily</span>
       </header>
       <div class="entry-body">
-        <p>A commit is a save point in a video game. The cost of a save is zero. The cost of <em>not</em> having a save when something breaks is the rest of your afternoon.</p>
+        <p>A commit is a save point in a video game. Saving costs nothing. Not having a save when something breaks costs you the rest of the afternoon.</p>
         <div class="diff">
           <div class="col before">
-            <span class="label" aria-hidden="true">don't do this</span>
+            <span class="label" aria-hidden="true">Don't do this</span>
             git commit -m "stuff"<br>
             git commit -m "more stuff"<br>
             git commit -m "fixed everything"
           </div>
           <div class="col after">
-            <span class="label" aria-hidden="true">do this</span>
+            <span class="label" aria-hidden="true">Do this</span>
             git commit -m "add hero copy"<br>
             git commit -m "swap CTA color to sky"<br>
             git commit -m "fix mobile h1 wrap"
           </div>
         </div>
-        <p>Subject in the imperative mood: <em>add</em>, <em>fix</em>, <em>remove</em>. Read it as "If applied, this commit will …". Then it scans correctly in <code>git log</code> six months later when past-you is a stranger.</p>
+        <p>Start with a verb like <em>add</em>, <em>fix</em>, or <em>remove</em>. Read it as "If applied, this commit will …". It'll still make sense in <code>git log</code> six months later, when past-you is a stranger.</p>
       </div>
     </article>
 
@@ -636,15 +634,15 @@
     <article class="entry" id="h6">
       <header class="entry-head">
         <span class="entry-num">06</span>
-        <h2>The status / diff / log triad.</h2>
+        <h2>Status, diff, and log</h2>
         <span class="entry-tag sage">daily</span>
       </header>
       <div class="entry-body">
-        <p>Three commands. Memorize them. They answer 90% of the questions you'll have inside a repo.</p>
+        <p>Memorize these three. They answer 90% of the questions you'll have inside a repo.</p>
         <ul class="checklist">
-          <li><code>git status</code> — what files have I changed?</li>
-          <li><code>git diff</code> — what's different inside those files?</li>
-          <li><code>git log --oneline -10</code> — what did I (or someone else) do recently?</li>
+          <li><code>git status</code>: which files have I changed?</li>
+          <li><code>git diff</code>: what's different inside those files?</li>
+          <li><code>git log --oneline -10</code>: what did I (or someone else) do recently?</li>
         </ul>
         <div class="term">
 <pre><span class="prompt">$</span> git status
@@ -662,7 +660,7 @@ b22ee01 swap CTA color to sky
 …</span></pre>
         </div>
         <div class="note sage">
-          <span class="label" aria-hidden="true">tiny upgrade →</span>
+          <span class="label" aria-hidden="true">Small upgrade</span>
           Add <code>--graph</code> to <code>git log</code> to see branches as ASCII art. Strangely satisfying once you spot the merges.
         </div>
       </div>
@@ -672,11 +670,11 @@ b22ee01 swap CTA color to sky
     <article class="entry" id="h7">
       <header class="entry-head">
         <span class="entry-num">07</span>
-        <h2>Pull requests, straight from the terminal.</h2>
+        <h2>Open PRs from the terminal</h2>
         <span class="entry-tag">prs</span>
       </header>
       <div class="entry-body">
-        <p>The web UI for opening a PR is twelve clicks. The CLI is one command. Ship the branch, open the PR, all in one breath.</p>
+        <p>Opening a PR on the website is twelve clicks. In the terminal it's one command after you push the branch.</p>
         <div class="term">
 <pre><span class="prompt">$</span> git push -u origin feature/landing-tweak
 <span class="out">remote: Resolving deltas …</span>
@@ -686,7 +684,7 @@ b22ee01 swap CTA color to sky
 <span class="cmt"># --fill auto-uses your commit history as the PR title/body
 # --web opens the draft in the browser for review</span></pre>
         </div>
-        <p>Skip <code>--web</code> if you're already happy with the title/body and just want it created. Add <code>--draft</code> if it's not ready to be reviewed — keeps reviewers off your back until you're ready.</p>
+        <p>Skip <code>--web</code> if you're already happy with the title and body. Add <code>--draft</code> to keep reviewers off your back until you're ready.</p>
       </div>
     </article>
 
@@ -694,11 +692,11 @@ b22ee01 swap CTA color to sky
     <article class="entry" id="h8">
       <header class="entry-head">
         <span class="entry-num">08</span>
-        <h2>Let Claude write the PR body.</h2>
+        <h2>Let Claude write the PR body</h2>
         <span class="entry-tag amber">ai</span>
       </header>
       <div class="entry-body">
-        <p>Half the friction of opening a PR is staring at the empty description box. So don't. Pipe the diff to Claude Code (or whatever you have wired in) and let it draft the prose. You edit, you ship.</p>
+        <p>Half the friction of opening a PR is staring at the empty description box. Give the diff to Claude Code (or whatever you use) and let it write the first draft. You edit, you ship.</p>
         <div class="term">
 <pre><span class="prompt">$</span> git diff main...HEAD | pbcopy
 <span class="cmt"># paste into Claude:</span>
@@ -707,8 +705,8 @@ b22ee01 swap CTA color to sky
 <span class="prompt">$</span> gh pr create --title "Landing page: tighten hero copy" --body-file /tmp/pr.md</pre>
         </div>
         <div class="note">
-          <span class="label" aria-hidden="true">why it works →</span>
-          The diff is the source of truth. You're not asking the model to invent — you're asking it to summarize what's already there. That's its strongest mode. Always read the draft before posting; you're still the author.
+          <span class="label" aria-hidden="true">Why it works</span>
+          You're asking the model to summarize what's already in the diff, and it's good at that. Always read the draft before posting. You're still the author.
         </div>
       </div>
     </article>
@@ -717,11 +715,11 @@ b22ee01 swap CTA color to sky
     <article class="entry" id="h9">
       <header class="entry-head">
         <span class="entry-num">09</span>
-        <h2>.gitignore before your first push. Always.</h2>
+        <h2>Add .gitignore before your first push</h2>
         <span class="entry-tag amber">safety</span>
       </header>
       <div class="entry-body">
-        <p>The single most public mistake a beginner makes: pushing <code>.env</code> with an API key in it. Once it's on GitHub, treat that key as burned even if you delete the commit. Set the gitignore <em>before</em> you push, not after.</p>
+        <p>The most public beginner mistake is pushing <code>.env</code> with an API key in it. Once it's on GitHub, treat that key as burned, even if you delete the commit. Set up the gitignore <em>before</em> you push.</p>
         <div class="term">
 <pre><span class="prompt">$</span> cat &gt; .gitignore &lt;&lt;'EOF'
 <span class="out">.env
@@ -738,7 +736,7 @@ build/
 <span class="out">EOF</span>
 <span class="prompt">$</span> git status   <span class="cmt"># confirm .env is no longer listed</span></pre>
         </div>
-        <p>If you <em>already</em> committed a secret — rotate the key first, then scrub. Order matters. Tools: <code>git filter-repo</code> for the scrub, the provider's dashboard for the rotate. Don't do this from memory at midnight.</p>
+        <p>If you already committed a secret, <strong>rotate the key first</strong> in the provider's dashboard, then scrub the history with <code>git filter-repo</code>. Don't do this from memory at midnight.</p>
       </div>
     </article>
 
@@ -746,11 +744,11 @@ build/
     <article class="entry" id="h10">
       <header class="entry-head">
         <span class="entry-num">10</span>
-        <h2>Stash beats panic.</h2>
+        <h2>Stash when you get interrupted</h2>
         <span class="entry-tag">recovery</span>
       </header>
       <div class="entry-body">
-        <p>You're mid-experiment on Branch A. Slack pings — urgent fix needed on <code>main</code>. You have uncommitted changes. Panic? No. Stash.</p>
+        <p>You're mid-experiment on a branch with uncommitted changes, and Slack pings. Someone needs an urgent fix on <code>main</code>. Stash your work first.</p>
         <div class="term">
 <pre><span class="prompt">$</span> git stash push -m "wip: hero layout exploration"
 <span class="ok">Saved working directory and index state On feature/hero: wip: hero layout exploration</span>
@@ -764,7 +762,7 @@ build/
 Changes not staged for commit:
   modified: site/index.html</span></pre>
         </div>
-        <p>Stash is the universal pause button. Anything you weren't ready to commit, you can shelve, switch branches, and pop back exactly where you were. It has saved me more afternoons than coffee.</p>
+        <p>Anything you weren't ready to commit goes on the shelf. Switch branches, do the fix, then pop it back exactly where you were. It has saved me more afternoons than coffee.</p>
       </div>
     </article>
 
@@ -772,11 +770,11 @@ Changes not staged for commit:
     <article class="entry" id="h11">
       <header class="entry-head">
         <span class="entry-num">11</span>
-        <h2>Aliases for the lazy (recommended).</h2>
+        <h2>Aliases for the lazy</h2>
         <span class="entry-tag">setup</span>
       </header>
       <div class="entry-body">
-        <p>I type these phrases 30 times a day. Why type them in full? Drop these into <code>~/.gitconfig</code> once.</p>
+        <p>I type these 30 times a day. Set the short versions once and they're saved in <code>~/.gitconfig</code>.</p>
         <div class="term">
 <pre><span class="prompt">$</span> git config --global alias.s "status -sb"
 <span class="prompt">$</span> git config --global alias.lg "log --oneline --graph --decorate -20"
@@ -789,8 +787,8 @@ Changes not staged for commit:
 <span class="prompt">$</span> git cm "fix mobile h1 wrap"</pre>
         </div>
         <div class="note sage">
-          <span class="label" aria-hidden="true">bonus →</span>
-          Add a shell alias too: <code>alias gp='git push'</code>, <code>alias gpl='git pull --rebase'</code>. Past-you will thank present-you within a week.
+          <span class="label" aria-hidden="true">Bonus</span>
+          Add shell aliases too: <code>alias gp='git push'</code>, <code>alias gpl='git pull --rebase'</code>.
         </div>
       </div>
     </article>
@@ -799,11 +797,11 @@ Changes not staged for commit:
     <article class="entry" id="h12">
       <header class="entry-head">
         <span class="entry-num">12</span>
-        <h2>Read the diff before you ship. Every time.</h2>
+        <h2>Read the diff before you ship</h2>
         <span class="entry-tag amber">safety</span>
       </header>
       <div class="entry-body">
-        <p>This is the rule that separates a habit from a hobby. Before you push, before you open the PR — open the diff. Scroll through it. Read it like a stranger would.</p>
+        <p>Before you push or open the PR, scroll through the diff and read it like a stranger would.</p>
         <div class="term">
 <pre><span class="prompt">$</span> git diff --stat origin/main...HEAD
 <span class="out"> site/index.html | 12 +++++++-----
@@ -816,17 +814,17 @@ Changes not staged for commit:
         </div>
         <div class="diff">
           <div class="col before">
-            <span class="label" aria-hidden="true">often slips through</span>
+            <span class="label" aria-hidden="true">Often slips through</span>
             console.log("here")<br>
             console.log(data)<br>
             // TEMP — remove me
           </div>
           <div class="col after">
-            <span class="label" aria-hidden="true">what you ship</span>
-            <em>(nothing — that's the point.)</em>
+            <span class="label" aria-hidden="true">What you ship</span>
+            <em>(nothing)</em>
           </div>
         </div>
-        <p>Reading the diff is also where you catch the typo, the unused import, the file you committed by accident. It takes 60 seconds. The alternative is a public commit history that documents your fumbling. Choose the 60 seconds.</p>
+        <p>You'll also catch the typo, the unused import, and the file you committed by accident. It takes 60 seconds. The alternative is a public commit history of your fumbling.</p>
       </div>
     </article>
 
@@ -834,20 +832,19 @@ Changes not staged for commit:
     <article class="entry closer" id="closer">
       <header class="entry-head">
         <span class="entry-num">★</span>
-        <h2>Notes in the margin.</h2>
+        <h2>Try one tomorrow</h2>
         <span class="entry-tag">closing</span>
       </header>
       <div class="entry-body">
-        <p>None of this is impressive to a senior engineer. That's the point. These twelve habits aren't ceiling — they're the floor. Build them in once and the platform stops being scary. Then you can pay attention to the actual work: the code, the design, the idea you're trying to ship.</p>
-        <p>I learned most of this from people who showed their work in public — Cal's open notebooks, Bailey's prototyping walkthroughs, Ashi's modular breakdowns, Dray's "AI Engineer" language. The pattern is always the same: someone shows you the exact command they typed, and the mystery evaporates.</p>
-        <p>So here's the same pact. The exact commands are above. Steal them. Try one tomorrow. Throw away the branch if it doesn't work — that's literally what branches are for.</p>
-        <p>— Lupo</p>
+        <p>None of this will impress a senior engineer. Get these twelve in place and the platform stops being scary, so you can pay attention to the code, the design, and the idea you're trying to ship.</p>
+        <p>I learned most of it from people who show their work in public: Cal, Bailey, Ashi, and Dray (the "AI Engineer" language). Someone shows you the exact command they typed, and you go try it.</p>
+        <p>&mdash;Lupo</p>
       </div>
     </article>
 
     <footer class="signoff" role="contentinfo">
-      <span class="scribble" aria-hidden="true">— The Mess is the Method</span>
-      <span class="meta">Field Notebook · 2026-05-28 · open notebook, no gatekeeping.</span>
+      <span class="scribble" aria-hidden="true">The Mess is the Method</span>
+      <span class="meta">Vol. 03 · May 28, 2026</span>
     </footer>
 
   </main>

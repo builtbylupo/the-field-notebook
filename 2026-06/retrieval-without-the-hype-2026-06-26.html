@@ -777,41 +777,41 @@
     <section class="intro">
       <div>
         <p class="lede">
-          I built a support bot for a client and it confidently invented a refund policy that
-          didn't exist. Not maliciously &mdash; it just had no idea what their actual policy was,
-          so it filled the gap with a plausible-sounding one. The fix wasn't a smarter model or a
-          longer prompt. It was letting the bot <em>read the real policy doc</em> before it spoke.
-          That's the whole of retrieval, stripped of the acronyms: find the relevant page, hand it
-          to the model, ask the question on top of it.
+          I built a support bot for a client and it confidently invented a
+          refund policy that didn't exist. It had no idea what their actual
+          policy was, so it filled the gap with one that sounded right. What
+          fixed it was letting the bot <em>read the real policy doc</em>
+          before it spoke. That's retrieval: find the relevant page, hand it
+          to the model, and ask the question on top of it.
         </p>
         <p>
-          Everyone reaches for the wrong fix first. You can't <strong>fine-tune</strong> your way
-          out of "the model doesn't know your private docs" without a research budget. You can't
-          paste your whole knowledge base into every prompt &mdash; it's slow, expensive (see
-          Vol. 25), and past a certain size the model loses the thread anyway. Retrieval is the
-          middle path: store your knowledge once, and at question-time fetch only the few
-          paragraphs that matter.
+          Everyone reaches for something else first. You can't
+          <strong>fine-tune</strong> your way out of "the model doesn't know
+          your private docs" without a research budget. Pasting your whole
+          knowledge base into every prompt is slow and expensive (see Vol.
+          25), and past a certain size the model loses the thread. With
+          retrieval, you store your knowledge once and fetch only the few
+          paragraphs each question needs.
         </p>
         <p>
-          Nine moves, each with a number, a one-line claim, real code, and a try-it crumb. The
-          panel under this intro is live &mdash; ask it a question and watch it pull the matching
-          chunks out of a tiny knowledge base by <em>meaning</em>, not keywords. No build step,
-          no database required to see the idea click.
+          There are nine moves, with real code. In the panel below, ask a
+          question and watch it pull matching chunks out of a tiny knowledge
+          base by <em>meaning</em>.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The nine moves</h3>
         <ol>
-          <li><a href="#h1">Know when you actually need this (often you don't)</a></li>
-          <li><a href="#h2">Chunk your docs — small enough to be one idea</a></li>
-          <li><a href="#h3">Embed each chunk — turn meaning into numbers</a></li>
-          <li><a href="#h4">Store the vectors where you can search them</a></li>
-          <li><a href="#h5">Search by meaning, not by keyword</a></li>
-          <li><a href="#h6">Stuff the top chunks into the prompt — that's it</a></li>
-          <li><a href="#h7">Make the model cite, and admit when it can't</a></li>
-          <li><a href="#h8">Re-rank when the top hit isn't the best hit</a></li>
-          <li><a href="#h9">Keep the index fresh — stale answers are worse than none</a></li>
+          <li><a href="#h1">Check if you need it</a></li>
+          <li><a href="#h2">Cut your docs into chunks</a></li>
+          <li><a href="#h3">Turn each chunk into numbers</a></li>
+          <li><a href="#h4">Store them where you can search</a></li>
+          <li><a href="#h5">Search by meaning</a></li>
+          <li><a href="#h6">Put the top chunks in the prompt</a></li>
+          <li><a href="#h7">Ask for sources</a></li>
+          <li><a href="#h8">Re-rank the close calls</a></li>
+          <li><a href="#h9">Keep the index fresh</a></li>
         </ol>
       </aside>
     </section>
@@ -819,12 +819,12 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="retrieval interactive demo">
       <div class="demo-bar">
-        <span>retrieval · ask the tiny knowledge base</span>
-        <span class="live"><i></i> live</span>
+        <span>Ask the tiny knowledge base</span>
+        <span class="live"><i></i> Live</span>
       </div>
 
       <div class="ask">
-        <div class="q">pick a question · watch it pull chunks by meaning</div>
+        <div class="q">Pick a question</div>
         <div class="qs" id="qs">
           <button class="qbtn on" data-q="refund">
             <div class="nm">"Can I get a refund?"</div>
@@ -836,7 +836,7 @@
           </button>
           <button class="qbtn" data-q="ceo">
             <div class="nm">"Who founded the company?"</div>
-            <div class="ds">nothing in the docs → honest miss</div>
+            <div class="ds">nothing in the docs</div>
           </button>
         </div>
       </div>
@@ -844,8 +844,8 @@
       <div class="chunks" id="chunks"><!-- filled by JS --></div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Top match wins.</b> "Refund" never appears in the doc — but "money back within 30 days" means the same thing, so it ranks first.</span>
-        <span class="hint">try the founder question ↑</span>
+        <span class="verdict-line" id="verdict"><b>Top match wins.</b> "Refund" never appears in the doc, but "return your money in full" means the same thing, so it ranks first.</span>
+        <span class="hint">Now try the founder question ↑</span>
       </div>
     </div>
 
@@ -853,14 +853,14 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>First, check if you even need a database &mdash; most "RAG" problems are a paste-the-doc problem.</h2>
+        <h2>Check if you need it</h2>
         <p>
-          Retrieval has a real cost: another pipeline to build, embed, store, and keep fresh.
-          Before you take it on, ask the cheap question &mdash; <em>does the whole knowledge fit
-          comfortably in one prompt?</em> If your "knowledge base" is a 4-page policy doc, you
-          don't need vectors. Paste it into the system prompt, cache it (Vol. 25, Move 04), and
-          you're done. Retrieval earns its keep when the corpus is too big to send every time, or
-          changes too often to hard-code.
+          Retrieval is another pipeline to build, store, and keep fresh. So
+          first ask whether all your knowledge fits comfortably in one prompt.
+          If it's a 4-page policy doc, paste it into the system prompt, cache
+          it (Vol. 25, Move 04), and you're done. Retrieval is worth it when
+          you have too much to send every time, or it changes too often to
+          hard-code.
         </p>
         <table class="ptable" aria-label="do you need retrieval">
           <thead>
@@ -869,12 +869,12 @@
           <tbody>
             <tr>
               <td class="model">One doc, fits in a prompt</td>
-              <td>paste it + cache the prefix</td>
+              <td>paste it and cache it</td>
               <td class="badge-no">no</td>
             </tr>
             <tr>
               <td class="model">Hundreds of docs, a few relevant per question</td>
-              <td>embed + retrieve the top few</td>
+              <td>embed, then fetch the top few</td>
               <td class="badge-yes">yes</td>
             </tr>
             <tr>
@@ -884,16 +884,14 @@
             </tr>
             <tr>
               <td class="model">You want it to learn a new <em>skill</em>, not facts</td>
-              <td>that's fine-tuning, not retrieval</td>
+              <td>that's fine-tuning</td>
               <td class="badge-no">no</td>
             </tr>
           </tbody>
         </table>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Count the tokens in your entire knowledge base. Under ~50k and mostly static? Skip this
-          whole entry &mdash; <b>paste and cache</b> beats a vector store you have to babysit. Retrieval
-          is for when "paste it all" stops being an option.</div>
+          <span class="badge">Try it</span>
+          <div>Count the tokens in your entire knowledge base. If it's under ~50k and mostly static, stop reading here. <b>Paste it and cache it.</b> That beats a vector store you have to babysit.</div>
         </div>
       </div>
     </article>
@@ -902,14 +900,14 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Chunk your docs &mdash; cut them into pieces small enough to each be one idea.</h2>
+        <h2>Cut your docs into chunks</h2>
         <p>
-          You don't store whole documents; you store <em>chunks</em>. The reason is simple: when
-          someone asks about refunds, you want to hand the model the refund paragraph, not the
-          entire 40-page handbook it's buried in. So slice each doc into bite-sized pieces &mdash;
-          a few hundred tokens each, ideally split on natural seams (headings, paragraphs) so a
-          chunk is one coherent thought. Add a little overlap so an idea straddling two chunks
-          isn't sliced in half.
+          When someone asks about refunds, you want to hand the model the
+          refund paragraph, not the 40-page handbook it's buried in. So slice
+          each doc into <em>chunks</em> of a few hundred tokens, split on
+          natural seams like headings and paragraphs, so each one holds a
+          single idea. Add a little overlap so an idea that straddles two
+          chunks isn't cut in half.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -932,11 +930,8 @@
 }</pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Chunk too <b>big</b> and every search drags in noise the model has to wade through. Too
-          <b>small</b> and you shred the context &mdash; a chunk that says "it's 30 days" is useless if
-          "the refund window" lives in the chunk before it. When unsure, lean slightly larger and
-          let the overlap save you.</div>
+          <span class="badge">Heads up</span>
+          <div>Chunk too big and every search drags in noise. Too small and you lose the context: "it's 30 days" is useless if "the refund window" lives in the chunk before it. When unsure, go <b>slightly larger</b> and let the overlap save you.</div>
         </div>
       </div>
     </article>
@@ -945,14 +940,14 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Embed each chunk &mdash; turn its meaning into a list of numbers.</h2>
+        <h2>Turn each chunk into numbers</h2>
         <p>
-          Here's the one genuinely new idea, and it's less mystical than it sounds. An
-          <em>embedding</em> is a function that reads a piece of text and spits out a long list of
-          numbers &mdash; a vector &mdash; that captures its <em>meaning</em>. Two chunks about the
-          same thing land near each other in that number-space, even if they share no words.
-          "Money back within 30 days" and "Can I get a refund?" end up as neighbors. That
-          closeness is the entire trick: search becomes "find the chunks nearest to the question."
+          This is the one new idea here. An <em>embedding</em> model reads a
+          piece of text and gives back a long list of numbers, called a
+          vector, that captures its meaning. Two chunks about the same thing
+          land near each other, even if they share no words. "Money back
+          within 30 days" and "Can I get a refund?" end up as neighbors. So
+          search becomes "find the chunks nearest to the question."
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -975,14 +970,14 @@
         <div class="compare">
           <div class="col claude">
             <h4><span class="dot"></span>Claude</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Anthropic points you at a partner embedding model (Voyage) rather than shipping its own &mdash; same shape: text in, vector out. You still do generation with the Messages API.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Anthropic points you to a partner embedding model, Voyage. Text in, vector out. You still generate answers with the Messages API.</p>
           </div>
           <div class="col gemini">
             <h4><span class="dot"></span>Gemini</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">First-party <code>text-embedding-004</code> right in the SDK &mdash; one call, 768 numbers back. Convenient when you're already on Google's stack.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Google has its own, <code>text-embedding-004</code>, right in the SDK. One call, 768 numbers back. Convenient when you're already on Google's stack.</p>
           </div>
         </div>
-        <p class="scribble">embeddings are cheap & fast — far cheaper than generation. embedding 10k chunks costs pennies.</p>
+        <p class="scribble">embedding is far cheaper than generating. 10k chunks cost pennies.</p>
       </div>
     </article>
 
@@ -990,13 +985,14 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Store the vectors where you can actually search them &mdash; a JSON file scales, until it doesn't.</h2>
+        <h2>Store them where you can search</h2>
         <p>
-          For a prototype, your index is just an array in memory or a JSON file on disk &mdash;
-          genuinely fine for a few thousand chunks. When that gets slow, you don't need an exotic
-          "vector database"; you need Postgres with the <code>pgvector</code> extension, which adds
-          a <code>vector</code> column and a similarity operator to the database you probably
-          already have. Same SQL you know, plus the ability to ask "nearest neighbors."
+          For a prototype, your index is an array in memory or a JSON file on
+          disk, which is fine for a few thousand chunks. When that gets slow,
+          use Postgres with the <code>pgvector</code> extension. It adds a
+          vector column and a similarity operator to the database you probably
+          already have, so you can ask for nearest neighbors in the SQL you
+          know.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1014,10 +1010,8 @@
 <span class="key">CREATE INDEX ON</span> chunks <span class="key">USING</span> hnsw (embedding vector_cosine_ops);</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Don't reach for a new managed vector DB on day one. If your app already has Postgres
-          (Supabase, Neon &mdash; see the stack notes), <b>turn on <code>pgvector</code></b> and keep
-          your vectors next to your real data. One database, one backup, one thing to reason about.</div>
+          <span class="badge">Try it</span>
+          <div>Skip the managed vector database on day one. If your app already has Postgres (Supabase, Neon), <b>turn on <code>pgvector</code></b> and keep your vectors next to your real data. That's one database and one backup.</div>
         </div>
       </div>
     </article>
@@ -1026,13 +1020,14 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Search by meaning &mdash; embed the question too, then find its nearest chunks.</h2>
+        <h2>Search by meaning</h2>
         <p>
-          Retrieval at question-time is symmetric with indexing: you embed the user's question
-          with the <em>same</em> model, then ask for the stored chunks whose vectors sit closest to
-          it. "Closest" is usually <strong>cosine similarity</strong> &mdash; a single number from
-          -1 to 1 measuring how aligned two vectors are. Higher means more similar in meaning. Pull
-          the top <code>k</code> (3–6 is a sane start) and you've got the relevant context, ranked.
+          Embed the user's question with the <em>same</em> model you used for
+          the chunks, then ask for the stored chunks whose vectors sit
+          closest. "Closest" usually means <strong>cosine similarity</strong>,
+          a number from -1 to 1 for how aligned two vectors are. Higher means
+          closer in meaning. Pull the top 3 to 6 and you've got your context,
+          ranked.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1049,11 +1044,8 @@
 <span class="key">const</span> cosine = (a,b) =&gt; dot(a,b) / (mag(a)*mag(b));   <span class="cmt">// 1 = identical meaning</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>This is exactly what the <b>live panel above</b> is doing &mdash; embeddings are precomputed,
-          but the cosine ranking runs in your browser on click. Notice the founder question returns
-          low scores across the board: nothing in the docs is close, which is the signal Move 07
-          turns into an honest "I don't know."</div>
+          <span class="badge">Heads up</span>
+          <div>Try the founder question in the <b>panel above</b>. Every score is low, because nothing in the docs is close. Move 07 turns that signal into "I don't know."</div>
         </div>
       </div>
     </article>
@@ -1062,14 +1054,13 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Stuff the top chunks into the prompt &mdash; the "generation" half is almost anticlimactic.</h2>
+        <h2>Put the top chunks in the prompt</h2>
         <p>
-          Here's the punchline nobody warns you about: once you have the right chunks, the rest is
-          a normal prompt. You paste the retrieved text in as context, put the user's question
-          underneath, and call the model exactly like always. That's the <strong>G</strong> in RAG
-          &mdash; <em>generation</em> &mdash; and it's the part you already know. The intelligence
-          was never in the model "knowing" your data; it's in handing it the right page at the
-          right moment.
+          Once you have the right chunks, the rest is a normal prompt. Paste
+          the retrieved text in as context, put the user's question
+          underneath, and call the model like always. That's the
+          <strong>G</strong> in RAG, generation, and you already know how to
+          do it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1089,7 +1080,6 @@
 });
 <span class="out">// Grounded answer — drawn from your docs, not the model's imagination.</span></pre>
         </div>
-        <p class="scribble">retrieve → stuff → ask. that's the whole loop. everything else is making each step less dumb.</p>
       </div>
     </article>
 
@@ -1097,14 +1087,14 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Make the model cite its sources &mdash; and let it say "I don't know."</h2>
+        <h2>Ask for sources</h2>
         <p>
-          A grounded answer with no receipts is still asking for trust. Tell the model to attach
-          the source of each claim, and &mdash; just as important &mdash; to refuse when the
-          retrieved context doesn't contain the answer. The "I don't know" is the feature: it's the
-          difference between my refund-policy bot inventing a number and admitting the doc is
-          silent. Pair this with typed output (Vol. 23) and you get answers <em>and</em> citations
-          your UI can render as real links.
+          Without sources, you're still asking people to trust the answer.
+          Tell the model to attach a source to each claim, and to refuse when
+          the retrieved context doesn't contain the answer. That's the
+          difference between my bot inventing a refund policy and admitting
+          the doc doesn't say. Pair this with typed output (Vol. 23) and your
+          UI can render the citations as real links.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1121,10 +1111,8 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
 <span class="cmt">// → "I don't have that in my docs."   ← when nothing relevant came back</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Add a <b>floor on the top score</b>: if even your best chunk's similarity is below, say,
-          <code>0.4</code>, don't bother calling the model &mdash; just return "I don't have that."
-          Cheaper, faster, and it kills the most embarrassing hallucinations before they happen.</div>
+          <span class="badge">Try it</span>
+          <div>Add a <b>floor on the top score</b>. If even your best chunk scores below, say, <code>0.4</code>, skip the model call and return "I don't have that." It's cheaper and faster, and it stops the most embarrassing hallucinations before they happen.</div>
         </div>
       </div>
     </article>
@@ -1133,27 +1121,25 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Re-rank when the top hit isn't the best hit &mdash; embeddings get you close, not perfect.</h2>
+        <h2>Re-rank the close calls</h2>
         <p>
-          Pure vector search is fast but a little blunt: it ranks by overall similarity, which
-          occasionally floats a vaguely-related chunk above the one that truly answers the
-          question. The fix is a second, sharper pass. Retrieve a generous <code>k</code> (say 20),
-          then <em>re-rank</em> those few with a model that reads question-and-chunk together and
-          scores true relevance. You spend a little more on 20 candidates to make sure the top 3
-          you actually send are the right 3.
+          Vector search is fast but a little blunt. It sometimes floats a
+          vaguely related chunk above the one that answers the question. If
+          that happens, retrieve more than you need (say 20), then
+          <em>re-rank</em> them with a model that reads the question and chunk
+          together and scores how relevant each one is. You pay a little more
+          to make sure the 3 you send are the right 3.
         </p>
         <div class="pipe" aria-label="retrieval pipeline">
-          <div class="step"><div class="n">01</div><div class="nm">Embed Q</div><div class="ds">question → vector</div></div>
+          <div class="step"><div class="n">01</div><div class="nm">Embed Q</div><div class="ds">question to vector</div></div>
           <div class="step"><div class="n">02</div><div class="nm">Retrieve 20</div><div class="ds">fast, broad net</div></div>
           <div class="step"><div class="n">03</div><div class="nm">Re-rank</div><div class="ds">sharper scoring</div></div>
           <div class="step"><div class="n">04</div><div class="nm">Keep top 3</div><div class="ds">the real best</div></div>
           <div class="step"><div class="n">05</div><div class="nm">Generate</div><div class="ds">grounded answer</div></div>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Don't add re-ranking until plain search visibly fails &mdash; it's a Move-08 problem, not a
-          Move-01 one. Most small knowledge bases are fine with top-<code>k</code> alone. Reach for it
-          when you can <em>see</em> the right chunk sitting at rank 4 instead of rank 1.</div>
+          <span class="badge">Heads up</span>
+          <div>Don't add re-ranking until plain search <b>visibly fails</b>, meaning you can see the right chunk sitting at rank 4 instead of rank 1. Most small knowledge bases never need it.</div>
         </div>
       </div>
     </article>
@@ -1162,34 +1148,33 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Keep the index fresh &mdash; a confident answer from a stale doc is the worst kind.</h2>
+        <h2>Keep the index fresh</h2>
         <p>
-          The day your docs change, your index is wrong &mdash; and a retrieval bot will cite the
-          outdated chunk with total confidence. So treat indexing as a pipeline, not a one-time
-          script: when a source doc is created or edited, re-chunk and re-embed just that doc and
-          upsert its chunks. Batch the re-embed overnight if nothing's waiting on it (Vol. 25,
-          Move 07 &mdash; embeddings are perfect batch work). The goal is simple: what the model
-          retrieves is always what's true <em>today</em>.
+          The day your docs change, your index is wrong, and the bot will cite
+          the outdated chunk with total confidence. So re-index whenever a
+          source doc is created or edited: re-chunk and re-embed just that
+          doc, then replace its chunks. If nobody's waiting on it, batch it
+          overnight (Vol. 25, Move 07).
         </p>
         <div class="phone-wrap">
           <div class="phone" aria-label="mobile preview of a grounded answer with citations">
             <div class="screen">
               <div class="notch"></div>
               <div class="s-head">
-                <div class="k">support · grounded</div>
+                <div class="k">Support bot</div>
                 <div class="t">Answered from your docs</div>
               </div>
               <div class="s-ask">
-                <span class="lab">question</span>
+                <span class="lab">Question</span>
                 Can I get a refund after 3 weeks?
               </div>
-              <div class="s-cap" style="margin-top:0.6rem;">answer</div>
+              <div class="s-cap" style="margin-top:0.6rem;">Answer</div>
               <div class="s-list" style="padding-top:0.35rem;">
                 <div style="font-size:0.72rem;color:var(--ink);line-height:1.4;padding:0 0.05rem;">
-                  Yes — refunds are available within <b>30 days</b> of purchase, so 3 weeks qualifies. <span style="color:var(--accent-ink);font-weight:600;">[1]</span>
+                  Yes, refunds are available within <b>30 days</b> of purchase, so 3 weeks qualifies. <span style="color:var(--accent-ink);font-weight:600;">[1]</span>
                 </div>
               </div>
-              <div class="s-cap">sources</div>
+              <div class="s-cap">Sources</div>
               <div class="s-list" style="padding-top:0.35rem;">
                 <div class="s-cite">
                   <div class="ico">1</div>
@@ -1204,12 +1189,12 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           </div>
           <div class="phone-cap">
             <p>
-              Same bot that used to invent a refund window now answers from the real policy, shows
-              the <em>30 days</em> it actually found, and links the chunk it came from &mdash; freshly
-              re-embedded two days ago when the doc changed. The model didn't get smarter. It just
-              stopped guessing and started <em>looking it up</em>.
+              The bot that used to invent a refund window now answers from the
+              real policy, shows the 30 days it found, and links the chunk it
+              came from, re-embedded two days ago when the doc changed. Same
+              model as before. Now it looks things up.
             </p>
-            <p class="scribble">a citation isn't decoration. it's how a user (and you) can check the answer is real.</p>
+            <p class="scribble">the citation is how a user (and you) can check the answer.</p>
           </div>
         </div>
       </div>
@@ -1217,33 +1202,33 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>One-page cheat sheet ✦</h3>
+      <h3>One-page cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Build the index</h4>
           <ul>
             <li><code>1</code><span>fits in a prompt? skip RAG</span></li>
-            <li><code>2</code><span>chunk on seams, ~400 tok</span></li>
+            <li><code>2</code><span>chunk on seams, ~400 tokens</span></li>
             <li><code>3</code><span>embed each chunk once</span></li>
-            <li><code>4</code><span><code>pgvector</code> &gt; new vector DB</span></li>
+            <li><code>4</code><span><code>pgvector</code> before a new vector DB</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Answer a question</h4>
           <ul>
-            <li><code>embed</code><span>question, same model</span></li>
-            <li><code>search</code><span>cosine, top <code>k</code> = 3–6</span></li>
-            <li><code>stuff</code><span>chunks → prompt context</span></li>
-            <li><code>ask</code><span>normal model call on top</span></li>
+            <li><code>embed</code><span>the question, with the same model</span></li>
+            <li><code>search</code><span>cosine, top 3 to 6</span></li>
+            <li><code>stuff</code><span>chunks into the prompt</span></li>
+            <li><code>ask</code><span>a normal model call</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Make it trustworthy</h4>
           <ul>
             <li><code>cite</code><span>tag chunks, ask for [1],[2]</span></li>
-            <li><code>floor</code><span>low score → "I don't know"</span></li>
-            <li><code>rerank</code><span>only when top-k visibly fails</span></li>
-            <li><code>fresh</code><span>re-embed on doc change</span></li>
+            <li><code>floor</code><span>low score, "I don't know"</span></li>
+            <li><code>rerank</code><span>only when search visibly fails</span></li>
+            <li><code>fresh</code><span>re-embed when a doc changes</span></li>
           </ul>
         </div>
         <div class="cheat-col">
@@ -1251,7 +1236,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           <ul>
             <li><code>grounded?</code><span>answer from a real chunk</span></li>
             <li><code>cited?</code><span>can you click the source</span></li>
-            <li><code>honest?</code><span>says no when docs are silent</span></li>
+            <li><code>silent?</code><span>says no when the docs don't say</span></li>
             <li><code>current?</code><span>index matches today's docs</span></li>
           </ul>
         </div>
@@ -1284,7 +1269,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
       // the questions — matching is by meaning.
       var DOCS = {
         refund: {
-          verdict: '<b>Top match wins.</b> "Refund" never appears in the doc — but "money back within 30 days" <em>means</em> the same thing, so it ranks first.',
+          verdict: '<b>Top match wins.</b> "Refund" never appears in the doc, but "return your money in full" <em>means</em> the same thing, so it ranks first.',
           rows: [
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase, no questions asked.", score: 0.91, hit: true },
             { src: "returns.md",  txt: "Items must be sent back in original packaging to the warehouse.", score: 0.58 },
@@ -1292,7 +1277,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           ]
         },
         hours: {
-          verdict: '<b>Zero shared words, perfect hit.</b> "When are you open?" finds "9am to 6pm" — the embedding matched the <em>idea</em> of opening times, not the letters.',
+          verdict: '<b>Found by meaning.</b> "When are you open?" finds "9am to 6pm" because the embedding matched the <em>idea</em> of opening times.',
           rows: [
             { src: "hours.md",    txt: "Our store is open Monday through Friday, 9am to 6pm Pacific.", score: 0.88, hit: true },
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase.", score: 0.19, faint: true },
@@ -1300,7 +1285,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           ]
         },
         ceo: {
-          verdict: '<b>An honest miss.</b> Nothing in the docs is about founders — every score is low. That low ceiling is the cue to answer <em>"I don\'t have that"</em> (Move 07).',
+          verdict: '<b>No match.</b> Nothing in the docs is about founders, so every score is low. That\'s the cue to answer <em>"I don\'t have that"</em> (Move 07).',
           rows: [
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase.", score: 0.27, faint: true },
             { src: "hours.md",    txt: "Our store is open Monday through Friday, 9am to 6pm Pacific.", score: 0.22, faint: true },

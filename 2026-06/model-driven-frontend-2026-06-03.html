@@ -274,18 +274,6 @@
       padding: 1.6rem clamp(1.1rem, 2vw, 2rem);
       position: relative;
     }
-    .loop-map::before {
-      content: 'the whole idea';
-      position: absolute;
-      top: -13px; left: 1.6rem;
-      background: oklch(0.78 0.13 68 / 0.55);
-      padding: 0.16em 0.8em;
-      font-family: 'Caveat', cursive;
-      font-size: 1.05rem;
-      color: var(--ink);
-      border-radius: 2px;
-      transform: rotate(-1.5deg);
-    }
     .loop-map h3 { font-size: 1.25rem; margin-bottom: 1rem; }
     .loop-flow {
       display: flex;
@@ -678,78 +666,71 @@
     <section class="intro">
       <div>
         <p class="lede">
-          The thing that finally made AI features click for me was realizing the
-          model doesn't have to write your markup. It just has to fill in a form
-          you designed. Give it a tight schema &mdash; "a page has a hero, some
-          cards, and a CTA" &mdash; and ask for JSON that fits. You get back data,
-          not HTML. And data is the friendliest thing a frontend can receive:
-          you validate it, you render it, you style it with components you already
-          trust.
+        AI features finally clicked for me when I realized the model doesn't have to
+        write my markup. It just fills in a form I designed. Give it a tight schema
+        ("a page has a hero, some cards, and a CTA") and ask for JSON that fits. You
+        get back data, which you validate and render with components you already trust.
         </p>
         <p>
-          That split is the whole trick. Last notebook (Vol. 11) was about
-          directing Claude's <em>taste</em> inside Artifacts. This one is the
-          engineering version: the model is a backend that returns a layout spec,
-          and your job is the contract between them. Once that contract holds, you
-          can swap models, cache responses, add fields, and never touch the render
-          layer.
+        Vol. 11 was about directing Claude's <em>taste</em> inside Artifacts. This is
+        the engineering version. The model is a backend that returns a layout spec,
+        and you write the contract. Once that holds, you can swap models, cache
+        responses, and add fields without touching the render layer.
         </p>
         <p>
-          Code is TypeScript + Next.js because it's the path of least resistance
-          for "model on the server, UI in the browser." But the pattern is
-          language-agnostic. The schema is the product. Everything else is plumbing.
+        Code is TypeScript + Next.js because it's the path of least resistance for
+        "model on the server, UI in the browser." The pattern works in any language.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The build order</h3>
         <ol>
-          <li><a href="#s1">The pattern: model as a JSON backend</a></li>
-          <li><a href="#s2">The contract — design the schema first</a></li>
-          <li><a href="#s3">The endpoint — one route, one job</a></li>
-          <li><a href="#s4">Force valid JSON, every time</a></li>
-          <li><a href="#s5">The renderer — config to components</a></li>
+          <li><a href="#s1">Treat the model like a JSON backend</a></li>
+          <li><a href="#s2">Design the schema first</a></li>
+          <li><a href="#s3">One route, one job</a></li>
+          <li><a href="#s4">Force valid JSON</a></li>
+          <li><a href="#s5">Map config to components</a></li>
           <li><a href="#s6">Wire the prompt box to the route</a></li>
-          <li><a href="#s7">The open notebook — a scratch tester</a></li>
-          <li><a href="#s8">Swap the engine — Claude ↔ Gemini</a></li>
-          <li><a href="#s9">Guardrails &amp; ship-day checks</a></li>
+          <li><a href="#s7">Test it from a scratch script</a></li>
+          <li><a href="#s8">Swap Claude and Gemini</a></li>
+          <li><a href="#s9">Guardrails for ship day</a></li>
         </ol>
       </aside>
     </section>
 
     <!-- MENTAL MODEL -->
     <div class="loop-map" id="s1">
-      <h3>Before any code: the picture in your head.</h3>
+      <h3>The flow, left to right</h3>
       <div class="loop-flow" role="img" aria-label="Flow: user types a prompt, the model returns a structured config, your renderer maps that config to components, the browser shows the page.">
         <div class="node">
-          <span class="n-k">user</span>
+          <span class="n-k">User</span>
           <span class="n-t">types a prompt</span>
           <span class="n-d">"a landing page for a dog café"</span>
         </div>
         <span class="arrow">→</span>
         <div class="node">
-          <span class="n-k">model</span>
+          <span class="n-k">Model</span>
           <span class="n-t">returns config</span>
           <span class="n-d">JSON matching your schema</span>
         </div>
         <span class="arrow">→</span>
         <div class="node config">
-          <span class="n-k">your code</span>
+          <span class="n-k">Your code</span>
           <span class="n-t">validate + map</span>
           <span class="n-d">config → React components</span>
         </div>
         <span class="arrow">→</span>
         <div class="node">
-          <span class="n-k">browser</span>
+          <span class="n-k">Browser</span>
           <span class="n-t">renders</span>
           <span class="n-d">real UI, your styles</span>
         </div>
       </div>
       <p style="margin-top:1rem; max-width: var(--measure); font-size:0.95rem; color:var(--ink-soft);">
-        Read it left to right and notice where the boundary sits. The model never
-        sees your CSS. Your components never see the model. The <b>config</b> is the
-        only thing that crosses the line &mdash; which means it's the only thing you
-        have to get right.
+        The model never sees your CSS, and your components never see the model. The
+        <b>config</b> is the only thing that crosses between them, so it's the only
+        thing you have to get right.
       </p>
     </div>
 
@@ -757,25 +738,22 @@
     <article class="hack" id="s1b">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>The pattern: treat the model like a JSON backend.</h2>
+        <h2>Treat the model like a JSON backend</h2>
         <p>
-          Here's the reframe that pays for the whole notebook. A chatbot answers
-          in prose. A <em>backend</em> answers in a shape you defined. We want the
-          second one. So instead of "write me a landing page," the real instruction
-          to the model is: "fill out <code>PageConfig</code> for this request, and
-          return only that."
+        A chatbot answers in prose. A backend answers in a shape you defined, and we
+        want the second one. So instead of "write me a landing page," you tell the
+        model: "fill out <code>PageConfig</code> for this request, and return only
+        that."
         </p>
         <p>
-          Why this beats asking for HTML directly: HTML from a model is a liability.
-          It can inject a class you don't have, an inline style that breaks your
-          theme, a tag your sanitizer hates. JSON can't do any of that &mdash; it's
-          inert data until <em>your</em> code decides what a <code>"hero"</code>
-          block means. You keep the taste. The model brings the content and the
-          arrangement.
+        HTML from a model is a liability. It can use a class you don't have, an inline
+        style that breaks your theme, or a tag your sanitizer hates. JSON does nothing
+        until <em>your</em> code decides what a <code>"hero"</code> block means. The
+        model brings the content and the arrangement, and you keep the taste.
         </p>
 
         <div class="loop-map" style="margin-bottom:0;">
-          <h3 style="margin-bottom:0.7rem;">Two ways to ask &mdash; same prompt, very different outcomes.</h3>
+          <h3 style="margin-bottom:0.7rem;">Two ways to ask</h3>
           <div class="compare">
             <div class="col claude">
               <h4>✗ "Write the page"</h4>
@@ -799,11 +777,10 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">frame</span>
+          <span class="badge">Try it</span>
           <div>
-            For the rest of this build, whenever you're tempted to ask a model for
-            "the page," ask for <b>the data that describes the page</b> instead.
-            That single habit is most of the battle.
+          Whenever you're tempted to ask a model for "the page," ask for <b>the data
+          that describes the page</b> instead. That habit is most of the battle.
           </div>
         </div>
       </div>
@@ -813,13 +790,12 @@
     <article class="hack" id="s2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>The contract &mdash; design the schema before you touch a model.</h2>
+        <h2>Design the schema first</h2>
         <p>
-          The schema <em>is</em> the product. Spend your first twenty minutes here,
-          not in the prompt. I write it as a Zod schema because Zod gives me three
-          things at once: TypeScript types for the frontend, runtime validation for
-          the response, and a JSON Schema I can hand to the model. One source of
-          truth, three jobs.
+        Spend your first twenty minutes here, before you write a prompt. I use a Zod
+        schema because it does three jobs at once: TypeScript types for the frontend,
+        runtime validation for the response, and a JSON Schema I can hand to the
+        model.
         </p>
 
         <div class="term">
@@ -860,13 +836,12 @@
         </div>
 
         <p>
-          Notice the constraints: <code>max(80)</code> on the heading,
-          <code>min(2).max(4)</code> on the cards. Those aren't decoration &mdash;
-          they're how you keep a model from handing you a 300-character headline that
-          blows up your hero. The schema is also your design system's bouncer.
+        Look at the limits: <code>max(80)</code> on the heading,
+        <code>min(2).max(4)</code> on the cards. They keep a model from handing you a
+        300-character headline that blows up your hero.
         </p>
 
-        <div class="scribble">small schema first. you can always add a block type later — discriminated unions make it painless.</div>
+        <div class="scribble">small schema first. you can always add a block type later, and discriminated unions make it painless.</div>
       </div>
     </article>
 
@@ -874,13 +849,12 @@
     <article class="hack" id="s3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>The endpoint &mdash; one route, one job.</h2>
+        <h2>One route, one job</h2>
         <p>
-          Now a single server route: take the user's prompt, ask the model to fill
-          the config, return JSON. Keep it boring. No streaming yet, no model-swap
-          yet &mdash; just prove the round trip. This is a Next.js App Router handler,
-          but it's a plain function; the shape is identical in Express or a Cloudflare
-          Worker.
+        Take the user's prompt, ask the model to fill the config, return JSON. No
+        streaming or model-swap yet, just prove the round trip. This is a Next.js App
+        Router handler, but it's a plain function, so it looks the same in Express or
+        a Cloudflare Worker.
         </p>
 
         <div class="term">
@@ -918,20 +892,17 @@
         </div>
 
         <p>
-          Two design choices worth naming. One: the API key comes from the
-          environment, never the client &mdash; the model call lives on the server so
-          the secret stays there. Two: we <code>safeParse</code> before we trust
-          anything. A 422 here is a feature, not a failure; it means the renderer
-          will only ever see data that fits the contract.
+        The model call lives on the server so the API key stays there. And we
+        <code>safeParse</code> before we trust anything. A 422 here is good news: it
+        means the renderer only ever sees data that fits the contract.
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
+          <span class="badge">Heads up</span>
           <div>
-            Set <code>ANTHROPIC_API_KEY</code> in <code>.env.local</code> and never
-            commit it. The SDK reads it automatically &mdash; that's why
-            <code>new Anthropic()</code> takes no args. Same story for Gemini's key
-            in step 8.
+          Set <code>ANTHROPIC_API_KEY</code> in <code>.env.local</code> and never commit
+          it. The SDK reads it automatically, which is why <code>new Anthropic()</code>
+          takes no args. Same story for Gemini's key in step 8.
           </div>
         </div>
       </div>
@@ -941,14 +912,12 @@
     <article class="hack" id="s4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Force valid JSON, every single time.</h2>
+        <h2>Force valid JSON</h2>
         <p>
-          The quiet hero of this whole pattern is <b>tool use</b> (a.k.a. function
-          calling). Instead of begging the model in prose to "return JSON and nothing
-          else," you hand it a tool whose input schema <em>is</em> your config. The
-          model fills the tool's arguments. You get structured data by construction
-          &mdash; no markdown fences to strip, no "Sure! Here's your JSON:" preamble
-          to regex away.
+        Begging the model to "return JSON and nothing else" is shaky. Use <b>tool
+        use</b> (also called function calling): you hand it a tool whose input schema
+        <em>is</em> your config, and the model fills in the arguments. There are no
+        markdown fences to strip and no "Sure! Here's your JSON:" to regex away.
         </p>
 
         <div class="term">
@@ -975,20 +944,18 @@
         </div>
 
         <p>
-          The <code>zodToJsonSchema</code> call means your tool definition can never
-          drift from your validator &mdash; they're generated from the same Zod object.
-          Change a <code>max()</code> in step 2 and both the model's instructions and
-          your runtime check update together. That's the kind of coupling you
-          actually want.
+        <code>zodToJsonSchema</code> builds the tool definition from the same Zod
+        object as your validator, so the two can't drift apart. Change a
+        <code>max()</code> in step 2 and the model's instructions and your runtime
+        check update together.
         </p>
 
         <div class="tryit">
-          <span class="badge">why</span>
+          <span class="badge">Why it works</span>
           <div>
-            <code>tool_choice: { type: "tool", name: "emit_page" }</code> from step 3
-            <b>forces</b> the call. The model can't wander off into chat &mdash; its
-            only move is to fill your form. That one line removes a whole class of
-            "the JSON had a paragraph glued to the front" bugs.
+          <code>tool_choice: { type: "tool", name: "emit_page" }</code> from step 3
+          <b>forces</b> the call, so the model can't wander off into chat. That one line
+          removes a whole class of "the JSON had a paragraph glued to the front" bugs.
           </div>
         </div>
       </div>
@@ -998,13 +965,12 @@
     <article class="hack" id="s5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>The renderer &mdash; map config to components.</h2>
+        <h2>Map config to components</h2>
         <p>
-          This is the part that feels like magic but is the most boring code in the
-          repo &mdash; and that's the point. A lookup table from <code>block.type</code>
-          to a component. Each block type is a small, dumb, well-styled component you
-          already know how to build. Add a new block type? Write one component, add
-          one line to the registry. Nothing else changes.
+        This is the most boring code in the repo: a lookup table from
+        <code>block.type</code> to a component. Each block is a small, well-styled
+        component you already know how to build. To add a block type, write one
+        component and add one line to the registry.
         </p>
 
         <div class="term">
@@ -1036,10 +1002,9 @@
         </div>
 
         <p>
-          The blocks themselves are just components with your tokens baked in &mdash;
-          the model supplies <code>heading</code> and <code>items</code>, you supply
-          the spacing, type scale, and color. Here's roughly what the dog-café prompt
-          renders into once the config flows through:
+        The model supplies <code>heading</code> and <code>items</code>. You supply the
+        spacing, type scale, and color. Here's roughly what the dog-café prompt renders
+        into:
         </p>
 
         <div class="preview" role="img" aria-label="Mock of a rendered page: a hero with heading and subhead, three feature cards, and a call-to-action button.">
@@ -1053,16 +1018,15 @@
               <p>Cold brew for you, a water bowl for them. Open 7&ndash;3, daily.</p>
             </div>
             <div class="p-cards">
-              <div class="p-card"><span>card</span><b>Patio seating</b></div>
-              <div class="p-card"><span>card</span><b>House oat-milk</b></div>
-              <div class="p-card"><span>card</span><b>Pup menu</b></div>
+              <div class="p-card"><span>Card</span><b>Patio seating</b></div>
+              <div class="p-card"><span>Card</span><b>House oat-milk</b></div>
+              <div class="p-card"><span>Card</span><b>Pup menu</b></div>
             </div>
             <div class="p-cta">Reserve a table →</div>
           </div>
-          <div class="tagline">one config object → this. styled by your components, not the model.</div>
+          <div class="tagline">One config object, styled by your components.</div>
         </div>
 
-        <p class="scribble">the registry is your real moat. taste lives in the blocks; the model just fills them.</p>
       </div>
     </article>
 
@@ -1070,13 +1034,12 @@
     <article class="hack" id="s6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Wire the prompt box to the route.</h2>
+        <h2>Wire the prompt box to the route</h2>
         <p>
-          Now the front door: a text box, a button, and a <code>fetch</code>. Type a
-          request, POST it to <code>/api/generate</code>, drop the returned config into
-          state, render it. This is the smallest possible client &mdash; loading and
-          error states get real attention in step 9; here we just close the loop so
-          you can see it move.
+        Now a text box, a button, and a <code>fetch</code>. POST the request to
+        <code>/api/generate</code>, drop the returned config into state, render it.
+        This is the smallest client that works. Loading and error states come in step
+        9.
         </p>
 
         <div class="term">
@@ -1117,10 +1080,9 @@
         </div>
 
         <p>
-          That's the entire user-facing app. Box in, page out. Everything
-          interesting already happened on the server and in the renderer &mdash;
-          which is exactly the separation you want. The client stays thin enough to
-          rewrite in an afternoon.
+        That's all the user sees. The interesting work already happened on the server
+        and in the renderer, so the client stays thin enough to rewrite in an
+        afternoon.
         </p>
       </div>
     </article>
@@ -1129,12 +1091,12 @@
     <article class="hack" id="s7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The open notebook &mdash; a scratch tester you run locally.</h2>
+        <h2>Test it from a scratch script</h2>
         <p>
-          Before I trust any of this in the browser, I poke at it from a throwaway
-          script. It's faster than clicking, it shows me the raw config, and it's
-          where I catch a schema that's too loose or a prompt that's too vague. Keep
-          a <code>scratch/</code> folder. This file lives there and never ships.
+        Before I trust any of this in the browser, I poke at it from a throwaway
+        script. It's faster than clicking, it shows me the raw config, and it's where I
+        catch a schema that's too loose or a prompt that's too vague. It lives in a
+        <code>scratch/</code> folder and never ships.
         </p>
 
         <div class="term">
@@ -1170,7 +1132,7 @@
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">output</span>
+            <span class="label">Output</span>
           </div>
 <pre><span class="out">[PASS] "landing page for a dog café"  → 3 blocks</span>
 <span class="out">[PASS] "signup page for a budgeting"  → 3 blocks</span>
@@ -1179,20 +1141,17 @@
         </div>
 
         <p>
-          That last line is the whole reason to write the script. Garbage in didn't
-          crash the app or render a broken page &mdash; it tripped the validator and
-          came back as a clean 422. Now I know the failure mode <em>before</em> a real
-          user finds it. The notebook isn't a test suite; it's a place to be curious
-          on purpose.
+        That last line is why I write the script. Garbage in didn't crash the app or
+        render a broken page. It tripped the validator and came back as a clean 422, so
+        I know how it fails <em>before</em> a real user finds out.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it</span>
+          <span class="badge">Try it</span>
           <div>
-            Add a prompt that should break your schema &mdash; ask for "twelve cards"
-            when you capped it at four. Watch the model either trim to four or the
-            validator reject it. Either way, you learn where your contract actually
-            holds.
+          Add a prompt that should break your schema. Ask for "twelve cards" when you
+          capped it at four. Either the model trims to four or the validator rejects it,
+          and you learn where your contract holds.
           </div>
         </div>
       </div>
@@ -1202,12 +1161,12 @@
     <article class="hack" id="s8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Swap the engine &mdash; Claude ↔ Gemini behind one interface.</h2>
+        <h2>Swap Claude and Gemini</h2>
         <p>
-          Here's the payoff for keeping the config as the only thing that crosses the
-          boundary: the model becomes a swappable part. Wrap each provider in a tiny
-          adapter that takes a prompt and returns a <code>PageConfig</code>. The route
-          doesn't care which one it called. Neither does the renderer.
+        Because only the config crosses the boundary, the model is a swappable part.
+        Wrap each provider in a tiny adapter that takes a prompt and returns a
+        <code>PageConfig</code>. The route and the renderer don't care which one it
+        called.
         </p>
 
         <div class="term">
@@ -1255,39 +1214,37 @@
         </div>
 
         <p>
-          Same prompt, same schema, same validator &mdash; two engines. Both providers
-          have a structured-output mode (Claude via forced tool use, Gemini via
-          <code>responseSchema</code>), and because you re-validate with one Zod object,
-          their slightly different outputs land in the exact same shape. Now you can A/B
-          them on cost, latency, and taste without rewriting a line of UI.
+        Both providers have a structured-output mode (Claude through forced tool use,
+        Gemini through <code>responseSchema</code>). You re-validate both with one Zod
+        object, so their slightly different outputs land in the same shape. Now you can
+        A/B them on cost, latency, and taste without rewriting any UI.
         </p>
 
         <div class="compare">
           <div class="col claude">
-            <h4>Claude — forced tool use</h4>
+            <h4>Claude, forced tool use</h4>
             <ul>
-              <li><b>Tightest contract</b> — <code>tool_choice</code> guarantees the call</li>
+              <li><b>Tightest contract:</b> <code>tool_choice</code> guarantees the call</li>
               <li>Strong at tasteful, restrained copy</li>
               <li>Great when the schema is nested or strict</li>
             </ul>
           </div>
           <div class="col gemini">
-            <h4>Gemini — responseSchema</h4>
+            <h4>Gemini, responseSchema</h4>
             <ul>
               <li><b>Fast + cheap</b> on Flash, good for high volume</li>
               <li>Native JSON mode, no tool wrapper needed</li>
-              <li>Handy when you want raw throughput over nuance</li>
+              <li>Handy when you want throughput over nuance</li>
             </ul>
           </div>
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
+          <span class="badge">Heads up</span>
           <div>
-            The adapters are where provider quirks go to die. If Gemini ever returns a
-            stray field or Claude nests differently, you fix it in <em>one</em> function
-            &mdash; the route and renderer never learn the difference. That's the entire
-            value of the boundary.
+          Keep provider quirks inside the adapters. If Gemini returns a stray field or
+          Claude nests differently, you fix it in <em>one</em> function and the route and
+          renderer never know.
           </div>
         </div>
       </div>
@@ -1297,18 +1254,17 @@
     <article class="hack" id="s9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Guardrails &amp; the ship-day checklist.</h2>
+        <h2>Guardrails for ship day</h2>
         <p>
-          The demo works. Shipping it means handling the three things demos skip:
-          the model fails, the model is slow, and the model occasionally returns
-          something almost-but-not-quite valid. None of these are exotic. All of them
-          have one-line answers if you planned for them.
+        Shipping means handling three things demos skip: the model fails, the model is
+        slow, and the model returns something almost valid. Each one has a short fix if
+        you planned for it.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the route, hardened</span>
+            <span class="label">The route, hardened</span>
           </div>
 <pre><span class="key">export async function</span> <span class="amb">POST</span>(req: Request) {
   <span class="key">const</span> { prompt, engine = <span class="str">"claude"</span> } = <span class="key">await</span> req.json();
@@ -1335,45 +1291,41 @@
         </div>
 
         <p>
-          On the client, the same discipline: show a skeleton while
-          <code>busy</code> is true, show a friendly retry button on error, and
-          render the fallback page if the config is the default. The user never sees a
-          stack trace or a spinner that spins forever. A model-driven UI feels broken
-          the instant it stalls &mdash; loading states aren't polish here, they're the
-          product.
+        On the client, show a skeleton while <code>busy</code> is true, show a friendly
+        retry button on error, and render the fallback page if the config is the
+        default. Nobody should see a stack trace or an endless spinner. A model-driven
+        UI feels broken the instant it stalls.
         </p>
 
         <div class="tryit">
-          <span class="badge">checklist</span>
+          <span class="badge">Checklist</span>
           <div>
-            <b>Validate</b> on the server, always. <b>Retry</b> once on a parse miss.
-            <b>Fall back</b> to a static config instead of crashing. <b>Cap</b> the
-            input length and the <code>max_tokens</code>. <b>Cache</b> identical
-            prompts so you stop paying twice. Five lines each, and it stops feeling
-            like a demo.
+          <b>Validate</b> on the server, always. <b>Retry</b> once on a parse miss.
+          <b>Fall back</b> to a static config instead of crashing. <b>Cap</b> the
+          input length and the <code>max_tokens</code>. <b>Cache</b> identical
+          prompts so you stop paying twice. Five lines each.
           </div>
         </div>
 
         <p>
-          That's the loop, end to end: a schema you designed, a model that fills it,
-          a renderer that owns the look, and enough guardrails that a bad response is
-          a non-event. The model drives the content. You still own the car.
+        You designed a schema, the model fills it, and your renderer owns the look.
+        With these guardrails, a bad response is a non-event.
         </p>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>The pattern</h4>
           <ul>
-            <li><code>data, not HTML</code><span>ask for config, not markup</span></li>
+            <li><code>data, not HTML</code><span>ask for config</span></li>
             <li><code>schema = product</code><span>design it first, 20 min</span></li>
             <li><code>model → JSON</code><span>your components own the look</span></li>
-            <li><code>one boundary</code><span>config is all that crosses</span></li>
+            <li><code>one boundary</code><span>only config crosses</span></li>
           </ul>
         </div>
 
@@ -1381,9 +1333,9 @@
           <h4>The contract</h4>
           <ul>
             <li><code>zod object</code><span>types + validation + schema</span></li>
-            <li><code>discriminatedUnion</code><span>one field per block type</span></li>
-            <li><code>.max() / .min()</code><span>constraints = your bouncer</span></li>
-            <li><code>zodToJsonSchema</code><span>feed the same shape to the model</span></li>
+            <li><code>discriminatedUnion</code><span>one shape per block type</span></li>
+            <li><code>.max() / .min()</code><span>keep sizes sane</span></li>
+            <li><code>zodToJsonSchema</code><span>same shape for the model</span></li>
           </ul>
         </div>
 
@@ -1393,15 +1345,15 @@
             <li><code>tool_choice: tool</code><span>force valid JSON (Claude)</span></li>
             <li><code>responseSchema</code><span>JSON mode (Gemini)</span></li>
             <li><code>registry[type]</code><span>config → component map</span></li>
-            <li><code>safeParse</code><span>nothing untrusted hits the UI</span></li>
+            <li><code>safeParse</code><span>check before it hits the UI</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>Ship-day</h4>
+          <h4>Ship day</h4>
           <ul>
             <li><code>scratch/try.ts</code><span>poke it before you trust it</span></li>
-            <li><code>retry once</code><span>models wobble, recover quietly</span></li>
+            <li><code>retry once</code><span>models wobble</span></li>
             <li><code>FALLBACK_PAGE</code><span>never a white screen</span></li>
             <li><code>cap + cache</code><span>stop paying twice</span></li>
           </ul>
@@ -1415,7 +1367,7 @@
         <small>The Mess is the Method · Field Notebook · 2026-06-03</small>
       </div>
       <div class="end">
-        next entry · <code>streaming the config as it builds</code> →
+        Next: <code>streaming the config as it builds</code> →
       </div>
     </footer>
   </div>

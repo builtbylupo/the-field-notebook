@@ -632,27 +632,9 @@
 
     <section class="intro">
       <div>
-        <p class="lede">
-          Here's the thing nobody told me when I started letting agents write
-          code for me: the model is almost never the problem. The prompt is. When
-          an agent rebuilds a component you didn't ask it to touch, or "improves"
-          a brief into something generic, or confidently describes a file it
-          never opened &mdash; that's not the model being dumb. That's the model
-          filling a gap <em>you</em> left open.
-        </p>
-        <p>
-          So I went looking at my own evidence. Cursor keeps every prompt you've
-          ever typed in a little SQLite file. I exported mine: 874 prompts, 759
-          unique. The single most-repeated one &mdash; 33 times &mdash; wasn't a
-          request at all. It was a set of <em>rules</em>. "Implement the plan.
-          Don't edit the plan file. Don't stop until every to-do is done."
-        </p>
-        <p>
-          That's the whole lesson in one line. The best prompt I own is mostly
-          a list of things the agent is <strong>not</strong> allowed to do. Below
-          are the eight moves that came out of reading the rest. Top to bottom,
-          roughly most-used first.
-        </p>
+        <p class="lede">When an agent rebuilds a component you didn't ask it to touch, or "improves" a brief into something generic, or confidently describes a file it never opened, it's filling a gap <em>you</em> left open. The problem is almost always the prompt.</p>
+        <p>So I went looking at my own evidence. Cursor keeps every prompt you've ever typed in a little SQLite file. I exported mine: 874 prompts, 759 unique. The most-repeated one, typed 33 times, was a set of rules. "Implement the plan. Don't edit the plan file. Don't stop until every to-do is done."</p>
+        <p>The best prompt I own is mostly a list of things the agent is <strong>not</strong> allowed to do. These eight moves came out of reading the rest, roughly most-used first.</p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
@@ -660,42 +642,35 @@
         <ol>
           <li><a href="#h1">Front-load the dealbreakers</a></li>
           <li><a href="#h2">The plan-execution lock</a></li>
-          <li><a href="#h3">Negative constraints (the "do NOT" list)</a></li>
-          <li><a href="#h4">Audit first, edit never (until you say go)</a></li>
-          <li><a href="#h5">"Ask me 3 questions before you touch anything"</a></li>
-          <li><a href="#h6">Name the file, kill the guess</a></li>
-          <li><a href="#h7">Demand the status check</a></li>
-          <li><a href="#h8">Protect the danger zones out loud</a></li>
+          <li><a href="#h3">Write a "do NOT" list</a></li>
+          <li><a href="#h4">Audit first, edit later</a></li>
+          <li><a href="#h5">Make it ask 3 questions</a></li>
+          <li><a href="#h6">Name the file</a></li>
+          <li><a href="#h7">Ask for proof it works</a></li>
+          <li><a href="#h8">Protect the danger zones</a></li>
         </ol>
       </aside>
     </section>
 
     <div class="stat-band" role="img" aria-label="Numbers from the prompt extraction">
-      <div class="stat"><div class="n">874</div><div class="l">prompts pulled from one Cursor db</div></div>
-      <div class="stat"><div class="n">33×</div><div class="l">most-repeated prompt — a rules list, not a request</div></div>
-      <div class="stat"><div class="n">#1</div><div class="l">recurring friction across every usage report: "wrong approach"</div></div>
-      <div class="stat"><div class="n">2–3</div><div class="l">constraints to front-load before any real task</div></div>
+      <div class="stat"><div class="n">874</div><div class="l">prompts from one Cursor db</div></div>
+      <div class="stat"><div class="n">33×</div><div class="l">my most-repeated prompt, a list of rules</div></div>
+      <div class="stat"><div class="n">#1</div><div class="l">friction in every usage report: "wrong approach"</div></div>
+      <div class="stat"><div class="n">2–3</div><div class="l">constraints to state before any real task</div></div>
     </div>
 
     <!-- MOVE 1 -->
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Front-load the dealbreakers &mdash; before the ask, not after.</h2>
-        <p>
-          The friction that showed up the most across every usage report I kept
-          was the same one: <em>"wrong approach."</em> The agent picks a direction,
-          commits to it, and you're now arguing it back out of a decision it
-          already made. The fix is stupidly simple and I resisted it for months:
-          say the 2&ndash;3 things that would make the result wrong <strong>first</strong>,
-          before you describe the task.
-        </p>
+        <h2>Front-load the dealbreakers</h2>
+        <p>The friction that showed up most in my usage reports was <em>"wrong approach."</em> The agent picks a direction, commits to it, and now you're arguing it back out of a decision it already made. The fix is stupidly simple and I resisted it for months: say the 2&ndash;3 things that would make the result wrong <strong>before</strong> you describe the task.</p>
 
         <div class="split">
           <div class="term">
             <div class="bar">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="label">guessable</span>
+              <span class="label">Guessable</span>
             </div>
 <pre><span class="bad">build me a pricing page</span>
 
@@ -706,7 +681,7 @@
           <div class="term">
             <div class="bar">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="label">constrained</span>
+              <span class="label">Constrained</span>
             </div>
 <pre><span class="cmt"># dealbreakers first:</span>
 <span class="str">Tailwind v4, light mode,
@@ -717,19 +692,11 @@ no new dependencies.</span>
           </div>
         </div>
 
-        <p>
-          Same request. The second one can't drift, because the expensive
-          decisions are already made. I think of it as spending three sentences
-          to save three rounds of "no, not like that."
-        </p>
+        <p>Same request, but in the second one the expensive decisions are already made. I think of it as spending three sentences to save three rounds of "no, not like that."</p>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Take any task you'd normally one-line. Before you send it, write the
-            sentence: <b>"This is wrong if it ______."</b> Fill the blank twice.
-            Paste those two answers above your request. That's the whole move.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Take any task you'd normally one-line. Before you send it, fill in this sentence twice: <b>"This is wrong if it ______."</b> Paste both answers above your request.</div>
         </div>
       </div>
     </article>
@@ -738,19 +705,13 @@ no new dependencies.</span>
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>The plan-execution lock &mdash; my single most-typed prompt.</h2>
-        <p>
-          This is the one I typed 33 times without realizing it had become a
-          template. The shape: you make a plan <em>with</em> the agent in one step,
-          then in a fresh step you tell it to execute that plan with its hands
-          tied. The lock is the second half &mdash; it stops the agent from
-          re-litigating the plan it just agreed to.
-        </p>
+        <h2>The plan-execution lock</h2>
+        <p>I typed this one 33 times without realizing it had become a template. You make a plan <em>with</em> the agent in one step. Then, in a fresh step, you tell it to execute that plan with its hands tied, so it can't re-litigate what it just agreed to.</p>
 
         <div class="term template">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the lock</span>
+            <span class="label">The lock</span>
           </div>
 <pre><span class="str">Implement the plan as specified, it is attached for
 your reference.</span>
@@ -761,14 +722,8 @@ Mark each <span class="amb">in_progress</span> as you work, starting with #1.
 <span class="key">Don't stop</span> until every to-do is complete.</pre>
         </div>
 
-        <p>
-          Why it works: "plan" and "execute" are different jobs, and agents are
-          worst at the seam between them &mdash; that's where they wander. Splitting
-          them into two prompts with an explicit "don't touch the plan" rule keeps
-          the thinking and the doing from contaminating each other.
-        </p>
+        <p>Planning and executing are different jobs, and agents wander at the seam between them. Two prompts, plus an explicit "don't touch the plan" rule, keep the thinking and the doing separate.</p>
 
-        <div class="scribble">two prompts beat one. the seam is where agents wander off.</div>
       </div>
     </article>
 
@@ -776,19 +731,13 @@ Mark each <span class="amb">in_progress</span> as you work, starting with #1.
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Negative constraints &mdash; the "do NOT" list is the steering wheel.</h2>
-        <p>
-          Most prompt advice is about what to ask for. The leverage is in what to
-          forbid. A coding agent has a thousand reasonable-looking moves available
-          at every step; you don't steer by listing the one you want, you steer by
-          fencing off the ones that quietly cause damage. My real prompts are full
-          of these &mdash; and they're never clever, just specific.
-        </p>
+        <h2>Write a "do NOT" list</h2>
+        <p>Most prompt advice is about what to ask for. But a coding agent has a thousand reasonable-looking moves at every step, so it works better to fence off the ones that cause damage. My real prompts are full of these. They're never clever, just specific.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">do-not lines, lifted from real sessions</span>
+            <span class="label">Lifted from real sessions</span>
           </div>
 <pre><span class="key">Don't</span> overlap or break any other setups.
 <span class="key">Don't</span> add anything unnecessary &mdash; tighten, don't expand.
@@ -797,21 +746,11 @@ Mark each <span class="amb">in_progress</span> as you work, starting with #1.
 <span class="key">Don't</span> touch the Pictures folder. <span class="cmt"># burned by this once</span></pre>
         </div>
 
-        <p>
-          That last one is real and it's there because an agent once chewed through
-          a giant media folder it had no business reading. A "do NOT" line is
-          cheap insurance &mdash; one sentence that prevents one specific disaster
-          you've already lived through.
-        </p>
+        <p>That last one is there because an agent once chewed through a giant media folder it had no business reading. Now one sentence prevents it.</p>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            Negative constraints are most powerful as <b>standing rules</b>, not
-            per-prompt ones. The "archive, never delete" rule earned a permanent
-            home in my config after the agent assumed 128 files were duplicates
-            and removed them. Some "do NOT"s should outlive the session.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Some of these should be <b>standing rules</b> that outlive the session. "Archive, never delete" earned a permanent home in my config after an agent assumed 128 files were duplicates and removed them.</div>
         </div>
       </div>
     </article>
@@ -820,19 +759,13 @@ Mark each <span class="amb">in_progress</span> as you work, starting with #1.
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Audit first, edit never &mdash; until you explicitly say go.</h2>
-        <p>
-          The strongest sessions I've ever run all started the same way: the agent
-          <em>looked</em> before it <em>touched</em>. Read-only first. You'd be amazed
-          how much drift disappears when the agent isn't allowed to change anything
-          on the first pass &mdash; it has to understand the system before it can
-          break it.
-        </p>
+        <h2>Audit first, edit later</h2>
+        <p>The strongest sessions I've ever run all started the same way: the agent <em>looked</em> before it <em>touched</em>. A lot of drift disappears when the first pass is read-only, because it has to understand the system before it can break it.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the two-pass open</span>
+            <span class="label">The two-pass open</span>
           </div>
 <pre><span class="cmt"># pass 1 — read only</span>
 <span class="str">Analyze this folder and offer a plan. Make NO
@@ -844,21 +777,11 @@ you'd do, then wait.</span>
 report before step 4.</span></pre>
         </div>
 
-        <p>
-          The reason this matters beyond safety: an agent that has to <em>describe</em>
-          its plan before acting can't quietly invent. The classic failure &mdash;
-          confidently telling you what a script does without reading it &mdash; only
-          happens when nothing forced it to look first.
-        </p>
+        <p>It also cuts down on invention. An agent will confidently tell you what a script does without reading it if nothing forces it to look first.</p>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Next messy folder or unfamiliar repo: open with <b>"analyze and offer a
-            plan, make no changes, then wait."</b> Read the plan. <em>Then</em> let it
-            move. You'll catch the wrong approach while it's still words, not
-            commits.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Next messy folder or unfamiliar repo, open with <b>"analyze and offer a plan, make no changes, then wait."</b> Read the plan, then let it move. You'll catch the wrong approach while it's still words.</div>
         </div>
       </div>
     </article>
@@ -867,19 +790,13 @@ report before step 4.</span></pre>
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>"Ask me 3 questions before you touch anything."</h2>
-        <p>
-          A tiny phrase that punches way above its weight, and it shows up in my
-          extraction more than once: <em>"ask 3 questions you need from me before
-          making changes."</em> It flips the default. Instead of the agent guessing
-          to fill the gaps in your brief, it surfaces the gaps and hands them back
-          to you.
-        </p>
+        <h2>Make it ask 3 questions</h2>
+        <p>This phrase shows up in my export more than once: <em>"ask 3 questions you need from me before making changes."</em> Instead of guessing to fill the gaps in your brief, the agent hands them back to you.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">gap-surfacing open</span>
+            <span class="label">Ask first</span>
           </div>
 <pre><span class="str">Before you write any code, ask me the 3 questions
 whose answers would most change your approach.</span>
@@ -889,12 +806,7 @@ whose answers would most change your approach.</span>
 # stuff that produces "wrong approach"</span></pre>
         </div>
 
-        <p>
-          The number matters. "Any questions?" gets you nothing or twenty. "The 3
-          that would most change your approach" forces a ranking &mdash; you get the
-          load-bearing unknowns, not the trivia. It's the cheapest insurance against
-          a confidently-wrong first draft I know of.
-        </p>
+        <p>The number matters. "Any questions?" gets you nothing or twenty. "The 3 that would most change your approach" forces a ranking, so you get the unknowns that matter. It's the cheapest insurance I know against a confidently wrong first draft.</p>
       </div>
     </article>
 
@@ -902,19 +814,14 @@ whose answers would most change your approach.</span>
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Name the file, kill the guess.</h2>
-        <p>
-          Half of "wrong approach" is the agent editing the wrong thing because it
-          guessed where the code lived. The fix doesn't require a clever prompt &mdash;
-          it requires you to do five seconds of pointing. Paste the path. Paste the
-          DOM selector. Name the function. Specificity isn't a tone, it's coordinates.
-        </p>
+        <h2>Name the file</h2>
+        <p>Half of "wrong approach" is the agent editing the wrong thing because it guessed where the code lived. Take five seconds to point. Paste the path, paste the DOM selector, or name the function.</p>
 
         <div class="split">
           <div class="term">
             <div class="bar">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="label">guessable</span>
+              <span class="label">Guessable</span>
             </div>
 <pre><span class="bad">fix the broken nav</span>
 
@@ -925,7 +832,7 @@ whose answers would most change your approach.</span>
           <div class="term">
             <div class="bar">
               <span class="d"></span><span class="d"></span><span class="d"></span>
-              <span class="label">pointed</span>
+              <span class="label">Pointed</span>
             </div>
 <pre><span class="cmt"># coordinates, not vibes</span>
 <span class="str">In src/components/nav.tsx,
@@ -935,14 +842,8 @@ Fix only that. Touch nothing else.</span></pre>
           </div>
         </div>
 
-        <p>
-          When I'm in the browser I'll grab the exact selector from the inspector
-          and paste it in. When I'm in the repo I'll name the file and line. The
-          agent stops being a detective and starts being a surgeon &mdash; and
-          surgeons don't redecorate the room.
-        </p>
+        <p>In the browser, I grab the exact selector from the inspector and paste it in. In the repo, I name the file and line. The agent stops being a detective and starts being a surgeon, and surgeons don't redecorate the room.</p>
 
-        <div class="scribble">specificity is the entire game. coordinates &gt; adjectives.</div>
       </div>
     </article>
 
@@ -950,19 +851,13 @@ Fix only that. Touch nothing else.</span></pre>
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Demand the status check &mdash; "report, then verify."</h2>
-        <p>
-          Another phrase that earned its keep through sheer repetition in my logs:
-          <em>"Provide current status update. If finished, return final summary and
-          verification results."</em> The verification clause is the part that
-          matters. An agent left to its own devices will tell you it's done. It will
-          not, by default, tell you whether <em>done</em> actually works.
-        </p>
+        <h2>Ask for proof it works</h2>
+        <p>Another one that repeats all through my logs: <em>"Provide current status update. If finished, return final summary and verification results."</em> The verification clause is the part that matters. An agent will tell you it's done. It will not, by default, tell you whether <em>done</em> works.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the close-out</span>
+            <span class="label">The close-out</span>
           </div>
 <pre><span class="str">Status update. If finished:
   &mdash; one-line summary per to-do
@@ -972,13 +867,7 @@ Fix only that. Touch nothing else.</span></pre>
 <span class="cmt"># "should work" is where the bugs hide</span></pre>
         </div>
 
-        <p>
-          The discipline here mirrors the one I hold myself to: <em>verify, never
-          guess.</em> If the agent can't show you the lint output or the passing test
-          or the screenshot, the task isn't done &mdash; it's claimed. Asking for the
-          evidence in the same breath as the summary makes the difference impossible
-          to skip.
-        </p>
+        <p>If the agent can't show you the lint output, the passing test or the screenshot, the task is only claimed. Ask for the evidence in the same breath as the summary so it can't get skipped.</p>
       </div>
     </article>
 
@@ -986,19 +875,13 @@ Fix only that. Touch nothing else.</span></pre>
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Protect the danger zones &mdash; out loud, every time.</h2>
-        <p>
-          The most expensive lessons I have aren't about getting better output &mdash;
-          they're about not losing work. Early on, agents broke my environment more
-          than they helped it: deleted files they assumed were duplicates, wiped
-          editor profiles, went after gigabytes of bundles. Every one of those was a
-          missing sentence in a prompt.
-        </p>
+        <h2>Protect the danger zones</h2>
+        <p>My most expensive lessons are about losing work. Early on, agents deleted files they assumed were duplicates, wiped editor profiles, and went after gigabytes of bundles. Every one of those was a missing sentence in a prompt.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the guardrail line</span>
+            <span class="label">The guardrail line</span>
           </div>
 <pre><span class="key">Off-limits</span>, do not read or modify:
   ~/Pictures, anything with a numbered backup
@@ -1009,24 +892,11 @@ Fix only that. Touch nothing else.</span></pre>
 <span class="key">Never delete. Confirm before anything destructive.</span></pre>
         </div>
 
-        <p>
-          Two things made these stick. First, the destructive ones belong in a
-          <em>hook</em> or a standing rule &mdash; a guarantee, not a hope, because "please
-          don't" is a preference and a preference can be forgotten mid-session.
-          Second, the numbered-name instinct: anything called <code>step-1</code> or
-          <code>v2-backup</code> means "I might want this back." Archive it, don't
-          trust the agent's read on whether it's junk.
-        </p>
+        <p>Watch for numbered names too. Anything called <code>step-1</code> or <code>v2-backup</code> means "I might want this back." Archive it, and don't trust the agent's read on whether it's junk.</p>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            There's a real line between a <b>preference</b> and a <b>guarantee</b>.
-            "Use light mode" is fine in a prompt. "Never delete without confirming"
-            should live somewhere the agent <em>cannot</em> skip &mdash; a hook, a config
-            rule &mdash; because the cost of it being forgotten once is hours, not
-            seconds.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>"Use light mode" is a preference, so a prompt is fine. "Never delete without confirming" has to be a <b>guarantee</b>. Put it somewhere the agent can't skip, like a hook or a config rule, because forgetting it once costs you hours.</div>
         </div>
       </div>
     </article>
@@ -1035,12 +905,8 @@ Fix only that. Touch nothing else.</span></pre>
     <article class="hack" id="swap">
       <div class="nbr">↔</div>
       <div class="body">
-        <h2>Say this, not that &mdash; the same nine asks, sharpened.</h2>
-        <p>
-          The whole notebook collapses into a single habit: trade the adjective for
-          the coordinate, the wish for the constraint. Here's the swap in nine
-          everyday lines.
-        </p>
+        <h2>Say this, not that</h2>
+        <p>The same nine everyday asks, with the adjective swapped for something the agent can act on.</p>
 
         <div class="url-grid">
           <div class="url-row">
@@ -1053,7 +919,7 @@ Fix only that. Touch nothing else.</span></pre>
           </div>
           <div class="url-row">
             <div class="vague">fix the bug</div>
-            <div class="sharp">in file X at line Y, Z is broken — fix only that, touch nothing else</div>
+            <div class="sharp">in file X at line Y, Z is broken. fix only that, touch nothing else</div>
           </div>
           <div class="url-row">
             <div class="vague">build a dashboard</div>
@@ -1085,14 +951,14 @@ Fix only that. Touch nothing else.</span></pre>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Before you send</h4>
           <ul>
             <li><span class="b">01</span><span>front-load 2&ndash;3 dealbreakers</span></li>
-            <li><span class="b">06</span><span>name the file / paste the path</span></li>
+            <li><span class="b">06</span><span>name the file, paste the path</span></li>
             <li><span class="b">03</span><span>add the "do NOT" lines</span></li>
             <li><span class="b">08</span><span>fence off the danger zones</span></li>
           </ul>
@@ -1103,14 +969,14 @@ Fix only that. Touch nothing else.</span></pre>
           <ul>
             <li><span class="b">04</span><span>"analyze, plan, change nothing, wait"</span></li>
             <li><span class="b">05</span><span>"ask me the 3 questions that matter"</span></li>
-            <li><span class="b">02</span><span>plan in one step, execute in the next</span></li>
+            <li><span class="b">02</span><span>plan first, execute in a fresh step</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>How to close</h4>
           <ul>
-            <li><span class="b">07</span><span>"status + how you verified + real output"</span></li>
+            <li><span class="b">07</span><span>"status, how you verified, real output"</span></li>
             <li><span class="b">07</span><span>reject "it should work"</span></li>
             <li><span class="b">02</span><span>"don't stop till every to-do is done"</span></li>
           </ul>
@@ -1119,10 +985,10 @@ Fix only that. Touch nothing else.</span></pre>
         <div class="cheat-col">
           <h4>Make it permanent</h4>
           <ul>
-            <li><code>hook</code><span>destructive rules → a guarantee</span></li>
+            <li><code>hook</code><span>rules about deleting things</span></li>
             <li><code>config</code><span>"archive, never delete"</span></li>
             <li><code>rule</code><span>your taste defaults, glob-scoped</span></li>
-            <li><span class="b">→</span><span>preference in prompt, guarantee in code</span></li>
+            <li><span class="b">→</span><span>if it must hold, take it out of the prompt</span></li>
           </ul>
         </div>
       </div>
@@ -1133,9 +999,7 @@ Fix only that. Touch nothing else.</span></pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-18</small>
       </div>
-      <div class="end">
-        next entry · <code>reading your own agent logs</code> →
-      </div>
+      <div class="end">Next entry · <code>reading your own agent logs</code> →</div>
     </footer>
   </div>
 </body>

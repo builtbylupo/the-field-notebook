@@ -751,41 +751,38 @@
     <section class="intro">
       <div>
         <p class="lede">
-          Here's the trap I fell into on my first AI feature: I asked the model for a
-          product card and it gave me a <em>lovely paragraph</em>. Warm, fluent, useless.
-          Because a card isn't a paragraph &mdash; it's a title, a tagline, a price, and
-          a button. I spent an hour writing string-splitting code to claw those fields
-          back out of the prose, and it broke the moment the model phrased things
-          differently.
+          On my first AI feature I asked the model for a product card and got
+          a <em>lovely paragraph</em>. Warm, fluent, useless. A card needs a
+          title, a tagline, a price, and a button. I spent an hour writing
+          string-splitting code to claw those fields back out of the prose,
+          and it broke the moment the model phrased things differently.
         </p>
         <p>
-          The fix isn't more clever parsing. It's asking the model to never produce prose
-          in the first place. Modern models will hand you a <em>typed object</em> that
-          matches a schema you define &mdash; Claude through a tool/JSON instruction,
-          Gemini through <code>responseSchema</code>. You stop reading the answer and start
-          <em>mapping</em> it.
+          So ask for the fields directly. Modern models will hand you a
+          <em>typed object</em> that matches a schema you define: Claude
+          through a tool, Gemini through <code>responseSchema</code>. All
+          that's left is putting each field in its place.
         </p>
         <p>
-          Below: each move gets a number, a one-line claim, the actual code, and a try-it
-          crumb. The panel under this intro is real &mdash; hit the button and watch the
-          same JSON on the left become the card on the right. That's the whole job:
-          <strong>object in, component out.</strong>
+          There are ten moves, each with the code. The panel below is a demo.
+          Hit the button and watch the JSON on the left become the card on the
+          right.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><a href="#h1">Stop parsing prose — ask for the object</a></li>
-          <li><a href="#h2">Write the schema first (it's the spec)</a></li>
-          <li><a href="#h3">Claude: tool-use as a JSON contract</a></li>
-          <li><a href="#h4">Gemini: responseSchema + JSON mode</a></li>
-          <li><a href="#h5">Validate at the door with Zod</a></li>
-          <li><a href="#h6">Map the object straight into UI</a></li>
-          <li><a href="#h7">The fallback when JSON breaks</a></li>
-          <li><a href="#h8">One enum saves you ten if-statements</a></li>
-          <li><a href="#h9">Stream JSON without the half-object flicker</a></li>
-          <li><a href="#h10">The trust test — would you ship it blind?</a></li>
+          <li><a href="#h1">Ask for the object</a></li>
+          <li><a href="#h2">Write the schema first</a></li>
+          <li><a href="#h3">Claude: use a tool as the contract</a></li>
+          <li><a href="#h4">Gemini: set a response schema</a></li>
+          <li><a href="#h5">Validate at the door</a></li>
+          <li><a href="#h6">Map the object into your UI</a></li>
+          <li><a href="#h7">Plan the fallback</a></li>
+          <li><a href="#h8">Use enums for fixed choices</a></li>
+          <li><a href="#h9">Buffer the JSON, render once</a></li>
+          <li><a href="#h10">Would you ship it blind?</a></li>
         </ol>
       </aside>
     </section>
@@ -793,19 +790,19 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="JSON to card demo">
       <div class="demo-bar">
-        <span>the job · object in → component out</span>
-        <span class="live"><i></i> live</span>
+        <span>Object in, component out</span>
+        <span class="live"><i></i> Live</span>
       </div>
       <div class="demo-split">
         <pre class="raw" id="raw"><span class="pun">// hit "Generate" — the model's payload lands here</span></pre>
         <div class="render" id="render">
-          <span class="empty">the card renders here ↑<br>from the JSON, not the prose</span>
+          <span class="empty">The card renders here</span>
         </div>
       </div>
       <div class="demo-foot">
         <button id="gen">▶ Generate</button>
         <button class="ghost" id="reset">Reset</button>
-        <span class="hint">same object, every time — that's the point ↑</span>
+        <span class="hint">Same object every time ↑</span>
       </div>
     </div>
 
@@ -813,25 +810,21 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Stop parsing prose &mdash; the cheapest reliability win is asking for the object, not the answer.</h2>
+        <h2>Ask for the object</h2>
         <p>
-          The instinct is to ask "describe a product card for running shoes" and then
-          pull the pieces out of whatever comes back. Don't. Every sentence the model
-          writes is a sentence you have to reverse-engineer, and it'll phrase it
-          differently on every call. You're building a parser for free-form English,
-          which is a research project, not a feature.
+          The instinct is to ask "describe a product card for running shoes"
+          and pull the pieces out of whatever comes back. Don't. The model
+          will phrase it differently on every call, and you'll be building a
+          parser for free-form English, which is a research project.
         </p>
         <p>
-          Flip it. Tell the model: <em>return only a JSON object with these exact keys.</em>
-          Now the output isn't language you interpret &mdash; it's data you consume. The
-          model is doing the hard part (deciding the values); you're doing the easy part
-          (rendering known fields). That handoff is the entire move.
+          Tell the model: <em>return only a JSON object with these exact
+          keys.</em> The model does the hard part, deciding the values. You do
+          the easy part, rendering fields you already know.
         </p>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>The words for this differ per vendor &mdash; <b>structured outputs</b>,
-          <b>JSON mode</b>, <b>tool use</b>, <b>function calling</b>, <b>responseSchema</b>.
-          They're the same idea wearing four hats: <i>you hand the model a shape, it fills it in.</i></div>
+          <span class="badge">Heads up</span>
+          <div>Vendors have different names for this: <b>structured outputs</b>, JSON mode, tool use, function calling, response schema. It's the same idea each time. You hand the model a shape and it fills it in.</div>
         </div>
       </div>
     </article>
@@ -840,12 +833,12 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Write the schema first &mdash; it's not boilerplate, it's the spec for the whole feature.</h2>
+        <h2>Write the schema first</h2>
         <p>
-          Before you touch the prompt, write down the exact shape you want back. This is
-          the most important five minutes of the build, because the schema is simultaneously
-          the prompt's instruction, the validator's rulebook, and the UI's prop types. Get
-          it right once and three layers fall into place.
+          Before you touch the prompt, write down the exact shape you want
+          back. It's the most important five minutes of the build, because
+          three things use that schema: the prompt, the validator, and the UI
+          component.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -863,10 +856,8 @@
 };</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Make every field a <b>primitive or an enum</b> where you can. <code>priceUsd: number</code>
-          beats <code>price: string</code> every time &mdash; the model can't sneak a currency
-          symbol or "call for pricing" into a number.</div>
+          <span class="badge">Try it</span>
+          <div>Make every field a <b>primitive or an enum</b> where you can. With <code>priceUsd: number</code>, the model can't sneak in a currency symbol or "call for pricing."</div>
         </div>
       </div>
     </article>
@@ -875,12 +866,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Claude &mdash; use a tool as the JSON contract, so the model <em>has</em> to fill your shape.</h2>
+        <h2>Claude: use a tool as the contract</h2>
         <p>
-          The cleanest way to get strict JSON out of Claude is to define a tool whose
-          <code>input_schema</code> is your shape, then force the model to call it. Claude
-          doesn't write prose &mdash; it emits a tool call whose arguments are exactly your
-          object. You read <code>content[0].input</code> and you're done.
+          The cleanest way to get strict JSON out of Claude is to define a
+          tool whose <code>input_schema</code> is your shape, then force the
+          model to call it. Claude replies with a tool call, and its
+          <code>input</code> is your object. Without <code>tool_choice</code>,
+          Claude might just chat.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -918,7 +910,6 @@
 <span class="key">const</span> block = msg.content.find(b =&gt; b.type === <span class="str">"tool_use"</span>);
 <span class="key">const</span> card = block.input;  <span class="cmt">// { title, tagline, priceUsd, ... }</span></pre>
         </div>
-        <p class="scribble">forcing the tool is the trick — without <code>tool_choice</code> Claude might just chat.</p>
       </div>
     </article>
 
@@ -926,15 +917,15 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Gemini &mdash; hand it a <code>responseSchema</code> and turn JSON mode on. Same idea, fewer moving parts.</h2>
+        <h2>Gemini: set a response schema</h2>
         <p>
-          Gemini takes the schema directly in the request config. You set
-          <code>responseMimeType</code> to JSON, pass your shape as
-          <code>responseSchema</code>, and the model is constrained to emit conforming JSON
-          as plain text &mdash; which you <code>JSON.parse()</code> on the way out. No tool
-          dance; the config <em>is</em> the contract.
-          Google now points brand new projects at its Interactions API. This call is still
-          fully supported, and it is the shortest way to see the idea.
+          Gemini takes the schema right in the request config. Set
+          <code>responseMimeType</code> to JSON and pass your shape as
+          <code>responseSchema</code>. The model can then only return JSON
+          that fits, as plain text, so you run <code>JSON.parse()</code> on it
+          once. Google now points brand new projects at its Interactions API.
+          This call is still fully supported, and it's the shortest way to see
+          the idea.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -968,14 +959,14 @@
         <div class="compare">
           <div class="col claude">
             <h4><span class="dot"></span>Claude</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema lives in a <b>tool</b>. Force it with <code>tool_choice</code>. Read <code>.input</code> — already an object, zero parsing.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema lives in a <b>tool</b>. Force it with <code>tool_choice</code>. What you read is already an object.</p>
           </div>
           <div class="col gemini">
             <h4><span class="dot"></span>Gemini</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema lives in <b>config</b>. Set JSON mime type. Read <code>.text</code> and <code>JSON.parse</code> it once.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema lives in the <b>config</b>. Set the JSON mime type. Parse the text once.</p>
           </div>
         </div>
-        <p class="scribble">your frontend doesn't care which one ran — it just gets a card object.</p>
+        <p class="scribble">your frontend doesn't care which one ran. it just gets a card object.</p>
       </div>
     </article>
 
@@ -983,13 +974,13 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Validate at the door &mdash; "the model promised a schema" and "the bytes match it" are different facts.</h2>
+        <h2>Validate at the door</h2>
         <p>
-          Constrained decoding is good, not perfect. A field can come back as a string
-          where you wanted a number, an enum can drift, a required key can go missing on a
-          weird prompt. Don't let unverified data reach a component &mdash; parse it through
-          a real validator and let <em>that</em> be your runtime type. Zod is the standard
-          move: one schema gives you validation <em>and</em> the TypeScript type for free.
+          Holding a model to a schema works well, but it isn't perfect. A
+          number can come back as a string, an enum can drift, a required key
+          can go missing on a weird prompt. Run the output through a real
+          validator before it reaches a component. Zod is the standard pick,
+          because one schema gives you the validation and the TypeScript type.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1014,10 +1005,8 @@
 <span class="key">const</span> card = parsed.data;                <span class="cmt">// typed + clean</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div><code>.default()</code> on the soft fields means a missing <code>rating</code> renders
-          a zero, not a crash. Validation isn't just rejection &mdash; it's where you set the
-          floor for "good enough to show."</div>
+          <span class="badge">Try it</span>
+          <div>Put <code>.default()</code> on the soft fields, so a missing rating renders a zero instead of crashing. You're setting the floor for "good enough to show."</div>
         </div>
       </div>
     </article>
@@ -1026,13 +1015,12 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Map the object straight into UI &mdash; this is the moment the whole approach pays off.</h2>
+        <h2>Map the object into your UI</h2>
         <p>
-          Once <code>card</code> is a validated, typed object, the component is boring &mdash;
-          and boring is the goal. No conditionals guessing whether a field exists, no string
-          surgery, no "if the model said X." You read known props. The same render function
-          works whether Claude or Gemini produced the data, because both produced the
-          <em>same shape</em>.
+          Once the card is validated and typed, the component gets boring,
+          which is what you want. No guessing whether a field exists, no
+          cutting up strings. The same render function works for Claude or
+          Gemini, because both return the same shape.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1052,7 +1040,6 @@
   );
 }</pre>
         </div>
-        <p class="scribble">notice: zero parsing in the component. that's the whole win.</p>
       </div>
     </article>
 
@@ -1060,13 +1047,13 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The fallback when JSON breaks &mdash; design the sad path before you need it.</h2>
+        <h2>Plan the fallback</h2>
         <p>
-          A stray token, a truncated response, a model that decided to wrap your JSON in a
-          <code>```json</code> fence &mdash; it happens. The difference between a toy and a
-          product is whether that turns into a white screen or a graceful card. Three layers,
-          cheap to add: strip fences, try-parse, validate, and if any step fails, show a
-          designed empty state instead of an exception.
+          A stray token, a cut-off response, a model that wraps your JSON in a
+          <code>```json</code> fence. It happens, and without a plan it's a
+          white screen. Add three cheap layers: strip the fences, try to
+          parse, validate. If any step fails, show an empty state you
+          designed.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1088,10 +1075,8 @@
 }</pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>A <code>null</code> return is a <b>feature</b>, not a failure. It hands the UI a
-          clean signal — "render the placeholder" — instead of an exception three components
-          deep. Your render path should always have an answer for <i>nothing came back</i>.</div>
+          <span class="badge">Heads up</span>
+          <div>Returning <code>null</code> is on purpose. It tells the UI to render the placeholder, instead of throwing an error three components deep. Always have something to show when nothing came back.</div>
         </div>
       </div>
     </article>
@@ -1100,20 +1085,19 @@
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>One enum saves you ten if-statements &mdash; constrain the choice, not just the type.</h2>
+        <h2>Use enums for fixed choices</h2>
         <p>
-          The single highest-leverage field in a schema is an <code>enum</code>. The moment
-          you write <code>badge: "new" | "sale" | "none"</code> instead of
-          <code>badge: string</code>, three things happen: the model can't invent a fourth
-          option, your CSS only needs three classes, and TypeScript will scream if you forget
-          a case. You've moved a whole branch of "what could the model possibly say" out of
-          your runtime and into the contract.
+          The most useful field in a schema is an <code>enum</code>, a fixed
+          list of allowed values. Write <code>badge: "new" | "sale" |
+          "none"</code> instead of <code>badge: string</code> and the model
+          can't invent a fourth option, your CSS only needs three classes, and
+          TypeScript will scream if you forget a case.
         </p>
         <div class="compare">
           <div class="col claude">
-            <h4><span class="dot"></span>free string — chaos</h4>
+            <h4><span class="dot"></span>Free string</h4>
             <div class="term" style="font-size:0.78rem;">
-              <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="label">unbounded</span></div>
+              <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="label">Unbounded</span></div>
 <pre>badge: <span class="vio">string</span>
 <span class="cmt">// model returns: "New!", "ON SALE",</span>
 <span class="cmt">// "limited", "🔥", "best seller"…</span>
@@ -1121,9 +1105,9 @@
             </div>
           </div>
           <div class="col gemini">
-            <h4><span class="dot"></span>enum — calm</h4>
+            <h4><span class="dot"></span>Enum</h4>
             <div class="term" style="font-size:0.78rem;">
-              <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="label">bounded</span></div>
+              <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span><span class="label">Bounded</span></div>
 <pre>badge: <span class="str">"new"</span>|<span class="str">"sale"</span>|<span class="str">"none"</span>
 <span class="cmt">// model must pick one of three.</span>
 <span class="cmt">// .tag.new / .tag.sale — done.</span>
@@ -1132,10 +1116,8 @@
           </div>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Anywhere your UI has a finite set of states &mdash; status, tier, category, tone &mdash;
-          make it an <b>enum in the schema</b>. You're not just typing the field; you're
-          deciding the model's whole option space.</div>
+          <span class="badge">Try it</span>
+          <div>Find every place your UI has a fixed set of states, like status, tier, category or tone, and make it an <b>enum in the schema</b>.</div>
         </div>
       </div>
     </article>
@@ -1144,13 +1126,13 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Stream JSON without the half-object flicker &mdash; wait for whole, render once.</h2>
+        <h2>Buffer the JSON, render once</h2>
         <p>
-          Vol. 22 was about streaming prose so the app breathes. JSON is the exception that
-          proves the rule: a half-parsed object is <em>worse</em> than a spinner, because
-          <code>{ "title": "Trail</code> is not valid JSON and your render explodes. With
-          structured output, you usually want to stream the tokens to a buffer, show a skeleton
-          while it fills, and only swap in the real card when the object closes and validates.
+          Vol. 22 was about streaming prose. JSON is the exception, because
+          half an object is worse than a spinner. <code>{ "title":
+          "Trail</code> isn't valid JSON, so your render explodes. Collect the
+          tokens in a buffer, show a skeleton while it fills, and swap in the
+          real card once the object closes and validates.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1166,7 +1148,6 @@ setLoading(<span class="key">true</span>);              <span class="cmt">// sho
 setCard(card);                   <span class="cmt">// one clean swap, no flicker</span>
 setLoading(<span class="key">false</span>);</pre>
         </div>
-        <div class="scribble">prose streams character-by-character. objects stream then snap into place. different jobs.</div>
       </div>
     </article>
 
@@ -1174,20 +1155,20 @@ setLoading(<span class="key">false</span>);</pre>
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The trust test &mdash; would you render this object on a real page without reading it first?</h2>
+        <h2>Would you ship it blind?</h2>
         <p>
-          Here's the bar. If you'd happily pipe the model's output straight into production
-          UI without eyeballing it &mdash; because the schema constrains it, the validator
-          catches the strays, and the fallback handles the rest &mdash; you've built it right.
-          If you still feel the urge to <code>console.log</code> and squint before trusting
-          it, a layer is missing. Find which one.
+          The test is whether you'd pipe the model's output straight into
+          production UI without reading it first. If the schema constrains it,
+          the validator catches the strays, and the fallback handles the rest,
+          you can. If you still want to <code>console.log</code> and squint, a
+          layer is missing. Find which one.
         </p>
         <div class="phone-wrap">
           <div class="phone" aria-label="mobile preview of model-generated cards">
             <div class="screen">
               <div class="notch"></div>
               <div class="s-head">
-                <div class="k">model · structured</div>
+                <div class="k">Structured output</div>
                 <div class="t">Today's picks</div>
               </div>
               <div class="s-list">
@@ -1216,12 +1197,11 @@ setLoading(<span class="key">false</span>);</pre>
           </div>
           <div class="phone-cap">
             <p>
-              Every row on this screen is one validated object the model returned &mdash; same
-              schema, mapped into the same row component. The model chose the names, taglines,
-              and prices. The <em>layout</em> was never the model's job, and that's exactly why
-              it looks intentional instead of generated.
+              Every row here is one validated object, mapped into the same row
+              component. The model chose the names, taglines, and prices. It
+              never touched the layout, and that's why the screen looks
+              intentional.
             </p>
-            <p class="scribble">model picks the values. you own the frame. that's the deal.</p>
           </div>
         </div>
       </div>
@@ -1229,25 +1209,25 @@ setLoading(<span class="key">false</span>);</pre>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>One-page cheat sheet ✦</h3>
+      <h3>One-page cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>The pipeline</h4>
           <ul>
-            <li><code>1</code><span>write the schema (the spec)</span></li>
+            <li><code>1</code><span>write the schema</span></li>
             <li><code>2</code><span>ask the model for that shape</span></li>
             <li><code>3</code><span>validate at the door (Zod)</span></li>
-            <li><code>4</code><span>map object → component</span></li>
-            <li><code>5</code><span>fallback for the sad path</span></li>
+            <li><code>4</code><span>map the object to a component</span></li>
+            <li><code>5</code><span>show a fallback if it fails</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Claude</h4>
           <ul>
-            <li><code>tool</code><span>schema is the <code>input_schema</code></span></li>
-            <li><code>force</code><span><code>tool_choice: { type:"tool" }</code></span></li>
-            <li><code>read</code><span><code>content.find(tool_use).input</code></span></li>
-            <li><code>parse</code><span>none — already an object</span></li>
+            <li><code>tool</code><span>your schema is <code>input_schema</code></span></li>
+            <li><code>force</code><span>set <code>tool_choice</code></span></li>
+            <li><code>read</code><span>the tool call's <code>input</code></span></li>
+            <li><code>parse</code><span>none, already an object</span></li>
           </ul>
         </div>
         <div class="cheat-col">
@@ -1262,11 +1242,11 @@ setLoading(<span class="key">false</span>);</pre>
         <div class="cheat-col">
           <h4>The trust test</h4>
           <ul>
-            <li><code>enum</code><span>finite states, not free string</span></li>
-            <li><code>number</code><span>not <code>"$139.00"</code></span></li>
-            <li><code>buffer</code><span>stream JSON whole, then commit</span></li>
-            <li><code>null</code><span>fallback, never throw</span></li>
-            <li><code>ship</code><span>render blind? then it's done</span></li>
+            <li><code>enum</code><span>for a fixed set of states</span></li>
+            <li><code>number</code><span>139, not "$139.00"</span></li>
+            <li><code>buffer</code><span>collect the JSON, then render</span></li>
+            <li><code>null</code><span>show the fallback, never throw</span></li>
+            <li><code>ship</code><span>when you'd render it blind</span></li>
           </ul>
         </div>
       </div>
@@ -1340,13 +1320,13 @@ setLoading(<span class="key">false</span>);</pre>
       function reset() {
         if (typeTimer) { clearTimeout(typeTimer); typeTimer = null; }
         rawEl.innerHTML = '<span class="pun">// hit "Generate" — the model\'s payload lands here</span>';
-        renderEl.innerHTML = '<span class="empty">the card renders here ↑<br>from the JSON, not the prose</span>';
+        renderEl.innerHTML = '<span class="empty">The card renders here</span>';
         genBtn.disabled = false;
       }
 
       function generate() {
         genBtn.disabled = true;
-        renderEl.innerHTML = '<span class="empty">validating…</span>';
+        renderEl.innerHTML = '<span class="empty">Validating…</span>';
 
         var full = colorJSON(CARD);
 

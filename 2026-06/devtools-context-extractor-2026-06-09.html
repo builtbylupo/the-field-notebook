@@ -618,42 +618,24 @@
 
     <section class="intro">
       <div>
-        <p class="lede">
-          Here's the thing nobody tells you when you start handing live websites to
-          an AI: the model isn't bad at frontend &mdash; it's drowning. Copy a real
-          page's <code>outerHTML</code> and you've just shoved fifty thousand tokens of
-          hidden SVGs, base64 images, tracking scripts and twelve-deep <code>&lt;div&gt;</code>
-          soup into a context window that wanted maybe three thousand. The signal is in
-          there. It's just buried.
-        </p>
-        <p>
-          The fix I kept reaching for wasn't a better prompt. It was doing the
-          cleanup <em>before</em> the model ever sees the page &mdash; right in the
-          browser console, where I already have the live DOM in my hands. Each of
-          these snippets clones the page, strips the noise, and drops a clean
-          Markdown payload straight onto my clipboard. Run it, paste it, ship the prompt.
-        </p>
-        <p>
-          Below: nine snippets I actually keep saved, grouped into the three jobs I
-          use them for &mdash; <b>clone</b> a component, <b>debug</b> a layout,
-          and <b>extract</b> the whole page. Each gets the code, the one-line claim,
-          and the prompt I paste alongside it. Steal the ones that fit how you build.
-        </p>
+        <p class="lede">Copy a real page's <code>outerHTML</code> and you've just shoved fifty thousand tokens of hidden SVGs, base64 images, tracking scripts and twelve-deep <code>&lt;div&gt;</code> soup into a context window that wanted maybe three thousand. The model can handle frontend. It's drowning.</p>
+        <p>So I do the cleanup <em>before</em> the model ever sees the page, right in the browser console, where I already have the live DOM. Each of these snippets strips the noise and drops a clean Markdown payload onto my clipboard.</p>
+        <p>I keep these nine saved and use them for three jobs: clone a component, debug a layout, and extract the whole page. Most come with the prompt I paste alongside.</p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>What's inside</h3>
         <ol>
-          <li><a href="#h0">The Token Trap, in one screenshot</a></li>
-          <li><a href="#h1"><code>copy()</code> — the whole trick</a></li>
-          <li><a href="#h2"><code>!ai-theme</code> — design tokens</a></li>
-          <li><a href="#h3"><code>!ai-component</code> — clone an element</a></li>
-          <li><a href="#h4"><code>!toggle-wireframe</code> — strip the noise</a></li>
-          <li><a href="#h5"><code>!ai-skeleton</code> — the layout map</a></li>
-          <li><a href="#h6"><code>!ai-clipper</code> — pure content</a></li>
-          <li><a href="#h7"><code>!ai-page-map</code> — topography</a></li>
-          <li><a href="#h8"><code>!ai-dom-lite</code> — the whole page, lean</a></li>
-          <li><a href="#h9"><code>!scrape-api</code> — bake in the prompt</a></li>
+          <li><a href="#h0">The Token Trap</a></li>
+          <li><a href="#h1">Start with <code>copy()</code></a></li>
+          <li><a href="#h2"><code>!ai-theme</code>: colors and fonts</a></li>
+          <li><a href="#h3"><code>!ai-component</code>: clone one element</a></li>
+          <li><a href="#h4"><code>!toggle-wireframe</code>: see every box</a></li>
+          <li><a href="#h5"><code>!ai-skeleton</code>: a labeled list</a></li>
+          <li><a href="#h6"><code>!ai-clipper</code>: just the words</a></li>
+          <li><a href="#h7"><code>!ai-page-map</code>: the layout tree</a></li>
+          <li><a href="#h8"><code>!ai-dom-lite</code>: the whole page, lean</a></li>
+          <li><a href="#h9"><code>!scrape-api</code>: bake in the prompt</a></li>
         </ol>
       </aside>
     </section>
@@ -662,38 +644,24 @@
     <article class="hack" id="h0">
       <div class="nbr">00</div>
       <div class="body">
-        <h2>First, the thing that was actually breaking.</h2>
-        <p>
-          I have a real transcript of this going wrong. I selected a card on a
-          Tailwind site and asked an AI assistant to tell me how it laid out at
-          different breakpoints. It came back with confident, detailed answers &mdash;
-          and they were wrong. It kept reporting <code>display: block</code> on an element
-          the screenshot clearly showed as a flex row, then apologizing, then
-          guessing again. Four rounds of "my previous inspection was inaccurate."
-        </p>
-        <p>
-          The model wasn't dumb. It was working from a selector string like
-          <code>a.relative.inline-flex.items-center.rounded-full.py-1\.5...</code> &mdash;
-          forty escaped Tailwind classes deep &mdash; with none of the computed values
-          it needed and a wall of sibling nodes it didn't. Garbage context in,
-          confident garbage out. That's the Token Trap, and it's the whole reason
-          this notebook exists.
-        </p>
+        <h2>The Token Trap</h2>
+        <p>I have a real transcript of this going wrong. I selected a card on a Tailwind site and asked an AI assistant how it laid out at different breakpoints. The answers were confident, detailed and wrong. It kept reporting <code>display: block</code> on an element the screenshot clearly showed as a flex row, then apologizing, then guessing again. Four rounds of "my previous inspection was inaccurate."</p>
+        <p>It was working from a selector string like <code>a.relative.inline-flex.items-center.rounded-full.py-1\.5...</code>, forty escaped Tailwind classes deep, with none of the computed values it needed and a wall of sibling nodes it didn't. That's the Token Trap.</p>
 
         <div class="tradeoff">
           <div class="cell bad">
             <h4>Raw paste</h4>
             <div class="big">~50,000<span style="font-size:0.7rem;"> tokens</span></div>
-            <p>Hidden SVGs, base64 images, tracking scripts, deep div soup. Signal buried.</p>
+            <p>Hidden SVGs, base64 images, tracking scripts, deep div soup.</p>
           </div>
           <div class="cell good">
             <h4>Cleaned first</h4>
             <div class="big">~3,000<span style="font-size:0.7rem;"> tokens</span></div>
-            <p>Pure layout classes and structural nodes. The model rebuilds it on the first try.</p>
+            <p>Layout classes and structural nodes. The model rebuilds it on the first try.</p>
           </div>
         </div>
 
-        <p class="scribble">same page. one of these gets you a working component. the other gets you an apology loop.</p>
+        <p class="scribble">same page. one gets you a working component, the other gets you an apology loop.</p>
       </div>
     </article>
 
@@ -701,24 +669,14 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>The whole trick is one function: <code>copy()</code>.</h2>
-        <p>
-          Before any snippet, the one thing to internalize. DevTools gives you a
-          global <code>copy()</code> in the console that puts any string straight on your
-          clipboard. Every snippet below ends with it. You run the snippet, and the
-          finished, formatted payload is <em>already copied</em> &mdash; no selecting, no
-          right-click. Tab over to your AI, paste, done.
-        </p>
-        <p>
-          Two more console primitives you'll see throughout: <code>$0</code> is whatever
-          element you last clicked in the Elements panel (DevTools assigns it for
-          you), and <code>document</code> is the live page. That's the entire vocabulary.
-        </p>
+        <h2>Start with <code>copy()</code></h2>
+        <p>DevTools gives you a global <code>copy()</code> that puts any string on your clipboard. Every snippet below ends with it, so once you run one, the finished payload is <em>already copied</em>. Tab over to your AI and paste.</p>
+        <p>You'll see two more things throughout. <code>$0</code> is whatever element you last clicked in the Elements panel, and <code>document</code> is the live page.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">console</span>
+            <span class="label">Console</span>
           </div>
 <pre><span class="cmt">// $0 = the element you clicked in Elements. try it:</span>
 <span class="prompt">&gt;</span> <span class="fn">copy</span>($0.outerHTML)
@@ -729,14 +687,8 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">save it</span>
-          <div>
-            Open DevTools → <b>Sources</b> → <b>Snippets</b> (left panel; you may need
-            the <kbd>»</kbd> overflow). New snippet, paste the code, name it. Run any
-            saved snippet from anywhere with <kbd>⌘</kbd>+<kbd>P</kbd> → type
-            <code>!</code> → pick it. That <code>!name</code> command-menu flow is the
-            no-click magic.
-          </div>
+          <span class="badge">Save it</span>
+          <div>Open DevTools → <b>Sources → Snippets</b> (left panel, maybe behind the <kbd>»</kbd> overflow). Make a new snippet, paste the code, name it. Run any saved snippet from anywhere with <kbd>⌘</kbd>+<kbd>P</kbd> → type <code>!</code> → pick it.</div>
         </div>
       </div>
     </article>
@@ -745,19 +697,13 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2><code>!ai-theme</code> &mdash; rip a site's colors and fonts in one run.</h2>
-        <p>
-          Run this <em>without</em> selecting anything. It walks every element on the
-          page, collects the rendered colors and the font stacks actually in use,
-          dedupes them, and copies a clean token list. This is the constraint sheet
-          you hand a model so its new component matches the site instead of
-          inventing its own palette.
-        </p>
+        <h2><code>!ai-theme</code>: colors and fonts</h2>
+        <p>Run this <em>without</em> selecting anything. It walks every element on the page, collects the rendered colors and font stacks in use, dedupes them, and copies a clean token list. Hand that to a model so its new component matches the site instead of inventing its own palette.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !ai-theme</span>
+            <span class="label">Snippet · !ai-theme</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">designSystemExtractor</span>() {
   <span class="key">const</span> colors = <span class="key">new</span> Set(), fonts = <span class="key">new</span> Set();
@@ -773,11 +719,7 @@
 })();</pre>
         </div>
 
-        <p>
-          Pair it with the next snippet and you've handed the model both halves of
-          the job: <em>here are the site's rules, and here's the thing to rebuild
-          inside them.</em>
-        </p>
+        <p>Pair it with the next snippet and the model has both the site's rules and the thing to rebuild inside them.</p>
       </div>
     </article>
 
@@ -785,21 +727,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2><code>!ai-component</code> &mdash; clone one element, minus the noise.</h2>
-        <p>
-          This is the one that fixed my apology loop from #0. Click the element in
-          the Elements panel (so it becomes <code>$0</code>), run the snippet. It grabs
-          the handful of computed styles that actually drive layout, clones the
-          markup, and strips every attribute except the four that matter &mdash;
-          <code>class</code>, <code>id</code>, <code>src</code>, <code>href</code>. No
-          <code>data-*</code>, no framework gunk, no escaped-selector hell. Clean HTML
-          plus the exact computed values, formatted as Markdown.
-        </p>
+        <h2><code>!ai-component</code>: clone one element</h2>
+        <p>This one fixed my apology loop from #0. Click the element in the Elements panel (so it becomes <code>$0</code>) and run the snippet. It grabs the computed styles that actually drive layout, clones the markup, and strips every attribute except <code>class</code>, <code>id</code>, <code>src</code> and <code>href</code>. You get clean HTML plus the exact computed values, formatted as Markdown.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !ai-component</span>
+            <span class="label">Snippet · !ai-component</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">aiComponentHarvester</span>(el = $0) {
   <span class="key">if</span> (!el) <span class="key">return</span> console.<span class="fn">warn</span>(<span class="str">"Select element first."</span>);
@@ -820,7 +754,7 @@
         </div>
 
         <div class="prompt-card">
-          <span class="tag">paste alongside</span>
+          <span class="tag">Paste alongside</span>
           <q>You're an expert front-end engineer. I'm giving you a site's design
           tokens, then the cleaned HTML and exact computed styles for one component.
           Rebuild it as a React component using only Tailwind utility classes mapped
@@ -828,9 +762,9 @@
         </div>
 
         <div class="steps">
-          <div class="step"><span><b>Run <code>!ai-theme</code></b> with nothing selected — grabs the global constraints.</span></div>
-          <div class="step"><span><b>Click the element</b>, run <code>!ai-component</code> — grabs the clean component.</span></div>
-          <div class="step"><span><b>Paste both</b> under the prompt above. The model has everything; it stops guessing.</span></div>
+          <div class="step"><span><b>Run <code>!ai-theme</code></b> with nothing selected. That grabs the site's colors and fonts.</span></div>
+          <div class="step"><span><b>Click the element</b>, then run <code>!ai-component</code>.</span></div>
+          <div class="step"><span><b>Paste both</b> under the prompt above.</span></div>
         </div>
       </div>
     </article>
@@ -839,20 +773,13 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2><code>!toggle-wireframe</code> &mdash; strip the page to bones, then screenshot it.</h2>
-        <p>
-          When a layout breaks, a screenshot of the <em>styled</em> page hides the
-          problem &mdash; the gradients and shadows distract you and the model both.
-          This toggle injects a stylesheet that flattens everything to thin
-          outlines, dims the media, and kills shadows. Suddenly every box, gap, and
-          overflow is visible. Run it again to remove it. Take a DevTools node
-          screenshot in this state and the model can <em>see</em> the structure.
-        </p>
+        <h2><code>!toggle-wireframe</code>: see every box</h2>
+        <p>When a layout breaks, the gradients and shadows distract you and the model both. This toggle injects a stylesheet that flattens everything to thin outlines, dims the media, and kills shadows, so every box, gap and overflow is visible. Take a DevTools node screenshot in this state and give it to the model. Run the snippet again to turn it off.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !toggle-wireframe</span>
+            <span class="label">Snippet · !toggle-wireframe</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">toggleWireframe</span>() {
   <span class="key">const</span> id = <span class="str">'ai-wireframe'</span>;
@@ -872,13 +799,8 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>
-            Open any cluttered marketing site, run this, and watch it become a
-            blueprint. The first time an overflowing <code>div</code> just
-            <b>appears</b> as a box poking past its parent, you'll get why this beats
-            squinting at the styled version.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Open any cluttered marketing site and run this. The first time an overflowing <code>div</code> shows up as a box poking past its parent, you'll get why it beats squinting at the styled version.</div>
         </div>
       </div>
     </article>
@@ -887,19 +809,13 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2><code>!ai-skeleton</code> &mdash; the component as a labeled list.</h2>
-        <p>
-          Screenshots are great, but the model also wants the structure as text it
-          can reason over. With your container selected, this walks its tree and
-          emits a tidy list of the elements that carry meaning &mdash; images with
-          their alt text, buttons and links with their labels and targets, headings
-          with their text. No styling, no wrappers. Just <em>what this thing is made of.</em>
-        </p>
+        <h2><code>!ai-skeleton</code>: a labeled list</h2>
+        <p>The model also wants the structure as text it can reason over. With your container selected, this lists the elements that carry meaning: images with their alt text, buttons and links with their labels and targets, headings with their text. It leaves out styling and wrappers.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !ai-skeleton</span>
+            <span class="label">Snippet · !ai-skeleton</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">mapComponent</span>(el = $0) {
   <span class="key">if</span> (!el) <span class="key">return</span> console.<span class="fn">warn</span>(<span class="str">"Select element first."</span>);
@@ -921,17 +837,13 @@
         </div>
 
         <div class="prompt-card">
-          <span class="tag">debug</span>
+          <span class="tag">Debug</span>
           <q>Here's a wireframe screenshot and the component's semantic structure.
           The button overflows its container on mobile. Find the exact DOM node and
           CSS property causing the break, and give me the specific fix.</q>
         </div>
 
-        <p>
-          Wireframe screenshot for the eyes, skeleton list for the reasoning. Two
-          cheap snippets, and the model is debugging your actual layout instead of a
-          hallucinated one.
-        </p>
+        <p>Give the model the screenshot and the list together and it debugs your actual layout instead of a hallucinated one.</p>
       </div>
     </article>
 
@@ -939,20 +851,13 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2><code>!ai-clipper</code> &mdash; pure content, zero chrome.</h2>
-        <p>
-          Not every job is about layout. Sometimes you just want the <em>words</em> &mdash;
-          to rewrite, summarize, or re-target for SEO. Highlighting a whole page and
-          pasting it drags in nav, footer, cookie banners and sidebar junk that
-          waste tokens and confuse the model about what's actually the article. This
-          targets <code>&lt;article&gt;</code> or <code>&lt;main&gt;</code>, violently
-          removes the noise, and copies clean prose.
-        </p>
+        <h2><code>!ai-clipper</code>: just the words</h2>
+        <p>Sometimes you just want the text of a page, to rewrite, summarize, or re-target for SEO. Pasting the whole thing drags in nav, footer, cookie banners and sidebar junk that waste tokens and confuse the model about which part is the article. This targets <code>&lt;article&gt;</code> or <code>&lt;main&gt;</code>, removes the noise, and copies clean prose.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !ai-clipper</span>
+            <span class="label">Snippet · !ai-clipper</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">webClipper</span>() {
   <span class="key">const</span> main = document.<span class="fn">querySelector</span>(<span class="str">'article'</span>)
@@ -966,7 +871,7 @@
         </div>
 
         <div class="prompt-card">
-          <span class="tag">paste alongside</span>
+          <span class="tag">Paste alongside</span>
           <q>Here's token-optimized content scraped from the current page. Act as a
           technical copywriter. Rewrite it to target the keyword [keyword] while
           keeping the existing heading hierarchy intact. Output Markdown.</q>
@@ -978,20 +883,13 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2><code>!ai-page-map</code> &mdash; the whole page as a topography tree.</h2>
-        <p>
-          When the question is structural &mdash; <em>"why is my sticky sidebar
-          scrolling away?"</em> &mdash; the model doesn't need text or color, it needs
-          the <em>shape</em> of the page. This ignores everything but the semantic and
-          container-level nodes and builds an indented Markdown tree of the macro
-          layout: headers, mains, sections, navs, the big wrappers. Depth-capped so
-          it never runs away on an absurdly nested site.
-        </p>
+        <h2><code>!ai-page-map</code>: the layout tree</h2>
+        <p>For a question like <em>"why is my sticky sidebar scrolling away?"</em> the model needs the shape of the page. Text and color just get in the way. This keeps only the semantic and container-level nodes and builds an indented Markdown tree of headers, mains, sections, navs and the big wrappers. It's depth-capped so it never runs away on an absurdly nested site.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !ai-page-map</span>
+            <span class="label">Snippet · !ai-page-map</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">mapPageTopography</span>() {
   <span class="key">function</span> <span class="fn">getStructure</span>(node, depth = 0) {
@@ -1016,7 +914,7 @@
 })();</pre>
         </div>
 
-        <p class="scribble">paste it and ask: "which container is breaking my sticky context?" — it'll point at the node.</p>
+        <p class="scribble">paste it and ask: "which container is breaking my sticky context?" it'll point at the node.</p>
       </div>
     </article>
 
@@ -1024,21 +922,13 @@
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2><code>!ai-dom-lite</code> &mdash; the entire page, 50k tokens down to 3k.</h2>
-        <p>
-          This is the headline snippet &mdash; the one that names the whole notebook.
-          When you genuinely need the full page structure (rebuilding a landing page,
-          say), this clones the body, deletes every heavy non-structural tag
-          (<code>script</code>, <code>svg</code>, <code>iframe</code>, <code>canvas</code>,
-          <code>video</code>…), strips all but a handful of attributes, and truncates
-          long text runs so paragraphs don't eat your context. What's left is pure
-          layout: classes and structural nodes, nothing else.
-        </p>
+        <h2><code>!ai-dom-lite</code>: the whole page, lean</h2>
+        <p>Use this when you need the full page structure, say to rebuild a landing page. It clones the body, deletes every heavy non-structural tag (<code>script</code>, <code>svg</code>, <code>iframe</code>, <code>canvas</code>, <code>video</code>…), strips all but a handful of attributes, and truncates long text runs so paragraphs don't eat your context. That's how 50k tokens gets down to 3k.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !ai-dom-lite</span>
+            <span class="label">Snippet · !ai-dom-lite</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">exportCleanDOM</span>() {
   <span class="key">const</span> clone = document.body.<span class="fn">cloneNode</span>(<span class="key">true</span>);
@@ -1066,13 +956,8 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">the combo</span>
-          <div>
-            For a full live-site audit: run <code>!ai-theme</code> for the brand colors,
-            then <code>!ai-dom-lite</code> for the structure, paste both, and say
-            <b>"rebuild this page in React + Tailwind using these exact tokens."</b>
-            That's two snippets standing in for a thousand-line copy-paste.
-          </div>
+          <span class="badge">The combo</span>
+          <div>For a full live-site audit, run <code>!ai-theme</code> for the brand colors, then <code>!ai-dom-lite</code> for the structure. Paste both and say <b>"rebuild this page in React + Tailwind using these exact tokens."</b></div>
         </div>
       </div>
     </article>
@@ -1081,21 +966,13 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2><code>!scrape-api</code> &mdash; bake the prompt into the payload.</h2>
-        <p>
-          The upgrade that made all of these stick: stop typing the instruction every
-          time. You can append the system prompt <em>inside</em> the snippet, so the
-          clipboard already holds "act as X, do Y" plus the data. Run, paste, hit
-          enter &mdash; the model knows the job before you say a word. This one is the
-          sharpest example: turn the net on, click around the app, and it catches the
-          first real JSON response, then copies it <em>with</em> a request to
-          reverse-engineer the TypeScript types.
-        </p>
+        <h2><code>!scrape-api</code>: bake in the prompt</h2>
+        <p>These all stuck once I stopped typing the instruction every time. You can put the prompt <em>inside</em> the snippet, so the clipboard already holds "act as X, do Y" plus the data. In this one you turn the net on and click around the app. It catches the first real JSON response and copies it with a request to reverse-engineer the TypeScript types.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">snippet · !scrape-api  (toggle on, then click around)</span>
+            <span class="label">Snippet · !scrape-api</span>
           </div>
 <pre>(<span class="key">function</span> <span class="fn">interceptAPIWithPrompt</span>() {
   <span class="key">if</span> (window._apiScraperActive) {
@@ -1127,37 +1004,26 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>
-            This one monkey-patches <code>window.fetch</code> for the session &mdash;
-            reload the tab when you're done to restore the native API. Only run
-            snippets you've read (these are all here in full for exactly that reason),
-            and keep this kind of interception to <b>your own apps and pages you're
-            authorized to inspect</b>. The console is powerful; aim it at your own work.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>This monkey-patches <code>window.fetch</code> for the session, so reload the tab when you're done to restore the native API. Only run snippets you've read, and keep this kind of interception to <b>your own apps and pages you're authorized to inspect</b>.</div>
         </div>
 
-        <p>
-          That's the whole arc of this notebook in one snippet: the browser already
-          holds the live context, the console can serialize it clean, and the prompt
-          can ride along in the payload. You stop being the copy-paste middleman and
-          start programming your agent from the page you're standing on.
-        </p>
+        <p>The browser already holds the live context, the console can clean it up, and the prompt can ride along in the payload. You get to stop being the copy-paste middleman.</p>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>The setup</h4>
           <ul>
-            <li><code>$0</code><span>last element you clicked in Elements</span></li>
-            <li><code>copy(x)</code><span>put any string on the clipboard</span></li>
-            <li><code>⌘P → !</code><span>run a saved snippet, no clicks</span></li>
-            <li><code>Sources › Snippets</code><span>where these all live</span></li>
+            <li><code>$0</code><span>last element you clicked</span></li>
+            <li><code>copy(x)</code><span>any string to the clipboard</span></li>
+            <li><code>⌘P → !</code><span>run a saved snippet</span></li>
+            <li><code>Sources › Snippets</code><span>where these live</span></li>
           </ul>
         </div>
 
@@ -1166,16 +1032,16 @@
           <ul>
             <li><code>!ai-theme</code><span>colors + fonts in use</span></li>
             <li><code>!ai-component</code><span>clean HTML + computed CSS</span></li>
-            <li><span>→</span><span>paste both, ask for React + Tailwind</span></li>
+            <li><span>→</span><span>paste both, ask for React</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>Debug a layout</h4>
           <ul>
-            <li><code>!toggle-wireframe</code><span>strip to bones, screenshot</span></li>
+            <li><code>!toggle-wireframe</code><span>outline it, screenshot it</span></li>
             <li><code>!ai-skeleton</code><span>component as a labeled list</span></li>
-            <li><span>→</span><span>screenshot + skeleton = real fix</span></li>
+            <li><span>→</span><span>send both to the model</span></li>
           </ul>
         </div>
 
@@ -1196,9 +1062,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-09</small>
       </div>
-      <div class="end">
-        next entry · <code>baking prompts into your tools</code> →
-      </div>
+      <div class="end">Next entry · <code>baking prompts into your tools</code> →</div>
     </footer>
   </div>
 </body>

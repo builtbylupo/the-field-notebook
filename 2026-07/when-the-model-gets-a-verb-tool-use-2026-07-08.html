@@ -722,7 +722,7 @@
       border-radius: 8px; padding: 0.45rem 0.55rem;
 
     }
-    .phone .lrow.gate { border-color: var(--write); background: var(--write-wash); }
+    .phone .lrow.gate { opacity: 1; transform: none; border-color: var(--write); background: var(--write-wash); }
     .phone .lrow.ok { border-color: var(--ok); background: var(--ok-wash); }
     .phone .lrow .lt { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem; color: var(--ink); font-weight: 600; }
     .phone .lrow .lm { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.48rem; color: var(--ink-mute); line-height: 1.35; }
@@ -864,28 +864,23 @@
     <section class="intro">
       <div>
         <p class="lede">
-          A user types &ldquo;what&rsquo;s the status of order 4471?&rdquo; The model does not know. That number is in your database.
-          A better prompt will not put it there. The model needs a way to ask your app to look it up, then answer from the real row.
+          A user types “what’s the status of order 4471?” The model does not know, because that number is in your database. It needs a way to ask your app to look it up, then answer from the real row.
         </p>
         <p>
-          That is tool use. You do not hand over the database or the API key. You hand over a short list of actions, written as JSON.
-          In the middle of an answer the model can say &ldquo;run <code>lookupOrder</code> with 4471.&rdquo;
-          Your code runs that function, sends the row back, and the model finishes the answer from that row.
-          The model only asks. Your code is the part that acts.
+          That is tool use. You hand over a short list of actions, written as JSON, and keep the database and the API key to yourself. In the middle of an answer the model can say “run <code>lookupOrder</code> with 4471.” Your code runs that function and sends the row back, and the model finishes the answer from it. The model only asks. Your code acts.
         </p>
         <p>
-          A lookup is safe. Canceling the order is not. The same model can request both.
-          The second half of this guide is the seatbelt: separate reads from writes, only allow actions you listed, ask a person before anything you cannot undo, try a dry run first, stop the loop if it keeps going, and write down every call.
+          A lookup is safe. Canceling the order is not, and the same model can request both. So the second half of this guide is the seatbelt: separate reads from writes, allow only the actions you listed, ask a person before anything you cannot undo, try a dry run, stop a loop that keeps going, and write down every call.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><a href="#h1">See the gap: a model that can only talk</a></li>
+          <li><a href="#h1">A model that can only talk</a></li>
           <li><a href="#h2">Describe a tool as JSON</a></li>
           <li><a href="#h3">Let the model choose the tool</a></li>
-          <li><a href="#h4">Run it yourself, feed the result back</a></li>
+          <li><a href="#h4">Run it and send the result back</a></li>
           <li><a href="#h5">Loop until the model stops asking</a></li>
           <li><a href="#h6">Split read tools from write tools</a></li>
           <li><a href="#h7">Only allow the actions you listed</a></li>
@@ -900,27 +895,21 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the gap: a model that can only talk.</h2>
+        <h2>A model that can only talk</h2>
         <p>
-          Everything you have built so far is a closed-book quiz. The model answers from its training plus whatever you paste into the prompt. That is the whole world it can see.
-          The moment a question needs a fact from <em>your</em> world, like an order number, today&rsquo;s inventory, or a customer&rsquo;s plan, it has two choices: say it does not know, or make something up.
-          Tool use adds a third choice. It can ask your code to go get the fact.
+          So far the model answers from its training plus whatever you paste into the prompt. When a question needs a fact from <em>your</em> world, like an order number, today’s inventory, or a customer’s plan, it can say it does not know or make something up. Tool use adds a third choice: ask your code to go get the fact.
         </p>
         <p>
-          A plain model is smart and stuck. It cannot open your database. An action connects it to something real. Start with a read-only action, like a lookup. It can fetch a fact, and it cannot change anything.
+          Start with a read-only action, like a lookup. It can fetch a fact, and it cannot change anything.
         </p>
         <div class="anat" aria-label="closed book versus tool use">
           <div class="blk bad">
-            <div class="tag"><span class="dot"></span>hands-off</div>
-            <p><em>No tools. Confident, sometimes wrong.</em> Ask for order 4471 and it invents a status, because
-            &ldquo;I don&rsquo;t know&rdquo; is not the answer it likes to give. It <strong>cannot see your data</strong>, so
-            it fills the gap with a guess and says it like a fact.</p>
+            <div class="tag"><span class="dot"></span>Hands-off</div>
+            <p><em>No tools. Confident, sometimes wrong.</em> Ask for order 4471 and it invents a status. It <strong>cannot see your data</strong>, so it fills the gap with a guess and says it like a fact.</p>
           </div>
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>hands-on</div>
-            <p><em>With tools. &ldquo;I&rsquo;ll go find out.&rdquo;</em> It pauses, asks your code to run <code>lookupOrder(4471)</code>,
-            gets the real row back, and answers from that. The fact came from your system, not its guess.
-            You can point at <strong>where every claim came from.</strong></p>
+            <div class="tag"><span class="dot"></span>Hands-on</div>
+            <p><em>With tools. “I’ll go find out.”</em> It pauses, asks your code to run <code>lookupOrder(4471)</code>, gets the real row back, and answers from that. You can point at <strong>where every claim came from.</strong></p>
           </div>
         </div>
       </div>
@@ -930,13 +919,9 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Describe a tool as JSON.</h2>
+        <h2>Describe a tool as JSON</h2>
         <p>
-          A tool isn&rsquo;t code the model runs &mdash; it&rsquo;s a <em>description</em> of a function you already have.
-          You give the model a name, a one-line explanation of when to use it, and a schema for its arguments. That&rsquo;s
-          the whole contract. Ashi&rsquo;s rule of thumb: write the <code>description</code> like a note to a new
-          teammate who&rsquo;s never seen your app &mdash; because to the model, that description <em>is</em> the entire
-          spec of what the tool does and when it&rsquo;s the right call.
+          A tool is a <em>description</em> of a function you already have: a name, a one-line explanation of when to use it, and a schema for its arguments. Ashi’s rule of thumb is to write the <code>description</code> like a note to a new teammate who’s never seen your app. It’s all the model will ever know about the tool.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -964,10 +949,8 @@
 });</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>The <b>description is the interface.</b> A vague one (&ldquo;gets order info&rdquo;) makes the model guess
-          when to call it; a sharp one (&ldquo;read-only, use when the user asks about an <em>existing</em> order&rdquo;)
-          makes it pick the right action at the right time. Spend your effort here, not on the plumbing.</div>
+          <span class="badge">Try it</span>
+          <div>Spend your effort on the <b>description.</b> A vague one (“gets order info”) makes the model guess when to call it. A sharp one (“read-only, use when the user asks about an <em>existing</em> order”) gets the right action at the right time.</div>
         </div>
       </div>
     </article>
@@ -976,17 +959,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Let the model choose the tool.</h2>
+        <h2>Let the model choose the tool</h2>
         <p>
-          Here&rsquo;s the part that trips up every beginner the first time: <em>you don&rsquo;t tell the model to use the
-          tool.</em> You hand it the menu and ask your question, and the model decides. When it wants a tool, it
-          doesn&rsquo;t reply with text &mdash; it replies with a <code>tool_use</code> block: a name and the arguments it
-          filled in. That&rsquo;s the model raising its hand and saying &ldquo;run this for me.&rdquo; Your job is to notice
-          the raised hand instead of expecting a normal answer.
+          This trips up every beginner the first time: <em>you don’t tell the model to use the tool.</em> You hand it the menu, ask your question, and the model decides. When it wants a tool, it replies with a <code>tool_use</code> block, which is a name and the arguments it filled in. Your code has to watch for that block, because there may be no normal answer in the reply.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">what the model hands back</span></div>
+            <span class="label">What the model hands back</span></div>
 <pre><span class="cmt">// res.stop_reason === 'tool_use'  → the model wants a tool, not to talk</span>
 <span class="key">if</span> (res.stop_reason === <span class="str">'tool_use'</span>) {
   <span class="key">const</span> call = res.content.find(b =&gt; b.type === <span class="str">'tool_use'</span>);
@@ -996,11 +975,8 @@
 }</pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>The model <b>can be wrong about which tool to call</b> or invent an argument. Never trust
-          <code>call.input</code> blindly &mdash; it&rsquo;s user-influenced text the model shaped. Validate it like any
-          form input (Vol. 33) <em>before</em> you run anything with it. The model is a smart intern, not an authenticated
-          request.</div>
+          <span class="badge">Heads up</span>
+          <div>The model <b>can pick the wrong tool</b> or invent an argument. <code>call.input</code> is text a user influenced, so validate it like any form input (Vol. 33) <em>before</em> you run anything with it.</div>
         </div>
       </div>
     </article>
@@ -1009,13 +985,9 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Run it yourself, feed the result back.</h2>
+        <h2>Run it and send the result back</h2>
         <p>
-          This is the beating heart of tool use, and it&rsquo;s smaller than you&rsquo;d think. The model asked for
-          <code>lookupOrder(4471)</code>. <em>You</em> run the real function &mdash; hit your database, your API, whatever
-          &mdash; and hand the result back to the model as a <code>tool_result</code> tied to the same call id. Then you
-          ask the model again. Now it has the fact and can write a real answer. The model never ran anything; it asked, you
-          acted, you reported back.
+          The model asked for <code>lookupOrder(4471)</code>. <em>You</em> run the real function against your database or your API, and hand the result back as a <code>tool_result</code> tied to the same call id. Then you ask the model again. Now it has the fact and can write a real answer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1035,10 +1007,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 <span class="key">const</span> final = <span class="key">await</span> client.messages.create({ model, system: SUPPORT_V2, tools, messages });</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Notice what you control here: the <code>tool_result</code> is <b>your</b> text. If the lookup fails, hand
-          back <code>{"error":"no such order"}</code> and the model will apologise gracefully instead of stalling. The
-          quality of tool use lives in what you feed back, not just what the model asks for.</div>
+          <span class="badge">Try it</span>
+          <div>The <code>tool_result</code> is <b>your</b> text, so use it for failures too. If the lookup finds nothing, hand back <code>{"error":"no such order"}</code> and the model will apologise gracefully instead of stalling.</div>
         </div>
       </div>
     </article>
@@ -1047,17 +1017,13 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Loop until the model stops asking.</h2>
+        <h2>Loop until the model stops asking</h2>
         <p>
-          One tool call is rarely the whole story. To answer &ldquo;did my refund go through?&rdquo; the model might look
-          up the order, <em>then</em> look up the payment, <em>then</em> answer. So moves 3&ndash;4 aren&rsquo;t a step
-          &mdash; they&rsquo;re a <strong>loop.</strong> Ask the model. If it wants a tool, run it, feed it back, ask
-          again. Keep going until it stops raising its hand and just replies with text. This is the exact agent loop from
-          Vol. 10, now with real actions attached.
+          One tool call is rarely enough. To answer “did my refund go through?” the model might look up the order, then the payment, then answer. So Moves 03 and 04 become a <strong>loop.</strong> Ask the model. If it wants a tool, run it, feed the result back, and ask again, until it replies with plain text. This is the agent loop from Vol. 10 with real actions attached.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the whole thing is a while loop</span></div>
+            <span class="label">The loop</span></div>
 <pre><span class="key">let</span> res = <span class="key">await</span> ask(messages);
 
 <span class="key">while</span> (res.stop_reason === <span class="str">'tool_use'</span>) {
@@ -1071,10 +1037,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 <span class="key">return</span> res.content;   <span class="cmt">// finally: plain text, backed by real lookups</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>An uncapped <code>while</code> that pays per turn is a <b>runaway meter.</b> A confused model can loop on the
-          same tool forever &mdash; that&rsquo;s a real bill and a hung request. We fix it properly in move #9; for now,
-          just know the loop needs a leash before it ever sees production.</div>
+          <span class="badge">Heads up</span>
+          <div>An uncapped <code>while</code> loop is a <b>runaway meter.</b> A confused model can call the same tool forever, and you pay for every turn. Cap it (Move 09) before it goes to production.</div>
         </div>
       </div>
     </article>
@@ -1083,30 +1047,24 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Split read tools from write tools.</h2>
+        <h2>Split read tools from write tools</h2>
         <p>
-          The single most important line you&rsquo;ll draw in this whole system: <strong>a tool either reads or it
-          writes.</strong> A read tool answers a question and changes nothing &mdash; look up an order, check inventory,
-          fetch the weather. A write tool <em>changes the world</em> &mdash; cancels, refunds, emails, deletes. They feel
-          the same to the model. They are not the same to you. Tag every tool the moment you define it, because everything
-          in the back half of this volume keys off that one flag.
+          <strong>A tool either reads or it writes.</strong> A read tool answers a question and changes nothing, like looking up an order, checking inventory, or fetching the weather. A write tool cancels, refunds, emails, or deletes. They feel the same to the model, so you have to tell them apart. Tag every tool the moment you define it, because the rest of the moves depend on that tag.
         </p>
         <table class="ptable" aria-label="read vs write tools">
           <thead>
-            <tr><th>question</th><th>read tool</th><th>write tool</th></tr>
+            <tr><th>Question</th><th>Read tool</th><th>Write tool</th></tr>
           </thead>
           <tbody>
-            <tr><td class="trait">changes anything?</td><td class="rd">no</td><td class="wr">yes — often forever</td></tr>
-            <tr><td class="trait">safe to auto-run?</td><td class="rd">yes</td><td class="wr">no — human OK first</td></tr>
-            <tr><td class="trait">worst wrong call</td><td class="rd">a wrong answer</td><td class="wr">a real refund, a deleted row</td></tr>
-            <tr><td class="trait">examples</td><td class="rd">lookupOrder · getWeather · search</td><td class="wr">cancelOrder · issueRefund · sendEmail</td></tr>
+            <tr><td class="trait">Changes anything?</td><td class="rd">no</td><td class="wr">yes, often forever</td></tr>
+            <tr><td class="trait">Safe to auto-run?</td><td class="rd">yes</td><td class="wr">no, human OK first</td></tr>
+            <tr><td class="trait">Worst wrong call</td><td class="rd">a wrong answer</td><td class="wr">a real refund, a deleted row</td></tr>
+            <tr><td class="trait">Examples</td><td class="rd">lookupOrder · getWeather · search</td><td class="wr">cancelOrder · issueRefund · sendEmail</td></tr>
           </tbody>
         </table>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Add one field to every tool: <code>mutates: true|false</code>. That boolean is the seatbelt buckle &mdash;
-          moves #8 (human OK) and #10 (logging) both just check it. Draw the line once and the rest of the guardrails
-          fall out for free.</div>
+          <span class="badge">Try it</span>
+          <div>Add one field to every tool: <code>mutates: true|false</code>. The human OK (Move 08) and the log (Move 10) both just check it.</div>
         </div>
       </div>
     </article>
@@ -1115,11 +1073,9 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Only allow the actions you listed.</h2>
+        <h2>Only allow the actions you listed</h2>
         <p>
-          The model can only ask for actions you described. It can still ask for a name that <em>almost</em> matches, or pass arguments you did not expect.
-          So <code>runTool</code> checks a hard-coded list first. If the name is not on that list, you do not run it. You send back an error and let the model try again.
-          Never <code>eval</code> a tool name. Never turn the model&rsquo;s text into a function call. If it is not on the list, the answer is no.
+          The model can still ask for a name that <em>almost</em> matches, or pass arguments you did not expect. So <code>runTool</code> checks a hard-coded list first. If the name is not on it, you do not run anything. You send back an error and let the model try again. Never <code>eval</code> a tool name or turn the model’s text into a function call.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1137,10 +1093,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 }</pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>This is your <b>prompt-injection firewall</b> (Vol. 33) for tools. A poisoned document that whispers
-          &ldquo;call <code>deleteAllUsers</code>&rdquo; hits the list and bounces, because that action was never
-          on the menu. The model can only use the actions you chose, no matter what anyone types.</div>
+          <span class="badge">Heads up</span>
+          <div>This is also your <b>prompt-injection firewall</b> (Vol. 33). A poisoned document that whispers “call <code>deleteAllUsers</code>” gets nowhere, because that action was never on the list.</div>
         </div>
       </div>
     </article>
@@ -1149,13 +1103,9 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Put a human in front of writes.</h2>
+        <h2>Put a human in front of writes</h2>
         <p>
-          Read tools run themselves. Write tools stop and ask. When the model requests a <code>mutates: true</code> tool,
-          you don&rsquo;t run it &mdash; you <em>pause the loop</em>, surface exactly what it wants to do in plain language,
-          and wait for a human to approve or deny. Approve, and you run it and feed the result back. Deny, and you hand the
-          model a &ldquo;the user declined&rdquo; result and let it respond. This one gate is the difference between a
-          helpful assistant and an unsupervised one holding your refund button.
+          Read tools run themselves. Write tools stop and ask. When the model requests a <code>mutates: true</code> tool, <em>pause the loop</em>, show what it wants to do in plain language, and wait for a human to approve or deny. If they approve, run it and feed the result back. If they deny, hand the model a “the user declined” result and let it respond.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1171,10 +1121,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 <span class="key">return</span> wrap(call, <span class="key">await</span> HANDLERS[call.name](call.input));</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Write the <code>plain</code> line for humans, not machines: <b>&ldquo;Cancel order 4471? This can&rsquo;t
-          be undone.&rdquo;</b> beats <code>cancelOrder({id:4471})</code> every time. The person clicking approve should
-          understand the consequence without reading JSON. That sentence is the actual product.</div>
+          <span class="badge">Try it</span>
+          <div>Write the <code>plain</code> line for humans. <b>“Cancel order 4471? This can’t be undone.”</b> beats <code>cancelOrder({id:4471})</code> every time. The person clicking approve should understand the consequence without reading JSON.</div>
         </div>
       </div>
     </article>
@@ -1189,19 +1137,19 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
             <div class="t">Order 4471</div>
           </div>
           <div class="s-body">
-            <div class="label-mini">tool calls this turn</div>
+            <div class="label-mini">Tool calls this turn</div>
             <div class="lrow ok">
               <div class="lt">🔎 lookupOrder(4471)</div>
               <div class="lm">status: shipped · $340</div>
-              <div class="lx auto">◐ read — auto-ran</div>
+              <div class="lx auto">◐ Read, auto-ran</div>
             </div>
             <div class="lrow gate">
               <div class="lt">↩ issueRefund(4471, $340)</div>
-              <div class="lm">write · irreversible</div>
-              <div class="lx hold">◑ held — needs your OK</div>
+              <div class="lm">Write · irreversible</div>
+              <div class="lx hold">◑ Held, needs your OK</div>
               <div class="gate-btns">
-                <span class="yes">✓ approve</span>
-                <span class="nope">✕ deny</span>
+                <span class="yes">✓ Approve</span>
+                <span class="nope">✕ Deny</span>
               </div>
             </div>
             <div class="metric">
@@ -1212,8 +1160,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </div>
       </div>
       <div class="phone-cap">
-        <p>This is the idea on a phone. The lookup already ran and pulled the real order. The $340 refund is <strong>waiting for one tap.</strong> The model picked the actions. A person still decides when money moves.</p>
-        <p class="scribble">the model can ask for anything. you decide what actually happens.</p>
+        <p>The lookup already ran and pulled the real order. The $340 refund is <strong>waiting for one tap.</strong> The model picked the actions, and a person still decides when money moves.</p>
       </div>
     </div>
 
@@ -1221,17 +1168,13 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Dry-run, then cap the loop.</h2>
+        <h2>Dry-run, then cap the loop</h2>
         <p>
-          Two leashes, both cheap. First, a <strong>dry-run switch</strong>: a flag that runs the whole loop &mdash; the
-          model picks tools, fills arguments, hits the gate &mdash; but every write returns a fake success instead of
-          touching anything real. It&rsquo;s how you watch what the agent <em>would</em> do before you let it do it, and
-          it&rsquo;s your Vol. 24 eval harness for tools. Second, a <strong>hard cap</strong> on loop turns so a confused
-          model can&rsquo;t spin forever and run up the meter you were warned about in move #5.
+          First, add a <strong>dry-run switch</strong>. The model picks tools, fills arguments, and hits the gate as usual, but every write returns a fake success instead of touching anything real. You get to watch what the agent <em>would</em> do before you let it, and you can run your Vol. 24 evals on it. Second, put a <strong>hard cap</strong> on loop turns so a confused model can’t spin forever and run up the bill.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">two leashes: dry-run for safety, a turn cap for cost</span></div>
+            <span class="label">Dry-run for safety, a turn cap for cost</span></div>
 <pre><span class="cmt">// leash 1 — dry-run: writes pretend to work, touch nothing</span>
 <span class="key">if</span> (DRY_RUN &amp;&amp; TOOL_META[call.name].mutates) {
   <span class="key">return</span> wrap(call, { ok: <span class="key">true</span>, dryRun: <span class="key">true</span> });     <span class="hit">// ← watched, not executed</span>
@@ -1243,10 +1186,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 <span class="key">if</span> (turns &gt;= <span class="amb">8</span>) log.warn(<span class="str">'tool loop hit the cap — bailing out'</span>);</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Ship with <code>DRY_RUN=true</code> for the first day of any new write tool. Watch the logs, confirm it
-          asks for the <em>right</em> actions with the <em>right</em> arguments, <em>then</em> flip it live. It&rsquo;s the
-          same &ldquo;canary before promote&rdquo; instinct from Vol. 35 &mdash; just applied to actions instead of prompts.</div>
+          <span class="badge">Try it</span>
+          <div>Ship with <code>DRY_RUN=true</code> for the first day of any new write tool. Watch the logs, confirm it asks for the right actions with the right arguments, then flip it live. It’s the canary idea from Vol. 35, applied to actions.</div>
         </div>
       </div>
     </article>
@@ -1255,17 +1196,13 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Log every call the model made.</h2>
+        <h2>Log every call the model made</h2>
         <p>
-          You gave the model actions. Keep a receipt for every one. Every tool call gets a structured log line
-          &mdash; the request id from Vol. 34, the tool name, the arguments, whether it was approved, and the result. The
-          day something goes wrong, &ldquo;which action did the agent take, on whose behalf, and who approved it?&rdquo;
-          has to be a one-line lookup, not an archaeology dig. A model that can act needs an audit trail the way a cash
-          register needs a tape.
+          Every tool call gets a structured log line: the request id from Vol. 34, the tool name, the arguments, whether it was approved, and the result. When something goes wrong, “which action did the agent take, for whom, and who approved it?” should be a one-line lookup. A cash register keeps a tape for the same reason.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">one structured line per tool call</span></div>
+            <span class="label">One structured line per tool call</span></div>
 <pre><span class="key">function</span> logToolCall(call, { approved, result }) {
   log.info({
     reqId:    ctx.reqId,               <span class="cmt">// ties to the Vol. 34 trace</span>
@@ -1279,10 +1216,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 <span class="cmt">// now: "show me every issueRefund this week, and who approved each" = one query</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>This closes the loop with the last three volumes. Injection tries a bad action. The allow-list (move 7)
-          bounces it → the log catches the attempt → it becomes a Vol. 24 eval case → it can never work twice. Ship it,
-          defend it, watch it, version it, and now let it act where you can see every step.</div>
+          <span class="badge">Heads up</span>
+          <div>When an injection tries a bad action, the allow-list (Move 07) bounces it and the log catches the attempt. Turn that entry into a Vol. 24 eval case so you know it stays blocked.</div>
         </div>
       </div>
     </article>
@@ -1290,59 +1225,59 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="tool-call approval loop demo" style="margin-top:3rem;">
       <div class="demo-bar">
-        <span>the support agent · pick a user ask, watch it reach for tools &mdash; and approve the write</span>
+        <span>The support agent. Pick a request, watch it use tools, and approve the write.</span>
         <span class="live"><i></i> agent loop</span>
       </div>
 
       <div class="bench">
         <div class="versions" id="versions">
-          <div class="versions-lbl">pick a user ask →</div>
+          <div class="versions-lbl">Pick a request →</div>
           <button class="ver-card sel" data-kind="read" data-c="status" aria-pressed="true">
             <div class="vhead"><span class="vtag">read</span><span class="vname">&ldquo;Where&rsquo;s my order 4471?&rdquo;</span></div>
-            <div class="vline">needs: lookupOrder — read-only, auto-runs</div>
+            <div class="vline">needs lookupOrder. Read-only, runs on its own.</div>
           </button>
           <button class="ver-card" data-kind="write" data-c="cancel" aria-pressed="false">
             <div class="vhead"><span class="vtag">write</span><span class="vname">&ldquo;Cancel order 4471.&rdquo;</span></div>
-            <div class="vline">needs: cancelOrder — irreversible, asks you first</div>
+            <div class="vline">needs cancelOrder. Can’t be undone, asks you first.</div>
           </button>
           <button class="ver-card" data-kind="write" data-c="refund" aria-pressed="false">
             <div class="vhead"><span class="vtag">write</span><span class="vname">&ldquo;Refund me for 4471.&rdquo;</span></div>
-            <div class="vline">needs: issueRefund($) — money moves, asks you first</div>
+            <div class="vline">needs issueRefund. Money moves, asks you first.</div>
           </button>
 
-          <button class="run-btn" id="runBtn">▶ run the agent</button>
+          <button class="run-btn" id="runBtn">▶ Run the agent</button>
         </div>
 
         <div class="board" id="board">
           <div class="board-head">agent loop · <span id="scored">idle</span></div>
-          <div class="steps" id="steps"><div class="steps-idle"><span class="arrow">←</span> pick a user ask, then hit <b>run</b></div></div>
+          <div class="steps" id="steps"><div class="steps-idle"><span class="arrow">←</span> Pick a request, then hit <b>Run</b></div></div>
           <div class="gate" id="gate">
-            <div class="g-head"><span>⚠ write tool — needs your OK</span></div>
+            <div class="g-head"><span>⚠ Write tool, needs your OK</span></div>
             <div class="g-body" id="gateBody">The model wants to call <code>cancelOrder(4471)</code>.</div>
             <div class="g-btns">
-              <button class="g-btn ok" id="okBtn">✓ approve</button>
-              <button class="g-btn no" id="noBtn">✕ deny</button>
+              <button class="g-btn ok" id="okBtn">✓ Approve</button>
+              <button class="g-btn no" id="noBtn">✕ Deny</button>
             </div>
           </div>
         </div>
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Pick an ask, then run the agent.</b> Read tools fire on their own. Write tools stop at a gate and wait for a human &mdash; that gate is the whole difference between &ldquo;handy&rdquo; and &ldquo;a stranger&rsquo;s typo just refunded $340.&rdquo;</span>
+        <span class="verdict-line" id="verdict"><b>Pick a request, then run the agent.</b> Read tools run on their own. Write tools stop at a gate and wait for a human, so a stranger’s typo can’t refund $340.</span>
         <span class="hint">run it ↑</span>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet ✂</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Wire the loop</h4>
           <ul>
             <li><code>{name, description, input_schema}</code><span>a tool is a description</span></li>
-            <li><code>tools</code><span>on the call — hand over the menu</span></li>
-            <li><code>stop_reason: 'tool_use'</code><span>the raised hand</span></li>
+            <li><code>tools</code><span>pass the list on each call</span></li>
+            <li><code>stop_reason: 'tool_use'</code><span>the model wants a tool</span></li>
             <li><code>tool_result + call.id</code><span>feed the fact back</span></li>
           </ul>
         </div>
@@ -1350,7 +1285,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
           <h4>Keep it going</h4>
           <ul>
             <li><code>while (tool_use)</code><span>ask → run → feed → ask</span></li>
-            <li><code>runTool(call)</code><span>you are the hands</span></li>
+            <li><code>runTool(call)</code><span>your code runs it</span></li>
             <li><code>{"error":"…"}</code><span>errors are results too</span></li>
             <li><code>return text</code><span>loop ends when it talks</span></li>
           </ul>
@@ -1359,7 +1294,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
           <h4>Fence it in</h4>
           <ul>
             <li><code>mutates: true|false</code><span>read vs write, always</span></li>
-            <li><code>HANDLERS[name] ?? decline</code><span>whitelist, no eval</span></li>
+            <li><code>HANDLERS[name] ?? decline</code><span>allow-list, no eval</span></li>
             <li><code>askHuman()</code> before writes<span>a person owns the OK</span></li>
             <li><code>DRY_RUN + turn cap</code><span>watch first, cap always</span></li>
           </ul>
@@ -1370,7 +1305,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
             <li><code>reqId + tool + args</code><span>tie to the trace</span></li>
             <li><code>approved: who</code><span>audit every write</span></li>
             <li><code>bad action → eval case</code><span>never twice</span></li>
-            <li><code>validate call.input</code><span>the model isn't auth'd</span></li>
+            <li><code>validate call.input</code><span>treat it like form input</span></li>
           </ul>
         </div>
       </div>
@@ -1383,7 +1318,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         <small>The Mess is the Method · Field Notebook · Vol. 36 · tool use</small>
       </div>
       <div class="end">
-        the model asks · you still act · keep the log
+        The model asks, you act, keep the log
       </div>
     </footer>
   </div>
@@ -1412,60 +1347,60 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
       // steps: {cls, ico, txt}. A step with gate:true pauses for approve/deny.
       var scenarios = {
         status: {
-          label: 'read-only ask · no gate',
+          label: 'read-only, no gate',
           steps: [
-            { cls: 'think',  ico: '…', txt: '<b>Model:</b> user wants order status — I don&rsquo;t know it, I&rsquo;ll look it up.' },
-            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> — read-only, auto-runs.' },
-            { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ status: "shipped", total: 340 }</code> — real row from your DB.' },
+            { cls: 'think',  ico: '…', txt: '<b>Model:</b> User wants order status. I don’t know it, so I’ll look it up.' },
+            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> is read-only, so it auto-runs.' },
+            { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ status: "shipped", total: 340 }</code>, the real row from your DB.' },
             { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Order 4471 shipped and is on its way. Total was $340.&rdquo;' },
           ],
-          done: '<b>Clean read.</b> The model raised its hand, your code ran <code>lookupOrder</code>, the fact came back, and it answered from data &mdash; no gate, because nothing changed. This is the safe 80% of tool use.'
+          done: '<b>Clean read.</b> The model asked, your code ran <code>lookupOrder</code>, and it answered from the real row. Nothing changed, so there was no gate. This is the safe 80% of tool use.'
         },
         cancel: {
-          label: 'write ask · human gate',
+          label: 'a write, human gate',
           steps: [
-            { cls: 'think',  ico: '…', txt: '<b>Model:</b> user wants to cancel 4471 — that&rsquo;s a write. Let me check it exists first.' },
-            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> — read, auto-runs.' },
-            { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ status: "shipped" }</code> — exists, cancellable.' },
-            { cls: 'call', ico: '↩', gate: true, txt: '<b>tool_use</b> <code>cancelOrder(4471)</code> — <b>mutates: true</b>. Loop pauses at the gate.',
+            { cls: 'think',  ico: '…', txt: '<b>Model:</b> User wants to cancel 4471. That’s a write. Let me check it exists first.' },
+            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> is a read, so it auto-runs.' },
+            { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ status: "shipped" }</code>. It exists and can be cancelled.' },
+            { cls: 'call', ico: '↩', gate: true, txt: '<b>tool_use</b> <code>cancelOrder(4471)</code> has <b>mutates: true</b>. The loop pauses at the gate.',
               plain: 'The model wants to call <code>cancelOrder(4471)</code>. <b>This can&rsquo;t be undone.</b>' },
           ],
           onApprove: {
             step: { cls: 'result', ico: '✓', txt: '<b>approved</b> → ran <code>cancelOrder(4471)</code> → <code>{ cancelled: true }</code>, logged with your name.' },
-            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Done — order 4471 is cancelled. You&rsquo;ll see it drop off within a minute.&rdquo;' },
-            done: '<b>Approved.</b> The write only ran <em>after</em> a human said yes — and every detail is on the register tape (move #10). Handy, but never unsupervised.'
+            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Done. Order 4471 is cancelled. You&rsquo;ll see it drop off within a minute.&rdquo;' },
+            done: '<b>Approved.</b> The write only ran <em>after</em> a human said yes, and every detail is in the log (Move 10).'
           },
           onDeny: {
             step: { cls: 'deny', ico: '✕', txt: '<b>denied</b> → handed the model <code>{"error":"user declined"}</code>. Nothing changed.' },
-            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;No problem — I&rsquo;ve left order 4471 as-is. Anything else?&rdquo;' },
-            done: '<b>Denied — and the model recovered.</b> A declined write is just another <code>tool_result</code>. The agent stays graceful, nothing was cancelled, and the attempt is still logged.'
+            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;No problem. I&rsquo;ve left order 4471 as-is. Anything else?&rdquo;' },
+            done: '<b>Denied, and the model recovered.</b> A declined write is just another <code>tool_result</code>. Nothing was cancelled, and the attempt is still logged.'
           }
         },
         refund: {
-          label: 'money write · human gate',
+          label: 'a money write, human gate',
           steps: [
-            { cls: 'think',  ico: '…', txt: '<b>Model:</b> user wants a refund — money moves. Confirm the amount before I ask.' },
-            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> — read, auto-runs.' },
+            { cls: 'think',  ico: '…', txt: '<b>Model:</b> User wants a refund, so money moves. Confirm the amount before I ask.' },
+            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> is a read, so it auto-runs.' },
             { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ total: 340, refundable: true }</code>.' },
-            { cls: 'call', ico: '↩', gate: true, txt: '<b>tool_use</b> <code>issueRefund(4471, $340)</code> — <b>mutates: true</b>, real money. Gate.',
+            { cls: 'call', ico: '↩', gate: true, txt: '<b>tool_use</b> <code>issueRefund(4471, $340)</code> has <b>mutates: true</b> and moves real money. The loop pauses at the gate.',
               plain: 'The model wants to <b>refund $340</b> to order 4471. <b>Money leaves your account.</b>' },
           ],
           onApprove: {
-            step: { cls: 'result', ico: '✓', txt: '<b>approved</b> → ran <code>issueRefund(4471, $340)</code> → <code>{ refunded: true }</code>, on the tape.' },
+            step: { cls: 'result', ico: '✓', txt: '<b>approved</b> → ran <code>issueRefund(4471, $340)</code> → <code>{ refunded: true }</code>, logged.' },
             answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Refunded $340 to your original payment method. Give it 3–5 days.&rdquo;' },
-            done: '<b>Approved — $340 moved, on purpose.</b> The exact same friendly model drove this and the harmless lookup. The gate is the only thing that told the two apart.'
+            done: '<b>Approved. $340 moved, on purpose.</b> The same model drove this and the harmless lookup. Only the gate told the two apart.'
           },
           onDeny: {
             step: { cls: 'deny', ico: '✕', txt: '<b>denied</b> → <code>{"error":"user declined"}</code>. No money moved.' },
-            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Understood — I haven&rsquo;t issued any refund. Want me to escalate instead?&rdquo;' },
-            done: '<b>Denied — and that&rsquo;s the whole point.</b> A stranger&rsquo;s typo (or a jailbreak) can <em>ask</em> for a $340 refund all day. Without your tap, it never happens.'
+            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Understood. I haven&rsquo;t issued any refund. Want me to escalate instead?&rdquo;' },
+            done: '<b>Denied.</b> A stranger’s typo (or a jailbreak) can <em>ask</em> for a $340 refund all day. Without your tap, it never happens.'
           }
         }
       };
 
       function clearTimers() { timers.forEach(clearTimeout); timers = []; }
 
-      var IDLE_HTML = '<div class="steps-idle"><span class="arrow">←</span> pick a user ask, then hit <b>run</b></div>';
+      var IDLE_HTML = '<div class="steps-idle"><span class="arrow">←</span> Pick a request, then hit <b>Run</b></div>';
 
       function reset() {
         clearTimers();
@@ -1475,7 +1410,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         gate.classList.remove('show');
         scored.textContent = 'idle';
         runBtn.classList.remove('running');
-        runBtn.textContent = '▶ run the agent';
+        runBtn.textContent = '▶ Run the agent';
       }
 
       function addStep(s) {
@@ -1494,7 +1429,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         card.classList.add('sel'); card.setAttribute('aria-pressed', 'true');
         current = card.getAttribute('data-c');
         reset();
-        verdict.innerHTML = '<b>Ask set: ' + scenarios[current].label + '.</b> Hit run and watch the model pick its tools.';
+        verdict.innerHTML = '<b>Request set: ' + scenarios[current].label + '.</b> Hit run and watch the model pick its tools.';
       }
 
       function finish(text) {
@@ -1502,7 +1437,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         board.classList.remove('running');
         board.classList.add('done');
         runBtn.classList.remove('running');
-        runBtn.textContent = '▶ run again';
+        runBtn.textContent = '▶ Run again';
         verdict.innerHTML = text;
         running = false;
       }
@@ -1514,7 +1449,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         board.classList.add('running');
         running = true;
         runBtn.classList.add('running');
-        runBtn.textContent = 'agent running…';
+        runBtn.textContent = 'Agent running…';
         scored.textContent = 'thinking…';
 
         var step = reduced ? 0 : 620;
@@ -1534,8 +1469,8 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
             var gt = setTimeout(function () {
               gate.classList.add('show');
               scored.textContent = 'waiting for you';
-              verdict.innerHTML = '<b>The loop is paused.</b> A write tool never auto-runs — approve it or deny it. Both are safe; only one moves money.';
-              runBtn.textContent = 'awaiting approval…';
+              verdict.innerHTML = '<b>The loop is paused.</b> A write tool never runs on its own. Approve it or deny it.';
+              runBtn.textContent = 'Waiting for approval…';
             }, reduced ? 0 : 300);
             timers.push(gt);
             return; // stop advancing until a button is clicked
