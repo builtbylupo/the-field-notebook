@@ -144,6 +144,7 @@ The signature is **—Lupo**, with **"The Mess is the Method"** as a secondary m
 4. Sign off per the Sign-off section: `—Lupo` + the motto in byline and footer, motto in the `<title>`.
 5. Add a feature swap + a card to `index.html` (newest first) and bump the entry count.
 6. Update the catalog table above.
+7. Add the page to `reviewed` in `upkeep/facts.json`, with the day you checked its facts.
 
 ## Status
 

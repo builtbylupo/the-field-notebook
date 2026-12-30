@@ -1,5 +1,5 @@
 # Every link in every HTML and Markdown file must resolve. Uses lychee, GitHub only.
-# Google Fonts and a few private GitHub pages are skipped on purpose (the --exclude lines).
+# What it skips, and why, is in lychee.toml.
 
 name: Link check
 
@@ -8,6 +8,7 @@ on:
     paths:
       - "**/*.html"
       - "**/*.md"
+      - "lychee.toml"
       - ".github/workflows/link-check.yml"
   push:
     branches:
@@ -15,6 +16,7 @@ on:
     paths:
       - "**/*.html"
       - "**/*.md"
+      - "lychee.toml"
       - ".github/workflows/link-check.yml"
 
 permissions:
@@ -33,9 +35,5 @@ jobs:
           fail: true
           args: >-
             --no-progress
-            --max-retries 3
-            --timeout 20
-            --exclude '^https://fonts\.(googleapis|gstatic)\.com'
-            --exclude '^(file:///Users/|https://github\.com/pulls$|https://github\.com/localwolfpackai/the-field-notebook/settings/pages$)'
             './**/*.html'
             './**/*.md'

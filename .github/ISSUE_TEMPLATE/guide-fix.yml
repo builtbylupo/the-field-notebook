@@ -1,0 +1,28 @@
+name: Something in a guide is wrong
+description: A command that fails, a model that is gone, a page that looks broken.
+labels: [bug]
+body:
+  - type: input
+    id: guide
+    attributes:
+      label: Which guide?
+      description: Paste the link, or the volume number.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What went wrong?
+      description: What the guide says, and what happened when you tried it. Leave out any keys or passwords.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Do you have a link that shows the right answer?
+      description: Official docs are best. Skip this if you don't.
+  - type: input
+    id: device
+    attributes:
+      label: If it looks broken, what are you on?
+      placeholder: iPhone, Safari
