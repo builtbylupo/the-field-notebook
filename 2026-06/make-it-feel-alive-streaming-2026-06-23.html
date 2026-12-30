@@ -763,6 +763,7 @@
         <span><b>Surface</b> · a frontend + one API route</span>
         <span><b>Assumes</b> · you've called a model once before</span>
         <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Updated</b> · Dec 30, 2026</span>
       </div>
     </header>
 
@@ -1070,18 +1071,18 @@
           </div>
 
           <div class="vcard gemini">
-            <h4><span class="dotc"></span> Gemini · @google/generative-ai</h4>
+            <h4><span class="dotc"></span> Gemini · @google/genai</h4>
             <div class="term" style="font-size:0.8rem;margin-top:0.2rem;">
-<pre><span class="key">import</span> { GoogleGenerativeAI } <span class="key">from</span> <span class="str">"@google/generative-ai"</span>
-<span class="key">const</span> g <span class="amb">=</span> <span class="key">new</span> <span class="vio">GoogleGenerativeAI</span>(key)
+<pre><span class="key">import</span> { GoogleGenAI } <span class="key">from</span> <span class="str">"@google/genai"</span>
+<span class="key">const</span> g <span class="amb">=</span> <span class="key">new</span> <span class="vio">GoogleGenAI</span>({ apiKey<span class="amb">:</span> key })
 
 <span class="key">async</span> <span class="key">function*</span> <span class="vio">callModel</span>(p) {
-  <span class="key">const</span> m <span class="amb">=</span> g.<span class="vio">getGenerativeModel</span>({
-    model<span class="amb">:</span> <span class="str">"gemini-2.5-flash"</span>,
+  <span class="key">const</span> r <span class="amb">=</span> <span class="key">await</span> g.models.<span class="vio">generateContentStream</span>({
+    model<span class="amb">:</span> <span class="str">"gemini-3.5-flash-lite"</span>,
+    contents<span class="amb">:</span> p,
   })
-  <span class="key">const</span> r <span class="amb">=</span> <span class="key">await</span> m.<span class="vio">generateContentStream</span>(p)
-  <span class="key">for</span> <span class="key">await</span> (<span class="key">const</span> c <span class="key">of</span> r.stream) {
-    <span class="key">yield</span> c.<span class="vio">text</span>()
+  <span class="key">for</span> <span class="key">await</span> (<span class="key">const</span> c <span class="key">of</span> r) {
+    <span class="key">if</span> (c.text) <span class="key">yield</span> c.text
   }
 }</pre>
             </div>
@@ -1324,7 +1325,7 @@
           <h4>The two SDKs</h4>
           <ul>
             <li><code>claude</code><span><code>messages.stream()</code> → delta.text</span></li>
-            <li><code>gemini</code><span><code>generateContentStream()</code> → .text()</span></li>
+            <li><code>gemini</code><span><code>generateContentStream()</code> → .text</span></li>
             <li><code>both</code><span>async iterable of strings</span></li>
             <li><code>swap</code><span>one import, frontend untouched</span></li>
           </ul>

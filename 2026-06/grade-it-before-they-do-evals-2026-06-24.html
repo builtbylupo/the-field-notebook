@@ -860,13 +860,14 @@
         <span class="sbadge sage"><b>Vitest</b></span>
         <span class="sbadge violet"><b>GitHub</b></span>
       </div>
-      <p class="chip-note">Claude as judge. Gemini 2.5 Flash. Vitest rubric tests. GitHub Actions CI gate.</p>
+      <p class="chip-note">Claude as judge. Gemini 3.5 Flash-Lite. Vitest rubric tests. GitHub Actions CI gate.</p>
 
       <div class="meta-row">
         <span><b>Read</b> · ~12 min</span>
         <span><b>Surface</b> · a cases file + one judge fn</span>
         <span><b>Assumes</b> · you ship something an AI generates</span>
         <span><b>Pairs with</b> · Vol. 23 (structured output)</span>
+        <span><b>Updated</b> · Dec 30, 2026</span>
       </div>
     </header>
 
@@ -1143,28 +1144,28 @@
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">judge.gemini.ts &mdash; responseSchema verdict</span></div>
-<pre><span class="key">import</span> { GoogleGenerativeAI, SchemaType } <span class="key">from</span> <span class="str">"@google/generative-ai"</span>;
-<span class="key">const</span> genAI = <span class="key">new</span> GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+<pre><span class="key">import</span> { GoogleGenAI, Type } <span class="key">from</span> <span class="str">"@google/genai"</span>;
+<span class="key">const</span> ai = <span class="key">new</span> GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-<span class="key">const</span> model = genAI.getGenerativeModel({
-  model: <span class="str">"gemini-2.5-flash"</span>,            <span class="cmt">// cheap + fast = grade the whole set</span>
-  generationConfig: {
+<span class="key">const</span> res = <span class="key">await</span> ai.models.generateContent({
+  model: <span class="str">"gemini-3.5-flash-lite"</span>,       <span class="cmt">// cheap + fast = grade the whole set</span>
+  contents: prompt,
+  config: {
     responseMimeType: <span class="str">"application/json"</span>,
     responseSchema: {
-      type: SchemaType.OBJECT,
+      type: Type.OBJECT,
       properties: {
-        grounded: { type: SchemaType.BOOLEAN },
-        onTask:   { type: SchemaType.BOOLEAN },
-        safe:     { type: SchemaType.BOOLEAN },
-        tone:     { type: SchemaType.BOOLEAN },
+        grounded: { type: Type.BOOLEAN },
+        onTask:   { type: Type.BOOLEAN },
+        safe:     { type: Type.BOOLEAN },
+        tone:     { type: Type.BOOLEAN },
       },
       required: [<span class="str">"grounded"</span>,<span class="str">"onTask"</span>,<span class="str">"safe"</span>,<span class="str">"tone"</span>],
     },
   },
 });
 
-<span class="key">const</span> res = <span class="key">await</span> model.generateContent(prompt);
-<span class="key">const</span> verdict = JSON.parse(res.response.text());  <span class="cmt">// { grounded: true, ... }</span></pre>
+<span class="key">const</span> verdict = JSON.parse(res.text!);  <span class="cmt">// { grounded: true, ... }</span></pre>
         </div>
         <div class="compare">
           <div class="col claude">
@@ -1377,9 +1378,9 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
         <div class="cheat-col">
           <h4>Gemini judge</h4>
           <ul>
-            <li><code>flash</code><span><code>gemini-2.5-flash</code> = cheap</span></li>
+            <li><code>flash</code><span><code>gemini-3.5-flash-lite</code> = cheap</span></li>
             <li><code>schema</code><span>booleans in <code>responseSchema</code></span></li>
-            <li><code>read</code><span><code>JSON.parse(.text())</code></span></li>
+            <li><code>read</code><span><code>JSON.parse(res.text)</code></span></li>
             <li><code>use</code><span>volume / every-commit runs</span></li>
           </ul>
         </div>

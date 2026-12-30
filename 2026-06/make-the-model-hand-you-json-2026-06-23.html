@@ -846,6 +846,7 @@
         <span><b>Surface</b> · one API route + a render fn</span>
         <span><b>Assumes</b> · you've called a model once before</span>
         <span><b>Pairs with</b> · Vol. 22 (streaming)</span>
+        <span><b>Updated</b> · Dec 30, 2026</span>
       </div>
     </header>
 
@@ -1029,40 +1030,42 @@
       <div class="body">
         <h2>Gemini &mdash; hand it a <code>responseSchema</code> and turn JSON mode on. Same idea, fewer moving parts. <span class="pill model">gemini</span></h2>
         <p>
-          Gemini takes the schema directly in the generation config. You set
+          Gemini takes the schema directly in the request config. You set
           <code>responseMimeType</code> to JSON, pass your shape as
           <code>responseSchema</code>, and the model is constrained to emit conforming JSON
           as plain text &mdash; which you <code>JSON.parse()</code> on the way out. No tool
           dance; the config <em>is</em> the contract.
+          Google now points brand new projects at its Interactions API. This call is still
+          fully supported, and it is the shortest way to see the idea.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">route.ts &mdash; Gemini, responseSchema</span></div>
-<pre><span class="key">import</span> { GoogleGenerativeAI, SchemaType } <span class="key">from</span> <span class="str">"@google/generative-ai"</span>;
-<span class="key">const</span> genAI = <span class="key">new</span> GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+<pre><span class="key">import</span> { GoogleGenAI, Type } <span class="key">from</span> <span class="str">"@google/genai"</span>;
+<span class="key">const</span> ai = <span class="key">new</span> GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
-<span class="key">const</span> model = genAI.getGenerativeModel({
-  model: <span class="str">"gemini-2.5-flash"</span>,
-  generationConfig: {
+<span class="key">const</span> res = <span class="key">await</span> ai.models.generateContent({
+  model: <span class="str">"gemini-3.5-flash-lite"</span>,
+  contents: <span class="str">"Trail running shoe, premium."</span>,
+  config: {
     responseMimeType: <span class="str">"application/json"</span>,   <span class="cmt">// JSON mode on</span>
     responseSchema: {
-      type: SchemaType.OBJECT,
+      type: Type.OBJECT,
       properties: {
-        title:    { type: SchemaType.STRING },
-        tagline:  { type: SchemaType.STRING },
-        priceUsd: { type: SchemaType.NUMBER },
-        badge:    { type: SchemaType.STRING, <span class="key">enum</span>: [<span class="str">"new"</span>,<span class="str">"sale"</span>,<span class="str">"none"</span>] },
-        rating:   { type: SchemaType.NUMBER },
-        reviews:  { type: SchemaType.NUMBER },
-        ctaLabel: { type: SchemaType.STRING },
+        title:    { type: Type.STRING },
+        tagline:  { type: Type.STRING },
+        priceUsd: { type: Type.NUMBER },
+        badge:    { type: Type.STRING, <span class="key">enum</span>: [<span class="str">"new"</span>,<span class="str">"sale"</span>,<span class="str">"none"</span>] },
+        rating:   { type: Type.NUMBER },
+        reviews:  { type: Type.NUMBER },
+        ctaLabel: { type: Type.STRING },
       },
       required: [<span class="str">"title"</span>,<span class="str">"tagline"</span>,<span class="str">"priceUsd"</span>,<span class="str">"badge"</span>,<span class="str">"ctaLabel"</span>],
     },
   },
 });
 
-<span class="key">const</span> res = <span class="key">await</span> model.generateContent(<span class="str">"Trail running shoe, premium."</span>);
-<span class="key">const</span> card = JSON.parse(res.response.text());  <span class="cmt">// guaranteed JSON text</span></pre>
+<span class="key">const</span> card = JSON.parse(res.text!);  <span class="cmt">// guaranteed JSON text</span></pre>
         </div>
         <div class="compare">
           <div class="col claude">
@@ -1071,7 +1074,7 @@
           </div>
           <div class="col gemini">
             <h4><span class="dot"></span>Gemini</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema lives in <b>generationConfig</b>. Set JSON mime type. Read <code>.text()</code> and <code>JSON.parse</code> it once.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Schema lives in <b>config</b>. Set JSON mime type. Read <code>.text</code> and <code>JSON.parse</code> it once.</p>
           </div>
         </div>
         <p class="scribble">your frontend doesn't care which one ran — it just gets a card object.</p>
@@ -1354,7 +1357,7 @@ setLoading(<span class="key">false</span>);</pre>
           <ul>
             <li><code>mime</code><span><code>application/json</code></span></li>
             <li><code>schema</code><span><code>responseSchema</code> in config</span></li>
-            <li><code>read</code><span><code>res.response.text()</code></span></li>
+            <li><code>read</code><span><code>res.text</code></span></li>
             <li><code>parse</code><span><code>JSON.parse()</code> once</span></li>
           </ul>
         </div>

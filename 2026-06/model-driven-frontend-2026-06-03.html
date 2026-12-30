@@ -753,6 +753,7 @@
         <span><b>Stack</b> · Next.js + Claude / Gemini</span>
         <span><b>Assumes</b> · you can run <code>npm run dev</code></span>
         <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Updated</b> · Dec 30, 2026</span>
       </div>
     </header>
 
@@ -1317,14 +1318,14 @@
 <span class="key">const</span> gemini: Engine = <span class="key">async</span> (prompt) =&gt; {
   <span class="key">const</span> g = <span class="key">new</span> GoogleGenAI({});
   <span class="key">const</span> r = <span class="key">await</span> g.models.generateContent({
-    model: <span class="str">"gemini-2.5-flash"</span>,
+    model: <span class="str">"gemini-3.5-flash-lite"</span>,
     contents: `${SYSTEM}\n\nRequest: ${prompt}`,
     config: {
       responseMimeType: <span class="str">"application/json"</span>,   <span class="cmt">// ← Gemini's JSON mode</span>
       responseSchema: jsonSchema,
     },
   });
-  <span class="key">return</span> JSON.parse(r.text);
+  <span class="key">return</span> JSON.parse(r.text!);
 };
 
 <span class="key">const</span> engines = { claude, gemini } <span class="key">as const</span>;
