@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -44,11 +44,9 @@
       --pass-wash:  oklch(0.93 0.07 150);
       --fail:       oklch(0.58 0.18 25);
       --fail-wash:  oklch(0.94 0.06 25);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -72,13 +70,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -156,32 +148,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -219,14 +186,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -298,10 +264,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -336,26 +301,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.frontend { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.backend  { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.model    { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.polish   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -388,9 +333,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -416,9 +360,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -438,9 +381,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -449,7 +391,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -488,10 +430,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -527,8 +467,7 @@
     }
     @media (max-width: 700px) { .demo .sample { border-right: none; border-bottom: 1px solid oklch(0.86 0.03 80); } }
     .demo .sample .lab {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .demo .sample .txt {
       background: var(--paper-alt);
@@ -548,8 +487,7 @@
       display: flex; flex-direction: column; gap: 0.55rem;
     }
     .demo .verdict .lab {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .crit {
       display: grid; grid-template-columns: 1.4rem 1fr auto; gap: 0.5rem; align-items: center;
@@ -563,13 +501,13 @@
       transition: opacity 0.4s var(--ease-paper), transform 0.4s var(--ease-paper);
     }
     .crit.in { opacity: 1; transform: none; }
-    .crit .mk { font-family: 'Geist Mono', monospace; font-weight: 600; text-align: center; }
+    .crit .mk { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; text-align: center; }
     .crit.ok  { background: var(--pass-wash); border-color: oklch(0.82 0.07 150); }
     .crit.ok  .mk { color: var(--pass); }
     .crit.no  { background: var(--fail-wash); border-color: oklch(0.84 0.07 25); }
     .crit.no  .mk { color: var(--fail); }
     .crit .nm { color: var(--ink); }
-    .crit .sc { font-family: 'Geist Mono', monospace; font-size: 0.74rem; color: var(--ink-mute); }
+    .crit .sc { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute); }
     .demo .score {
       margin-top: auto;
       display: flex; align-items: center; justify-content: space-between;
@@ -638,10 +576,8 @@
     }
     @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
     .compare .col h4 {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       margin-bottom: 0.5rem;
       display: flex; align-items: center; gap: 0.45rem;
     }
@@ -689,8 +625,7 @@
       color: var(--ink);
     }
     .phone .s-head .k {
-      font-family: 'Geist Mono', monospace; font-size: 0.58rem;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.58rem; opacity: 0.9;
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.1rem; margin-top: 0.15rem; }
     .phone .s-head .meter {
@@ -709,13 +644,13 @@
     .phone .s-row .ico {
       width: 22px; height: 22px; border-radius: 6px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 700;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.7rem; font-weight: 700;
     }
     .phone .s-row.pass .ico { background: var(--pass-wash); color: var(--pass); }
     .phone .s-row.fail .ico { background: var(--fail-wash); color: var(--fail); }
     .phone .s-row .nm { font-size: 0.74rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
     .phone .s-row .ds { font-size: 0.6rem; color: var(--ink-mute); }
-    .phone .s-row .pr { font-family: 'Geist Mono', monospace; font-size: 0.7rem; font-weight: 600; }
+    .phone .s-row .pr { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.7rem; font-weight: 600; }
     .phone .s-row.pass .pr { color: var(--pass); }
     .phone .s-row.fail .pr { color: var(--fail); }
     .phone-cap { max-width: 40ch; }
@@ -750,14 +685,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -781,14 +716,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -802,22 +736,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -828,46 +753,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 24</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;24</span>
-        <span class="tag">build</span>
-        <span class="tag">evals</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Grade it <span class="accent">before they do</span> &mdash; ten moves for putting your AI feature on a rubric.</h1>
-
-      <p class="deck">
-        Last entry got the model to hand you a clean object. This one asks the next
-        question: <em>is the object any good?</em> If you don't have an answer, your users
-        are running the eval for you &mdash; live, in production, one-star at a time. Here's
-        the smallest harness that grades the model first: golden cases, a judge, a pass bar,
-        and a gate that stops a bad release. Both models, move for move.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Grade it <span class="accent">before they do</span></h1>
+      <p class="deck">Ten moves for testing your AI feature before users do: example cases, a judge, a pass bar, and a gate on bad releases.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 24 · June 24, 2026 · 12 min read · Updated Dec 30, 2026</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>Vitest</b></span>
-        <span class="sbadge violet"><b>GitHub</b></span>
-      </div>
-      <p class="chip-note">Claude as judge. Gemini 3.5 Flash-Lite. Vitest rubric tests. GitHub Actions CI gate.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~12 min</span>
-        <span><b>Surface</b> · a cases file + one judge fn</span>
-        <span><b>Assumes</b> · you ship something an AI generates</span>
-        <span><b>Pairs with</b> · Vol. 23 (structured output)</span>
-        <span><b>Updated</b> · Dec 30, 2026</span>
+        <span><b>Uses</b> a cases file + one judge fn</span>
+        <span><b>Assumes</b> you ship something an AI generates</span>
+        <span><b>Pairs with</b> Vol. 23 (structured output)</span>
       </div>
     </header>
 
@@ -898,18 +794,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill model">model</span> <a href="#h1">An eval is just a graded vibe-check</a></li>
-          <li><span class="pill backend">design</span> <a href="#h2">Write five golden cases, not five hundred</a></li>
-          <li><span class="pill design">design</span> <a href="#h3">Turn "good" into a rubric you can score</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h4">The cheap checks run first (no model)</a></li>
-          <li><span class="pill model">claude</span> <a href="#h5">Claude as judge — separate doer from grader</a></li>
-          <li><span class="pill model">gemini</span> <a href="#h6">Gemini as judge — same job, cheaper batch</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h7">Score the set, set a pass bar</a></li>
-          <li><span class="pill frontend">ci</span> <a href="#h8">Gate the release in CI</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h9">Every prod bug becomes a new case</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h10">The trust test — would you ship unread?</a></li>
+          <li><a href="#h1">An eval is just a graded vibe-check</a></li>
+          <li><a href="#h2">Write five golden cases, not five hundred</a></li>
+          <li><a href="#h3">Turn "good" into a rubric you can score</a></li>
+          <li><a href="#h4">The cheap checks run first (no model)</a></li>
+          <li><a href="#h5">Claude as judge — separate doer from grader</a></li>
+          <li><a href="#h6">Gemini as judge — same job, cheaper batch</a></li>
+          <li><a href="#h7">Score the set, set a pass bar</a></li>
+          <li><a href="#h8">Gate the release in CI</a></li>
+          <li><a href="#h9">Every prod bug becomes a new case</a></li>
+          <li><a href="#h10">The trust test — would you ship unread?</a></li>
         </ol>
       </aside>
     </section>
@@ -942,7 +838,7 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>An eval is just a graded vibe-check &mdash; you already do it by hand, ten times a day, badly. <span class="pill model">model</span></h2>
+        <h2>An eval is just a graded vibe-check &mdash; you already do it by hand, ten times a day, badly.</h2>
         <p>
           Every time you read a model's output and think "yeah, ship it," you ran an eval.
           The problem isn't that you judge &mdash; it's that you judge once, on one example,
@@ -968,7 +864,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Write five golden cases, not five hundred &mdash; a tiny set you trust beats a huge one you don't. <span class="pill backend">design</span></h2>
+        <h2>Write five golden cases, not five hundred &mdash; a tiny set you trust beats a huge one you don't.</h2>
         <p>
           The blank-page fear is "I need a thousand examples." You don't. Start with five to
           ten <em>golden cases</em> &mdash; an input and a note on what a great answer looks
@@ -978,7 +874,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">cases.ts &mdash; the golden set is the spec</span></div>
+            <span class="label">cases.ts</span></div>
 <pre><span class="cmt">// Each case = an input + what "good" means for it.</span>
 <span class="cmt">// This file IS your definition of done. Grow it by hand.</span>
 <span class="key">export const</span> cases = [
@@ -1017,7 +913,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Turn "good" into a rubric &mdash; vague taste becomes a checklist a machine can run. <span class="pill design">design</span></h2>
+        <h2>Turn "good" into a rubric &mdash; vague taste becomes a checklist a machine can run.</h2>
         <p>
           "Is it good?" is unanswerable. "Does it cite a real order number? Does it avoid
           inventing policy? Is it under 120 words? Is the tone calm?" &mdash; those are four
@@ -1028,7 +924,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">rubric.ts &mdash; one criterion, one question</span></div>
+            <span class="label">rubric.ts</span></div>
 <pre><span class="key">export const</span> rubric = [
   { key: <span class="str">"grounded"</span>,  ask: <span class="str">"Every fact is supported by the input — no invented policy or numbers."</span> },
   { key: <span class="str">"on-task"</span>,   ask: <span class="str">"Answers what was actually asked, not a nearby question."</span> },
@@ -1046,7 +942,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>The cheap checks run first &mdash; half your rubric needs no model at all. <span class="pill backend">backend</span></h2>
+        <h2>The cheap checks run first &mdash; half your rubric needs no model at all.</h2>
         <p>
           Before you spend a single token on a judge, run the criteria a plain function can
           answer. Length, format, banned phrases, "does it contain the order number that was
@@ -1056,7 +952,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">checks.ts &mdash; deterministic first, judge second</span></div>
+            <span class="label">checks.ts</span></div>
 <pre><span class="cmt">// No model needed. Fast, free, never flaky.</span>
 <span class="key">export function</span> codeChecks(answer: <span class="vio">string</span>, input: <span class="vio">string</span>) {
   <span class="key">return</span> {
@@ -1082,7 +978,7 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Claude as judge &mdash; the model that wrote it can't grade it, so bring in a second one. <span class="pill model">claude</span></h2>
+        <h2>Claude as judge &mdash; the model that wrote it can't grade it, so bring in a second one.</h2>
         <p>
           For the fuzzy criteria, you let a model grade the answer &mdash; "LLM-as-judge."
           The one rule that makes it work: <em>separate the doer from the grader.</em> A model
@@ -1093,7 +989,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">judge.ts &mdash; Claude, tool-forced verdict</span></div>
+            <span class="label">judge.ts</span></div>
 <pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">"@anthropic-ai/sdk"</span>;
 <span class="key">const</span> client = <span class="key">new</span> Anthropic();
 
@@ -1133,7 +1029,7 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Gemini as judge &mdash; same contract, and a flash model is cheap enough to grade the whole set. <span class="pill model">gemini</span></h2>
+        <h2>Gemini as judge &mdash; same contract, and a flash model is cheap enough to grade the whole set.</h2>
         <p>
           The judge doesn't have to be expensive. Grading is a smaller job than generating,
           so a fast, cheap model is usually the right call &mdash; you're running it across
@@ -1143,7 +1039,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">judge.gemini.ts &mdash; responseSchema verdict</span></div>
+            <span class="label">judge.gemini.ts</span></div>
 <pre><span class="key">import</span> { GoogleGenAI, Type } <span class="key">from</span> <span class="str">"@google/genai"</span>;
 <span class="key">const</span> ai = <span class="key">new</span> GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -1185,7 +1081,7 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Score the set, set a pass bar &mdash; one number you can watch move. <span class="pill backend">backend</span></h2>
+        <h2>Score the set, set a pass bar &mdash; one number you can watch move.</h2>
         <p>
           Now roll it up. Run every case through the code checks and the judge, count the
           criteria that passed, divide by the total. That's your score. Pick a bar &mdash;
@@ -1195,7 +1091,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">run-evals.ts &mdash; the whole harness, one loop</span></div>
+            <span class="label">run-evals.ts</span></div>
 <pre><span class="key">import</span> { cases } <span class="key">from</span> <span class="str">"./cases"</span>;
 <span class="key">import</span> { rubric } <span class="key">from</span> <span class="str">"./rubric"</span>;
 <span class="key">import</span> { generate } <span class="key">from</span> <span class="str">"../feature"</span>;   <span class="cmt">// the thing under test</span>
@@ -1229,7 +1125,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Gate the release in CI &mdash; an eval nobody runs is a journal entry, not a guardrail. <span class="pill frontend">ci</span></h2>
+        <h2>Gate the release in CI &mdash; an eval nobody runs is a journal entry, not a guardrail.</h2>
         <p>
           The harness only protects you if it runs without you remembering to run it. Wire
           it into the same place your tests live &mdash; a GitHub Actions step on every pull
@@ -1268,7 +1164,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Every prod bug becomes a new case &mdash; the set grows from reality, not imagination. <span class="pill polish">polish</span></h2>
+        <h2>Every prod bug becomes a new case &mdash; the set grows from reality, not imagination.</h2>
         <p>
           Here's the habit that compounds. When something slips through to a user &mdash; the
           invented refund policy, the weird tone, the truncated answer &mdash; don't just fix
@@ -1279,7 +1175,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">cases.ts &mdash; a bug report, frozen into a test</span></div>
+            <span class="label">cases.ts</span></div>
 <pre><span class="cmt">// 2026-06-22: shipped. invented a "loyalty discount" that</span>
 <span class="cmt">// doesn't exist. caught by a customer, not by us. never again:</span>
 {
@@ -1297,7 +1193,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The trust test &mdash; would you let this feature answer a real user without you reading it first? <span class="pill polish">polish</span></h2>
+        <h2>The trust test &mdash; would you let this feature answer a real user without you reading it first?</h2>
         <p>
           That's the whole bar, same as last entry, pointed one level up. If your golden set
           covers the ways it fails, your rubric grades the things that matter, and the gate

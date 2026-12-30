@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -44,11 +44,9 @@
       --cheap-wash: oklch(0.93 0.07 150);
       --pricey:     oklch(0.62 0.16 30);
       --pricey-wash:oklch(0.95 0.06 30);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -72,13 +70,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -156,32 +148,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -219,14 +186,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -298,10 +264,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -336,27 +301,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.frontend { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.backend  { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.model    { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.polish   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.money    { background: var(--cheap-wash); color: oklch(0.34 0.10 150); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -389,9 +333,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -417,9 +360,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -439,9 +381,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -450,7 +391,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -489,10 +430,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -510,8 +449,7 @@
     /* tier picker */
     .dials { padding: 1.1rem 1.15rem 0.4rem; }
     .dials .q {
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: 0.55rem;
     }
     .tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
@@ -532,8 +470,8 @@
     .tier .ds { font-size: 0.7rem; color: var(--ink-mute); margin-top: 0.1rem; }
     .tier .chips { display: flex; gap: 0.3rem; margin-top: 0.45rem; flex-wrap: wrap; }
     .tier .chip {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
-      padding: 0.12em 0.45em; border-radius: 999px; letter-spacing: 0.03em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
+      padding: 0.12em 0.45em; border-radius: 999px;
     }
     .chip.fast  { background: var(--cheap-wash); color: oklch(0.34 0.10 150); }
     .chip.smart { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
@@ -552,8 +490,7 @@
       padding: 0.7rem 0.8rem;
     }
     .meter-box .ml {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       display: flex; justify-content: space-between; align-items: baseline;
     }
     .meter-box .mv {
@@ -602,10 +539,8 @@
     }
     @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
     .compare .col h4 {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       margin-bottom: 0.5rem;
       display: flex; align-items: center; gap: 0.45rem;
     }
@@ -630,13 +565,12 @@
       border-bottom: 1px solid oklch(0.92 0.015 80);
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
     .ptable td.model { font-weight: 600; color: var(--ink); }
-    .ptable td.num { font-family: 'Geist Mono', monospace; text-align: right; }
+    .ptable td.num { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; text-align: right; font-variant-numeric: tabular-nums; }
     .ptable .badge-cheap { color: oklch(0.34 0.10 150); font-weight: 600; }
     .ptable .badge-mid   { color: oklch(0.42 0.13 68);  font-weight: 600; }
     .ptable .badge-top   { color: oklch(0.42 0.14 300); font-weight: 600; }
@@ -679,13 +613,12 @@
       color: var(--ink);
     }
     .phone .s-head .k {
-      font-family: 'Geist Mono', monospace; font-size: 0.58rem;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.58rem; opacity: 0.9;
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.1rem; margin-top: 0.15rem; }
     .phone .s-head .dials2 { display: flex; gap: 0.6rem; margin-top: 0.7rem; }
     .phone .s-head .d2 { flex: 1; }
-    .phone .s-head .d2 .lab { font-size: 0.54rem; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.85; }
+    .phone .s-head .d2 .lab { font-size: 0.54rem; opacity: 0.85; }
     .phone .s-head .d2 .val { font-family: 'Geist', sans-serif; font-weight: 800; font-size: 1rem; margin-top: 0.05rem; }
     .phone .s-list { padding: 0.7rem 0.8rem; display: grid; gap: 0.5rem; }
     .phone .s-row {
@@ -698,13 +631,13 @@
     .phone .s-row .ico {
       width: 24px; height: 24px; border-radius: 6px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem; font-weight: 700;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.62rem; font-weight: 700;
     }
     .phone .s-row.cheap .ico { background: var(--cheap-wash); color: oklch(0.34 0.10 150); }
     .phone .s-row.top   .ico { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
     .phone .s-row .nm { font-size: 0.74rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
     .phone .s-row .ds { font-size: 0.6rem; color: var(--ink-mute); }
-    .phone .s-row .pr { font-family: 'Geist Mono', monospace; font-size: 0.66rem; font-weight: 600; color: var(--ink-soft); }
+    .phone .s-row .pr { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.66rem; font-weight: 600; color: var(--ink-soft); }
     .phone-cap { max-width: 40ch; }
     .phone-cap p { font-size: 0.95rem; }
     .phone-cap .scribble { margin-top: 0.6rem; }
@@ -737,14 +670,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -768,14 +701,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -789,22 +721,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -815,46 +738,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 25</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;25</span>
-        <span class="tag">build</span>
-        <span class="tag">cost</span>
-        <span class="tag">latency</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>The two <span class="accent">dials</span> &mdash; ten moves so your AI feature doesn't cost a fortune or make people wait.</h1>
-
-      <p class="deck">
-        Last entry put your feature on a rubric so it ships <em>good</em>. This one is about
-        the two numbers nobody warns a beginner about: what each call <strong>costs</strong>,
-        and how long it makes someone <strong>wait</strong>. Both are dials, not fixed facts &mdash;
-        and most of the times they're stuck at "expensive" and "slow," it's a choice you didn't
-        know you were making. Here's how to read them and turn them down. Both models, move for move.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>The <span class="accent">two dials</span></h1>
+      <p class="deck">What each AI call costs, how long it makes people wait, and ten ways to turn both down.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 25 · June 25, 2026 · 12 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>caching</b></span>
-        <span class="sbadge violet"><b>streaming</b></span>
-      </div>
-      <p class="chip-note">Claude steps from Haiku up to Sonnet. Gemini steps from Flash up to Pro. Caching stays on. Streaming is the wait until the first word.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~12 min</span>
-        <span><b>Surface</b> · a router fn + a usage log</span>
-        <span><b>Assumes</b> · you ship something that calls a model</span>
-        <span><b>Pairs with</b> · Vol. 22 (streaming) · Vol. 24 (evals)</span>
+        <span><b>Uses</b> a router fn + a usage log</span>
+        <span><b>Assumes</b> you ship something that calls a model</span>
+        <span><b>Pairs with</b> Vol. 22 (streaming) · Vol. 24 (evals)</span>
       </div>
     </header>
 
@@ -885,18 +779,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill money">money</span> <a href="#h1">Every call has a price tag — learn to read it</a></li>
-          <li><span class="pill model">model</span> <a href="#h2">Don't send a genius to do a clerk's job</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h3">Route by difficulty, not by default</a></li>
-          <li><span class="pill money">money</span> <a href="#h4">Cache the part of the prompt that never changes</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h5">Cap the output — max_tokens is a cost lever</a></li>
-          <li><span class="pill frontend">frontend</span> <a href="#h6">Latency is felt, not measured — stream it</a></li>
-          <li><span class="pill money">money</span> <a href="#h7">Batch the work that nobody is waiting on</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h8">Log usage on every call, or you're flying blind</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h9">Set a budget the code actually enforces</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h10">The two-dial test — cheaper or faster, for free?</a></li>
+          <li><a href="#h1">Every call has a price tag — learn to read it</a></li>
+          <li><a href="#h2">Don't send a genius to do a clerk's job</a></li>
+          <li><a href="#h3">Route by difficulty, not by default</a></li>
+          <li><a href="#h4">Cache the part of the prompt that never changes</a></li>
+          <li><a href="#h5">Cap the output — max_tokens is a cost lever</a></li>
+          <li><a href="#h6">Latency is felt, not measured — stream it</a></li>
+          <li><a href="#h7">Batch the work that nobody is waiting on</a></li>
+          <li><a href="#h8">Log usage on every call, or you're flying blind</a></li>
+          <li><a href="#h9">Set a budget the code actually enforces</a></li>
+          <li><a href="#h10">The two-dial test — cheaper or faster, for free?</a></li>
         </ol>
       </aside>
     </section>
@@ -954,7 +848,7 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Every call has a price tag &mdash; and it's printed on the response, you just never looked. <span class="pill money">money</span></h2>
+        <h2>Every call has a price tag &mdash; and it's printed on the response, you just never looked.</h2>
         <p>
           You pay per token, in and out. Every model response hands back a <code>usage</code>
           object telling you exactly how many of each you spent &mdash; and most beginners
@@ -964,7 +858,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">cost.ts &mdash; the number was on the response all along</span></div>
+            <span class="label">cost.ts</span></div>
 <pre><span class="cmt">// Both SDKs hand back token counts. Price them yourself.</span>
 <span class="key">const</span> msg = <span class="key">await</span> client.messages.create({ <span class="cmt">/* … */</span> });
 
@@ -993,7 +887,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Don't send a genius to do a clerk's job &mdash; the smartest model is the wrong default. <span class="pill model">model</span></h2>
+        <h2>Don't send a genius to do a clerk's job &mdash; the smartest model is the wrong default.</h2>
         <p>
           The instinct is to reach for the biggest model so quality is never the problem. But
           most of what an app does is clerical: classify this, extract that, reformat this,
@@ -1045,7 +939,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Route by difficulty, not by default &mdash; let a cheap model triage before a smart one swings. <span class="pill backend">backend</span></h2>
+        <h2>Route by difficulty, not by default &mdash; let a cheap model triage before a smart one swings.</h2>
         <p>
           Once jobs split into clerk and thinker, you can pick the model <em>per request</em>
           instead of per app. The pattern is a tiny <code>route()</code> function: cheap tier
@@ -1055,7 +949,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">route.ts &mdash; one function decides the tier</span></div>
+            <span class="label">route.ts</span></div>
 <pre><span class="cmt">// The whole optimization is choosing the model on purpose.</span>
 <span class="key">type</span> Tier = <span class="str">"cheap"</span> | <span class="str">"heavy"</span>;
 
@@ -1091,7 +985,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Cache the part of the prompt that never changes &mdash; stop paying to re-read your own instructions. <span class="pill money">money</span></h2>
+        <h2>Cache the part of the prompt that never changes &mdash; stop paying to re-read your own instructions.</h2>
         <p>
           Most prompts are a big fixed chunk &mdash; system instructions, a style guide, a
           knowledge base, a few examples &mdash; followed by one small variable bit (the user's
@@ -1102,7 +996,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">cache.ts &mdash; mark the stable prefix, pay once</span></div>
+            <span class="label">cache.ts</span></div>
 <pre><span class="cmt">// Claude: cache_control on the block that doesn't change.</span>
 <span class="key">await</span> client.messages.create({
   model: <span class="str">"claude-sonnet-4-6"</span>,
@@ -1136,7 +1030,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Cap the output &mdash; <code>max_tokens</code> is a cost lever, not just a safety net. <span class="pill backend">backend</span></h2>
+        <h2>Cap the output &mdash; <code>max_tokens</code> is a cost lever, not just a safety net.</h2>
         <p>
           Output tokens are the expensive ones, and a model with no ceiling will happily write
           you an essay when you wanted a sentence. Set <code>max_tokens</code> to the real size
@@ -1146,7 +1040,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">brief.ts &mdash; size the answer to the need</span></div>
+            <span class="label">brief.ts</span></div>
 <pre><span class="cmt">// A 1-word category does not need 1,024 tokens of headroom.</span>
 <span class="key">await</span> client.messages.create({
   model: <span class="str">"claude-haiku-4-5"</span>,
@@ -1169,7 +1063,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Latency is felt, not measured &mdash; stream the answer so the wait stops feeling like a wait. <span class="pill frontend">frontend</span></h2>
+        <h2>Latency is felt, not measured &mdash; stream the answer so the wait stops feeling like a wait.</h2>
         <p>
           Here's the quiet trick: you often can't make the model finish faster, but you can make
           it <em>feel</em> instant by showing the first words the moment they exist. The number
@@ -1179,7 +1073,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">stream.ts &mdash; first token fast, rest as it arrives</span></div>
+            <span class="label">stream.ts</span></div>
 <pre><span class="key">const</span> stream = <span class="key">await</span> client.messages.stream({
   model: <span class="str">"claude-sonnet-4-6"</span>,
   max_tokens: <span class="amb">400</span>,
@@ -1203,7 +1097,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Batch the work nobody is waiting on &mdash; offline jobs don't need real-time prices. <span class="pill money">money</span></h2>
+        <h2>Batch the work nobody is waiting on &mdash; offline jobs don't need real-time prices.</h2>
         <p>
           Not every call has a human tapping their foot. Nightly summaries, bulk tagging,
           re-embedding a corpus, backfilling data &mdash; that work has no latency requirement
@@ -1213,7 +1107,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">batch.ts &mdash; async work, discounted</span></div>
+            <span class="label">batch.ts</span></div>
 <pre><span class="cmt">// 10,000 product descriptions to tag overnight? Not a chat. Batch it.</span>
 <span class="key">const</span> batch = <span class="key">await</span> client.messages.batches.create({
   requests: products.map((p) =&gt; ({
@@ -1235,7 +1129,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Log usage on every call &mdash; you can't tune a dial you can't see. <span class="pill backend">backend</span></h2>
+        <h2>Log usage on every call &mdash; you can't tune a dial you can't see.</h2>
         <p>
           You optimize what you measure. Wrap every model call so it records the model, the
           token counts, the latency, and the computed cost &mdash; one row per request. Now
@@ -1245,7 +1139,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">meter.ts &mdash; wrap once, see everything</span></div>
+            <span class="label">meter.ts</span></div>
 <pre><span class="key">export async function</span> metered(model: <span class="vio">string</span>, params: <span class="vio">any</span>) {
   <span class="key">const</span> t0 = performance.now();
   <span class="key">const</span> res = <span class="key">await</span> client.messages.create({ model, ...params });
@@ -1277,7 +1171,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Set a budget the code enforces &mdash; a cap nobody trips is a hope, not a limit. <span class="pill polish">polish</span></h2>
+        <h2>Set a budget the code enforces &mdash; a cap nobody trips is a hope, not a limit.</h2>
         <p>
           The $400 surprise happens because nothing in the code knows about money. Fix that:
           give each feature (or user, or tenant) a spend ceiling, increment it from the same
@@ -1288,7 +1182,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">budget.ts &mdash; the wall that stops the surprise</span></div>
+            <span class="label">budget.ts</span></div>
 <pre><span class="key">const</span> DAILY_CAP = <span class="amb">25.00</span>;  <span class="cmt">// dollars, per feature, per day</span>
 
 <span class="key">async function</span> guarded(model: <span class="vio">string</span>, params: <span class="vio">any</span>) {
@@ -1310,7 +1204,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The two-dial test &mdash; could this call be cheaper or faster without getting worse? <span class="pill polish">polish</span></h2>
+        <h2>The two-dial test &mdash; could this call be cheaper or faster without getting worse?</h2>
         <p>
           That's the whole entry in one question, asked of every call your app makes. Could a
           smaller model do this job just as well? Is the fixed part of this prompt cached? Is the

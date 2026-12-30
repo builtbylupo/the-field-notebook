@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -48,11 +48,9 @@
       --gem:        oklch(0.55 0.16 264);
       --gem-wash:   oklch(0.94 0.05 264);
       --gem-ink:    oklch(0.42 0.16 264);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -76,13 +74,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -160,32 +152,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -223,14 +190,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -302,10 +268,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -340,27 +305,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.frontend { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.model    { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.polish   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.steer    { background: var(--claude-wash); color: var(--claude-ink); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -393,9 +337,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -420,9 +363,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -442,9 +384,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -453,7 +394,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -493,10 +434,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -517,8 +456,7 @@
       margin-bottom: 0.9rem;
     }
     .knob-row .lab {
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .knob-row input[type="range"] {
       flex: 1; min-width: 140px;
@@ -547,8 +485,7 @@
       transition: padding 0.4s var(--ease-paper);
     }
     .render .r-head .k {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; opacity: 0.9;
     }
     .render .r-head .t {
       font-family: var(--rfont, 'Geist'), serif;
@@ -570,9 +507,8 @@
     .render .r-stat:last-child { border-bottom: none; padding-bottom: 0; }
     .render .r-stat .nm { font-size: var(--rtext, 0.95rem); color: var(--ink-soft); }
     .render .r-stat .v {
-      font-family: 'Geist Mono', monospace; font-weight: 600;
-      font-size: var(--rtext, 0.95rem); color: var(--ink);
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600;
+      font-size: var(--rtext, 0.95rem); color: var(--ink); font-variant-numeric: tabular-nums; }
 
     .demo .demo-foot {
       display: flex; gap: 0.6rem; align-items: center;
@@ -608,10 +544,8 @@
     .compare .col.claude { border-top: 3px solid var(--claude); }
     .compare .col.gemini { border-top: 3px solid var(--gem); }
     .compare .col h4 {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       margin-bottom: 0.5rem;
       display: flex; align-items: center; gap: 0.45rem;
     }
@@ -641,8 +575,7 @@
       overflow-wrap: anywhere;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -655,8 +588,7 @@
     @media (max-width: 760px) { .bank { grid-template-columns: minmax(0, 1fr); } }
     .bank .set { background: var(--paper); border: 1px solid oklch(0.88 0.02 80); border-radius: var(--radius-md); padding: 0.85rem 0.95rem; }
     .bank .set h5 {
-      font-family: 'Geist Mono', monospace; font-size: 0.68rem;
-      text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.55rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; margin: 0 0 0.55rem;
       display: flex; align-items: center; gap: 0.4rem;
     }
     .bank .set.warm h5 { color: var(--claude-ink); }
@@ -666,7 +598,7 @@
     .bank .set.dense h5 .dot { background: var(--gem); }
     .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
     .chip {
-      font-family: 'Geist Mono', monospace; font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       padding: 0.22em 0.6em; border-radius: 999px;
       background: var(--paper-deep); color: var(--ink-soft);
     }
@@ -707,8 +639,7 @@
     }
     .phone .tab {
       position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
-      font-family: 'Geist Mono', monospace; font-size: 0.5rem;
-      letter-spacing: 0.08em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem;
       padding: 0.12em 0.55em; border-radius: 999px; z-index: 4;
       color: oklch(0.99 0 0);
     }
@@ -722,7 +653,7 @@
       padding: 1.9rem 1.2rem 1.1rem; color: var(--claude-ink);
     }
     .phone.cl .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.15rem; line-height: 1.15; }
-    .phone.cl .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.52rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone.cl .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem; opacity: 0.9; }
     .phone.cl .s-body { padding: 1.1rem 1.2rem; display: grid; gap: 1rem; }
     .phone.cl .s-card { border-bottom: 1px solid oklch(0.92 0.015 80); padding-bottom: 0.9rem; }
     .phone.cl .s-card:last-child { border-bottom: none; }
@@ -736,14 +667,14 @@
       padding: 1.5rem 0.85rem 0.7rem; color: var(--gem-ink);
     }
     .phone.ge .s-head .t { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 0.95rem; }
-    .phone.ge .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.9; }
+    .phone.ge .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone.ge .s-grid { padding: 0.6rem 0.7rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem; }
     .phone.ge .s-tile { background: var(--paper-alt); border: 1px solid oklch(0.9 0.015 80); border-radius: 7px; padding: 0.45rem 0.5rem; }
-    .phone.ge .s-tile .nm { font-family: 'Geist Mono', monospace; font-size: 0.48rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-mute); }
-    .phone.ge .s-tile .v { font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-top: 0.1rem; }
-    .phone.ge .s-tile .d { font-size: 0.46rem; color: var(--sage); font-family: 'Geist Mono', monospace; margin-top: 0.05rem; }
+    .phone.ge .s-tile .nm { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.48rem; color: var(--ink-mute); }
+    .phone.ge .s-tile .v { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 0.95rem; color: var(--ink); margin-top: 0.1rem; font-variant-numeric: tabular-nums; }
+    .phone.ge .s-tile .d { font-size: 0.46rem; color: var(--sage); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; margin-top: 0.05rem; }
     .phone.ge .s-row { padding: 0 0.7rem; display: grid; gap: 0.3rem; margin-top: 0.4rem; }
-    .phone.ge .s-line { display: grid; grid-template-columns: 1fr auto; font-family: 'Geist Mono', monospace; font-size: 0.55rem; color: var(--ink-soft); padding: 0.22rem 0; border-bottom: 1px solid oklch(0.94 0.01 80); }
+    .phone.ge .s-line { display: grid; grid-template-columns: 1fr auto; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.55rem; color: var(--ink-soft); padding: 0.22rem 0; border-bottom: 1px solid oklch(0.94 0.01 80); }
 
     .phone-cap { max-width: 40ch; }
     .phone-cap p { font-size: 0.95rem; }
@@ -777,14 +708,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -808,14 +739,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -829,22 +759,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -855,44 +776,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 27</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;27</span>
-        <span class="tag">design</span>
-        <span class="tag">models</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Same prompt, two <span class="accent">souls</span> &mdash; how Claude and Gemini design the very same screen differently.</h1>
-
-      <p class="deck">
-        Type one identical prompt into Claude and Gemini and you don't get one app twice &mdash;
-        you get two. One comes back <strong>warm, roomy, editorial</strong>; the other comes back
-        <strong>dense, gridded, data-first</strong>. Neither is wrong. Ten moves to read the split,
-        learn the words each model actually responds to, and steer either one to your taste.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Same prompt, <span class="accent">two souls</span></h1>
+      <p class="deck">Claude and Gemini design the same screen differently. Ten moves for reading the split and steering either one.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 27 · June 27, 2026 · 10 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>prompt</b></span>
-        <span class="sbadge violet"><b>taste</b></span>
-      </div>
-      <p class="chip-note">Claude Artifacts. Gemini Canvas. Same prompt, two souls. Your taste is the tiebreaker.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~10 min</span>
-        <span><b>Surface</b> · one prompt, two outputs, side by side</span>
-        <span><b>Assumes</b> · you've gotten "fine but generic" from both</span>
-        <span><b>Pairs with</b> · Vol. 11 (Claude Design) · Vol. 12 (PageConfig)</span>
+        <span><b>Uses</b> one prompt, two outputs, side by side</span>
+        <span><b>Assumes</b> you've gotten "fine but generic" from both</span>
+        <span><b>Pairs with</b> Vol. 11 (Claude Design) · Vol. 12 (PageConfig)</span>
       </div>
     </header>
 
@@ -922,18 +816,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill design">design</span> <a href="#h1">Run the same prompt twice — the experiment itself</a></li>
-          <li><span class="pill read">read</span> <a href="#h2">Name the split: warmth vs. density</a></li>
-          <li><span class="pill read">read</span> <a href="#h3">Read the padding — it's the loudest tell</a></li>
-          <li><span class="pill read">read</span> <a href="#h4">Read the type — serif editorial vs. mono data</a></li>
-          <li><span class="pill read">read</span> <a href="#h5">Read the color — earthy warmth vs. signal blue</a></li>
-          <li><span class="pill steer">steer</span> <a href="#h6">Steer Claude toward data when you need density</a></li>
-          <li><span class="pill steer">steer</span> <a href="#h7">Steer Gemini toward warmth when you need soul</a></li>
-          <li><span class="pill design">design</span> <a href="#h8">Hand both a token spec — kill the house style</a></li>
-          <li><span class="pill read">read</span> <a href="#h9">Pick the right model for the job, not the hype</a></li>
-          <li><span class="pill steer">steer</span> <a href="#h10">Steal from both — the remix is the move</a></li>
+          <li><a href="#h1">Run the same prompt twice — the experiment itself</a></li>
+          <li><a href="#h2">Name the split: warmth vs. density</a></li>
+          <li><a href="#h3">Read the padding — it's the loudest tell</a></li>
+          <li><a href="#h4">Read the type — serif editorial vs. mono data</a></li>
+          <li><a href="#h5">Read the color — earthy warmth vs. signal blue</a></li>
+          <li><a href="#h6">Steer Claude toward data when you need density</a></li>
+          <li><a href="#h7">Steer Gemini toward warmth when you need soul</a></li>
+          <li><a href="#h8">Hand both a token spec — kill the house style</a></li>
+          <li><a href="#h9">Pick the right model for the job, not the hype</a></li>
+          <li><a href="#h10">Steal from both — the remix is the move</a></li>
         </ol>
       </aside>
     </section>
@@ -971,7 +865,7 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Run the same prompt twice &mdash; the cheapest design study you'll ever do. <span class="pill design">design</span></h2>
+        <h2>Run the same prompt twice &mdash; the cheapest design study you'll ever do.</h2>
         <p>
           Before you theorize about which model is "better at design," do the experiment. Open
           Claude (Artifacts) and Gemini (Canvas) side by side, paste the <em>identical</em> prompt
@@ -981,7 +875,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompt.txt &mdash; paste the same thing into both, verbatim</span></div>
+            <span class="label">prompt.txt</span></div>
 <pre><span class="cmt"># The control prompt. No design adjectives on purpose —</span>
 <span class="cmt"># we want each model's *default* taste, not ours yet.</span>
 Build a dashboard for a coffee subscription business.
@@ -1001,7 +895,7 @@ Make it look good.</pre>
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Name the split &mdash; almost every difference rolls up to <em>warmth vs. density</em>. <span class="pill read">read</span></h2>
+        <h2>Name the split &mdash; almost every difference rolls up to <em>warmth vs. density</em>.</h2>
         <p>
           Once you've stared at a few side-by-sides, a single axis explains most of what you see.
           Claude defaults toward <strong>warmth</strong>: generous whitespace, fewer elements per
@@ -1029,7 +923,7 @@ Make it look good.</pre>
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Read the padding first &mdash; spacing is the loudest tell of all. <span class="pill read">read</span></h2>
+        <h2>Read the padding first &mdash; spacing is the loudest tell of all.</h2>
         <p>
           If you only learn to read one signal, make it <strong>spacing</strong>. Claude reaches
           for big, consistent padding and large gaps between elements &mdash; the layout feels like
@@ -1072,7 +966,7 @@ Make it look good.</pre>
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Read the type &mdash; serif editorial vs. monospace data. <span class="pill read">read</span></h2>
+        <h2>Read the type &mdash; serif editorial vs. monospace data.</h2>
         <p>
           The second tell is typography. Claude likes to introduce contrast &mdash; a serif or a
           heavier display weight for headlines, set big, treated like a magazine masthead. It uses
@@ -1110,7 +1004,7 @@ Make it look good.</pre>
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Read the color &mdash; earthy warmth vs. signal blue. <span class="pill read">read</span></h2>
+        <h2>Read the color &mdash; earthy warmth vs. signal blue.</h2>
         <p>
           Palette is the third giveaway, and it tracks the same axis. Claude tends toward warmer,
           earthier defaults &mdash; clays, creams, muted accents that feel hand-picked. Gemini tends
@@ -1120,7 +1014,7 @@ Make it look good.</pre>
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">defaults.css &mdash; the palettes they reach for unprompted</span></div>
+            <span class="label">defaults.css</span></div>
 <pre><span class="cmt">/* Claude's instinct — warm, editorial, brand-led */</span>
 <span class="key">--bg</span>:     <span class="amb">oklch(0.98 0.01 80)</span>;   <span class="cmt">/* warm paper */</span>
 <span class="key">--accent</span>: <span class="amb">oklch(0.63 0.13 47)</span>;   <span class="cmt">/* clay / terracotta */</span>
@@ -1145,7 +1039,7 @@ Make it look good.</pre>
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Steer Claude toward data &mdash; ask for density in its own language. <span class="pill steer">steer</span></h2>
+        <h2>Steer Claude toward data &mdash; ask for density in its own language.</h2>
         <p>
           Claude's warmth is a default, not a ceiling. When you genuinely need a packed,
           information-dense view, you have to <em>ask</em> &mdash; and ask in spatial, concrete
@@ -1154,7 +1048,7 @@ Make it look good.</pre>
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">steer-claude.txt &mdash; words that pull it toward density</span></div>
+            <span class="label">steer-claude.txt</span></div>
 <pre><span class="cmt"># Append to your prompt when you want Gemini-style packing:</span>
 Make this <span class="str">information-dense</span> — a power-user dashboard, not a landing page.
 Use a <span class="str">compact 3-column grid</span> of stat tiles, tight padding.
@@ -1174,7 +1068,7 @@ Numbers in <span class="str">monospace</span>. Minimize whitespace. No big hero.
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Steer Gemini toward warmth &mdash; ask for soul in <em>its</em> own language. <span class="pill steer">steer</span></h2>
+        <h2>Steer Gemini toward warmth &mdash; ask for soul in <em>its</em> own language.</h2>
         <p>
           The reverse holds. Gemini can absolutely produce a warm, editorial, breathing layout
           &mdash; you just have to counter its density default explicitly. Ask for the air, the
@@ -1183,7 +1077,7 @@ Numbers in <span class="str">monospace</span>. Minimize whitespace. No big hero.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">steer-gemini.txt &mdash; words that pull it toward warmth</span></div>
+            <span class="label">steer-gemini.txt</span></div>
 <pre><span class="cmt"># Append to your prompt when you want Claude-style soul:</span>
 Make this <span class="str">editorial and spacious</span> — a brand page, not a control panel.
 <span class="str">Generous whitespace</span>; one focal metric, set large like a headline.
@@ -1203,7 +1097,7 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Hand both a token spec &mdash; the surest way to erase the house style. <span class="pill design">design</span></h2>
+        <h2>Hand both a token spec &mdash; the surest way to erase the house style.</h2>
         <p>
           Prompts steer; <strong>tokens decide</strong>. The most reliable way to get matching
           output from two different models is to stop describing taste in prose and start handing
@@ -1214,7 +1108,7 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">tokens.css &mdash; the same brief, in numbers both models obey</span></div>
+            <span class="label">tokens.css</span></div>
 <pre><span class="cmt">/* Paste this into BOTH, then: "Use ONLY these tokens. No others." */</span>
 <span class="key">:root</span> {
   <span class="key">--space-1</span>: <span class="amb">8px</span>;  <span class="key">--space-2</span>: <span class="amb">16px</span>;  <span class="key">--space-3</span>: <span class="amb">24px</span>;
@@ -1232,7 +1126,7 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Pick the model for the <em>job</em> &mdash; the default soul is a feature when it fits. <span class="pill read">read</span></h2>
+        <h2>Pick the model for the <em>job</em> &mdash; the default soul is a feature when it fits.</h2>
         <p>
           Here's the practical payoff: when you don't want to fight defaults, just start with the
           model whose soul already matches the job. Marketing page, brand site, anything that needs
@@ -1296,7 +1190,7 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Steal from both &mdash; the best output is usually a remix of the two souls. <span class="pill steer">steer</span></h2>
+        <h2>Steal from both &mdash; the best output is usually a remix of the two souls.</h2>
         <p>
           The endgame isn't picking a team. It's running both, then cherry-picking. Take Claude's
           editorial headline and spacing, take Gemini's delta tiles and scannable grid, and tell
@@ -1307,7 +1201,7 @@ Fewer elements. Let it <span class="str">breathe</span>. Optimize for feel, not 
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">remix.txt &mdash; name the part you want from each soul</span></div>
+            <span class="label">remix.txt</span></div>
 <pre><span class="cmt"># Feed either model the combined brief once you've seen both:</span>
 Keep the layout <span class="str">warm and editorial up top</span> — a large serif
 headline and one hero metric with generous whitespace (Claude's instinct).

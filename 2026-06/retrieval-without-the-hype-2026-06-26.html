@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -44,11 +44,9 @@
       --hit-wash:   oklch(0.93 0.07 150);
       --miss:       oklch(0.62 0.14 30);
       --miss-wash:  oklch(0.95 0.06 30);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -72,13 +70,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -156,32 +148,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -219,14 +186,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -298,10 +264,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -337,27 +302,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.frontend { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.backend  { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.model    { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.polish   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.data     { background: var(--hit-wash); color: oklch(0.34 0.10 150); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -390,9 +334,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -419,9 +362,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -441,9 +383,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -452,7 +393,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -492,10 +433,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -513,8 +452,7 @@
     /* question picker */
     .ask { padding: 1.1rem 1.15rem 0.4rem; }
     .ask .q {
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: 0.55rem;
     }
     .qs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.55rem; }
@@ -552,16 +490,14 @@
       transition: border-color 0.3s var(--ease-paper), background 0.3s, opacity 0.3s;
     }
     .chunk .src {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      letter-spacing: 0.03em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep); padding: 0.2em 0.5em; border-radius: 999px;
       white-space: nowrap;
     }
     .chunk .txt { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.35; min-width: 0; }
     .chunk .score {
-      font-family: 'Geist Mono', monospace; font-size: 0.78rem; font-weight: 600;
-      color: var(--ink-mute); white-space: nowrap;
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem; font-weight: 600;
+      color: var(--ink-mute); white-space: nowrap; font-variant-numeric: tabular-nums; }
     .chunk.hit { border-color: oklch(0.74 0.10 150); background: var(--hit-wash); }
     .chunk.hit .score { color: oklch(0.34 0.10 150); }
     .chunk.hit .src { background: oklch(0.88 0.06 150); color: oklch(0.32 0.10 150); }
@@ -602,9 +538,8 @@
       min-width: 0;
     }
     .pipe .step .n {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
-      color: var(--margin); letter-spacing: 0.06em;
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
+      color: var(--margin); font-variant-numeric: tabular-nums; }
     .pipe .step .nm { font-family: 'Geist', sans-serif; font-weight: 700; font-size: 0.86rem; margin-top: 0.15rem; }
     .pipe .step .ds { font-size: 0.66rem; color: var(--ink-mute); margin-top: 0.2rem; line-height: 1.3; }
     .pipe .step:not(:last-child)::after {
@@ -624,10 +559,8 @@
     @media (max-width: 720px) { .compare { grid-template-columns: minmax(0, 1fr); } }
     .compare .col { min-width: 0; }
     .compare .col h4 {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       margin-bottom: 0.5rem;
       display: flex; align-items: center; gap: 0.45rem;
     }
@@ -652,8 +585,7 @@
       vertical-align: top;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -699,8 +631,7 @@
       color: var(--ink);
     }
     .phone .s-head .k {
-      font-family: 'Geist Mono', monospace; font-size: 0.58rem;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.58rem; opacity: 0.9;
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; margin-top: 0.15rem; line-height: 1.2; }
     .phone .s-ask {
@@ -711,9 +642,9 @@
       padding: 0.5rem 0.6rem;
       font-size: 0.72rem; color: var(--ink); font-weight: 600;
     }
-    .phone .s-ask .lab { font-family: 'Geist Mono', monospace; font-size: 0.52rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 0.15rem; }
+    .phone .s-ask .lab { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem; color: var(--ink-mute); display: block; margin-bottom: 0.15rem; }
     .phone .s-list { padding: 0.6rem 0.8rem; display: grid; gap: 0.45rem; }
-    .phone .s-cap { font-family: 'Geist Mono', monospace; font-size: 0.52rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-mute); padding: 0 0.85rem; }
+    .phone .s-cap { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem; color: var(--ink-mute); padding: 0 0.85rem; }
     .phone .s-cite {
       display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 0.4rem; align-items: start;
       background: var(--hit-wash);
@@ -724,11 +655,11 @@
     .phone .s-cite .ico {
       width: 18px; height: 18px; border-radius: 5px;
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Geist Mono', monospace; font-size: 0.56rem; font-weight: 700;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.56rem; font-weight: 700;
       background: oklch(0.86 0.07 150); color: oklch(0.32 0.10 150);
     }
     .phone .s-cite .nm { font-size: 0.66rem; font-weight: 600; color: var(--ink); line-height: 1.25; }
-    .phone .s-cite .ds { font-size: 0.56rem; color: var(--ink-mute); font-family: 'Geist Mono', monospace; }
+    .phone .s-cite .ds { font-size: 0.56rem; color: var(--ink-mute); font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
     .phone-cap { max-width: 40ch; }
     .phone-cap p { font-size: 0.95rem; }
     .phone-cap .scribble { margin-top: 0.6rem; }
@@ -761,14 +692,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -792,14 +723,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -813,22 +743,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -839,45 +760,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 26</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;26</span>
-        <span class="tag">build</span>
-        <span class="tag">retrieval</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Retrieval without the <span class="accent">hype</span> &mdash; nine moves to give your AI a memory without drowning it.</h1>
-
-      <p class="deck">
-        Last entry tuned the two dials so your feature ships cheap and fast. This one fixes the
-        reason it was guessing in the first place: it didn't know your stuff. <strong>"RAG"</strong>
-        is the scary acronym for a plain idea &mdash; let the model <em>look something up</em> before
-        it answers. Here's how to wire that without a vector-database PhD or a $400 prompt. Both
-        models, move for move.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Retrieval <span class="accent">without the hype</span></h1>
+      <p class="deck">RAG means the model looks something up before it answers. Nine moves to wire that up.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 26 · June 26, 2026 · 11 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>pgvector</b></span>
-        <span class="sbadge violet"><b>cosine</b></span>
-      </div>
-      <p class="chip-note">Claude embeddings and messages. Gemini text-embedding-004. pgvector on Postgres. Cosine similarity.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~11 min</span>
-        <span><b>Surface</b> · an embed script + a search fn</span>
-        <span><b>Assumes</b> · your AI keeps making things up</span>
-        <span><b>Pairs with</b> · Vol. 23 (typed output) · Vol. 25 (cost)</span>
+        <span><b>Uses</b> an embed script + a search fn</span>
+        <span><b>Assumes</b> your AI keeps making things up</span>
+        <span><b>Pairs with</b> Vol. 23 (typed output) · Vol. 25 (cost)</span>
       </div>
     </header>
 
@@ -908,17 +801,17 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves ↓</h3>
+        <h3>The nine moves</h3>
         <ol>
-          <li><span class="pill data">data</span> <a href="#h1">Know when you actually need this (often you don't)</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h2">Chunk your docs — small enough to be one idea</a></li>
-          <li><span class="pill model">model</span> <a href="#h3">Embed each chunk — turn meaning into numbers</a></li>
-          <li><span class="pill data">data</span> <a href="#h4">Store the vectors where you can search them</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h5">Search by meaning, not by keyword</a></li>
-          <li><span class="pill model">model</span> <a href="#h6">Stuff the top chunks into the prompt — that's it</a></li>
-          <li><span class="pill model">model</span> <a href="#h7">Make the model cite, and admit when it can't</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h8">Re-rank when the top hit isn't the best hit</a></li>
-          <li><span class="pill data">data</span> <a href="#h9">Keep the index fresh — stale answers are worse than none</a></li>
+          <li><a href="#h1">Know when you actually need this (often you don't)</a></li>
+          <li><a href="#h2">Chunk your docs — small enough to be one idea</a></li>
+          <li><a href="#h3">Embed each chunk — turn meaning into numbers</a></li>
+          <li><a href="#h4">Store the vectors where you can search them</a></li>
+          <li><a href="#h5">Search by meaning, not by keyword</a></li>
+          <li><a href="#h6">Stuff the top chunks into the prompt — that's it</a></li>
+          <li><a href="#h7">Make the model cite, and admit when it can't</a></li>
+          <li><a href="#h8">Re-rank when the top hit isn't the best hit</a></li>
+          <li><a href="#h9">Keep the index fresh — stale answers are worse than none</a></li>
         </ol>
       </aside>
     </section>
@@ -960,7 +853,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>First, check if you even need a database &mdash; most "RAG" problems are a paste-the-doc problem. <span class="pill data">data</span></h2>
+        <h2>First, check if you even need a database &mdash; most "RAG" problems are a paste-the-doc problem.</h2>
         <p>
           Retrieval has a real cost: another pipeline to build, embed, store, and keep fresh.
           Before you take it on, ask the cheap question &mdash; <em>does the whole knowledge fit
@@ -1009,7 +902,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Chunk your docs &mdash; cut them into pieces small enough to each be one idea. <span class="pill backend">backend</span></h2>
+        <h2>Chunk your docs &mdash; cut them into pieces small enough to each be one idea.</h2>
         <p>
           You don't store whole documents; you store <em>chunks</em>. The reason is simple: when
           someone asks about refunds, you want to hand the model the refund paragraph, not the
@@ -1020,7 +913,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">chunk.ts &mdash; split on seams, keep a little overlap</span></div>
+            <span class="label">chunk.ts</span></div>
 <pre><span class="cmt">// Aim for ~300–500 tokens per chunk. Split on paragraphs, not mid-sentence.</span>
 <span class="key">function</span> chunk(doc: string, size = <span class="amb">1600</span>, overlap = <span class="amb">200</span>): string[] {
   <span class="key">const</span> paras = doc.split(<span class="str">/\n\s*\n/</span>);   <span class="cmt">// natural seams first</span>
@@ -1052,7 +945,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Embed each chunk &mdash; turn its meaning into a list of numbers. <span class="pill model">model</span></h2>
+        <h2>Embed each chunk &mdash; turn its meaning into a list of numbers.</h2>
         <p>
           Here's the one genuinely new idea, and it's less mystical than it sounds. An
           <em>embedding</em> is a function that reads a piece of text and spits out a long list of
@@ -1063,7 +956,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">embed.ts &mdash; text in, a vector of meaning out</span></div>
+            <span class="label">embed.ts</span></div>
 <pre><span class="cmt">// You run this ONCE per chunk, ahead of time, and store the result.</span>
 <span class="key">async</span> <span class="key">function</span> embed(text: string): Promise&lt;number[]&gt; {
   <span class="key">const</span> res = <span class="key">await</span> google.embedContent({
@@ -1097,7 +990,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Store the vectors where you can actually search them &mdash; a JSON file scales, until it doesn't. <span class="pill data">data</span></h2>
+        <h2>Store the vectors where you can actually search them &mdash; a JSON file scales, until it doesn't.</h2>
         <p>
           For a prototype, your index is just an array in memory or a JSON file on disk &mdash;
           genuinely fine for a few thousand chunks. When that gets slow, you don't need an exotic
@@ -1107,7 +1000,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">store.sql &mdash; your existing Postgres, now with vectors</span></div>
+            <span class="label">store.sql</span></div>
 <pre><span class="key">CREATE EXTENSION IF NOT EXISTS</span> vector;
 
 <span class="key">CREATE TABLE</span> chunks (
@@ -1133,7 +1026,7 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Search by meaning &mdash; embed the question too, then find its nearest chunks. <span class="pill backend">backend</span></h2>
+        <h2>Search by meaning &mdash; embed the question too, then find its nearest chunks.</h2>
         <p>
           Retrieval at question-time is symmetric with indexing: you embed the user's question
           with the <em>same</em> model, then ask for the stored chunks whose vectors sit closest to
@@ -1143,7 +1036,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">search.sql &mdash; one query returns the top matches</span></div>
+            <span class="label">search.sql</span></div>
 <pre><span class="cmt">-- &lt;=&gt; is pgvector's cosine-distance operator. Smaller distance = closer.</span>
 <span class="key">SELECT</span> body, <span class="amb">1</span> - (embedding &lt;=&gt; $1) <span class="key">AS</span> similarity
 <span class="key">FROM</span>   chunks
@@ -1169,7 +1062,7 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Stuff the top chunks into the prompt &mdash; the "generation" half is almost anticlimactic. <span class="pill model">model</span></h2>
+        <h2>Stuff the top chunks into the prompt &mdash; the "generation" half is almost anticlimactic.</h2>
         <p>
           Here's the punchline nobody warns you about: once you have the right chunks, the rest is
           a normal prompt. You paste the retrieved text in as context, put the user's question
@@ -1180,7 +1073,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">answer.ts &mdash; retrieve, then ask on top of it</span></div>
+            <span class="label">answer.ts</span></div>
 <pre><span class="key">const</span> hits = <span class="key">await</span> search(question, { k: <span class="amb">5</span> });   <span class="cmt">// Move 05</span>
 <span class="key">const</span> context = hits.map((h) =&gt; h.body).join(<span class="str">"\n\n---\n\n"</span>);
 
@@ -1204,7 +1097,7 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Make the model cite its sources &mdash; and let it say "I don't know." <span class="pill model">model</span></h2>
+        <h2>Make the model cite its sources &mdash; and let it say "I don't know."</h2>
         <p>
           A grounded answer with no receipts is still asking for trust. Tell the model to attach
           the source of each claim, and &mdash; just as important &mdash; to refuse when the
@@ -1215,7 +1108,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">cite.ts &mdash; grounded answer + where it came from</span></div>
+            <span class="label">cite.ts</span></div>
 <pre><span class="cmt">// Tag each chunk with its source, then ask for citations back.</span>
 <span class="key">const</span> context = hits
   .map((h, i) =&gt; <span class="str">`[${i + 1}] (${h.doc})\n${h.body}`</span>)
@@ -1240,7 +1133,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Re-rank when the top hit isn't the best hit &mdash; embeddings get you close, not perfect. <span class="pill backend">backend</span></h2>
+        <h2>Re-rank when the top hit isn't the best hit &mdash; embeddings get you close, not perfect.</h2>
         <p>
           Pure vector search is fast but a little blunt: it ranks by overall similarity, which
           occasionally floats a vaguely-related chunk above the one that truly answers the
@@ -1269,7 +1162,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Keep the index fresh &mdash; a confident answer from a stale doc is the worst kind. <span class="pill data">data</span></h2>
+        <h2>Keep the index fresh &mdash; a confident answer from a stale doc is the worst kind.</h2>
         <p>
           The day your docs change, your index is wrong &mdash; and a retrieval bot will cite the
           outdated chunk with total confidence. So treat indexing as a pipeline, not a one-time

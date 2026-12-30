@@ -20,7 +20,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --line:       oklch(0.86 0.03 80);
       --line-strong:oklch(0.84 0.03 80);
       --margin:     oklch(0.70 0.13 27);
@@ -39,11 +39,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-pink:  oklch(0.80 0.12 350);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -67,13 +65,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -151,26 +143,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -208,14 +181,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -284,10 +256,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -335,18 +306,15 @@
       gap: 0.2rem;
     }
     .node .n-k {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.66rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--margin);
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
+      color: var(--margin); font-variant-numeric: tabular-nums; }
     .node .n-t { font-weight: 600; font-size: 0.95rem; }
     .node .n-d { font-size: 0.82rem; color: var(--ink-soft); }
     .node.loopback { border-style: dashed; border-color: var(--accent); background: var(--accent-wash); }
     .arrow {
       align-self: center;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--margin);
       font-size: 1.2rem;
       flex: 0 0 auto;
@@ -382,24 +350,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.code     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.concept  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.loop     { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -432,9 +382,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -456,9 +405,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -478,9 +426,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -489,7 +436,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -555,11 +502,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -604,15 +549,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -625,15 +568,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -642,36 +586,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 10</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;01</span>
-        <span class="tag">ai</span>
-        <span class="tag">agents</span>
-      </div>
-
-      <h1>The <span class="accent">agent loop</span> &mdash; build your first tool-using AI from scratch.</h1>
-
-      <p class="deck">
-        Everyone keeps saying "agents" like it's a black box you have to buy.
-        It isn't. An agent is a <code>while</code> loop that can call your
-        functions. That's the whole secret. This notebook builds one from a
-        single API call up to a streaming CLI &mdash; no framework, no magic,
-        just the loop and the four moves that make it work.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>The <span class="accent">agent loop</span></h1>
+      <p class="deck">An agent is a while loop that can call your functions. Build one in Python, from a single API call to a streaming CLI.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 10 · June 1, 2026 · 16 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~16 min</span>
-        <span><b>Stack</b> · Python + Claude API</span>
-        <span><b>Assumes</b> · you can run a <code>.py</code> file</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Python + Claude API</span>
+        <span><b>Assumes</b> you can run a <code>.py</code> file</span>
       </div>
     </header>
 
@@ -700,18 +624,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The build order ↓</h3>
+        <h3>The build order</h3>
         <ol>
           <li><a href="#s1">The mental model: agent = loop + tools</a></li>
-          <li><span class="pill code">code</span> <a href="#s2">Hello, model — your first call</a></li>
-          <li><span class="pill concept">concept</span> <a href="#s3">Define a tool the model can ask for</a></li>
-          <li><span class="pill loop">loop</span> <a href="#s4">The loop — run the tool, hand it back</a></li>
-          <li><span class="pill loop">loop</span> <a href="#s5">Let it chain — multi-step on its own</a></li>
-          <li><span class="pill concept">concept</span> <a href="#s6">Stop conditions — no runaway loops</a></li>
-          <li><span class="pill code">code</span> <a href="#s7">Structured output you can trust</a></li>
-          <li><span class="pill concept">concept</span> <a href="#s8">The open notebook — a test harness</a></li>
-          <li><span class="pill code">code</span> <a href="#s9">Stream it so it feels alive</a></li>
-          <li><span class="pill loop">ship</span> <a href="#s10">Wrap it as a CLI &amp; ship</a></li>
+          <li><a href="#s2">Hello, model — your first call</a></li>
+          <li><a href="#s3">Define a tool the model can ask for</a></li>
+          <li><a href="#s4">The loop — run the tool, hand it back</a></li>
+          <li><a href="#s5">Let it chain — multi-step on its own</a></li>
+          <li><a href="#s6">Stop conditions — no runaway loops</a></li>
+          <li><a href="#s7">Structured output you can trust</a></li>
+          <li><a href="#s8">The open notebook — a test harness</a></li>
+          <li><a href="#s9">Stream it so it feels alive</a></li>
+          <li><a href="#s10">Wrap it as a CLI &amp; ship</a></li>
         </ol>
       </aside>
     </section>
@@ -751,7 +675,7 @@
     <article class="hack" id="s2">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Hello, model &mdash; the one call everything is built on. <span class="pill code">code</span></h2>
+        <h2>Hello, model &mdash; the one call everything is built on.</h2>
         <p>
           Before tools, before loops, get one round-trip working. Install the SDK,
           set your key, send a message, print the reply. If this runs, you have
@@ -811,7 +735,7 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s3">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Define a tool &mdash; teach the model what it's allowed to ask for. <span class="pill concept">concept</span></h2>
+        <h2>Define a tool &mdash; teach the model what it's allowed to ask for.</h2>
         <p>
           A "tool" is just a function you've described in JSON so the model knows
           it exists. You're not giving the model your code &mdash; you're giving it a
@@ -873,7 +797,7 @@ DISPATCH = {<span class="str">"calculate"</span>: calculate}</pre>
     <article class="hack" id="s4">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>The loop &mdash; run the tool, hand the result back. <span class="pill loop">loop</span></h2>
+        <h2>The loop &mdash; run the tool, hand the result back.</h2>
         <p>
           Here's the heart of it. You send the message <em>with</em> the tools
           attached. If the model just answers, you're done. If it asks for a tool,
@@ -886,7 +810,7 @@ DISPATCH = {<span class="str">"calculate"</span>: calculate}</pre>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">agent.py — the core</span>
+            <span class="label">agent.py</span>
           </div>
 <pre><span class="key">from</span> tools <span class="key">import</span> TOOLS, DISPATCH
 
@@ -940,7 +864,7 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s5">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Let it chain &mdash; turn the if into a while. <span class="pill loop">loop</span></h2>
+        <h2>Let it chain &mdash; turn the if into a while.</h2>
         <p>
           Step 03 handled one tool call. Real tasks need several in a row &mdash;
           read a file, <em>then</em> count something, <em>then</em> answer. The fix is
@@ -952,7 +876,7 @@ resp = client.messages.<span class="fn">create</span>(
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">agent.py — the real loop</span>
+            <span class="label">agent.py</span>
           </div>
 <pre><span class="key">def</span> <span class="fn">run_agent</span>(task: str) -> str:
     messages = [{<span class="str">"role"</span>: <span class="str">"user"</span>, <span class="str">"content"</span>: task}]
@@ -1006,7 +930,7 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s6">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Stop conditions &mdash; because <code>while True</code> is a loaded gun. <span class="pill concept">concept</span></h2>
+        <h2>Stop conditions &mdash; because <code>while True</code> is a loaded gun.</h2>
         <p>
           An unbounded loop plus a model that can get confused equals a meter that
           spins forever. Three guardrails turn the toy into something you'd
@@ -1065,7 +989,7 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s7">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Structured output &mdash; get JSON you can actually parse. <span class="pill code">code</span></h2>
+        <h2>Structured output &mdash; get JSON you can actually parse.</h2>
         <p>
           Sometimes you don't want a chat &mdash; you want clean data. The reliable way
           isn't "please reply in JSON" and hope. It's to define a tool whose schema
@@ -1120,7 +1044,7 @@ data = resp.content[<span class="amb">0</span>].input   <span class="cmt"># alre
     <article class="hack" id="s8">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The open notebook &mdash; a scratch harness you keep open. <span class="pill concept">concept</span></h2>
+        <h2>The open notebook &mdash; a scratch harness you keep open.</h2>
         <p>
           This is the habit that made me actually fast: a tiny test file I run on
           every change, with a few fixed prompts and a clock. Not a unit-test
@@ -1184,7 +1108,7 @@ CASES = [
     <article class="hack" id="s9">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Stream it &mdash; make the wait feel like thinking, not lag. <span class="pill code">code</span></h2>
+        <h2>Stream it &mdash; make the wait feel like thinking, not lag.</h2>
         <p>
           A four-second silent pause feels broken. The same four seconds with text
           appearing word by word feels alive. Streaming is a one-line change to how
@@ -1224,7 +1148,7 @@ final = stream.<span class="fn">get_final_message</span>()      <span class="cmt
     <article class="hack" id="s10">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Wrap it as a CLI &mdash; from script to thing you actually use. <span class="pill loop">ship</span></h2>
+        <h2>Wrap it as a CLI &mdash; from script to thing you actually use.</h2>
         <p>
           The last yard is making it runnable without editing the file. Forty lines
           of glue: a system prompt that sets the agent's job, an input loop, and a
@@ -1286,7 +1210,6 @@ SYSTEM = (
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole agent, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

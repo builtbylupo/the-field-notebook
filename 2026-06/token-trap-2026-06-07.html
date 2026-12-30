@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -37,11 +38,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-pink:  oklch(0.78 0.13 350);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -65,13 +64,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -149,26 +142,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -206,14 +180,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -269,11 +242,10 @@
     .bar-row:last-child { margin-bottom: 0; }
     .bar-label {
       display: flex; justify-content: space-between;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-soft);
       margin-bottom: 0.28rem;
-      letter-spacing: 0.02em;
     }
     .bar-label b { color: var(--ink); }
     .bar-track {
@@ -320,24 +292,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .move h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .move h2 .pill.snippet  { background: var(--paper-deep); color: var(--ink-soft); }
-    .move h2 .pill.mindset  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .move h2 .pill.workflow { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .move > .body { min-width: 0; }
     .move > .body > p { max-width: var(--measure); }
@@ -370,9 +324,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -394,9 +347,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -416,9 +368,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -427,7 +378,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -436,16 +387,13 @@
     .say {
       background: var(--accent-wash);
       border: 1px solid oklch(0.84 0.05 250);
-      border-left: 3px solid var(--accent);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.95rem;
     }
     .say .lbl {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--accent-ink);
       display: block;
       margin-bottom: 0.35rem;
@@ -529,11 +477,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -578,15 +524,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -598,10 +542,14 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -610,36 +558,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 14</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;07</span>
-        <span class="tag">ai</span>
-        <span class="tag">context</span>
-      </div>
-
-      <h1>The <span class="accent">token trap</span> &mdash; feed the model less, get a better build.</h1>
-
-      <p class="deck">
-        The instinct when an AI gets something wrong is to give it <em>more</em> &mdash;
-        paste the whole file, the whole page, the whole codebase. That's the trap.
-        More context isn't more signal; it's more noise to wade through. This entry
-        is about the opposite move: serialize a page down to the 3,000 tokens that
-        actually matter, and watch the model nail the rebuild on the first try.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>The <span class="accent">token trap</span></h1>
+      <p class="deck">Three browser snippets that cut a page from 50,000 tokens to about 3,000, so the model reads the part that matters.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 14 · June 7, 2026 · 11 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~11 min</span>
-        <span><b>Surface</b> · Chrome DevTools console</span>
-        <span><b>Assumes</b> · you paste pages into an AI sometimes</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Chrome DevTools console</span>
+        <span><b>Assumes</b> you paste pages into an AI sometimes</span>
       </div>
     </header>
 
@@ -668,7 +596,7 @@
       </div>
 
       <aside class="meter" aria-label="Token cost comparison">
-        <h3>Same page, two payloads ↓</h3>
+        <h3>Same page, two payloads</h3>
 
         <div class="bar-row">
           <div class="bar-label"><span>raw <b>outerHTML</b> dump</span><b>~50,000 tok</b></div>
@@ -691,7 +619,7 @@
     <article class="move" id="m1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Name the trap before you fall in it. <span class="pill mindset">mindset</span></h2>
+        <h2>Name the trap before you fall in it.</h2>
         <p>
           Quick gut-check before any of the snippets matter. When you paste something
           into an AI to get help, ask: <em>what fraction of this is the model actually
@@ -726,7 +654,7 @@
     <article class="move" id="m2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>The topography map &mdash; <code>!ai-page-map</code>. <span class="pill snippet">console snippet</span></h2>
+        <h2>The topography map &mdash; <code>!ai-page-map</code>.</h2>
         <p>
           Start with the lightest one. This ignores all text, colors, and detail and
           walks the page top to bottom, emitting a clean markdown tree of just the
@@ -738,7 +666,7 @@
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">console — !ai-page-map</span>
+            <span class="label">console</span>
           </div>
 <pre>(<span class="fn">function</span> mapPageTopography() {
   <span class="fn">function</span> getStructure(node, depth = <span class="amb">0</span>) {
@@ -770,7 +698,7 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Open any site you like, hit <kbd>F12</kbd>, paste the snippet into the
             <b>Console</b> tab, press <kbd>Enter</kbd>. The tree is already on your
@@ -785,7 +713,7 @@
     <article class="move" id="m3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>The interactive surface &mdash; <code>!ai-surface</code>. <span class="pill snippet">console snippet</span></h2>
+        <h2>The interactive surface &mdash; <code>!ai-surface</code>.</h2>
         <p>
           Different question, different cut. When you don't care about layout but you
           care about <em>what's clickable</em> &mdash; every button, link, input, and form,
@@ -796,7 +724,7 @@
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">console — !ai-surface</span>
+            <span class="label">console</span>
           </div>
 <pre>(<span class="fn">function</span> extractActionSurface() {
   <span class="key">const</span> actions = [];
@@ -832,7 +760,7 @@
     <article class="move" id="m4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>The big one &mdash; <code>!ai-dom-lite</code>, the 94% compressor. <span class="pill snippet">console snippet</span></h2>
+        <h2>The big one &mdash; <code>!ai-dom-lite</code>, the 94% compressor.</h2>
         <p>
           When you genuinely need the <em>full</em> structure &mdash; rebuild this whole
           landing page in React &mdash; this is the snippet that makes it possible without
@@ -845,7 +773,7 @@
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">console — !ai-dom-lite</span>
+            <span class="label">console</span>
           </div>
 <pre>(<span class="fn">function</span> exportCleanDOM() {
   <span class="key">const</span> clone = document.body.cloneNode(<span class="key">true</span>);
@@ -882,7 +810,7 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             <code>!ai-dom-lite</code> keeps <code>class</code> names, so it's gold for
             Tailwind-built sites &mdash; the classes <em>are</em> the design. On a site using
@@ -897,7 +825,7 @@
     <article class="move" id="m5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>The combo move &mdash; theme + structure in two pastes. <span class="pill workflow">workflow</span></h2>
+        <h2>The combo move &mdash; theme + structure in two pastes.</h2>
         <p>
           Here's how the snippets compound. To get an AI to convincingly rebuild a
           live page, it needs two things: the <em>brand</em> (colors, fonts) and the
@@ -909,7 +837,7 @@
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">console — !ai-theme (run first, nothing selected)</span>
+            <span class="label">console</span>
           </div>
 <pre>(<span class="fn">function</span> designSystemExtractor() {
   <span class="key">const</span> colors = <span class="key">new</span> Set(), fonts = <span class="key">new</span> Set();
@@ -949,7 +877,7 @@
     <article class="move" id="m6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>The principle that outlives the snippets. <span class="pill mindset">mindset</span></h2>
+        <h2>The principle that outlives the snippets.</h2>
         <p>
           The console tricks are handy, but they're just one instance of a rule that
           shows up everywhere I work with models. A bloated <code>CLAUDE.md</code> that
@@ -966,7 +894,7 @@
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Next time you're about to paste a big blob into an AI, stop and ask
             <b>"what here is signal?"</b> Delete the rest before you hit send. That one
@@ -979,7 +907,6 @@
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -40,11 +40,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-violet:oklch(0.78 0.12 300);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -68,13 +66,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -152,32 +144,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -215,14 +182,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -294,10 +260,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -333,26 +298,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.frontend { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.backend  { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.model    { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.polish   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -385,9 +330,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -411,9 +355,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -433,9 +376,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -444,7 +386,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -484,10 +426,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -554,8 +494,8 @@
     .pcard .pc-top:empty { padding: 0; }
     .pcard .pc-tag {
       display: inline-block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       background: var(--accent-wash); color: var(--accent-ink);
       padding: 0.18em 0.55em; border-radius: 999px;
     }
@@ -564,8 +504,8 @@
     .pcard .pc-sub { color: var(--ink-soft); font-size: 0.88rem; margin-top: 0.25rem; }
     .pcard .pc-stats { display: flex; gap: 1rem; margin-top: 0.7rem; }
     .pcard .pc-stats div { line-height: 1.1; }
-    .pcard .pc-stats .n { font-family: 'Geist Mono', monospace; font-weight: 600; font-size: 1rem; color: var(--ink); }
-    .pcard .pc-stats .l { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute); }
+    .pcard .pc-stats .n { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-weight: 600; font-size: 1rem; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .pcard .pc-stats .l { font-size: 0.66rem; color: var(--ink-mute); }
     .pcard .pc-cta {
       margin-top: 0.85rem;
       display: inline-block;
@@ -625,10 +565,8 @@
     }
     @media (max-width: 720px) { .compare { grid-template-columns: minmax(0, 1fr); } }
     .compare .col h4 {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
       margin-bottom: 0.5rem;
       display: flex; align-items: center; gap: 0.45rem;
     }
@@ -676,8 +614,7 @@
       color: var(--ink);
     }
     .phone .s-head .k {
-      font-family: 'Geist Mono', monospace; font-size: 0.58rem;
-      letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.58rem; opacity: 0.9;
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.15rem; margin-top: 0.15rem; }
     .phone .s-list { padding: 0.7rem 0.8rem; display: grid; gap: 0.55rem; }
@@ -696,7 +633,7 @@
     }
     .phone .s-row .nm { font-size: 0.78rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
     .phone .s-row .ds { font-size: 0.64rem; color: var(--ink-mute); }
-    .phone .s-row .pr { font-family: 'Geist Mono', monospace; font-size: 0.72rem; font-weight: 600; color: var(--accent-ink); }
+    .phone .s-row .pr { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.72rem; font-weight: 600; color: var(--accent-ink); }
     .phone-cap { max-width: 40ch; }
     .phone-cap p { font-size: 0.95rem; }
     .phone-cap .scribble { margin-top: 0.6rem; }
@@ -729,14 +666,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -760,14 +697,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -781,22 +717,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -807,46 +734,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 23</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;23</span>
-        <span class="tag">build</span>
-        <span class="tag">json</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Make the model <span class="accent">hand you JSON</span> &mdash; ten moves for turning a prompt into typed UI.</h1>
-
-      <p class="deck">
-        Prose is for humans. Your interface wants an <em>object</em> &mdash; a title here,
-        a price there, a list it can <code>.map()</code> over. This notebook is the move
-        that stops you from regex-ing a paragraph apart: you ask Claude or Gemini for a
-        schema-shaped payload, validate it, and render it straight into components.
-        One schema, one validator, one fallback. Both models, side by side.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Make the model hand you <span class="accent">JSON</span></h1>
+      <p class="deck">Ask Claude or Gemini for a typed object, check it, and render it straight into your UI. Ten moves.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 23 · June 23, 2026 · 12 min read · Updated Dec 30, 2026</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>Zod</b></span>
-        <span class="sbadge violet"><b>TypeScript</b></span>
-      </div>
-      <p class="chip-note">Claude messages.create. Gemini responseSchema. Zod 3.x. TypeScript strict.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~12 min</span>
-        <span><b>Surface</b> · one API route + a render fn</span>
-        <span><b>Assumes</b> · you've called a model once before</span>
-        <span><b>Pairs with</b> · Vol. 22 (streaming)</span>
-        <span><b>Updated</b> · Dec 30, 2026</span>
+        <span><b>Uses</b> one API route + a render fn</span>
+        <span><b>Assumes</b> you've called a model once before</span>
+        <span><b>Pairs with</b> Vol. 22 (streaming)</span>
       </div>
     </header>
 
@@ -876,18 +774,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill model">model</span> <a href="#h1">Stop parsing prose — ask for the object</a></li>
-          <li><span class="pill backend">design</span> <a href="#h2">Write the schema first (it's the spec)</a></li>
-          <li><span class="pill model">claude</span> <a href="#h3">Claude: tool-use as a JSON contract</a></li>
-          <li><span class="pill model">gemini</span> <a href="#h4">Gemini: responseSchema + JSON mode</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h5">Validate at the door with Zod</a></li>
-          <li><span class="pill frontend">frontend</span> <a href="#h6">Map the object straight into UI</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h7">The fallback when JSON breaks</a></li>
-          <li><span class="pill design">design</span> <a href="#h8">One enum saves you ten if-statements</a></li>
-          <li><span class="pill frontend">frontend</span> <a href="#h9">Stream JSON without the half-object flicker</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h10">The trust test — would you ship it blind?</a></li>
+          <li><a href="#h1">Stop parsing prose — ask for the object</a></li>
+          <li><a href="#h2">Write the schema first (it's the spec)</a></li>
+          <li><a href="#h3">Claude: tool-use as a JSON contract</a></li>
+          <li><a href="#h4">Gemini: responseSchema + JSON mode</a></li>
+          <li><a href="#h5">Validate at the door with Zod</a></li>
+          <li><a href="#h6">Map the object straight into UI</a></li>
+          <li><a href="#h7">The fallback when JSON breaks</a></li>
+          <li><a href="#h8">One enum saves you ten if-statements</a></li>
+          <li><a href="#h9">Stream JSON without the half-object flicker</a></li>
+          <li><a href="#h10">The trust test — would you ship it blind?</a></li>
         </ol>
       </aside>
     </section>
@@ -915,7 +813,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Stop parsing prose &mdash; the cheapest reliability win is asking for the object, not the answer. <span class="pill model">model</span></h2>
+        <h2>Stop parsing prose &mdash; the cheapest reliability win is asking for the object, not the answer.</h2>
         <p>
           The instinct is to ask "describe a product card for running shoes" and then
           pull the pieces out of whatever comes back. Don't. Every sentence the model
@@ -942,7 +840,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Write the schema first &mdash; it's not boilerplate, it's the spec for the whole feature. <span class="pill backend">design</span></h2>
+        <h2>Write the schema first &mdash; it's not boilerplate, it's the spec for the whole feature.</h2>
         <p>
           Before you touch the prompt, write down the exact shape you want back. This is
           the most important five minutes of the build, because the schema is simultaneously
@@ -951,7 +849,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">schema.ts &mdash; the single source of truth</span></div>
+            <span class="label">schema.ts</span></div>
 <pre><span class="cmt">// One shape. The prompt obeys it, the validator enforces it,</span>
 <span class="cmt">// the component reads it. Define it once, here.</span>
 <span class="key">type</span> ProductCard = {
@@ -977,7 +875,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Claude &mdash; use a tool as the JSON contract, so the model <em>has</em> to fill your shape. <span class="pill model">claude</span></h2>
+        <h2>Claude &mdash; use a tool as the JSON contract, so the model <em>has</em> to fill your shape.</h2>
         <p>
           The cleanest way to get strict JSON out of Claude is to define a tool whose
           <code>input_schema</code> is your shape, then force the model to call it. Claude
@@ -986,7 +884,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">route.ts &mdash; Claude, tool as schema</span></div>
+            <span class="label">route.ts</span></div>
 <pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">"@anthropic-ai/sdk"</span>;
 <span class="key">const</span> client = <span class="key">new</span> Anthropic();
 
@@ -1028,7 +926,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Gemini &mdash; hand it a <code>responseSchema</code> and turn JSON mode on. Same idea, fewer moving parts. <span class="pill model">gemini</span></h2>
+        <h2>Gemini &mdash; hand it a <code>responseSchema</code> and turn JSON mode on. Same idea, fewer moving parts.</h2>
         <p>
           Gemini takes the schema directly in the request config. You set
           <code>responseMimeType</code> to JSON, pass your shape as
@@ -1040,7 +938,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">route.ts &mdash; Gemini, responseSchema</span></div>
+            <span class="label">route.ts</span></div>
 <pre><span class="key">import</span> { GoogleGenAI, Type } <span class="key">from</span> <span class="str">"@google/genai"</span>;
 <span class="key">const</span> ai = <span class="key">new</span> GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
 
@@ -1085,7 +983,7 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Validate at the door &mdash; "the model promised a schema" and "the bytes match it" are different facts. <span class="pill backend">backend</span></h2>
+        <h2>Validate at the door &mdash; "the model promised a schema" and "the bytes match it" are different facts.</h2>
         <p>
           Constrained decoding is good, not perfect. A field can come back as a string
           where you wanted a number, an enum can drift, a required key can go missing on a
@@ -1095,7 +993,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">card.schema.ts &mdash; Zod is the bouncer</span></div>
+            <span class="label">card.schema.ts</span></div>
 <pre><span class="key">import</span> { z } <span class="key">from</span> <span class="str">"zod"</span>;
 
 <span class="key">export const</span> Card = z.object({
@@ -1128,7 +1026,7 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Map the object straight into UI &mdash; this is the moment the whole approach pays off. <span class="pill frontend">frontend</span></h2>
+        <h2>Map the object straight into UI &mdash; this is the moment the whole approach pays off.</h2>
         <p>
           Once <code>card</code> is a validated, typed object, the component is boring &mdash;
           and boring is the goal. No conditionals guessing whether a field exists, no string
@@ -1138,7 +1036,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">ProductCard.tsx &mdash; object in, JSX out</span></div>
+            <span class="label">ProductCard.tsx</span></div>
 <pre><span class="key">function</span> ProductCard({ card }: { card: Card }) {
   <span class="key">return</span> (
     &lt;article className=<span class="str">"card"</span>&gt;
@@ -1162,7 +1060,7 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The fallback when JSON breaks &mdash; design the sad path before you need it. <span class="pill polish">polish</span></h2>
+        <h2>The fallback when JSON breaks &mdash; design the sad path before you need it.</h2>
         <p>
           A stray token, a truncated response, a model that decided to wrap your JSON in a
           <code>```json</code> fence &mdash; it happens. The difference between a toy and a
@@ -1172,7 +1070,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">safeCard.ts &mdash; never throw into the render tree</span></div>
+            <span class="label">safeCard.ts</span></div>
 <pre><span class="key">export function</span> safeCard(raw: <span class="vio">string</span> | <span class="vio">object</span>): Card | <span class="key">null</span> {
   <span class="key">try</span> {
     <span class="cmt">// 1. some models fence JSON in ```json … ``` — strip it</span>
@@ -1202,7 +1100,7 @@
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>One enum saves you ten if-statements &mdash; constrain the choice, not just the type. <span class="pill design">design</span></h2>
+        <h2>One enum saves you ten if-statements &mdash; constrain the choice, not just the type.</h2>
         <p>
           The single highest-leverage field in a schema is an <code>enum</code>. The moment
           you write <code>badge: "new" | "sale" | "none"</code> instead of
@@ -1246,7 +1144,7 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Stream JSON without the half-object flicker &mdash; wait for whole, render once. <span class="pill frontend">frontend</span></h2>
+        <h2>Stream JSON without the half-object flicker &mdash; wait for whole, render once.</h2>
         <p>
           Vol. 22 was about streaming prose so the app breathes. JSON is the exception that
           proves the rule: a half-parsed object is <em>worse</em> than a spinner, because
@@ -1256,7 +1154,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">useCard.ts &mdash; buffer, then commit</span></div>
+            <span class="label">useCard.ts</span></div>
 <pre><span class="key">let</span> buf = <span class="str">""</span>;
 setLoading(<span class="key">true</span>);              <span class="cmt">// show the skeleton, not a partial card</span>
 
@@ -1276,7 +1174,7 @@ setLoading(<span class="key">false</span>);</pre>
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The trust test &mdash; would you render this object on a real page without reading it first? <span class="pill polish">polish</span></h2>
+        <h2>The trust test &mdash; would you render this object on a real page without reading it first?</h2>
         <p>
           Here's the bar. If you'd happily pipe the model's output straight into production
           UI without eyeballing it &mdash; because the schema constrains it, the validator

@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -148,26 +141,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -205,14 +179,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -281,10 +254,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -319,24 +291,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.design  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.model { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -369,9 +323,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -392,9 +345,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -414,9 +366,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -425,7 +376,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -445,10 +396,8 @@
     .compare .card.claude { background: var(--amber-wash); border-color: oklch(0.82 0.07 70); }
     .compare .card.gemini { background: var(--accent-wash); border-color: oklch(0.82 0.05 250); }
     .compare .card h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.4rem;
     }
     .compare .card.claude h4 { color: oklch(0.42 0.13 68); }
@@ -489,10 +438,9 @@
     }
     .ladder .rung b { color: var(--ink); }
     .ladder .rung .n {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--margin);
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
+      color: var(--margin); font-variant-numeric: tabular-nums; }
 
     /* Closing cheat sheet */
     .cheat {
@@ -532,11 +480,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -581,15 +527,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -602,15 +546,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -619,36 +564,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 17</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;17</span>
-        <span class="tag">build</span>
-        <span class="tag">ai-app</span>
-      </div>
-
-      <h1>Build an AI app in an <span class="accent">afternoon</span> &mdash; frontend + model, the non-dev way.</h1>
-
-      <p class="deck">
-        Past notebooks were about the model in a chat box. This one is about the
-        model behind glass &mdash; wired into a real interface that streams, renders,
-        and looks like you meant it. Nine steps from a one-line idea to a styled,
-        working app. No CS degree. A model that does the heavy lifting, and a
-        contract that keeps it honest.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Build an AI app <span class="accent">in an afternoon</span></h1>
+      <p class="deck">Nine steps from a one-line idea to a styled, working app. You don't need a CS degree.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 17 · June 17, 2026 · 15 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~15 min</span>
-        <span><b>Stack</b> · Next.js + Tailwind + a model API</span>
-        <span><b>Assumes</b> · you can run <code>npm</code></span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Next.js + Tailwind + a model API</span>
+        <span><b>Assumes</b> you can run <code>npm</code></span>
       </div>
     </header>
 
@@ -682,17 +607,17 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill">scope</span> <a href="#h1">One sentence, then scope it down</a></li>
-          <li><span class="pill model">contract</span> <a href="#h2">Decide the shape first (the contract)</a></li>
-          <li><span class="pill model">model</span> <a href="#h3">Write the prompt that fills the shape</a></li>
-          <li><span class="pill terminal">wiring</span> <a href="#h4">A server route that holds the key</a></li>
-          <li><span class="pill terminal">wiring</span> <a href="#h5">Stream it, don't make them wait</a></li>
-          <li><span class="pill design">render</span> <a href="#h6">Render the shape into panels</a></li>
-          <li><span class="pill design">design</span> <a href="#h7">The design pass — Claude vs Gemini</a></li>
-          <li><span class="pill design">render</span> <a href="#h8">Empty, loading, broken — the unglamorous states</a></li>
-          <li><span class="pill terminal">ship</span> <a href="#h9">Ship it free, share the link</a></li>
+          <li><a href="#h1">One sentence, then scope it down</a></li>
+          <li><a href="#h2">Decide the shape first (the contract)</a></li>
+          <li><a href="#h3">Write the prompt that fills the shape</a></li>
+          <li><a href="#h4">A server route that holds the key</a></li>
+          <li><a href="#h5">Stream it, don't make them wait</a></li>
+          <li><a href="#h6">Render the shape into panels</a></li>
+          <li><a href="#h7">The design pass — Claude vs Gemini</a></li>
+          <li><a href="#h8">Empty, loading, broken — the unglamorous states</a></li>
+          <li><a href="#h9">Ship it free, share the link</a></li>
         </ol>
       </aside>
     </section>
@@ -701,7 +626,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Say it in one sentence &mdash; then cut it in half. <span class="pill">scope</span></h2>
+        <h2>Say it in one sentence &mdash; then cut it in half.</h2>
         <p>
           Every app I've actually finished started as a sentence I could say out loud.
           "A page where I paste a job description and it spits back three resume
@@ -730,7 +655,7 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Write your idea as <b>input → call → output</b> on one line. If you can't,
             you don't have an app yet &mdash; you have a category. Narrow until it fits.
@@ -743,7 +668,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Decide the output <em>shape</em> before you design anything. <span class="pill model">contract</span></h2>
+        <h2>Decide the output <em>shape</em> before you design anything.</h2>
         <p>
           This is the step I skipped for months and the one that changed everything.
           Before I touch a single pixel, I write down the exact JSON the model has to
@@ -787,7 +712,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Write the prompt that <em>fills</em> the shape, not one that "writes posts." <span class="pill model">model</span></h2>
+        <h2>Write the prompt that <em>fills</em> the shape, not one that "writes posts."</h2>
         <p>
           Now the prompt has an easy job. It isn't being asked to be creative in a
           vacuum &mdash; it's being asked to fill in a form you already drew. I give the
@@ -820,7 +745,7 @@ Return ONLY valid JSON matching this shape:</span>
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             Ask for JSON and you'll still get a model that occasionally wraps it in
             <code>```json</code> fences or a "Sure! Here you go:". Strip fences and
@@ -835,7 +760,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Put the API key on a server route &mdash; never in the browser. <span class="pill terminal">wiring</span></h2>
+        <h2>Put the API key on a server route &mdash; never in the browser.</h2>
         <p>
           The one rule that isn't optional. Your model API key is a password to your
           credit card. If it ships to the browser, anyone who opens DevTools can read
@@ -872,7 +797,7 @@ Return ONLY valid JSON matching this shape:</span>
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             Add <code>.env.local</code> to <code>.gitignore</code> <b>before</b> your first
             commit, not after. A leaked key in git history is leaked forever, even if
@@ -886,7 +811,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Stream the response &mdash; the wait is what makes it feel cheap. <span class="pill terminal">wiring</span></h2>
+        <h2>Stream the response &mdash; the wait is what makes it feel cheap.</h2>
         <p>
           A model call takes a few seconds. If your app shows a dead spinner the whole
           time, it feels broken even when it's working. The fix is streaming: the
@@ -898,7 +823,7 @@ Return ONLY valid JSON matching this shape:</span>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the browser side — read the stream</span>
+            <span class="label">the browser side</span>
           </div>
 <pre><span class="key">const</span> res = <span class="key">await</span> fetch(<span class="str">"/api/draft"</span>, {
   method: <span class="str">"POST"</span>,
@@ -927,7 +852,7 @@ Return ONLY valid JSON matching this shape:</span>
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Before building any UI, log each chunk to the console and just watch the
             text assemble itself. It's weirdly satisfying, and it tells you exactly
@@ -941,7 +866,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Render the shape into panels &mdash; one field, one element. <span class="pill design">render</span></h2>
+        <h2>Render the shape into panels &mdash; one field, one element.</h2>
         <p>
           Because you wrote the contract in step 2, this part is almost boring &mdash; in
           the good way. You <code>.map()</code> over <code>drafts</code> and each field
@@ -979,7 +904,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The design pass &mdash; and why Claude and Gemini feel different here. <span class="pill design">design</span></h2>
+        <h2>The design pass &mdash; and why Claude and Gemini feel different here.</h2>
         <p>
           Now it works and looks like a homework assignment. The design pass is where
           you hand the model your bare component and ask it to make it feel made. This
@@ -1041,7 +966,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Build the unglamorous states &mdash; empty, loading, broken. <span class="pill design">render</span></h2>
+        <h2>Build the unglamorous states &mdash; empty, loading, broken.</h2>
         <p>
           This is the gap between a demo and a thing people can actually use. A demo
           handles the happy path. An app handles the moment the model returns nothing,
@@ -1073,7 +998,7 @@ Return ONLY valid JSON matching this shape:</span>
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             Test the broken path on purpose: unplug your wifi mid-request, or feed the
             model an empty idea. If your app explodes, your users found the bug before
@@ -1087,7 +1012,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Ship it free, get the link, send it to one person. <span class="pill terminal">ship</span></h2>
+        <h2>Ship it free, get the link, send it to one person.</h2>
         <p>
           The last 10% that never happens for most people. A project on your laptop
           isn't real until someone else can open it. Push to GitHub, point Vercel at
@@ -1118,7 +1043,7 @@ Return ONLY valid JSON matching this shape:</span>
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Set the key in <b>Vercel's environment variables</b>, never in the code.
             Same rule as step 4, one layer up: the platform holds the secret, the repo
@@ -1131,7 +1056,6 @@ Return ONLY valid JSON matching this shape:</span>
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole build, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

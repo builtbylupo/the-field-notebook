@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -148,26 +141,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -205,14 +179,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -281,10 +254,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -319,24 +291,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.context  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.mindset  { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -369,9 +323,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -392,9 +345,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -414,9 +366,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -425,7 +376,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -451,10 +402,8 @@
       border: 1px solid oklch(0.82 0.06 145);
     }
     .ba h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.4rem;
     }
     .ba .before h4 { color: var(--margin); }
@@ -480,10 +429,8 @@
       position: relative;
     }
     .flow .node .step {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
       display: block;
       margin-bottom: 0.2rem;
@@ -493,7 +440,7 @@
     .flow .arrow {
       align-self: center;
       color: var(--margin);
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 1.1rem;
       flex: 0 0 auto;
     }
@@ -556,11 +503,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -605,15 +550,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -626,15 +569,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -643,36 +587,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 13</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;05</span>
-        <span class="tag">ai</span>
-        <span class="tag">workflow</span>
-      </div>
-
-      <h1>Context before code &mdash; how I stopped <span class="accent">re-prompting</span> and started directing.</h1>
-
-      <p class="deck">
-        The recent notebooks were about getting the model to <em>build</em> things.
-        This one is about getting it to build the <em>right</em> thing the first time.
-        Nine moves for setting up context so the AI shows up already knowing the brief
-        &mdash; the shift from operating it like a tool to directing it like a teammate.
-        Learned the slow way, over five months of session logs.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1><span class="accent">Context</span> before code</h1>
+      <p class="deck">Nine ways to brief an AI so it builds the right thing the first time. From five months of session logs.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 13 · June 5, 2026 · 13 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~13 min</span>
-        <span><b>Surface</b> · any agent (Claude Code, Cursor, Gemini)</span>
-        <span><b>Assumes</b> · you've prompted a model into a corner once</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> any agent (Claude Code, Cursor, Gemini)</span>
+        <span><b>Assumes</b> you've prompted a model into a corner once</span>
       </div>
     </header>
 
@@ -701,17 +625,17 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves ↓</h3>
+        <h3>The nine moves</h3>
         <ol>
-          <li><span class="pill mindset">mindset</span> <a href="#h1">Context precedes code</a></li>
-          <li><span class="pill context">context</span> <a href="#h2">The three context files</a></li>
-          <li><span class="pill context">context</span> <a href="#h3">Write a spec, not a prompt</a></li>
-          <li><span class="pill context">context</span> <a href="#h4">Plan in phases the model can check off</a></li>
-          <li><span class="pill mindset">mindset</span> <a href="#h5">Make context a living artifact</a></li>
-          <li><span class="pill context">context</span> <a href="#h6">Greenfield vs. brownfield</a></li>
-          <li><span class="pill mindset">mindset</span> <a href="#h7">Operating &rarr; directing</a></li>
-          <li><span class="pill mindset">mindset</span> <a href="#h8">The daily experiment habit</a></li>
-          <li><span class="pill terminal">safety</span> <a href="#h9">Archive, never delete</a></li>
+          <li><a href="#h1">Context precedes code</a></li>
+          <li><a href="#h2">The three context files</a></li>
+          <li><a href="#h3">Write a spec, not a prompt</a></li>
+          <li><a href="#h4">Plan in phases the model can check off</a></li>
+          <li><a href="#h5">Make context a living artifact</a></li>
+          <li><a href="#h6">Greenfield vs. brownfield</a></li>
+          <li><a href="#h7">Operating &rarr; directing</a></li>
+          <li><a href="#h8">The daily experiment habit</a></li>
+          <li><a href="#h9">Archive, never delete</a></li>
         </ol>
       </aside>
     </section>
@@ -720,7 +644,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Context precedes code &mdash; define what &amp; why before how. <span class="pill mindset">mindset</span></h2>
+        <h2>Context precedes code &mdash; define what &amp; why before how.</h2>
         <p>
           This is the whole philosophy in one line, so I'll put it first. Before you
           ask a model to write a single function, the model should be able to answer:
@@ -753,7 +677,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>The three context files &mdash; WHAT, HOW, WITH-WHAT. <span class="pill context">context</span></h2>
+        <h2>The three context files &mdash; WHAT, HOW, WITH-WHAT.</h2>
         <p>
           You don't need a documentation framework. You need three short files that
           answer three questions, dropped where your agent looks automatically
@@ -780,7 +704,7 @@
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Open the project you're in right now. Write the <code>tech-stack.md</code> in
             five minutes &mdash; just list what you're actually using and the versions.
@@ -795,7 +719,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Write a spec, not a prompt &mdash; requirements + acceptance criteria. <span class="pill context">context</span></h2>
+        <h2>Write a spec, not a prompt &mdash; requirements + acceptance criteria.</h2>
         <p>
           A prompt says "build the thing." A spec says "build the thing, here's done."
           The difference is acceptance criteria &mdash; the checklist that lets the model
@@ -830,7 +754,7 @@ Visitors can submit an email; it persists; they see confirmation.
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             Keep specs to one work unit. A spec that covers "the whole app" is a
             product doc, and the model will treat it like wallpaper. Small spec, clear
@@ -844,7 +768,7 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Plan in phases the model can check off. <span class="pill context">context</span></h2>
+        <h2>Plan in phases the model can check off.</h2>
         <p>
           Once the spec exists, ask the model to turn it into a phased plan
           <em>before</em> writing code &mdash; then make it work the plan, one phase at a
@@ -891,7 +815,7 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Make context a living artifact, not a launch ritual. <span class="pill mindset">mindset</span></h2>
+        <h2>Make context a living artifact, not a launch ritual.</h2>
         <p>
           The failure mode isn't skipping the context files &mdash; it's writing them
           once, feeling productive, and never touching them again. Three weeks later
@@ -907,7 +831,7 @@ Visitors can submit an email; it persists; they see confirmation.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Add one rule to your agent's instructions: <em>"When we make a stack or
             product decision in chat, update the relevant context file before moving
@@ -922,7 +846,7 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Greenfield vs. brownfield &mdash; two different context jobs. <span class="pill context">context</span></h2>
+        <h2>Greenfield vs. brownfield &mdash; two different context jobs.</h2>
         <p>
           Starting fresh and inheriting a codebase need opposite first moves, and
           mixing them up is where a lot of frustration comes from.
@@ -966,7 +890,7 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Operating &rarr; directing &mdash; the shift the whole thing is for. <span class="pill mindset">mindset</span></h2>
+        <h2>Operating &rarr; directing &mdash; the shift the whole thing is for.</h2>
         <p>
           Here's the part that took me five months to feel. Early on, I was
           <em>operating</em> the model &mdash; hands on the keyboard, steering every turn,
@@ -1002,7 +926,7 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>The daily experiment habit &mdash; one small test, written down. <span class="pill mindset">mindset</span></h2>
+        <h2>The daily experiment habit &mdash; one small test, written down.</h2>
         <p>
           None of the above arrived as a theory. It came from doing one small thing
           with these tools nearly every day and keeping notes on what stuck. A throwaway
@@ -1032,7 +956,7 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Start the file today, even if today's experiment is just reading this
             notebook and trying move #2. <code>Tried / Result / Keep / Drop.</code>
@@ -1046,7 +970,7 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Archive, never delete &mdash; the guardrail I earned the hard way. <span class="pill terminal">safety</span></h2>
+        <h2>Archive, never delete &mdash; the guardrail I earned the hard way.</h2>
         <p>
           I'll close on the least glamorous one, because it's the one that cost me real
           work before it became a rule. Give a capable model a cleanup task and it will
@@ -1077,7 +1001,7 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             For the hard guarantees &mdash; "never delete X," "never touch credentials"
             &mdash; a sentence in a context file is a preference, not a lock. If it
@@ -1091,7 +1015,6 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

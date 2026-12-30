@@ -29,7 +29,6 @@
     --gap-m: 1rem;
     --gap-l: clamp(1.5rem, 2.4vw, 2.5rem);
     --gap-xl: clamp(2.5rem, 5vw, 5rem);
-
     --display: "Oswald", "Inter Tight", system-ui, sans-serif;
     --body: "Inter", system-ui, -apple-system, sans-serif;
     --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -96,7 +95,7 @@
     line-height: 1.08;
   }
   h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); margin-block: var(--gap-m) 0.25rem; }
-  h4 { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-quiet); font-weight: 600; }
+  h4 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-quiet); font-weight: 600; }
 
   p { margin: 0 0 var(--gap-m); max-width: var(--measure); }
   a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
@@ -118,7 +117,6 @@
     margin: var(--gap-m) 0 var(--gap-l);
     background: var(--paper-2);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
     padding: 1rem 1.15rem;
     border-radius: 6px;
     overflow-x: auto;
@@ -130,8 +128,7 @@
   pre code { background: none; border: none; padding: 0; }
   .pre-label {
     display: flex; gap: 0.6rem; align-items: center;
-    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
-    letter-spacing: 0.14em; color: var(--ink-quiet);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-quiet);
     margin-block: var(--gap-l) calc(var(--gap-s) * -0.25);
   }
   .pre-label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
@@ -139,10 +136,8 @@
   /* ---------- hero ---------- */
   .hero { padding-block-start: clamp(2rem, 6vw, 5rem); }
   .hero .eyebrow {
-    font-family: var(--mono);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
     color: var(--ink-quiet);
     margin-bottom: 1.25rem;
     display: flex; align-items: baseline; gap: 0.75rem;
@@ -160,7 +155,7 @@
     padding-top: var(--gap-m);
     border-top: 1px solid var(--rule);
     display: flex; flex-wrap: wrap; gap: 1.25rem 2rem;
-    font-family: var(--mono); font-size: 0.78rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem;
     color: var(--ink-quiet);
   }
   .hero .meta b { color: var(--ink); font-weight: 600; }
@@ -171,15 +166,14 @@
     background: var(--paper-2);
     padding: 1.1rem 1.25rem;
     border-radius: 6px;
-    border-left: 3px solid var(--warm);
     margin-block: var(--gap-l);
     max-width: var(--measure);
   }
   .note h4 { margin-bottom: 0.45rem; color: var(--warm); }
   .note p:last-child { margin-bottom: 0; }
-  .note.hot { border-left-color: var(--hot); }
+  .note.hot { border-color: var(--hot); }
   .note.hot h4 { color: var(--hot); }
-  .note.sage { border-left-color: var(--sage); }
+  .note.sage { border-color: var(--sage); }
   .note.sage h4 { color: var(--sage); }
 
   /* ---------- step ladders ---------- */
@@ -213,8 +207,7 @@
   @media (max-width: 720px) { .twoup { grid-template-columns: minmax(0, 1fr); } }
   .twoup > * { min-width: 0; }
   .twoup .label {
-    font-family: var(--mono); font-size: 0.78rem;
-    text-transform: uppercase; letter-spacing: 0.16em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem;
     color: var(--ink-quiet); padding-top: 0.35rem;
   }
 
@@ -236,9 +229,9 @@
   .finds h3 { font-size: 1.05rem; }
   .finds p { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
   .finds .tag {
-    font-family: var(--mono); font-size: 0.7rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
     color: var(--ink-quiet); margin-top: auto; padding-top: 0.6rem;
-    border-top: 1px dashed var(--rule); letter-spacing: 0.08em; text-transform: uppercase;
+    border-top: 1px dashed var(--rule);
   }
 
   /* ---------- actions table ---------- */
@@ -256,7 +249,7 @@
     align-items: baseline;
   }
   .actions .row:last-child { border-bottom: none; }
-  .actions .n { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+  .actions .n { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
   .actions .what { font-family: var(--display); font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
   .actions .why { font-size: 0.92rem; color: var(--ink-soft); }
   @media (max-width: 640px) {
@@ -267,8 +260,7 @@
   /* ---------- tag pills ---------- */
   .pill {
     display: inline-block;
-    font-family: var(--mono); font-size: 0.7rem;
-    text-transform: uppercase; letter-spacing: 0.12em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
     padding: 0.15rem 0.5rem; border-radius: 999px;
     border: 1px solid var(--rule); color: var(--ink-soft);
     margin-right: 0.3rem;
@@ -295,7 +287,7 @@
     font-family: var(--display); font-size: 1.4rem; font-weight: 700;
   }
   footer .small {
-    font-family: var(--mono); font-size: 0.78rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem;
     color: var(--ink-quiet); margin-top: 0.4rem;
   }
 

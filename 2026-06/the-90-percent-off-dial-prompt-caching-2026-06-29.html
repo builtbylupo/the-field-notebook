@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -48,11 +48,9 @@
       --spend:      oklch(0.65 0.14 45);
       --spend-wash: oklch(0.95 0.06 45);
       --spend-ink:  oklch(0.45 0.14 45);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -76,13 +74,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -160,32 +152,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -223,14 +190,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -302,10 +268,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -340,27 +305,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.cache    { background: var(--cache-wash); color: var(--cache-ink); }
-    .hack h2 .pill.cost     { background: var(--spend-wash); color: var(--spend-ink); }
-    .hack h2 .pill.ship     { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.gotcha   { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -393,9 +337,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -420,9 +363,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -442,9 +384,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -453,7 +394,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -492,10 +433,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -535,26 +474,23 @@
       overflow: hidden;
     }
     .stack .row .rl {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .stack .row .rt { font-weight: 600; color: var(--ink); margin-top: 0.1rem; }
     .stack .row .rtok {
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem; color: var(--ink-mute);
-      margin-top: 0.15rem;
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
+      margin-top: 0.15rem; font-variant-numeric: tabular-nums; }
     /* cacheable rows light up green when warm */
-    .stack .row.cacheable { border-left: 3px solid oklch(0.8 0.02 155); }
+    .stack .row.cacheable { border: 1px solid oklch(0.8 0.02 155); }
     .ledger.warm .stack .row.cacheable {
-      border-color: var(--cache); border-left-color: var(--cache);
+      border-color: var(--cache); border-color: var(--cache);
       background: var(--cache-wash);
     }
     .ledger.warm .stack .row.cacheable .rl { color: var(--cache-ink); }
     .stack .row.cacheable::after {
       content: 'cache write';
       position: absolute; top: 0.45rem; right: 0.55rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.56rem;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       color: var(--spend-ink); background: var(--spend-wash);
       padding: 0.08em 0.4em; border-radius: 4px;
       transition: all 0.3s var(--ease-paper);
@@ -562,12 +498,11 @@
     .ledger.warm .stack .row.cacheable::after {
       content: 'cache hit ✓'; color: oklch(0.99 0 0); background: var(--cache);
     }
-    .stack .row.fresh { border-left: 3px solid var(--spend); }
+    .stack .row.fresh { border: 1px solid var(--spend); }
     .stack .row.fresh::after {
       content: 'always fresh';
       position: absolute; top: 0.45rem; right: 0.55rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.56rem;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       color: var(--spend-ink); background: var(--spend-wash);
       padding: 0.08em 0.4em; border-radius: 4px;
     }
@@ -583,8 +518,7 @@
     @media (max-width: 660px) { .meters { padding: 0 1rem 1rem; } }
     .meter .mh {
       display: flex; justify-content: space-between; align-items: baseline;
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: 0.3rem;
     }
     .meter .mh b { font-size: 0.94rem; color: var(--ink); letter-spacing: 0; text-transform: none; }
@@ -607,9 +541,9 @@
       border-radius: 999px; overflow: hidden; background: var(--paper);
     }
     .toggle button {
-      font-family: 'Geist Mono', monospace; font-size: 0.74rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       padding: 0.4rem 0.95rem; border: none; cursor: pointer;
-      background: transparent; color: var(--ink-soft); letter-spacing: 0.03em;
+      background: transparent; color: var(--ink-soft);
       transition: all 0.2s var(--ease-paper);
     }
     .toggle button.on { color: oklch(0.99 0 0); }
@@ -641,14 +575,11 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
-      border-left: 3px solid var(--ink-mute);
-      background: var(--paper-alt);
-    }
-    .anat .blk.stable { border-left-color: var(--cache); background: var(--cache-wash); }
-    .anat .blk.volatile  { border-left-color: var(--spend); background: var(--spend-wash); }
+      background: var(--paper-alt); border: 1px solid var(--ink-mute); }
+    .anat .blk.stable { border-color: var(--cache); background: var(--cache-wash); }
+    .anat .blk.volatile  { border-color: var(--spend); background: var(--spend-wash); }
     .anat .blk .tag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
       margin-bottom: 0.3rem;
     }
@@ -680,8 +611,7 @@
       vertical-align: top;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -726,7 +656,7 @@
       padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
-    .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone .s-body { padding: 0.9rem 1rem; display: grid; gap: 0.7rem; }
     .phone .turn {
       border-radius: 9px; overflow: hidden;
@@ -735,8 +665,7 @@
     .phone .turn .th {
       display: flex; align-items: center; gap: 0.4rem;
       padding: 0.4rem 0.55rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.52rem;
-      text-transform: uppercase; letter-spacing: 0.05em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem;
       color: var(--ink-mute); background: var(--paper-deep);
     }
     .phone .turn .th .pc { margin-left: auto; padding: 0.05em 0.4em; border-radius: 999px; font-size: 0.46rem; }
@@ -746,7 +675,7 @@
     .phone .turn .tbar i { display: block; height: 100%; border-radius: 999px; }
     .phone .turn.cold .tbar i { width: 100%; background: var(--spend); }
     .phone .turn.warm .tbar i { width: 12%; background: var(--cache); }
-    .phone .turn .tprice { padding: 0 0.55rem 0.5rem; font-family: 'Geist Mono', monospace; font-size: 0.5rem; color: var(--ink-soft); }
+    .phone .turn .tprice { padding: 0 0.55rem 0.5rem; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .phone .turn .tprice b { color: var(--ink); }
 
     .phone-cap { max-width: 42ch; }
@@ -781,14 +710,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -812,14 +741,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -833,22 +761,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.amber { border-left-color: var(--amber); background: var(--amber-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -859,45 +778,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 30</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;29</span>
-        <span class="tag">caching</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>The <span class="accent">90%-off dial</span> &mdash; the day your bill stops scaling with how often you repeat yourself.</h1>
-
-      <p class="deck">
-        Every call, you re-send the same system prompt, the same docs, the same few-shot examples &mdash; and
-        you pay full freight to make the model <strong>re-read</strong> them from scratch. Prompt caching is one
-        marker that says <em>remember this part</em>. The stable prefix gets read once and replayed for pennies;
-        only the new bit at the end pays full price. Ten moves to mark it, order it, read the hit, and watch
-        cost and latency fall off a cliff. The ledger below is live &mdash; flip cold to warm and watch the bars
-        collapse.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>The <span class="accent">90%-off</span> dial</h1>
+      <p class="deck">Prompt caching: mark the part you resend every call and pay about a tenth for it. Flip the ledger to watch the bill drop.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 30 · June 29, 2026 · 10 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>read</b></span>
-        <span class="sbadge amber"><b>cost</b></span>
-      </div>
-      <p class="chip-note">Claude calls this prompt caching. Gemini calls it context caching. A cache read is about 10 percent of the full price. It pairs with the cost and latency guide.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~10 min</span>
-        <span><b>Surface</b> · one <code>cache_control</code> marker on a block</span>
-        <span><b>Assumes</b> · you can make a basic <code>messages.create</code> call</span>
-        <span><b>Pairs with</b> · Vol. 25 (cost &amp; latency) · Vol. 26 (retrieval)</span>
+        <span><b>Uses</b> one <code>cache_control</code> marker on a block</span>
+        <span><b>Assumes</b> you can make a basic <code>messages.create</code> call</span>
+        <span><b>Pairs with</b> Vol. 25 (cost &amp; latency) · Vol. 26 (retrieval)</span>
       </div>
     </header>
 
@@ -925,18 +816,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill setup">setup</span> <a href="#h1">Mark the stable prefix — one marker</a></li>
-          <li><span class="pill read">read</span> <a href="#h2">Read the shape — write once, read cheap</a></li>
-          <li><span class="pill cache">cache</span> <a href="#h3">Order it: stable first, volatile last</a></li>
-          <li><span class="pill read">read</span> <a href="#h4">Read the hit — the four usage counters</a></li>
-          <li><span class="pill cache">cache</span> <a href="#h5">Cache the system prompt and tools</a></li>
-          <li><span class="pill cache">cache</span> <a href="#h6">Cache a big document, ask many questions</a></li>
-          <li><span class="pill gotcha">gotcha</span> <a href="#h7">Mind the TTL — the cache is a fridge</a></li>
-          <li><span class="pill gotcha">gotcha</span> <a href="#h8">Don't cache the thing that always changes</a></li>
-          <li><span class="pill cost">cost</span> <a href="#h9">The break-even — when it pays for itself</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h10">Verify the hit — log the ratio, gate on it</a></li>
+          <li><a href="#h1">Mark the stable prefix — one marker</a></li>
+          <li><a href="#h2">Read the shape — write once, read cheap</a></li>
+          <li><a href="#h3">Order it: stable first, volatile last</a></li>
+          <li><a href="#h4">Read the hit — the four usage counters</a></li>
+          <li><a href="#h5">Cache the system prompt and tools</a></li>
+          <li><a href="#h6">Cache a big document, ask many questions</a></li>
+          <li><a href="#h7">Mind the TTL — the cache is a fridge</a></li>
+          <li><a href="#h8">Don't cache the thing that always changes</a></li>
+          <li><a href="#h9">The break-even — when it pays for itself</a></li>
+          <li><a href="#h10">Verify the hit — log the ratio, gate on it</a></li>
         </ol>
       </aside>
     </section>
@@ -1003,7 +894,7 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Mark the stable prefix &mdash; it's one marker on a block you already send. <span class="pill setup">setup</span></h2>
+        <h2>Mark the stable prefix &mdash; it's one marker on a block you already send.</h2>
         <p>
           No new endpoint, no special model. You take the chunk that doesn't change between calls &mdash; the
           system prompt, usually &mdash; and hang a <code>cache_control</code> marker on it. That tells the
@@ -1012,7 +903,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">cache.py &mdash; one marker on the stable system prompt</span></div>
+            <span class="label">cache.py</span></div>
 <pre><span class="key">import</span> anthropic
 client = anthropic.Anthropic()
 
@@ -1043,7 +934,7 @@ response = client.messages.create(
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Read the shape &mdash; you pay a little to write, almost nothing to read. <span class="pill read">read</span></h2>
+        <h2>Read the shape &mdash; you pay a little to write, almost nothing to read.</h2>
         <p>
           Caching has two prices, and they're the whole mental model. The <strong>first</strong> call that stores
           a chunk pays a small <em>premium</em> on those tokens &mdash; a cache <em>write</em>, slightly more than
@@ -1071,7 +962,7 @@ response = client.messages.create(
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Order it: stable first, volatile last &mdash; this is the whole game. <span class="pill cache">cache</span></h2>
+        <h2>Order it: stable first, volatile last &mdash; this is the whole game.</h2>
         <p>
           The cache matches on the <strong>prefix</strong> &mdash; it works left to right and stops the instant
           something differs. So one rule governs everything: <strong>put what never changes at the front, what
@@ -1106,7 +997,7 @@ response = client.messages.create(
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Read the hit &mdash; four counters tell you the whole story. <span class="pill read">read</span></h2>
+        <h2>Read the hit &mdash; four counters tell you the whole story.</h2>
         <p>
           You don't guess whether caching worked &mdash; the response tells you. Every reply carries a
           <code>usage</code> block with four token counters. Two are new and they're the ones that matter:
@@ -1116,7 +1007,7 @@ response = client.messages.create(
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">usage.py &mdash; the same call, run twice</span></div>
+            <span class="label">usage.py</span></div>
 <pre><span class="cmt"># --- call 1 (cold): writes the cache ---</span>
 <span class="out">input_tokens:                 40</span>
 <span class="out">cache_creation_input_tokens:  7400   # paid a premium, once</span>
@@ -1140,7 +1031,7 @@ response = client.messages.create(
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Cache the system prompt and the tool list &mdash; the agent tax. <span class="pill cache">cache</span></h2>
+        <h2>Cache the system prompt and the tool list &mdash; the agent tax.</h2>
         <p>
           Agents are the textbook win. A real agent (<a href="the-agent-loop-2026-06-01.html">Vol. 10</a>) loops
           dozens of times per task, and on every loop it re-sends the same fat system prompt and the same wall of
@@ -1150,7 +1041,7 @@ response = client.messages.create(
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">agent_cache.py &mdash; cache the preamble, not the conversation</span></div>
+            <span class="label">agent_cache.py</span></div>
 <pre>response = client.messages.create(
     model=<span class="str">"claude-sonnet-4-6"</span>,
     system=[{<span class="str">"type"</span>: <span class="str">"text"</span>, <span class="str">"text"</span>: SYSTEM,
@@ -1176,7 +1067,7 @@ response = client.messages.create(
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Cache a big document, then ask it ten questions. <span class="pill cache">cache</span></h2>
+        <h2>Cache a big document, then ask it ten questions.</h2>
         <p>
           The other classic: you have one large thing &mdash; a contract, a transcript, a codebase dump, the
           retrieved chunks from <a href="retrieval-without-the-hype-2026-06-26.html">Vol. 26</a> &mdash; and you
@@ -1185,7 +1076,7 @@ response = client.messages.create(
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">interrogate.py &mdash; load the doc once, ask many times</span></div>
+            <span class="label">interrogate.py</span></div>
 <pre>DOC = open(<span class="str">"50_page_contract.txt"</span>).read()   <span class="cmt"># ~40k tokens</span>
 
 <span class="key">def</span> ask(question):
@@ -1216,7 +1107,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Mind the TTL &mdash; the cache is a fridge, not a freezer. <span class="pill gotcha">gotcha</span></h2>
+        <h2>Mind the TTL &mdash; the cache is a fridge, not a freezer.</h2>
         <p>
           A cache entry doesn't live forever. The default lifetime is short &mdash; on the order of a few minutes
           &mdash; and every <em>hit</em> refreshes the timer. So a busy endpoint keeps its cache warm just by
@@ -1239,7 +1130,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Don't cache the thing that always changes &mdash; you'll lose money. <span class="pill gotcha">gotcha</span></h2>
+        <h2>Don't cache the thing that always changes &mdash; you'll lose money.</h2>
         <p>
           Caching is not free to write. If you hang a marker on a chunk that's <em>different every call</em>, you
           pay the write premium <strong>every time</strong> and never collect a single read &mdash; strictly
@@ -1264,7 +1155,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>The break-even &mdash; when caching has paid for itself. <span class="pill cost">cost</span></h2>
+        <h2>The break-even &mdash; when caching has paid for itself.</h2>
         <p>
           Here's the back-of-napkin that makes it obvious. The write costs you a small premium <em>once</em>; each
           read saves you roughly 90% of that chunk's price. So the cache pays for its own write premium after just
@@ -1273,7 +1164,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">napkin.txt &mdash; a 7,400-token prefix, called 100×/hour</span></div>
+            <span class="label">napkin.txt</span></div>
 <pre><span class="cmt"># WITHOUT caching</span>
 <span class="out">100 calls × 7,400 tokens at full price ........ 740,000 tok</span>
 
@@ -1297,7 +1188,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Verify the hit &mdash; log the ratio, gate on it. <span class="pill ship">ship</span></h2>
+        <h2>Verify the hit &mdash; log the ratio, gate on it.</h2>
         <p>
           Caching fails <em>silently</em>. Someone adds a timestamp to the system prompt, refactors the tool order,
           tweaks one byte of the preamble &mdash; and your hit ratio quietly drops to zero while the bill creeps
@@ -1307,7 +1198,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">guard.py &mdash; a test that fails when the cache breaks</span></div>
+            <span class="label">guard.py</span></div>
 <pre><span class="key">def</span> hit_ratio(usage):
     read  = usage.cache_read_input_tokens
     total = read + usage.input_tokens + usage.cache_creation_input_tokens

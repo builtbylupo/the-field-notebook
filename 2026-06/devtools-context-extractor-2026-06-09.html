@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -37,11 +38,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-pink:  oklch(0.74 0.15 350);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -65,13 +64,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -149,26 +142,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -206,14 +180,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -282,10 +255,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -320,25 +292,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.clone    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.debug    { background: var(--margin-soft); color: var(--margin); }
-    .hack h2 .pill.extract  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.macro    { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -371,9 +324,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -396,9 +348,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -418,9 +369,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -429,7 +379,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -438,16 +388,13 @@
     .prompt-card {
       background: var(--accent-wash);
       border: 1px solid oklch(0.84 0.05 255);
-      border-left: 3px solid var(--accent);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.92rem;
     }
     .prompt-card .tag {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--accent-ink);
       font-weight: 600;
       display: block;
@@ -475,16 +422,14 @@
     .tradeoff .cell.bad   { border-color: oklch(0.82 0.08 27); background: var(--margin-soft); }
     .tradeoff .cell.good  { border-color: oklch(0.82 0.06 145); background: var(--sage-wash); }
     .tradeoff .cell h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.4rem;
     }
     .tradeoff .cell.bad h4  { color: var(--margin); }
     .tradeoff .cell.good h4 { color: oklch(0.36 0.10 145); }
     .tradeoff .cell .big {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 1.4rem;
       font-weight: 600;
       color: var(--ink);
@@ -525,8 +470,8 @@
     .steps .step::before {
       counter-increment: step;
       content: counter(step);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       font-weight: 600;
       color: var(--paper);
       background: var(--margin);
@@ -575,11 +520,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -591,9 +534,7 @@
     .cheat-col li {
       font-size: 0.88rem;
       display: flex; flex-direction: column;
-      
       gap: 0.15rem;
-      
       color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -625,15 +566,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -646,15 +585,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -663,36 +603,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 16</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;09</span>
-        <span class="tag">devtools</span>
-        <span class="tag">context</span>
-      </div>
-
-      <h1>The console is a <span class="accent">context machine</span> &mdash; nine snippets that feed an AI clean pages.</h1>
-
-      <p class="deck">
-        I spent a week pasting raw page HTML into a model and watching it
-        guess in circles. Then I moved the cleanup <em>upstream</em> &mdash; into the
-        Chrome DevTools console &mdash; and the model stopped guessing. These are the
-        paste-once snippets that turn any live website into a tidy, low-token
-        payload your agent can actually rebuild from.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>The console is a <span class="accent">context machine</span></h1>
+      <p class="deck">Nine paste-in DevTools snippets that turn a live page into something small your AI can rebuild from.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 16 · June 9, 2026 · 13 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~13 min</span>
-        <span><b>Surface</b> · Chrome DevTools console + <code>$0</code></span>
-        <span><b>Assumes</b> · you've opened DevTools once</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Chrome DevTools console + <code>$0</code></span>
+        <span><b>Assumes</b> you've opened DevTools once</span>
       </div>
     </header>
 
@@ -722,18 +642,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill debug">why</span> <a href="#h0">The Token Trap, in one screenshot</a></li>
-          <li><span class="pill extract">setup</span> <a href="#h1"><code>copy()</code> — the whole trick</a></li>
-          <li><span class="pill clone">clone</span> <a href="#h2"><code>!ai-theme</code> — design tokens</a></li>
-          <li><span class="pill clone">clone</span> <a href="#h3"><code>!ai-component</code> — clone an element</a></li>
-          <li><span class="pill debug">debug</span> <a href="#h4"><code>!toggle-wireframe</code> — strip the noise</a></li>
-          <li><span class="pill debug">debug</span> <a href="#h5"><code>!ai-skeleton</code> — the layout map</a></li>
-          <li><span class="pill extract">extract</span> <a href="#h6"><code>!ai-clipper</code> — pure content</a></li>
-          <li><span class="pill macro">macro</span> <a href="#h7"><code>!ai-page-map</code> — topography</a></li>
-          <li><span class="pill macro">macro</span> <a href="#h8"><code>!ai-dom-lite</code> — the whole page, lean</a></li>
-          <li><span class="pill extract">extract</span> <a href="#h9"><code>!scrape-api</code> — bake in the prompt</a></li>
+          <li><a href="#h0">The Token Trap, in one screenshot</a></li>
+          <li><a href="#h1"><code>copy()</code> — the whole trick</a></li>
+          <li><a href="#h2"><code>!ai-theme</code> — design tokens</a></li>
+          <li><a href="#h3"><code>!ai-component</code> — clone an element</a></li>
+          <li><a href="#h4"><code>!toggle-wireframe</code> — strip the noise</a></li>
+          <li><a href="#h5"><code>!ai-skeleton</code> — the layout map</a></li>
+          <li><a href="#h6"><code>!ai-clipper</code> — pure content</a></li>
+          <li><a href="#h7"><code>!ai-page-map</code> — topography</a></li>
+          <li><a href="#h8"><code>!ai-dom-lite</code> — the whole page, lean</a></li>
+          <li><a href="#h9"><code>!scrape-api</code> — bake in the prompt</a></li>
         </ol>
       </aside>
     </section>
@@ -742,7 +662,7 @@
     <article class="hack" id="h0">
       <div class="nbr">00</div>
       <div class="body">
-        <h2>First, the thing that was actually breaking. <span class="pill debug">why</span></h2>
+        <h2>First, the thing that was actually breaking.</h2>
         <p>
           I have a real transcript of this going wrong. I selected a card on a
           Tailwind site and asked an AI assistant to tell me how it laid out at
@@ -781,7 +701,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>The whole trick is one function: <code>copy()</code>. <span class="pill extract">setup</span></h2>
+        <h2>The whole trick is one function: <code>copy()</code>.</h2>
         <p>
           Before any snippet, the one thing to internalize. DevTools gives you a
           global <code>copy()</code> in the console that puts any string straight on your
@@ -798,7 +718,7 @@
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">console — the 10-second version</span>
+            <span class="label">console</span>
           </div>
 <pre><span class="cmt">// $0 = the element you clicked in Elements. try it:</span>
 <span class="prompt">&gt;</span> <span class="fn">copy</span>($0.outerHTML)
@@ -809,7 +729,7 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">save it ↳</span>
+          <span class="badge">save it</span>
           <div>
             Open DevTools → <b>Sources</b> → <b>Snippets</b> (left panel; you may need
             the <kbd>»</kbd> overflow). New snippet, paste the code, name it. Run any
@@ -825,7 +745,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2><code>!ai-theme</code> &mdash; rip a site's colors and fonts in one run. <span class="pill clone">clone</span></h2>
+        <h2><code>!ai-theme</code> &mdash; rip a site's colors and fonts in one run.</h2>
         <p>
           Run this <em>without</em> selecting anything. It walks every element on the
           page, collects the rendered colors and the font stacks actually in use,
@@ -865,7 +785,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2><code>!ai-component</code> &mdash; clone one element, minus the noise. <span class="pill clone">clone</span></h2>
+        <h2><code>!ai-component</code> &mdash; clone one element, minus the noise.</h2>
         <p>
           This is the one that fixed my apology loop from #0. Click the element in
           the Elements panel (so it becomes <code>$0</code>), run the snippet. It grabs
@@ -919,7 +839,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2><code>!toggle-wireframe</code> &mdash; strip the page to bones, then screenshot it. <span class="pill debug">debug</span></h2>
+        <h2><code>!toggle-wireframe</code> &mdash; strip the page to bones, then screenshot it.</h2>
         <p>
           When a layout breaks, a screenshot of the <em>styled</em> page hides the
           problem &mdash; the gradients and shadows distract you and the model both.
@@ -952,7 +872,7 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Open any cluttered marketing site, run this, and watch it become a
             blueprint. The first time an overflowing <code>div</code> just
@@ -967,7 +887,7 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2><code>!ai-skeleton</code> &mdash; the component as a labeled list. <span class="pill debug">debug</span></h2>
+        <h2><code>!ai-skeleton</code> &mdash; the component as a labeled list.</h2>
         <p>
           Screenshots are great, but the model also wants the structure as text it
           can reason over. With your container selected, this walks its tree and
@@ -1019,7 +939,7 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2><code>!ai-clipper</code> &mdash; pure content, zero chrome. <span class="pill extract">extract</span></h2>
+        <h2><code>!ai-clipper</code> &mdash; pure content, zero chrome.</h2>
         <p>
           Not every job is about layout. Sometimes you just want the <em>words</em> &mdash;
           to rewrite, summarize, or re-target for SEO. Highlighting a whole page and
@@ -1058,7 +978,7 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2><code>!ai-page-map</code> &mdash; the whole page as a topography tree. <span class="pill macro">macro</span></h2>
+        <h2><code>!ai-page-map</code> &mdash; the whole page as a topography tree.</h2>
         <p>
           When the question is structural &mdash; <em>"why is my sticky sidebar
           scrolling away?"</em> &mdash; the model doesn't need text or color, it needs
@@ -1104,7 +1024,7 @@
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2><code>!ai-dom-lite</code> &mdash; the entire page, 50k tokens down to 3k. <span class="pill macro">macro</span></h2>
+        <h2><code>!ai-dom-lite</code> &mdash; the entire page, 50k tokens down to 3k.</h2>
         <p>
           This is the headline snippet &mdash; the one that names the whole notebook.
           When you genuinely need the full page structure (rebuilding a landing page,
@@ -1146,7 +1066,7 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">the combo ↳</span>
+          <span class="badge">the combo</span>
           <div>
             For a full live-site audit: run <code>!ai-theme</code> for the brand colors,
             then <code>!ai-dom-lite</code> for the structure, paste both, and say
@@ -1161,7 +1081,7 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2><code>!scrape-api</code> &mdash; bake the prompt into the payload. <span class="pill extract">extract</span></h2>
+        <h2><code>!scrape-api</code> &mdash; bake the prompt into the payload.</h2>
         <p>
           The upgrade that made all of these stick: stop typing the instruction every
           time. You can append the system prompt <em>inside</em> the snippet, so the
@@ -1207,7 +1127,7 @@
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             This one monkey-patches <code>window.fetch</code> for the session &mdash;
             reload the tab when you're done to restore the native API. Only run
@@ -1229,7 +1149,6 @@
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

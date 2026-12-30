@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -148,26 +141,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -205,14 +179,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -266,9 +239,8 @@
     }
     .fleet .director {
       text-align: center;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       background: var(--accent-wash);
       color: var(--accent-ink);
       border: 1px solid oklch(0.82 0.05 264);
@@ -288,8 +260,7 @@
     }
     .fleet .worker {
       background: var(--paper);
-      border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--sage);
+      border: 1px solid var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.4rem 0.55rem;
       font-size: 0.78rem;
@@ -297,15 +268,13 @@
     }
     .fleet .worker b {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.03em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink);
-      text-transform: uppercase;
     }
-    .fleet .worker:nth-child(2) { border-left-color: var(--amber); }
-    .fleet .worker:nth-child(3) { border-left-color: var(--accent); }
-    .fleet .worker:nth-child(4) { border-left-color: var(--margin); }
+    .fleet .worker:nth-child(2) { border-color: var(--amber); }
+    .fleet .worker:nth-child(3) { border-color: var(--accent); }
+    .fleet .worker:nth-child(4) { border-color: var(--margin); }
     .fleet .note {
       margin-top: 0.85rem;
       font-family: 'Caveat', cursive;
@@ -340,24 +309,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .move h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .move h2 .pill.mindset  { background: var(--paper-deep); color: var(--ink-soft); }
-    .move h2 .pill.pattern  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .move h2 .pill.guardrail{ background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .move > .body { min-width: 0; }
     .move > .body > p { max-width: var(--measure); }
@@ -390,9 +341,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -413,9 +363,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -435,9 +384,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -446,7 +394,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -471,8 +419,8 @@
     }
     .pick .when { font-size: 0.88rem; color: var(--ink-soft); }
     .pick .when b { color: var(--ink); }
-    .pick.yes { border-left: 3px solid var(--sage); }
-    .pick.no  { border-left: 3px solid var(--margin); }
+    .pick.yes { border: 1px solid var(--sage); }
+    .pick.no  { border: 1px solid var(--margin); }
 
     /* Ladder (the authority stack) */
     .ladder { display: grid; gap: 0.45rem; }
@@ -487,10 +435,9 @@
       border: 1px solid oklch(0.86 0.03 80);
     }
     .rung .lv {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
       white-space: nowrap;
     }
     .rung .what { font-size: 0.92rem; color: var(--ink-soft); }
@@ -551,11 +498,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -600,15 +545,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -621,10 +564,14 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -633,37 +580,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 15</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;08</span>
-        <span class="tag">ai</span>
-        <span class="tag">agents</span>
-      </div>
-
-      <h1>Fan out the <span class="accent">fleet</span> &mdash; stop running one agent at a time.</h1>
-
-      <p class="deck">
-        For months I ran AI the way everyone starts: one chat, one task, wait,
-        repeat. Then I watched my own usage report and saw the leap I'd missed
-        &mdash; the month I stopped <em>operating</em> a single agent and started
-        <em>directing</em> a fleet of them. This is that shift, broken into the
-        moves that actually made it work, plus the one rule that keeps it from
-        turning into expensive theater.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Fan out the <span class="accent">fleet</span></h1>
+      <p class="deck">How I went from running one agent at a time to directing several, and the one rule that keeps the bill sane.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 15 · June 8, 2026 · 12 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~12 min</span>
-        <span><b>Surface</b> · Claude Code + sub-agents</span>
-        <span><b>Assumes</b> · you've run a few solo agent sessions</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Claude Code + sub-agents</span>
+        <span><b>Assumes</b> you've run a few solo agent sessions</span>
       </div>
     </header>
 
@@ -695,7 +621,7 @@
       </div>
 
       <aside class="fleet" aria-label="The orchestrator shape">
-        <h3>The shape ↓</h3>
+        <h3>The shape</h3>
         <div class="director">YOU — the director (one context)</div>
         <div class="stem" aria-hidden="true"></div>
         <div class="workers">
@@ -715,7 +641,7 @@
     <article class="move" id="m1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Notice which loop you're stuck in. <span class="pill mindset">mindset</span></h2>
+        <h2>Notice which loop you're stuck in.</h2>
         <p>
           Before any tooling, the diagnosis. The single-agent loop has a tell:
           you're sitting there waiting. You ask, it works, you read, you ask the
@@ -754,7 +680,7 @@
     <article class="move" id="m2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Spawn workers that hand back a conclusion, not a diary. <span class="pill pattern">pattern</span></h2>
+        <h2>Spawn workers that hand back a conclusion, not a diary.</h2>
         <p>
           The thing that makes a fleet worth running is what comes <em>back</em>.
           A sub-agent gets its own fresh context window, does its job in private,
@@ -799,7 +725,7 @@
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Pick any folder with 3+ sub-projects. Ask for one agent per
             sub-project to <b>summarize what it does in two sentences</b> and return
@@ -814,7 +740,7 @@
     <article class="move" id="m3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Use the panel trick — same target, different lenses. <span class="pill pattern">pattern</span></h2>
+        <h2>Use the panel trick — same target, different lenses.</h2>
         <p>
           Fan-out isn't only for "many targets." The sharper move is <b>one target,
           many perspectives</b>. Instead of asking a single agent "is this PR good?"
@@ -857,7 +783,7 @@
     <article class="move" id="m4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Give parallel writers their own room. <span class="pill guardrail">guardrail</span></h2>
+        <h2>Give parallel writers their own room.</h2>
         <p>
           Reading in parallel is free. <em>Writing</em> in parallel is where people
           get burned. If four agents all edit files in the same folder at the same
@@ -875,7 +801,7 @@
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             The rule I burned myself on: <b>read-only fleets can be big and casual;
             write fleets must be isolated and small.</b> A dozen agents auditing in
@@ -897,7 +823,7 @@
     <article class="move" id="m5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Earn the complexity — don't cosplay it. <span class="pill mindset">mindset</span></h2>
+        <h2>Earn the complexity — don't cosplay it.</h2>
         <p>
           Now the honest part, because my own notes argue with each other on this
           one and the argument is the lesson. One side of my strategy docs says
@@ -946,7 +872,7 @@
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Next time you reach for a fleet, say the rung out loud first.
             "This is a rung 3 because it's four independent audits." If you can't
@@ -959,7 +885,6 @@
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -37,11 +38,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-pink:  oklch(0.80 0.12 350);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -65,13 +64,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -150,26 +143,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -207,14 +181,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -283,10 +256,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -321,27 +293,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.gemini   { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.claude   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.engineer { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.ship     { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -374,9 +325,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -398,9 +348,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -420,9 +369,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -431,7 +379,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -452,10 +400,8 @@
     .compare .card.warm  { border-top: 3px solid var(--amber); }
     .compare .card.cool  { border-top: 3px solid var(--accent); }
     .compare .card h4 {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
       margin-bottom: 0.5rem;
     }
     .compare .card.warm h4 { color: oklch(0.42 0.13 68); }
@@ -481,7 +427,7 @@
       background: var(--paper-alt);
       border: 1px solid oklch(0.86 0.03 80);
     }
-    .knob .lbl { font-family: 'Geist Mono', monospace; font-size: 0.82rem; color: var(--ink); font-weight: 600; }
+    .knob .lbl { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.82rem; color: var(--ink); font-weight: 600; }
     .knob .desc { font-size: 0.9rem; color: var(--ink-soft); }
     @media (max-width: 560px) { .knob { grid-template-columns: 1fr; gap: 0.25rem; } }
 
@@ -539,11 +485,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -588,15 +532,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -609,15 +551,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -626,37 +569,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 09</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;01</span>
-        <span class="tag">ai</span>
-        <span class="tag">build</span>
-      </div>
-
-      <h1>Prompt to product &mdash; <span class="accent">ten moves</span> for building real frontends with Claude &amp; Gemini.</h1>
-
-      <p class="deck">
-        The GitHub notebooks were about the tools. This one is about the loop &mdash;
-        how a single sentence becomes a designed, working AI app. Artifacts as a
-        canvas, the design knobs that make Claude output feel warm, Gemini turning
-        a prompt into a React panel, and the wiring + eval habits that keep the
-        thing honest once it leaves the chat window. Learned hands-on, written down
-        so the next person skips the flailing.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1><span class="accent">Prompt to product</span></h1>
+      <p class="deck">Ten moves for turning one sentence into a real frontend with Claude and Gemini, and keeping it working after launch.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 09 · June 1, 2026 · 16 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~16 min</span>
-        <span><b>Surface</b> · Claude · Gemini · the AI SDK</span>
-        <span><b>Assumes</b> · you can read JS, not write models</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Claude · Gemini · the AI SDK</span>
+        <span><b>Assumes</b> you can read JS, not write models</span>
       </div>
     </header>
 
@@ -683,18 +605,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill design">design</span> <a href="#m1">Pick your partner — warmth vs. density</a></li>
-          <li><span class="pill claude">claude</span> <a href="#m2">Write the prompt like a spec</a></li>
-          <li><span class="pill claude">claude</span> <a href="#m3">Artifacts as a live canvas</a></li>
-          <li><span class="pill design">design</span> <a href="#m4">The design knobs that make it feel made</a></li>
-          <li><span class="pill gemini">gemini</span> <a href="#m5">Gemini: prompt → <code>PageConfig</code> → Next.js</a></li>
-          <li><span class="pill engineer">engineer</span> <a href="#m6">Wire the model in — streaming</a></li>
-          <li><span class="pill engineer">engineer</span> <a href="#m7">The open notebook — a local test script</a></li>
-          <li><span class="pill design">design</span> <a href="#m8">Iterate by screenshot</a></li>
-          <li><span class="pill engineer">engineer</span> <a href="#m9">The eval loop — stay honest</a></li>
-          <li><span class="pill ship">ship</span> <a href="#m10">Ship the thing</a></li>
+          <li><a href="#m1">Pick your partner — warmth vs. density</a></li>
+          <li><a href="#m2">Write the prompt like a spec</a></li>
+          <li><a href="#m3">Artifacts as a live canvas</a></li>
+          <li><a href="#m4">The design knobs that make it feel made</a></li>
+          <li><a href="#m5">Gemini: prompt → <code>PageConfig</code> → Next.js</a></li>
+          <li><a href="#m6">Wire the model in — streaming</a></li>
+          <li><a href="#m7">The open notebook — a local test script</a></li>
+          <li><a href="#m8">Iterate by screenshot</a></li>
+          <li><a href="#m9">The eval loop — stay honest</a></li>
+          <li><a href="#m10">Ship the thing</a></li>
         </ol>
       </aside>
     </section>
@@ -703,7 +625,7 @@
     <article class="hack" id="m1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Pick your partner &mdash; warmth vs. density. <span class="pill design">design</span></h2>
+        <h2>Pick your partner &mdash; warmth vs. density.</h2>
         <p>
           Before any code, one decision saves you an hour of fighting the output:
           which model are you handing the wheel? They have personalities. After a
@@ -747,7 +669,7 @@
     <article class="hack" id="m2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Write the prompt like a spec, not a wish. <span class="pill claude">claude</span></h2>
+        <h2>Write the prompt like a spec, not a wish.</h2>
         <p>
           The single biggest upgrade to my output wasn&rsquo;t a better model &mdash; it was
           writing the ask like a brief. &ldquo;Make me a dashboard&rdquo; gets you a generic
@@ -787,7 +709,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Take any &ldquo;build me X&rdquo; idea in your head and force it through those four
             headers before you hit enter. <b>WHAT / WHO / CONSTRAINTS / VIBE.</b> The
@@ -801,7 +723,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
     <article class="hack" id="m3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Artifacts as a live canvas &mdash; iterate in the panel, not the codebase. <span class="pill claude">claude</span></h2>
+        <h2>Artifacts as a live canvas &mdash; iterate in the panel, not the codebase.</h2>
         <p>
           When Claude builds you something in an Artifact, it renders live in a
           side panel next to the chat. That panel is the whole point. You&rsquo;re not
@@ -842,7 +764,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             One concept per turn. If you batch &ldquo;bigger cards, dark mode, add a
             calendar view, and fix the font&rdquo; into one message, you lose the ability
@@ -857,7 +779,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
     <article class="hack" id="m4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>The design knobs that make it feel made, not generated. <span class="pill design">design</span></h2>
+        <h2>The design knobs that make it feel made, not generated.</h2>
         <p>
           &ldquo;Make it look better&rdquo; is a wish. These are the actual dials. When something
           feels AI-generated, it&rsquo;s almost always one of these knobs left on default.
@@ -906,7 +828,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
     <article class="hack" id="m5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Gemini: prompt &rarr; <code>PageConfig</code> &rarr; styled Next.js. <span class="pill gemini">gemini</span></h2>
+        <h2>Gemini: prompt &rarr; <code>PageConfig</code> &rarr; styled Next.js.</h2>
         <p>
           When the job is data-shaped, I flip to a different pattern: don&rsquo;t ask for
           a component, ask for a <b>config</b>. Have the model emit structured JSON
@@ -946,7 +868,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Next build, instead of &ldquo;make me a pricing page,&rdquo; ask for &ldquo;a JSON array
             of pricing tiers with name, price, features[], highlighted.&rdquo; Then write
@@ -961,7 +883,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
     <article class="hack" id="m6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Wire the model in &mdash; streaming, the part that feels like magic. <span class="pill engineer">engineer</span></h2>
+        <h2>Wire the model in &mdash; streaming, the part that feels like magic.</h2>
         <p>
           Eventually the app needs to <em>talk</em> to a model at runtime, not just be built
           by one. This is where most no-code folks stall &mdash; and where it&rsquo;s genuinely
@@ -974,7 +896,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">app/api/chat/route.ts — the backend</span>
+            <span class="label">app/api/chat/route.ts</span>
           </div>
 <pre><span class="key">import</span> { streamText } <span class="key">from</span> <span class="str">'ai'</span>
 <span class="key">import</span> { anthropic } <span class="key">from</span> <span class="str">'@ai-sdk/anthropic'</span>
@@ -994,7 +916,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the frontend — one hook</span>
+            <span class="label">the frontend</span>
           </div>
 <pre><span class="str">'use client'</span>
 <span class="key">import</span> { useChat } <span class="key">from</span> <span class="str">'@ai-sdk/react'</span>
@@ -1019,7 +941,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             Your API key lives in <code>.env.local</code> as
             <code>ANTHROPIC_API_KEY</code> (or <code>GOOGLE_GENERATIVE_AI_API_KEY</code>),
@@ -1034,7 +956,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
     <article class="hack" id="m7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The open notebook &mdash; a throwaway script to feel the model out. <span class="pill engineer">engineer</span></h2>
+        <h2>The open notebook &mdash; a throwaway script to feel the model out.</h2>
         <p>
           Before I wire a model into a UI, I sit with it in a plain script. No
           frontend, no framework &mdash; just a file I run from the terminal and read the
@@ -1046,7 +968,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">try.ts — run it, read it, tweak it</span>
+            <span class="label">try.ts</span>
           </div>
 <pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">'@anthropic-ai/sdk'</span>
 <span class="key">const</span> client = <span class="key">new</span> <span class="pnk">Anthropic</span>()  <span class="cmt">// reads ANTHROPIC_API_KEY from env</span>
@@ -1099,7 +1021,7 @@ five seven five, done.</span></pre>
     <article class="hack" id="m8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Iterate by screenshot &mdash; the diary-style design pass. <span class="pill design">design</span></h2>
+        <h2>Iterate by screenshot &mdash; the diary-style design pass.</h2>
         <p>
           Here&rsquo;s a move that feels illegal the first time: when a layout is <em>almost</em>
           right but you can&rsquo;t name what&rsquo;s off, screenshot it and paste the image back
@@ -1135,7 +1057,7 @@ five seven five, done.</span></pre>
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Take a screenshot of any page you half-like and paste it with one
             question: <b>&ldquo;What are the three biggest visual problems here, ranked?&rdquo;</b>
@@ -1150,7 +1072,7 @@ five seven five, done.</span></pre>
     <article class="hack" id="m9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>The eval loop &mdash; the AI engineer&rsquo;s habit that keeps you honest. <span class="pill engineer">engineer</span></h2>
+        <h2>The eval loop &mdash; the AI engineer&rsquo;s habit that keeps you honest.</h2>
         <p>
           Here&rsquo;s the move that separates a demo from a product. A model&rsquo;s output is
           non-deterministic, so &ldquo;it worked when I tried it&rdquo; is not the same as &ldquo;it
@@ -1163,7 +1085,7 @@ five seven five, done.</span></pre>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">evals.ts — five lines of insurance</span>
+            <span class="label">evals.ts</span>
           </div>
 <pre><span class="key">const</span> cases = [
   { input: <span class="str">'I ran 3 miles today'</span>,      expect: <span class="str">'exercise'</span> },
@@ -1190,7 +1112,7 @@ console.log(<span class="str">`\n${pass}/${cases.length} passing`</span>)</pre>
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             You don&rsquo;t need a framework for this on day one. A loop and a counter beat
             an elaborate eval harness you never run. Add the fancy tooling when ten
@@ -1204,7 +1126,7 @@ console.log(<span class="str">`\n${pass}/${cases.length} passing`</span>)</pre>
     <article class="hack" id="m10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Ship the thing &mdash; the last mile is the shortest now. <span class="pill ship">ship</span></h2>
+        <h2>Ship the thing &mdash; the last mile is the shortest now.</h2>
         <p>
           The hardest part used to be deployment. It&rsquo;s now the easiest. A Next.js app
           with the AI SDK goes live in one command, with your env keys set in the
@@ -1244,7 +1166,6 @@ console.log(<span class="str">`\n${pass}/${cases.length} passing`</span>)</pre>
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole loop, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

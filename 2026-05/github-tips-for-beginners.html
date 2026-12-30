@@ -30,7 +30,6 @@
     --sage-ink:      oklch(0.36 0.06 140);
     --radius:        14px;
     --radius-sm:     8px;
-
     --step-fs: clamp(0.95rem, 0.9rem + 0.2vw, 1.05rem);
     --h1-fs:   clamp(2.4rem, 1.6rem + 3.4vw, 4.4rem);
     --h2-fs:   clamp(1.55rem, 1.2rem + 1.2vw, 2.2rem);
@@ -96,14 +95,14 @@
     letter-spacing: 0.02em;
   }
   .mast .brand small {
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     color: var(--ink-soft);
     margin-left: 10px;
     font-size: 0.78rem;
   }
   .mast .meta {
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.78rem;
     color: var(--ink-soft);
     text-align: right;
@@ -131,10 +130,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
     color: var(--ink-soft);
     padding: 6px 12px;
     background: var(--paper-2);
@@ -173,9 +170,7 @@
   }
   .hero-side h3 {
     font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 500;
     color: var(--ink-soft);
     margin-bottom: 14px;
@@ -196,8 +191,8 @@
   .hero-side ol li:last-child { border-bottom: none; }
   .hero-side ol li::before {
     content: counter(contents, decimal-leading-zero);
-    font-family: "Geist Mono", monospace;
-    font-size: 0.74rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
     color: var(--ink-faint);
   }
   .hero-side a {
@@ -231,14 +226,11 @@
   }
   .step-num .tag {
     display: block;
-    font-family: "Geist Mono", monospace;
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
     color: var(--ink-faint);
     margin-top: 10px;
-    font-weight: 400;
-  }
+    font-weight: 400; font-variant-numeric: tabular-nums; }
   .step-body { max-width: 68ch; min-width: 0; }
   .step h2 { font-size: var(--h2-fs); margin-bottom: 14px; }
   .step .why {
@@ -248,7 +240,7 @@
     font-size: 1.05em;
     margin-bottom: 18px;
     padding-left: 14px;
-    border-left: 3px solid var(--amber);
+
   }
 
   /* ──────────── CODE BLOCKS ──────────── */
@@ -276,8 +268,6 @@
     font-family: "Geist Mono", monospace;
     font-size: 0.68rem;
     color: oklch(0.65 0.02 250);
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
   }
 
   /* inline code chip */
@@ -292,21 +282,18 @@
   /* ──────────── CALLOUTS ──────────── */
   .callout {
     background: var(--paper-2);
-    border-left: 3px solid var(--blue);
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
     padding: 16px 20px;
     margin: 18px 0;
     font-size: 0.96em;
   }
-  .callout.amber { border-left-color: var(--amber); background: oklch(0.97 0.04 68 / 0.5); }
-  .callout.sage  { border-left-color: var(--sage-ink); background: oklch(0.96 0.05 130 / 0.45); }
-  .callout.red   { border-left-color: var(--red); background: oklch(0.96 0.05 27 / 0.35); }
+  .callout.amber { border-color: var(--amber); background: oklch(0.97 0.04 68 / 0.5); }
+  .callout.sage  { border-color: var(--sage-ink); background: oklch(0.96 0.05 130 / 0.45); }
+  .callout.red   { border-color: var(--red); background: oklch(0.96 0.05 27 / 0.35); }
   .callout .label {
     display: inline-block;
-    font-family: "Geist Mono", monospace;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
     color: var(--ink-soft);
     margin-bottom: 6px;
     font-weight: 500;
@@ -321,8 +308,8 @@
     margin: 14px 0 22px;
   }
   .chip {
-    font-family: "Geist Mono", monospace;
-    font-size: 0.76rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
     background: var(--paper);
     border: 1px solid var(--line-strong);
     padding: 5px 11px;
@@ -350,10 +337,8 @@
   }
   .break .quote em { color: var(--blue); font-style: italic; font-weight: 600; }
   .break .attr {
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.82rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
     color: var(--ink-soft);
   }
 
@@ -372,10 +357,8 @@
   }
   .field h4 {
     margin: 0 0 6px;
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
     color: var(--ink-soft);
     font-weight: 500;
   }
@@ -402,11 +385,9 @@
   .closer h2 em { color: var(--amber); font-style: italic; font-weight: 600; }
   .closer p { color: oklch(0.85 0.02 250); }
   .closer .signoff {
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 0.8rem;
-    letter-spacing: 0.12em;
     color: var(--amber);
-    text-transform: uppercase;
     margin-top: 24px;
   }
   .closer .next {
@@ -417,9 +398,7 @@
   }
   .closer .next h3 {
     font-size: 0.78rem;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    font-family: "Geist Mono", monospace;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--soft-blue);
     margin-bottom: 12px;
   }
@@ -430,8 +409,8 @@
     margin-top: 40px;
     padding-top: 20px;
     border-top: 1px solid var(--line);
-    font-family: "Geist Mono", monospace;
-    font-size: 0.76rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 0.8rem;
     color: var(--ink-faint);
     display: flex;
     justify-content: space-between;

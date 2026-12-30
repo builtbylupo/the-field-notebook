@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --line:       oklch(0.86 0.03 80);
       --margin-soft:oklch(0.92 0.06 27);
@@ -50,11 +50,9 @@
       --danger:     oklch(0.63 0.17 25);
       --danger-wash:oklch(0.95 0.06 25);
       --danger-ink: oklch(0.45 0.15 25);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -78,13 +76,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -162,32 +154,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -225,14 +192,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -304,10 +270,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc li .toc-line { min-width: 0; }
     .toc a {
@@ -344,27 +309,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.secure   { background: var(--danger-wash); color: var(--danger-ink); }
-    .hack h2 .pill.guard    { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.ship     { background: var(--live-wash); color: var(--live-ink); }
-    .hack h2 .pill.gotcha   { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -397,9 +341,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       min-width: 0;
       overflow-wrap: anywhere;
     }
@@ -427,9 +370,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -449,9 +391,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -460,7 +401,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -499,10 +440,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -559,8 +498,7 @@
     .guard-row .txt { display: grid; gap: 0.05rem; }
     .guard-row .txt b { font-size: 0.88rem; color: var(--ink); font-weight: 600; }
     .guard-row .txt span {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
 
     /* the deploy panel (right) */
@@ -582,8 +520,7 @@
       padding: 0.8rem 1rem;
       display: flex; align-items: center; gap: 0.5rem;
       border-bottom: 1px solid oklch(0.90 0.02 80);
-      font-family: 'Geist Mono', monospace; font-size: 0.72rem;
-      letter-spacing: 0.04em; color: var(--ink-soft);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-soft);
     }
     .deploy-card .dc-dot {
       width: 10px; height: 10px; border-radius: 50%;
@@ -603,8 +540,8 @@
     }
     .dc-score b { color: var(--live); }
     .dc-score small {
-      font-family: 'Geist Mono', monospace; font-size: 0.7rem;
-      color: var(--ink-mute); font-weight: 500; letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
+      color: var(--ink-mute); font-weight: 500;
     }
     .dc-bar {
       height: 8px; border-radius: 999px; background: var(--paper-deep);
@@ -661,14 +598,11 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
-      border-left: 3px solid var(--ink-mute);
-      background: var(--paper-alt);
-    }
-    .anat .blk.good { border-left-color: var(--live); background: var(--live-wash); }
-    .anat .blk.bad  { border-left-color: var(--danger); background: var(--danger-wash); }
+      background: var(--paper-alt); border: 1px solid var(--ink-mute); }
+    .anat .blk.good { border-color: var(--live); background: var(--live-wash); }
+    .anat .blk.bad  { border-color: var(--danger); background: var(--danger-wash); }
     .anat .blk .tag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
       margin-bottom: 0.3rem;
     }
@@ -696,8 +630,7 @@
       vertical-align: top;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -742,11 +675,11 @@
       padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
-    .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone .s-body { padding: 0.9rem 1rem; display: grid; gap: 0.55rem; }
     .phone .srow {
       display: flex; align-items: center; gap: 0.5rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.56rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.56rem;
       color: var(--ink-soft);
     }
     .phone .srow .st { width: 0.85rem; height: 0.85rem; border-radius: 50%; flex-shrink: 0; background: var(--live); box-shadow: 0 0 0 3px var(--live-wash); }
@@ -754,10 +687,9 @@
     .phone .srow .vl { margin-left: auto; color: var(--ink-mute); }
     .phone .metric { background: var(--paper-alt); border: 1px solid oklch(0.9 0.02 80); border-radius: 8px; padding: 0.55rem 0.65rem; margin-top: 0.3rem; }
     .phone .metric .mv { font-family: 'Geist', serif; font-weight: 800; font-size: 1.3rem; color: var(--ink); line-height: 1; }
-    .phone .metric .ml { font-family: 'Geist Mono', monospace; font-size: 0.5rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute); margin-top: 0.2rem; }
+    .phone .metric .ml { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; color: var(--ink-mute); margin-top: 0.2rem; }
     .phone .label-mini {
-      font-family: 'Geist Mono', monospace; font-size: 0.5rem;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; color: var(--ink-mute);
       margin-bottom: 0.1rem;
     }
 
@@ -793,14 +725,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -824,14 +756,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -845,22 +776,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.amber { border-left-color: var(--amber); background: var(--amber-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -871,45 +793,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 32</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;07&nbsp;·&nbsp;01</span>
-        <span class="tag">ship</span>
-        <span class="tag">live</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Ship it to the <span class="accent">world</span>. Put your AI app on the internet without leaking the key or waking up to a $900 bill.</h1>
-
-      <p class="deck">
-        Everything in this notebook so far <em>builds</em>. This one <em>ships</em>. Your app runs on
-        <code>localhost</code>. Once it is public, three things can go wrong: the API key sits in the browser,
-        a stranger loops the endpoint and runs up a bill, and the first real spike falls over. Ten moves close
-        all three. Move the key server-side, rate-limit the door, cap the spend, add a timeout, and deploy in
-        one command. Flip the guards below and watch the deploy gate go green.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Ship it <span class="accent">to the world</span></h1>
+      <p class="deck">Ten moves to get your AI app online without leaking the key or waking up to a $900 bill.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 32 · July 1, 2026 · 11 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Vercel</b></span>
-        <span class="sbadge accent"><b>Claude</b></span>
-        <span class="sbadge sage"><b>key</b></span>
-        <span class="sbadge amber"><b>spend</b></span>
-      </div>
-      <p class="chip-note">Vercel deploy. Claude API. The key stays server side. Daily spend is capped.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~11 min</span>
-        <span><b>Surface</b> · one serverless route + a deploy command</span>
-        <span><b>Assumes</b> · you have an app working on localhost</span>
-        <span><b>Pairs with</b> · Vol. 17 (build the app) · Vol. 25 (the two dials)</span>
+        <span><b>Uses</b> one serverless route + a deploy command</span>
+        <span><b>Assumes</b> you have an app working on localhost</span>
+        <span><b>Pairs with</b> Vol. 17 (build the app) · Vol. 25 (the two dials)</span>
       </div>
     </header>
 
@@ -935,7 +829,7 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
           <li><span class="toc-line"><span class="pill read">read</span> <a href="#h1">See the danger. The key in the browser</a></span></li>
           <li><span class="toc-line"><span class="pill setup">setup</span> <a href="#h2">Move the call to a serverless route</a></span></li>
@@ -1004,7 +898,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the danger. The key is in the browser. <span class="pill read">read</span></h2>
+        <h2>See the danger. The key is in the browser.</h2>
         <p>
           Almost every first AI app makes the same call: the browser hits the model API directly,
           with the key in the frontend code. On <code>localhost</code> that is invisible and harmless. The
@@ -1039,7 +933,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Move the call to a serverless route. <span class="pill setup">setup</span></h2>
+        <h2>Move the call to a serverless route.</h2>
         <p>
           You do not need a server you rent and babysit. A <strong>serverless function</strong> is one file
           that runs on demand. A folder called <code>api/</code> with a <code>chat.js</code> in it is a
@@ -1081,7 +975,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Put the key in an env var. Never in a file you commit. <span class="pill secure">secure</span></h2>
+        <h2>Put the key in an env var. Never in a file you commit.</h2>
         <p>
           Now the key lives on the server, but <em>how</em> it gets there matters. The rule is absolute:
           the key is an <strong>environment variable</strong>, and it is <strong>never</strong> written into any
@@ -1116,7 +1010,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Rate-limit the door. <span class="pill guard">guard</span></h2>
+        <h2>Rate-limit the door.</h2>
         <p>
           The key is safe now, but the <em>route</em> is wide open. Anyone can hit
           <code>/api/chat</code> in a loop, and each hit costs you money. A <strong>rate limit</strong> is the
@@ -1156,7 +1050,7 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Cap the spend before it caps you. <span class="pill guard">guard</span></h2>
+        <h2>Cap the spend before it caps you.</h2>
         <p>
           Rate-limiting slows one attacker. A <strong>spend cap</strong> is the circuit breaker for everything
           else: a bug that loops, a launch that goes viral, ten users who each hit the limit. It is the
@@ -1193,7 +1087,7 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Add a timeout and a max-tokens ceiling. <span class="pill guard">guard</span></h2>
+        <h2>Add a timeout and a max-tokens ceiling.</h2>
         <p>
           The last guard is about a single request going wrong instead of a stranger being malicious. A prompt can
           trigger a very long generation; a network hiccup can leave a call hanging. Without a
@@ -1229,7 +1123,7 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Deploy in one command. <span class="pill ship">ship</span></h2>
+        <h2>Deploy in one command.</h2>
         <p>
           Here is the part that feels like it should be hard and is not. With the guards in place, going
           live is a single command. Bailey&rsquo;s whole prototyping ethos is that the distance from
@@ -1264,7 +1158,7 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Wire the secret in the dashboard, not the repo. <span class="pill secure">secure</span></h2>
+        <h2>Wire the secret in the dashboard, not the repo.</h2>
         <p>
           Your <code>.env.local</code> stays on your machine (Move 3), so the deployed function has no key
           unless you give it one, in the right place. Every host has an <strong>Environment Variables</strong>
@@ -1298,7 +1192,7 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Watch it. Logs, spend, and a one-line status ping. <span class="pill ship">ship</span></h2>
+        <h2>Watch it. Logs, spend, and a one-line status ping.</h2>
         <p>
           Shipped is not done. Shipped is when you start <em>watching</em>. Cal&rsquo;s open-notebook
           habit is the right one here: keep the logs open for the first day like a diary and actually read what
@@ -1333,7 +1227,7 @@ spentToday += estimateCost(msg.usage);
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Run the pre-ship gate before you send the link. <span class="pill ship">ship</span></h2>
+        <h2>Run the pre-ship gate before you send the link.</h2>
         <p>
           Same discipline as grading model output on a rubric (Vol. 24). Do not <em>feel</em> ready.
           <em>Check</em> ready. Before you paste that URL into a text, run the four guards as a literal checklist.

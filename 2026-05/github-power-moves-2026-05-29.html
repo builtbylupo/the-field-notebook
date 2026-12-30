@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -149,26 +142,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -206,14 +180,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -282,10 +255,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -320,24 +292,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.browser  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.workflow { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -370,9 +324,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -393,9 +346,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -415,9 +367,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -426,7 +377,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -529,11 +480,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -578,15 +527,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -599,15 +546,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -616,36 +564,16 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 06</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;05&nbsp;·&nbsp;29</span>
-        <span class="tag">github</span>
-        <span class="tag">hacks</span>
-      </div>
-
-      <h1>GitHub <span class="accent">power moves</span> &mdash; thirteen hacks I wish I knew on day one.</h1>
-
-      <p class="deck">
-        Past notebooks covered the basics: clone, branch, commit, push, PR.
-        This one is the next tier &mdash; the keyboard tricks, URL hacks, <code>gh</code>
-        extensions, and tiny CLI sleight-of-hand that turn GitHub from a website
-        into an actual workshop. Mostly browser-side. Mostly free. All learned
-        the slow way so you don't have to.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>GitHub <span class="accent">power moves</span></h1>
+      <p class="deck">Thirteen hacks I wish I knew on day one: keyboard tricks, URL shortcuts, and small <code>gh</code> commands.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 06 · May 29, 2026 · 14 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~14 min</span>
-        <span><b>Surface</b> · github.com + <code>gh</code></span>
-        <span><b>Assumes</b> · you've made one repo</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> github.com + <code>gh</code></span>
+        <span><b>Assumes</b> you've made one repo</span>
       </div>
     </header>
 
@@ -670,21 +598,21 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill browser">browser</span> <a href="#h1">The <kbd>.</kbd> key opens VS Code in the browser</a></li>
-          <li><span class="pill browser">browser</span> <a href="#h2">The <kbd>?</kbd> shortcut menu</a></li>
-          <li><span class="pill browser">browser</span> <a href="#h3">Fuzzy file finder with <kbd>t</kbd></a></li>
-          <li><span class="pill browser">browser</span> <a href="#h4">URL hacks (blame, raw, find)</a></li>
-          <li><span class="pill browser">browser</span> <a href="#h5">Search operators that actually work</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h6"><code>gh dash</code> — terminal dashboard</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h7"><code>gh copilot</code> — explain &amp; suggest</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h8"><code>gh extension install</code></a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h9"><code>gh alias set</code> — your shortcuts</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h10">The profile README trick</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h11">Gists as a snippet library</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h12">Saved replies + draft PRs</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h13"><code>gh repo view --web</code> &amp; friends</a></li>
+          <li><a href="#h1">The <kbd>.</kbd> key opens VS Code in the browser</a></li>
+          <li><a href="#h2">The <kbd>?</kbd> shortcut menu</a></li>
+          <li><a href="#h3">Fuzzy file finder with <kbd>t</kbd></a></li>
+          <li><a href="#h4">URL hacks (blame, raw, find)</a></li>
+          <li><a href="#h5">Search operators that actually work</a></li>
+          <li><a href="#h6"><code>gh dash</code> — terminal dashboard</a></li>
+          <li><a href="#h7"><code>gh copilot</code> — explain &amp; suggest</a></li>
+          <li><a href="#h8"><code>gh extension install</code></a></li>
+          <li><a href="#h9"><code>gh alias set</code> — your shortcuts</a></li>
+          <li><a href="#h10">The profile README trick</a></li>
+          <li><a href="#h11">Gists as a snippet library</a></li>
+          <li><a href="#h12">Saved replies + draft PRs</a></li>
+          <li><a href="#h13"><code>gh repo view --web</code> &amp; friends</a></li>
         </ol>
       </aside>
     </section>
@@ -693,7 +621,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Press <kbd>.</kbd> on any repo &mdash; full VS Code, in your browser. <span class="pill browser">browser</span></h2>
+        <h2>Press <kbd>.</kbd> on any repo &mdash; full VS Code, in your browser.</h2>
         <p>
           This is the one I show people first because nothing else lands as fast.
           Open any public repo &mdash; yours or someone else's &mdash; and tap the period
@@ -721,7 +649,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Go to <code>github.com/anthropics/anthropic-cookbook</code> right now, press
             <kbd>.</kbd>, and open <b>README.md</b> with <kbd>⌘</kbd>+<kbd>P</kbd>. You're
@@ -735,7 +663,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Hit <kbd>?</kbd> &mdash; every keyboard shortcut, one keystroke away. <span class="pill browser">browser</span></h2>
+        <h2>Hit <kbd>?</kbd> &mdash; every keyboard shortcut, one keystroke away.</h2>
         <p>
           Almost every page on github.com has a hidden shortcut overlay. Press the
           question mark and a panel slides up with every key for that context.
@@ -787,7 +715,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Press <kbd>t</kbd> &mdash; fuzzy file finder, inside the repo viewer. <span class="pill browser">browser</span></h2>
+        <h2>Press <kbd>t</kbd> &mdash; fuzzy file finder, inside the repo viewer.</h2>
         <p>
           Same energy as Cmd-P in VS Code, just for the repo you're currently
           looking at. You'll never click through folders again. Tap <kbd>t</kbd>,
@@ -822,7 +750,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>URL hacks &mdash; <code>/blame</code>, <code>/raw</code>, <code>/find</code> and friends. <span class="pill browser">browser</span></h2>
+        <h2>URL hacks &mdash; <code>/blame</code>, <code>/raw</code>, <code>/find</code> and friends.</h2>
         <p>
           GitHub URLs are weirdly composable. Swap a segment and you get a different
           tool. Once you've seen the pattern you stop hunting for buttons.
@@ -864,7 +792,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             For <code>/raw</code> on private repos use <code>raw.githubusercontent.com</code>
             instead &mdash; the regular <code>github.com/.../raw</code> redirects but breaks
@@ -878,7 +806,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Search operators that actually work. <span class="pill browser">browser</span></h2>
+        <h2>Search operators that actually work.</h2>
         <p>
           GitHub's search box is way more capable than the placeholder lets on.
           The trick is the qualifiers &mdash; <code>key:value</code> pairs that filter
@@ -914,7 +842,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             Run <code>is:pr author:@me sort:updated-desc</code> on
             <a href="https://github.com/pulls" target="_blank" rel="noopener">github.com/pulls</a>
@@ -928,7 +856,7 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2><code>gh dash</code> &mdash; a terminal dashboard for issues and PRs. <span class="pill terminal">terminal</span></h2>
+        <h2><code>gh dash</code> &mdash; a terminal dashboard for issues and PRs.</h2>
         <p>
           The <code>dlvhdr/gh-dash</code> extension turns your shell into a TUI
           dashboard. Custom sections, vim keys, configurable filters. I have one
@@ -965,7 +893,7 @@ prSections:
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2><code>gh copilot suggest</code> + <code>explain</code> &mdash; a shell coach. <span class="pill terminal">terminal</span></h2>
+        <h2><code>gh copilot suggest</code> + <code>explain</code> &mdash; a shell coach.</h2>
         <p>
           If you have Copilot access, this is the underrated half of it. Not
           autocomplete &mdash; question/answer right in your terminal. <code>suggest</code>
@@ -992,7 +920,7 @@ excluding any files matching *.log. Flags:
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">heads up</span>
           <div>
             Requires an active Copilot subscription. If you don't have one,
             <code>gh copilot</code> still installs but every call returns an auth error.
@@ -1006,7 +934,7 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2><code>gh extension install</code> &mdash; the secret app store. <span class="pill terminal">terminal</span></h2>
+        <h2><code>gh extension install</code> &mdash; the secret app store.</h2>
         <p>
           Most people don't realize <code>gh</code> has a plugin system. Anyone can ship
           one. <code>gh extension browse</code> lists what's available (TUI). Below are
@@ -1040,7 +968,7 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2><code>gh alias set</code> &mdash; your personal verbs. <span class="pill terminal">terminal</span></h2>
+        <h2><code>gh alias set</code> &mdash; your personal verbs.</h2>
         <p>
           Tired of typing the same long <code>gh pr ...</code> incantations? Alias them.
           These are real shell-level commands; they show up in
@@ -1083,7 +1011,7 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The profile README trick. <span class="pill workflow">workflow</span></h2>
+        <h2>The profile README trick.</h2>
         <p>
           Create a repo with the <em>exact same name</em> as your username, add a
           <code>README.md</code>, and GitHub renders it on your profile. That's the
@@ -1118,7 +1046,7 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h11">
       <div class="nbr">11</div>
       <div class="body">
-        <h2>Gists as a snippet library you actually keep. <span class="pill workflow">workflow</span></h2>
+        <h2>Gists as a snippet library you actually keep.</h2>
         <p>
           Gists are stripped-down repos for single files. They version, they have
           revision history, they accept comments, they're git-cloneable. I use them
@@ -1154,7 +1082,7 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h12">
       <div class="nbr">12</div>
       <div class="body">
-        <h2>Saved replies + draft PRs &mdash; the canned-response combo. <span class="pill workflow">workflow</span></h2>
+        <h2>Saved replies + draft PRs &mdash; the canned-response combo.</h2>
         <p>
           Two features that compound when you use them together. <b>Saved replies</b>
           live at <a href="https://github.com/settings/replies" target="_blank" rel="noopener">github.com/settings/replies</a>
@@ -1192,7 +1120,7 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h13">
       <div class="nbr">13</div>
       <div class="body">
-        <h2><code>gh repo view --web</code> and friends &mdash; the "open this in the browser" shortcuts. <span class="pill terminal">terminal</span></h2>
+        <h2><code>gh repo view --web</code> and friends &mdash; the "open this in the browser" shortcuts.</h2>
         <p>
           The boring one I use the most. Half my context switches are "I want to
           look at this in the browser." These shortcuts cut every one of them to
@@ -1220,7 +1148,7 @@ excluding any files matching *.log. Flags:
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">try it</span>
           <div>
             From inside any repo, run <code>gh browse README.md:1</code>. That's the same
             URL you'd hunt for through three clicks &mdash; pinned to the line, pinned to
@@ -1233,7 +1161,6 @@ excluding any files matching *.log. Flags:
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
       <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
 
       <div class="cheat-grid">
         <div class="cheat-col">

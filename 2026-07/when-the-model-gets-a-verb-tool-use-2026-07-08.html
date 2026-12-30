@@ -20,7 +20,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --line:       oklch(0.86 0.03 80);
       --margin-soft:oklch(0.92 0.06 27);
@@ -55,11 +55,9 @@
       --deny:       oklch(0.63 0.17 25);
       --deny-wash:  oklch(0.95 0.06 25);
       --deny-ink:   oklch(0.45 0.15 25);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -83,13 +81,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -167,32 +159,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -230,14 +197,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -306,10 +272,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -344,27 +309,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--read-wash); color: var(--read-ink); }
-    .hack h2 .pill.loop     { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.guard    { background: var(--sage-wash); color: var(--ok-ink); }
-    .hack h2 .pill.write    { background: var(--write-wash); color: var(--write-ink); }
-    .hack h2 .pill.gotcha   { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -397,9 +341,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -427,9 +370,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -449,9 +391,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -460,7 +401,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -499,10 +440,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -535,8 +474,7 @@
     }
     @media (max-width: 700px) { .versions { border-right: none; border-bottom: 1px dashed oklch(0.86 0.03 80); padding-right: 0; padding-bottom: 1rem; } }
     .versions-lbl {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: -0.1rem;
     }
     .ver-card {
@@ -556,8 +494,7 @@
       display: flex; align-items: center; gap: 0.5rem;
     }
     .ver-card .vtag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       padding: 0.12em 0.5em; border-radius: 999px;
       color: oklch(0.99 0 0);
     }
@@ -592,13 +529,12 @@
       min-height: 12rem;
     }
     .board-head {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .steps { display: grid; gap: 0.45rem; }
     .steps-idle {
       display: flex; align-items: center; gap: 0.5rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       color: var(--ink-mute); opacity: 0.75; padding: 0.4rem 0;
     }
     .steps-idle .arrow { font-size: 1rem; }
@@ -616,7 +552,7 @@
     }
     .step.show { opacity: 1; transform: none; }
     .step .ico {
-      font-family: 'Geist Mono', monospace; font-size: 0.72rem; font-weight: 700;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; font-weight: 700;
       width: 1.5rem; text-align: center; line-height: 1.5;
     }
     .step.think .ico { color: var(--violet); }
@@ -631,9 +567,9 @@
       font-size: 0.74rem; background: var(--paper-deep); border: 1px solid oklch(0.88 0.02 80);
       padding: 0.03em 0.32em; border-radius: 4px; color: var(--ink);
     }
-    .step.call { border-left: 3px solid var(--write); background: var(--write-wash); }
-    .step.deny { border-left: 3px solid var(--deny); background: var(--deny-wash); }
-    .step.result { border-left: 3px solid var(--ok); background: var(--ok-wash); }
+    .step.call {  background: var(--write-wash); border: 1px solid var(--write); }
+    .step.deny {  background: var(--deny-wash); border: 1px solid var(--deny); }
+    .step.result {  background: var(--ok-wash); border: 1px solid var(--ok); }
 
     /* the approval gate */
     .gate {
@@ -647,8 +583,7 @@
     }
     .gate.show { opacity: 1; transform: none; }
     .gate .g-head {
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem;
-      text-transform: uppercase; letter-spacing: 0.05em; color: var(--write-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--write-ink);
       display: flex; align-items: center; gap: 0.4rem;
     }
     .gate .g-body { font-size: 0.82rem; color: var(--ink); }
@@ -702,14 +637,11 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
-      border-left: 3px solid var(--ink-mute);
-      background: var(--paper-alt);
-    }
-    .anat .blk.good { border-left-color: var(--ok); background: var(--ok-wash); }
-    .anat .blk.bad  { border-left-color: var(--deny); background: var(--deny-wash); }
+      background: var(--paper-alt); border: 1px solid var(--ink-mute); }
+    .anat .blk.good { border-color: var(--ok); background: var(--ok-wash); }
+    .anat .blk.bad  { border-color: var(--deny); background: var(--deny-wash); }
     .anat .blk .tag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
       margin-bottom: 0.3rem;
     }
@@ -736,8 +668,7 @@
       vertical-align: top;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -783,35 +714,33 @@
       padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
-    .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone .s-body { padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
     .phone .lrow {
       display: grid; gap: 0.15rem;
-      background: var(--paper-alt); border: 1px solid oklch(0.9 0.02 80);
+      background: var(--paper-alt); border: 1px solid var(--read);
       border-radius: 8px; padding: 0.45rem 0.55rem;
-      border-left: 3px solid var(--read);
+
     }
-    .phone .lrow.gate { border-left-color: var(--write); background: var(--write-wash); }
-    .phone .lrow.ok { border-left-color: var(--ok); background: var(--ok-wash); }
-    .phone .lrow .lt { font-family: 'Geist Mono', monospace; font-size: 0.52rem; color: var(--ink); font-weight: 600; }
-    .phone .lrow .lm { font-family: 'Geist Mono', monospace; font-size: 0.48rem; color: var(--ink-mute); line-height: 1.35; }
-    .phone .lrow .lx { font-family: 'Geist Mono', monospace; font-size: 0.46rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .phone .lrow.gate { border-color: var(--write); background: var(--write-wash); }
+    .phone .lrow.ok { border-color: var(--ok); background: var(--ok-wash); }
+    .phone .lrow .lt { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem; color: var(--ink); font-weight: 600; }
+    .phone .lrow .lm { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.48rem; color: var(--ink-mute); line-height: 1.35; }
+    .phone .lrow .lx { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.46rem; }
     .phone .lrow .lx.auto { color: var(--read-ink); }
     .phone .lrow .lx.hold { color: var(--write-ink); }
     .phone .lrow .lx.done { color: var(--ok-ink); }
     .phone .gate-btns { display: flex; gap: 0.3rem; margin-top: 0.15rem; }
     .phone .gate-btns span {
-      flex: 1; text-align: center; font-family: 'Geist Mono', monospace; font-size: 0.46rem;
-      text-transform: uppercase; letter-spacing: 0.04em; padding: 0.2em 0; border-radius: 4px; color: oklch(0.99 0 0);
+      flex: 1; text-align: center; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.46rem; padding: 0.2em 0; border-radius: 4px; color: oklch(0.99 0 0);
     }
     .phone .gate-btns .yes { background: var(--ok); }
     .phone .gate-btns .nope { background: var(--deny); }
     .phone .metric { background: oklch(0.16 0.01 60); border-radius: 8px; padding: 0.55rem 0.65rem; margin-top: 0.15rem; }
     .phone .metric .mv { font-family: 'Geist', serif; font-weight: 800; font-size: 1.1rem; color: oklch(0.95 0.02 80); line-height: 1; }
-    .phone .metric .ml { font-family: 'Geist Mono', monospace; font-size: 0.46rem; text-transform: uppercase; letter-spacing: 0.08em; color: oklch(0.72 0.02 80); margin-top: 0.2rem; }
+    .phone .metric .ml { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.46rem; color: oklch(0.72 0.02 80); margin-top: 0.2rem; }
     .phone .label-mini {
-      font-family: 'Geist Mono', monospace; font-size: 0.5rem;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; color: var(--ink-mute);
       margin-bottom: 0.1rem;
     }
 
@@ -847,8 +776,8 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
@@ -881,14 +810,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -902,17 +830,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt, oklch(0.96 0.018 85)); border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--pill-c, oklch(0.55 0.02 80)); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft, #5a544a); white-space: nowrap; }
-    .sbadge b { color: var(--ink, #2a261f); font-weight: 600; }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -923,43 +847,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 36</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;07&nbsp;·&nbsp;08</span>
-        <span class="tag">tools</span>
-        <span class="tag">actions</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Let your AI <span class="accent">do things</span>, not just talk.</h1>
-
-      <p class="deck">
-        So far the app only answers. It cannot look up an order, call an API, book a table, or send a refund, because those facts live in your database, not in the model.
-        This guide adds actions. You describe a few of them in plain JSON, such as &ldquo;look up an order&rdquo; or &ldquo;issue a refund.&rdquo;
-        The model asks for one. <strong>Your code</strong> runs it and sends the result back.
-        The model never gets your keys. Looking something up can happen on its own. Spending money waits until you tap yes.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Let your AI <span class="accent">do things</span></h1>
+      <p class="deck">The model asks for an action and your code runs it. Lookups happen on their own. Refunds wait for your tap.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 36 · July 8, 2026 · 11 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge" style="--pill-c:#D97757"><b>Claude</b> tool use</span>
-        <span class="sbadge" style="--pill-c:#1F6FEB"><b>tools</b> read / write</span>
-        <span class="sbadge" style="--pill-c:#2EA043"><b>writes</b> human OK</span>
-        <span class="sbadge" style="--pill-c:#DB6D28"><b>every call</b> logged</span>
-      </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~11 min</span>
-        <span><b>Surface</b> · the same serverless route, now with a tool loop</span>
-        <span><b>Assumes</b> · you can call the model (Vol. 17) &amp; get JSON (Vol. 23)</span>
-        <span><b>Pairs with</b> · Vol. 10 (loop) · Vol. 19 (MCP) · Vol. 33 (defend) · Vol. 34 (observe)</span>
+        <span><b>Uses</b> the same serverless route, now with a tool loop</span>
+        <span><b>Assumes</b> you can call the model (Vol. 17) &amp; get JSON (Vol. 23)</span>
+        <span><b>Pairs with</b> Vol. 10 (loop) · Vol. 19 (MCP) · Vol. 33 (defend) · Vol. 34 (observe)</span>
       </div>
     </header>
 
@@ -982,18 +880,18 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill read">read</span> <a href="#h1">See the gap: a model that can only talk</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h2">Describe a tool as JSON</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h3">Let the model choose the tool</a></li>
-          <li><span class="pill loop">loop</span> <a href="#h4">Run it yourself, feed the result back</a></li>
-          <li><span class="pill loop">loop</span> <a href="#h5">Loop until the model stops asking</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h6">Split read tools from write tools</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h7">Only allow the actions you listed</a></li>
-          <li><span class="pill write">write</span> <a href="#h8">Put a human in front of writes</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h9">Dry-run, then cap the loop</a></li>
-          <li><span class="pill guard">guard</span> <a href="#h10">Log every call the model made</a></li>
+          <li><a href="#h1">See the gap: a model that can only talk</a></li>
+          <li><a href="#h2">Describe a tool as JSON</a></li>
+          <li><a href="#h3">Let the model choose the tool</a></li>
+          <li><a href="#h4">Run it yourself, feed the result back</a></li>
+          <li><a href="#h5">Loop until the model stops asking</a></li>
+          <li><a href="#h6">Split read tools from write tools</a></li>
+          <li><a href="#h7">Only allow the actions you listed</a></li>
+          <li><a href="#h8">Put a human in front of writes</a></li>
+          <li><a href="#h9">Dry-run, then cap the loop</a></li>
+          <li><a href="#h10">Log every call the model made</a></li>
         </ol>
       </aside>
     </section>
@@ -1002,7 +900,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the gap: a model that can only talk. <span class="pill read">read</span></h2>
+        <h2>See the gap: a model that can only talk.</h2>
         <p>
           Everything you have built so far is a closed-book quiz. The model answers from its training plus whatever you paste into the prompt. That is the whole world it can see.
           The moment a question needs a fact from <em>your</em> world, like an order number, today&rsquo;s inventory, or a customer&rsquo;s plan, it has two choices: say it does not know, or make something up.
@@ -1032,7 +930,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Describe a tool as JSON. <span class="pill setup">setup</span></h2>
+        <h2>Describe a tool as JSON.</h2>
         <p>
           A tool isn&rsquo;t code the model runs &mdash; it&rsquo;s a <em>description</em> of a function you already have.
           You give the model a name, a one-line explanation of when to use it, and a schema for its arguments. That&rsquo;s
@@ -1042,7 +940,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">tools/support.js — one read tool, described for the model</span></div>
+            <span class="label">tools/support.js</span></div>
 <pre><span class="cmt">// A tool = { name, description, input schema } — NOT the code itself.</span>
 <span class="key">const</span> tools = [{
   name: <span class="str">'lookupOrder'</span>,
@@ -1078,7 +976,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Let the model choose the tool. <span class="pill setup">setup</span></h2>
+        <h2>Let the model choose the tool.</h2>
         <p>
           Here&rsquo;s the part that trips up every beginner the first time: <em>you don&rsquo;t tell the model to use the
           tool.</em> You hand it the menu and ask your question, and the model decides. When it wants a tool, it
@@ -1088,7 +986,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">what the model hands back — not text, a request to act</span></div>
+            <span class="label">what the model hands back</span></div>
 <pre><span class="cmt">// res.stop_reason === 'tool_use'  → the model wants a tool, not to talk</span>
 <span class="key">if</span> (res.stop_reason === <span class="str">'tool_use'</span>) {
   <span class="key">const</span> call = res.content.find(b =&gt; b.type === <span class="str">'tool_use'</span>);
@@ -1111,7 +1009,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Run it yourself, feed the result back. <span class="pill loop">loop</span></h2>
+        <h2>Run it yourself, feed the result back.</h2>
         <p>
           This is the beating heart of tool use, and it&rsquo;s smaller than you&rsquo;d think. The model asked for
           <code>lookupOrder(4471)</code>. <em>You</em> run the real function &mdash; hit your database, your API, whatever
@@ -1121,7 +1019,7 @@
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js — you are the hands; the model is the head</span></div>
+            <span class="label">api/chat.js</span></div>
 <pre><span class="cmt">// 1. actually run the function (your code, your data, your rules)</span>
 <span class="key">const</span> row = <span class="key">await</span> db.orders.find(call.input.orderId);
 
@@ -1149,7 +1047,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Loop until the model stops asking. <span class="pill loop">loop</span></h2>
+        <h2>Loop until the model stops asking.</h2>
         <p>
           One tool call is rarely the whole story. To answer &ldquo;did my refund go through?&rdquo; the model might look
           up the order, <em>then</em> look up the payment, <em>then</em> answer. So moves 3&ndash;4 aren&rsquo;t a step
@@ -1159,7 +1057,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the whole thing is a while loop — plain and boring, on purpose</span></div>
+            <span class="label">the whole thing is a while loop</span></div>
 <pre><span class="key">let</span> res = <span class="key">await</span> ask(messages);
 
 <span class="key">while</span> (res.stop_reason === <span class="str">'tool_use'</span>) {
@@ -1185,7 +1083,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Split read tools from write tools. <span class="pill guard">guard</span></h2>
+        <h2>Split read tools from write tools.</h2>
         <p>
           The single most important line you&rsquo;ll draw in this whole system: <strong>a tool either reads or it
           writes.</strong> A read tool answers a question and changes nothing &mdash; look up an order, check inventory,
@@ -1217,7 +1115,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Only allow the actions you listed. <span class="pill guard">guard</span></h2>
+        <h2>Only allow the actions you listed.</h2>
         <p>
           The model can only ask for actions you described. It can still ask for a name that <em>almost</em> matches, or pass arguments you did not expect.
           So <code>runTool</code> checks a hard-coded list first. If the name is not on that list, you do not run it. You send back an error and let the model try again.
@@ -1225,7 +1123,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">runTool.js — the bouncer at the door</span></div>
+            <span class="label">runTool.js</span></div>
 <pre><span class="key">const</span> HANDLERS = {                    <span class="cmt">only these actions exist</span>
   lookupOrder: (a) =&gt; db.orders.find(a.orderId),
   cancelOrder: (a) =&gt; db.orders.cancel(a.orderId),
@@ -1251,7 +1149,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Put a human in front of writes. <span class="pill write">write</span></h2>
+        <h2>Put a human in front of writes.</h2>
         <p>
           Read tools run themselves. Write tools stop and ask. When the model requests a <code>mutates: true</code> tool,
           you don&rsquo;t run it &mdash; you <em>pause the loop</em>, surface exactly what it wants to do in plain language,
@@ -1261,7 +1159,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">runTool.js — the gate for anything that changes the world</span></div>
+            <span class="label">runTool.js</span></div>
 <pre><span class="key">if</span> (TOOL_META[call.name].mutates) {
   <span class="key">const</span> ok = <span class="key">await</span> askHuman({                <span class="cmt">// render a card, await a click</span>
     action: call.name,
@@ -1323,7 +1221,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Dry-run, then cap the loop. <span class="pill guard">guard</span></h2>
+        <h2>Dry-run, then cap the loop.</h2>
         <p>
           Two leashes, both cheap. First, a <strong>dry-run switch</strong>: a flag that runs the whole loop &mdash; the
           model picks tools, fills arguments, hits the gate &mdash; but every write returns a fake success instead of
@@ -1357,7 +1255,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Log every call the model made. <span class="pill guard">guard</span></h2>
+        <h2>Log every call the model made.</h2>
         <p>
           You gave the model actions. Keep a receipt for every one. Every tool call gets a structured log line
           &mdash; the request id from Vol. 34, the tool name, the arguments, whether it was approved, and the result. The
@@ -1367,7 +1265,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">one structured line per tool call — the register tape</span></div>
+            <span class="label">one structured line per tool call</span></div>
 <pre><span class="key">function</span> logToolCall(call, { approved, result }) {
   log.info({
     reqId:    ctx.reqId,               <span class="cmt">// ties to the Vol. 34 trace</span>
