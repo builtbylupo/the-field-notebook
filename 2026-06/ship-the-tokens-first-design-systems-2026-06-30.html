@@ -175,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -516,10 +516,6 @@
       transition: border-radius 0.35s var(--ease-paper);
     }
     .preview-card .pc-body { padding: var(--pc-pad); transition: padding 0.35s var(--ease-paper); }
-    .preview-card .pc-eyebrow {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.6rem;
-      color: var(--pc-accent);
-    }
     .preview-card .pc-title {
       font-family: 'Geist', serif; font-weight: 700; color: var(--ink);
       font-size: calc(0.82rem * var(--pc-scale));
@@ -592,11 +588,6 @@
     .anat .blk.bad .tag .dot { background: var(--slop); }
     .anat .blk p { color: var(--ink-soft); }
     .anat .blk em { color: var(--ink); font-style: normal; font-weight: 600; }
-    .anat .cutline {
-      display: flex; align-items: center; gap: 0.6rem;
-      font-family: 'Caveat', cursive; font-size: 1.15rem; color: var(--margin);
-    }
-    .anat .cutline hr { flex: 1; border: none; border-top: 1.5px dashed var(--margin); opacity: 0.6; }
 
     /* ── Decision / when-to-use table ─────────────────────── */
     .ptable {
@@ -995,8 +986,8 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">prompt</span></div>
-<pre><span class="str">"From the accent hue, generate a 6-step scale by varying ONLY
- lightness in OKLCH — keep chroma and hue locked. Label them
+<pre><span class="str">"From the accent hue, generate a 6-step scale by varying
+ lightness in OKLCH. Lock the hue, and ease chroma down on the palest steps. Label them
  50 / 100 / 300 / 500 / 700 / 900. 500 is the base accent.
  Use 100 for washes, 700 for hover, 900 for pressed text."</span>
 
@@ -1007,8 +998,8 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>If chroma and hue vary too, step 300 leans teal, step 700 leans indigo, and you're back to three blues
-          that don't agree. <b>Lock hue and chroma</b> and move only lightness.</div>
+          <div>If the hue drifts too, step 300 leans teal, step 700 leans indigo, and you're back to three blues
+          that don't agree. <b>Lock the hue</b> and let lightness do the work.</div>
         </div>
       </div>
     </article>
@@ -1176,7 +1167,7 @@ Match the visual language of the landing page exactly."</span></pre>
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">verify.sh</span></div>
 <pre><span class="cmt"># any hex colors hiding in components?</span>
-<span class="prompt">$</span> grep -nE <span class="str">'#[0-9a-fA-F]{3,6}'</span> app.css | grep -v <span class="str">':root'</span>
+<span class="prompt">$</span> grep -nE <span class="str">'#[0-9a-fA-F]{3,6}'</span> app.css | grep -vE <span class="str">'^[0-9]+: *--'</span>
 <span class="hit">(no output = every color came from a token ✓)</span>
 
 <span class="cmt"># any spacing that isn't a multiple of 8 or 4?</span>
@@ -1284,8 +1275,7 @@ Match the visual language of the landing page exactly."</span></pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 31 · tokens before components</small>
       </div>
-      <div class="end">
-        Built from the <code>design-mode</code> habit</div>
+      <div class="end">Next: <a href="../2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Ship It to the World</a></div>
     </footer>
   </div>
 

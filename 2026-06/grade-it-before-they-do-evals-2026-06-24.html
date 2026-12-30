@@ -171,7 +171,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -758,7 +758,7 @@
       <p class="deck">Ten moves for testing your AI feature before users do: example cases, a judge, a pass bar, and a gate on bad releases.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 24 · June 24, 2026 · 12 min read · Updated Dec 30, 2026</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 24 · June 24, 2026 · 11 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> a cases file + one judge fn</span>
@@ -1279,9 +1279,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 24 · 2026-06-24</small>
       </div>
-      <div class="end">
-        next entry · <code>cost & latency: the two dials every AI feature ships with</code> →
-      </div>
+      <div class="end">Next: <a href="cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a></div>
     </footer>
   </div>
 

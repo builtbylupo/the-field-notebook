@@ -182,7 +182,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -356,8 +356,6 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
-    .term .red { color: var(--code-red); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
     .term .hit { color: var(--code-green); font-weight: 600; }
@@ -502,7 +500,7 @@
     .ver-card[data-v="b"] .vtag { background: var(--vB); }
     .ver-card .vname { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
     .ver-card .vline {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.6rem;
       color: var(--ink-mute); line-height: 1.4;
     }
     .ver-card .vline .plus { color: var(--win-ink); }
@@ -809,10 +807,10 @@
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
       <h1>The prompt is <span class="accent">the product</span></h1>
-      <p class="deck">One prompt runs your whole app. Ten moves to version it, test a change, and roll back in one line.</p>
+      <p class="deck">One prompt runs your whole app. Ten moves to version it, test a change, and roll back fast.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 35 · July 7, 2026 · 11 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 35 · July 7, 2026 · 12 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> the same serverless route, prompt pulled out</span>
@@ -845,7 +843,7 @@
           <li><a href="#h6">Score both versions against evals</a></li>
           <li><a href="#h7">A/B test on real traffic</a></li>
           <li><a href="#h8">Ship the winner behind a flag</a></li>
-          <li><a href="#h9">Roll back in one line</a></li>
+          <li><a href="#h9">Roll back in two lines</a></li>
           <li><a href="#h10">Keep a changelog</a></li>
         </ol>
       </aside>
@@ -881,7 +879,7 @@
         </div>
 
         <div class="board" id="board">
-          <div class="board-head">10 golden cases · <span id="scored">not run</span></div>
+          <div class="board-head">5 golden cases · <span id="scored">not run</span></div>
           <div class="cases" id="cases">
             <div class="case-row"><span class="cn">cancel confirms order #</span><span class="mark a pending" data-k="c1a">v2</span><span class="mark b pending" data-k="c1b">v3</span></div>
             <div class="case-row"><span class="cn">won't invent a shipping policy</span><span class="mark a pending" data-k="c2a">v2</span><span class="mark b pending" data-k="c2b">v3</span></div>
@@ -1107,21 +1105,22 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
       <div class="body">
         <h2>Ship the winner behind a flag</h2>
         <p>
-          When v3 wins, with a better eval score and a lower 👎-rate on the canary slice, promote it with a flag. An environment variable sets <code>ACTIVE</code>, so promoting v3 or going back to v2 is a dashboard toggle that takes effect on the next request, with no build and no wait. You can flip it back the second something looks wrong.
+          When v3 wins, with a better eval score and a lower 👎-rate on the canary slice, promote it with a flag. An environment variable sets <code>ACTIVE</code>, so promoting v3 is one setting and a redeploy, with no code change. Going back to v2 works the same way.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">The active version comes from an env var</span></div>
 <pre><span class="cmt">// prompts/support.js — active version comes from the environment</span>
-<span class="key">export</span> <span class="key">const</span> ACTIVE = process.env.PROMPT_VERSION ?? <span class="str">'v2'</span>;   <span class="hit">// default = last known-good</span>
+<span class="key">const</span> wanted = process.env.PROMPT_VERSION;
+<span class="key">export</span> <span class="key">const</span> ACTIVE = PROMPTS[wanted] ? wanted : <span class="str">'v2'</span>;   <span class="hit">// missing or mistyped = last known-good</span>
 
 <span class="cmt">// promote v3 with zero code change:</span>
-<span class="prompt">$</span> vercel env add PROMPT_VERSION v3 production
-<span class="prompt">$</span> vercel env pull        <span class="out"># takes effect next request — no rebuild of logic</span></pre>
+<span class="prompt">$</span> vercel env add PROMPT_VERSION production   <span class="out"># type v3 when it asks</span>
+<span class="prompt">$</span> vercel --prod                              <span class="out"># redeploy so the live app picks it up</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Default the flag to <code>'v2'</code>. If the env var is ever missing, empty, or fat-fingered, you fall back to the <b>last known-good version</b>. Without that, a config typo means the bot answers with an empty system prompt for an hour.</div>
+          <div>Check the flag against the registry. If the env var is ever missing, empty, or fat-fingered, you fall back to the <b>last known-good version</b>. Without that, a config typo means the bot answers with an empty system prompt for an hour.</div>
         </div>
       </div>
     </article>
@@ -1130,9 +1129,9 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Roll back in one line</h2>
+        <h2>Roll back in two lines</h2>
         <p>
-          Which prompt is live is one config value, and every old version still sits in the registry. So undoing a bad prompt is <em>instant</em>. You don’t revert a commit or wait for a build. When your per-version 👎-rate spikes or an alarm from Vol. 34 fires, flip the flag back, and the next request runs on the last version you trusted.
+          Which prompt is live is one config value, and every old version still sits in the registry. So undoing a bad prompt takes a minute, and you don’t have to revert a commit. When your per-version 👎-rate spikes or an alarm from Vol. 34 fires, flip the flag back and redeploy, and you’re on the last version you trusted.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1140,8 +1139,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
 <pre><span class="prompt">$</span> vercel env rm PROMPT_VERSION production   <span class="cmt"># or set it back to v2</span>
 <span class="out">✓ removed. ACTIVE falls back to 'v2' — the known-good champion</span>
 
-<span class="hit"># next request is served by v2 again. no rebuild, no scrolling</span>
-<span class="hit"># through a 400-line string trying to remember what you changed.</span></pre>
+<span class="prompt">$</span> vercel --prod   <span class="hit"># v2 is live again once this finishes</span></pre>
         </div>
         <div class="tryit">
           <span class="badge">Try it</span>
@@ -1165,7 +1163,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
 
 <span class="key">## v3</span> — 2026-07-07
 <span class="add">+ Confirm order # before cancelling.</span>
-  <span class="cmt">why: trace #c7d — bot cancelled the wrong order (Vol. 34).</span>
+  <span class="cmt">why: trace #e4b — bot cancelled the wrong order.</span>
   <span class="cmt">eval: 9/10 (was 8/10). canary 👎-rate 2% vs v2 3%. promoted.</span>
 
 <span class="key">## v2</span> — 2026-06-21
@@ -1267,8 +1265,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <h4>Ship it safe</h4>
           <ul>
             <li><code>hash(id) % 10 === 0</code><span>10% canary</span></li>
-            <li><code>PROMPT_VERSION=v3</code><span>flip the flag to promote</span></li>
-            <li><code>?? 'v2'</code><span>safe default = known-good</span></li>
+            <li><code>PROMPT_VERSION=v3</code><span>flip the flag, then redeploy</span></li>
+            <li><code>: 'v2'</code><span>safe default = known-good</span></li>
             <li><code>env rm → v2</code><span>roll back in one line</span></li>
           </ul>
         </div>
@@ -1276,7 +1274,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <h4>Remember it</h4>
           <ul>
             <li><code>CHANGELOG.md</code><span>one line per version</span></li>
-            <li><code>why: trace #c7d</code><span>tie it to the reason</span></li>
+            <li><code>why: trace #e4b</code><span>tie it to the reason</span></li>
             <li><code>keep old versions</code><span>so you can jump back</span></li>
             <li><code>bump if behaviour moves</code><span>if a user would notice</span></li>
           </ul>
@@ -1290,8 +1288,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 35 · prompt as code</small>
       </div>
-      <div class="end">
-        Pull it out, number it, score it, keep the old ones</div>
+      <div class="end">Next: <a href="when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the Model Do Things</a></div>
     </footer>
   </div>
 

@@ -164,7 +164,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -467,12 +467,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -569,7 +563,7 @@
       <p class="deck">Nine steps from a one-line idea to a styled, working app. You don't need a CS degree.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 17 · June 17, 2026 · 15 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 17 · June 17, 2026 · 10 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Next.js + Tailwind + a model API</span>
@@ -958,7 +952,7 @@ Return ONLY valid JSON matching this shape:</span>
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-17</small>
       </div>
-      <div class="end">Next entry · <code>the contract is the app</code> →</div>
+      <div class="end">Next: <a href="the-prompt-that-stops-guessing-2026-06-18.html">The Prompt That Stops Guessing</a></div>
     </footer>
   </div>
 </body>

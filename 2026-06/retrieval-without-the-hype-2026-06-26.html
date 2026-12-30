@@ -171,7 +171,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -350,10 +350,8 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
-    .term .ok  { color: var(--code-green); }
     .term .no  { color: oklch(0.72 0.16 25); }
 
     /* Try-it sidecards */
@@ -765,7 +763,7 @@
       <p class="deck">RAG means the model looks something up before it answers. Nine moves to wire that up.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 26 · June 26, 2026 · 11 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 26 · June 26, 2026 · 10 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> an embed script + a search fn</span>
@@ -1248,9 +1246,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 26 · 2026-06-26</small>
       </div>
-      <div class="end">
-        next entry · <code>tools &gt; talk: letting the agent do the thing, not describe it</code> →
-      </div>
+      <div class="end">Next: <a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Same Prompt, Two Souls</a></div>
     </footer>
   </div>
 

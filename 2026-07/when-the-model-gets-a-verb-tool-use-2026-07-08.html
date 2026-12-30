@@ -182,7 +182,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -356,13 +356,10 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
-    .term .red { color: var(--code-red); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
     .term .hit { color: var(--code-green); font-weight: 600; }
     .term .add { color: var(--code-green); }
-    .term .del { color: var(--code-red); }
 
     /* Try-it sidecards */
     .tryit {
@@ -406,22 +403,6 @@
       padding-top: 2px;
     }
     .heads-up b { color: var(--ink); }
-
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 38ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
-    }
 
     /* ── Live "tool-call approval loop" demo ─────────────────── */
     .demo {
@@ -502,7 +483,7 @@
     .ver-card[data-kind="write"] .vtag { background: var(--write); }
     .ver-card .vname { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
     .ver-card .vline {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.6rem;
       color: var(--ink-mute); line-height: 1.4;
     }
 
@@ -568,6 +549,7 @@
       padding: 0.03em 0.32em; border-radius: 4px; color: var(--ink);
     }
     .step.call {  background: var(--write-wash); border: 1px solid var(--write); }
+    .step.call.read { background: var(--read-wash); border-color: var(--read); }
     .step.deny {  background: var(--deny-wash); border: 1px solid var(--deny); }
     .step.result {  background: var(--ok-wash); border: 1px solid var(--ok); }
 
@@ -746,7 +728,6 @@
 
     .phone-cap { max-width: 42ch; }
     .phone-cap p { font-size: 0.95rem; }
-    .phone-cap .scribble { margin-top: 0.6rem; }
 
     /* ── Cheat sheet ─────── */
     section.cheat {
@@ -848,11 +829,11 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Let your AI <span class="accent">do things</span></h1>
+      <h1>Let the model <span class="accent">do things</span></h1>
       <p class="deck">The model asks for an action and your code runs it. Lookups happen on their own. Refunds wait for your tap.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 36 · July 8, 2026 · 11 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 36 · July 8, 2026 · 12 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> the same serverless route, now with a tool loop</span>
@@ -944,7 +925,8 @@
 <span class="key">const</span> res = <span class="key">await</span> client.messages.create({
   model: <span class="str">'claude-sonnet-5'</span>,
   system: SUPPORT_V2,            <span class="cmt">// your versioned prompt from Vol. 35</span>
-  tools,                         <span class="hit">// ← the only new line</span>
+  tools,                         <span class="hit">// ← the menu</span>
+  tool_choice: { type: <span class="str">'auto'</span>, disable_parallel_tool_use: <span class="key">true</span> },  <span class="cmt">// one at a time</span>
   messages,
 });</pre>
         </div>
@@ -1237,7 +1219,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
             <div class="vline">needs lookupOrder. Read-only, runs on its own.</div>
           </button>
           <button class="ver-card" data-kind="write" data-c="cancel" aria-pressed="false">
-            <div class="vhead"><span class="vtag">write</span><span class="vname">&ldquo;Cancel order 4471.&rdquo;</span></div>
+            <div class="vhead"><span class="vtag">write</span><span class="vname">&ldquo;Cancel order 4480.&rdquo;</span></div>
             <div class="vline">needs cancelOrder. Can’t be undone, asks you first.</div>
           </button>
           <button class="ver-card" data-kind="write" data-c="refund" aria-pressed="false">
@@ -1253,7 +1235,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
           <div class="steps" id="steps"><div class="steps-idle"><span class="arrow">←</span> Pick a request, then hit <b>Run</b></div></div>
           <div class="gate" id="gate">
             <div class="g-head"><span>⚠ Write tool, needs your OK</span></div>
-            <div class="g-body" id="gateBody">The model wants to call <code>cancelOrder(4471)</code>.</div>
+            <div class="g-body" id="gateBody">The model wants to call <code>cancelOrder(4480)</code>.</div>
             <div class="g-btns">
               <button class="g-btn ok" id="okBtn">✓ Approve</button>
               <button class="g-btn no" id="noBtn">✕ Deny</button>
@@ -1317,9 +1299,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 36 · tool use</small>
       </div>
-      <div class="end">
-        The model asks, you act, keep the log
-      </div>
+      <div class="end"><a href="../index.html">All guides</a></div>
     </footer>
   </div>
 
@@ -1359,20 +1339,20 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         cancel: {
           label: 'a write, human gate',
           steps: [
-            { cls: 'think',  ico: '…', txt: '<b>Model:</b> User wants to cancel 4471. That’s a write. Let me check it exists first.' },
-            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4471)</code> is a read, so it auto-runs.' },
-            { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ status: "shipped" }</code>. It exists and can be cancelled.' },
-            { cls: 'call', ico: '↩', gate: true, txt: '<b>tool_use</b> <code>cancelOrder(4471)</code> has <b>mutates: true</b>. The loop pauses at the gate.',
-              plain: 'The model wants to call <code>cancelOrder(4471)</code>. <b>This can&rsquo;t be undone.</b>' },
+            { cls: 'think',  ico: '…', txt: '<b>Model:</b> User wants to cancel 4480. That’s a write. Let me check it exists first.' },
+            { cls: 'call read', ico: '🔎', txt: '<b>tool_use</b> <code>lookupOrder(4480)</code> is a read, so it auto-runs.' },
+            { cls: 'result', ico: '✓', txt: '<b>tool_result</b> <code>{ status: "packing" }</code>. It exists and can be cancelled.' },
+            { cls: 'call', ico: '↩', gate: true, txt: '<b>tool_use</b> <code>cancelOrder(4480)</code> has <b>mutates: true</b>. The loop pauses at the gate.',
+              plain: 'The model wants to call <code>cancelOrder(4480)</code>. <b>This can&rsquo;t be undone.</b>' },
           ],
           onApprove: {
-            step: { cls: 'result', ico: '✓', txt: '<b>approved</b> → ran <code>cancelOrder(4471)</code> → <code>{ cancelled: true }</code>, logged with your name.' },
-            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Done. Order 4471 is cancelled. You&rsquo;ll see it drop off within a minute.&rdquo;' },
+            step: { cls: 'result', ico: '✓', txt: '<b>approved</b> → ran <code>cancelOrder(4480)</code> → <code>{ cancelled: true }</code>, logged with your name.' },
+            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Done. Order 4480 is cancelled. You&rsquo;ll see it drop off within a minute.&rdquo;' },
             done: '<b>Approved.</b> The write only ran <em>after</em> a human said yes, and every detail is in the log (Move 10).'
           },
           onDeny: {
             step: { cls: 'deny', ico: '✕', txt: '<b>denied</b> → handed the model <code>{"error":"user declined"}</code>. Nothing changed.' },
-            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;No problem. I&rsquo;ve left order 4471 as-is. Anything else?&rdquo;' },
+            answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;No problem. I&rsquo;ve left order 4480 as-is. Anything else?&rdquo;' },
             done: '<b>Denied, and the model recovered.</b> A declined write is just another <code>tool_result</code>. Nothing was cancelled, and the attempt is still logged.'
           }
         },

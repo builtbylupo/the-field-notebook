@@ -16,7 +16,7 @@ Run step 1 yourself any time: `python3 scripts/upkeep.py`
 Read `AGENTS.md` first. Then:
 
 1. If an upkeep pull request is already open, stop. One at a time, so they never pile up on Lupo.
-2. Open the Upkeep report. Take the first item under **Broken now**. If that is empty, take one from **Going away**, then **Needs a look**. If all three are empty, do the **Next guide to fact-check**.
+2. Open the Upkeep report. Take the first item under **Broken now**. If that is empty, take one from **Going away**, then **Needs a look**. If all three are empty, take the top line of [to-check.md](to-check.md). If that is empty too, do the **Next guide to fact-check**.
 3. Read the official page before you change anything. Write down the link. If you can't open it, say so in the pull request and don't guess.
 4. Change one guide. Keep the voice and the look.
 5. A model name is rarely the only thing to change. Settings get dropped too. Check that the code around the name still works with the new model.

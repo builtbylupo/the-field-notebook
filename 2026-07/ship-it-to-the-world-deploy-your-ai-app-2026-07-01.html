@@ -177,7 +177,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -274,7 +274,6 @@
       font-size: 0.8rem;
       color: var(--margin);
     }
-    .toc li .toc-line { min-width: 0; }
     .toc a {
       color: var(--ink);
       text-decoration: none;
@@ -406,22 +405,6 @@
       padding-top: 2px;
     }
     .heads-up b { color: var(--ink); }
-
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 38ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
-    }
 
     /* ── Live "deploy readiness" demo ─────────────────── */
     .demo {
@@ -695,7 +678,6 @@
 
     .phone-cap { max-width: 42ch; min-width: 0; }
     .phone-cap p { font-size: 0.95rem; }
-    .phone-cap .scribble { margin-top: 0.6rem; }
 
     /* ── Cheat sheet ─────────────────────── */
     section.cheat {
@@ -823,16 +805,16 @@
       <aside class="toc" aria-label="Table of contents">
         <h3>The ten moves</h3>
         <ol>
-          <li><span class="toc-line"><span class="pill read">read</span> <a href="#h1">See the key in the browser</a></span></li>
-          <li><span class="toc-line"><span class="pill setup">setup</span> <a href="#h2">Move the call to a serverless route</a></span></li>
-          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h3">Put the key in an env var</a></span></li>
-          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h4">Rate-limit the door</a></span></li>
-          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h5">Cap the spend</a></span></li>
-          <li><span class="toc-line"><span class="pill guard">guard</span> <a href="#h6">Add a timeout and token ceiling</a></span></li>
-          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h7">Deploy in one command</a></span></li>
-          <li><span class="toc-line"><span class="pill secure">secure</span> <a href="#h8">Set the secret in the dashboard</a></span></li>
-          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h9">Watch the logs and spend</a></span></li>
-          <li><span class="toc-line"><span class="pill ship">ship</span> <a href="#h10">Run the pre-ship gate</a></span></li>
+          <li><a href="#h1">See the key in the browser</a></li>
+          <li><a href="#h2">Move the call to a serverless route</a></li>
+          <li><a href="#h3">Put the key in an env var</a></li>
+          <li><a href="#h4">Rate-limit the door</a></li>
+          <li><a href="#h5">Cap the spend</a></li>
+          <li><a href="#h6">Add a timeout and token ceiling</a></li>
+          <li><a href="#h7">Deploy in one command</a></li>
+          <li><a href="#h8">Set the secret in the dashboard</a></li>
+          <li><a href="#h9">Watch the logs and spend</a></li>
+          <li><a href="#h10">Run the pre-ship gate</a></li>
         </ol>
       </aside>
     </section>
@@ -940,7 +922,7 @@
         </div>
         <div class="tryit">
           <span class="badge">Try it</span>
-          <div>In the frontend, swap the direct model call for <code>fetch('/api/chat', &#123; method: 'POST', body: JSON.stringify(&#123; text &#125;) &#125;)</code>. The UI stays the same. Hand this whole move to a coding agent and it is a five-minute refactor.</div>
+          <div>In the frontend, swap the direct model call for <code>fetch('/api/chat', &#123; method: 'POST', headers: &#123; 'Content-Type': 'application/json' &#125;, body: JSON.stringify(&#123; text &#125;) &#125;)</code>. The UI stays the same. Hand this whole move to a coding agent and it is a five-minute refactor.</div>
         </div>
       </div>
     </article>
@@ -1260,8 +1242,7 @@ spentToday += estimateCost(msg.usage);
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 32 · localhost to live</small>
       </div>
-      <div class="end">
-        Four guards, one command, then watch it</div>
+      <div class="end">Next: <a href="the-first-weird-input-prompt-injection-2026-07-05.html">The First Weird Input</a></div>
     </footer>
   </div>
 

@@ -167,7 +167,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -387,22 +387,6 @@
     }
     .heads-up b { color: var(--ink); }
 
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 38ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
-    }
-
     /* ── Live demo panel (the breathing widget) ─────────── */
     .demo {
       background: var(--paper-alt);
@@ -578,12 +562,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -679,7 +657,7 @@
       <p class="deck">Nine moves for streaming Claude or Gemini into the page word by word, so nobody stares at a spinner.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 22 · June 23, 2026 · 13 min read · Updated Dec 30, 2026</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 22 · June 23, 2026 · 11 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> a frontend + one API route</span>
@@ -1239,9 +1217,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-23</small>
       </div>
-      <div class="end">
-        next entry · <code>tool calls, streamed: showing the agent's hands move</code> →
-      </div>
+      <div class="end">Next: <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></div>
     </footer>
   </div>
 

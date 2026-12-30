@@ -175,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -353,7 +353,6 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
 
@@ -605,28 +604,7 @@
     .ptable td.trait { font-weight: 600; color: var(--ink); }
     .ptable td.yes { color: oklch(0.36 0.10 145); }
     .ptable td.no { color: var(--margin); }
-
-    /* ── ask-for chips ─────────────────────── */
-    .bank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
     @media (max-width: 760px) { .bank { grid-template-columns: minmax(0, 1fr); } }
-    .bank .set { background: var(--paper); border: 1px solid oklch(0.88 0.02 80); border-radius: var(--radius-md); padding: 0.85rem 0.95rem; }
-    .bank .set h5 {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; margin: 0 0 0.55rem;
-      display: flex; align-items: center; gap: 0.4rem;
-    }
-    .bank .set.lo h5 { color: var(--margin); }
-    .bank .set.hi h5 { color: var(--eye-ink); }
-    .bank .set h5 .dot { width: 8px; height: 8px; border-radius: 50%; }
-    .bank .set.lo h5 .dot { background: var(--margin); }
-    .bank .set.hi h5 .dot { background: var(--eye); }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .chip {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
-      padding: 0.22em 0.6em; border-radius: 999px;
-      background: var(--paper-deep); color: var(--ink-soft);
-    }
-    .bank .set.lo .chip { background: var(--margin-soft); color: var(--margin); }
-    .bank .set.hi .chip { background: var(--eye-wash); color: var(--eye-ink); }
 
     /* ── Mobile mock (phone snapping a screenshot) ────────── */
     .phone-wrap {
@@ -1078,8 +1056,8 @@ im.thumbnail((<span class="amb">1568</span>, <span class="amb">1568</span>))   <
 im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readable, far fewer tokens</span>
 
 <span class="cmt"># rough rule of thumb for token cost:</span>
-<span class="cmt">#   tokens ≈ (width_px × height_px) / 750</span>
-<span class="cmt"># a 1568×1568 image ≈ ~1,600 input tokens. budget per image.</span></pre>
+<span class="cmt">#   tokens ≈ (width_px / 28) × (height_px / 28)</span>
+<span class="cmt"># capped at about 1,568 per image here. Claude 4.7 and later go up to 4,784.</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
@@ -1280,7 +1258,7 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
         <div class="cheat-col">
           <h4>Mind the cost</h4>
           <ul>
-            <li><code>~px²/750</code><span>tokens scale with area</span></li>
+            <li><code>px ÷ 28, squared</code><span>tokens scale with area</span></li>
             <li><code>≤1568px</code><span>cap the long edge</span></li>
             <li><code>resize@edge</code><span>before you send</span></li>
             <li><code>per-image</code><span>budget it like tokens</span></li>
@@ -1304,8 +1282,7 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 29 · multimodal vision</small>
       </div>
-      <div class="end">
-        Built from the <code>vision</code> cookbook</div>
+      <div class="end">Next: <a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></div>
     </footer>
   </div>
 

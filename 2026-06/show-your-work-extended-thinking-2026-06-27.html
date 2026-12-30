@@ -175,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -272,7 +272,6 @@
       font-size: 0.8rem;
       color: var(--margin);
     }
-    .toc li .toc-line { min-width: 0; }
     .toc a {
       color: var(--ink);
       text-decoration: none;
@@ -456,9 +455,6 @@
     .knob-row {
       display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
       margin-bottom: 0.9rem;
-    }
-    .knob-row .lab {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .knob-row input[type="range"] {
       flex: 1; min-width: 140px;
@@ -1300,8 +1296,7 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">1600
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 28 · thinking</small>
       </div>
-      <div class="end">
-        Built from the <a href="https://platform.claude.com/docs/en/build-with-claude/thinking">Claude thinking docs</a></div>
+      <div class="end">Next: <a href="show-the-model-a-picture-multimodal-2026-06-28.html">Show the Model a Picture</a></div>
     </footer>
   </div>
 

@@ -167,7 +167,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -531,12 +531,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -633,7 +627,7 @@
       <p class="deck">Twelve moves for getting Claude past its default look, mostly in Artifacts.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 11 · June 2, 2026 · 13 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 11 · June 2, 2026 · 11 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Claude Artifacts + a little Gemini</span>
@@ -1213,9 +1207,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-02</small>
       </div>
-      <div class="end">
-        Next: <code>tokens before components</code> →
-      </div>
+      <div class="end">Next: <a href="model-driven-frontend-2026-06-03.html">Prompt → Config → UI</a></div>
     </footer>
   </div>
 </body>

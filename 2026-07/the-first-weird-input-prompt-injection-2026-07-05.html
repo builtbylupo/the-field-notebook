@@ -176,7 +176,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -398,22 +398,6 @@
       padding-top: 2px;
     }
     .heads-up b { color: var(--ink); }
-
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 38ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
-    }
 
     /* ── Live "injection sandbox" demo ─────────────────── */
     .demo {
@@ -684,7 +668,6 @@
 
     .phone-cap { max-width: 42ch; }
     .phone-cap p { font-size: 0.95rem; }
-    .phone-cap .scribble { margin-top: 0.6rem; }
 
     /* ── Cheat sheet ─────────────────────── */
     section.cheat {
@@ -787,7 +770,7 @@
       <p class="deck">Someone will type “ignore your instructions” within a day. Ten moves to keep the app on task, and a sandbox to attack.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 33 · July 5, 2026 · 11 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 33 · July 5, 2026 · 12 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> the same serverless route, hardened</span>
@@ -1242,8 +1225,7 @@ res.json({ reply });</pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 33 · on-task under attack</small>
       </div>
-      <div class="end">
-        Fence the input, scope the model, log the weird ones</div>
+      <div class="end">Next: <a href="the-answer-you-never-see-observability-2026-07-06.html">The Answer You Never See</a></div>
     </footer>
   </div>
 

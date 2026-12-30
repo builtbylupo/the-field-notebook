@@ -171,7 +171,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -351,7 +351,6 @@
     .term .vio { color: var(--code-violet); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
-    .term .ok  { color: var(--code-green); }
     .term .no  { color: oklch(0.72 0.16 25); }
 
     /* Try-it sidecards */
@@ -743,7 +742,7 @@
       <p class="deck">What each AI call costs, how long it makes people wait, and ten ways to turn both down.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 25 · June 25, 2026 · 12 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 25 · June 25, 2026 · 11 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> a router fn + a usage log</span>
@@ -1292,9 +1291,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 25 · 2026-06-25</small>
       </div>
-      <div class="end">
-        next entry · <code>retrieval without the hype: when your AI actually needs a database</code> →
-      </div>
+      <div class="end">Next: <a href="retrieval-without-the-hype-2026-06-26.html">Retrieval Without the Hype</a></div>
     </footer>
   </div>
 

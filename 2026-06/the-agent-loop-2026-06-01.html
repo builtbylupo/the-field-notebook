@@ -166,7 +166,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -473,12 +473,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
@@ -579,7 +573,7 @@
       <p class="deck">An agent is a while loop that can call your functions. Build one in Python, from a single API call to a streaming CLI.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 10 · June 1, 2026 · 16 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 10 · June 1, 2026 · 12 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Python + Claude API</span>
@@ -1218,9 +1212,7 @@ SYSTEM = (
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-01</small>
       </div>
-      <div class="end">
-        Next: <code>giving your agent memory</code> →
-      </div>
+      <div class="end">Next: <a href="claude-design-partner-2026-06-02.html">Designed, Not Generated</a></div>
     </footer>
   </div>
 </body>

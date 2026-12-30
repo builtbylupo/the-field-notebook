@@ -179,7 +179,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -353,7 +353,6 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
     .term .red { color: var(--code-red); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
@@ -820,7 +819,7 @@
       <p class="deck">Your live app is answering people and you aren't reading any of it. Ten moves to watch it, then fix its worst reply.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 34 · July 6, 2026 · 11 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 34 · July 6, 2026 · 13 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> the same serverless route, now instrumented</span>
@@ -1118,7 +1117,7 @@ console.log(<span class="str">'after: '</span>, after.text);   <span class="hit"
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>The same input can give a different answer each run. Replay a fix <b>a few times</b> before you trust it. One good replay is luck, five is a fix. (Set <code>temperature: 0</code> for the eval in Move 10 to take most of the wobble out.)</div>
+          <div>The same input can give a different answer each run. Replay a fix <b>a few times</b> before you trust it. One good replay is luck, five is a fix. (If your model still takes a temperature setting, <code>0</code> steadies the eval in Move 10. Newer Claude models reject it.)</div>
         </div>
       </div>
     </article>
@@ -1292,8 +1291,7 @@ evals.push({
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 34 · the feedback loop</small>
       </div>
-      <div class="end">
-        Trace the call, read the traffic, close the loop</div>
+      <div class="end">Next: <a href="the-prompt-is-the-product-version-your-prompt-2026-07-07.html">The Prompt Is the Product</a></div>
     </footer>
   </div>
 

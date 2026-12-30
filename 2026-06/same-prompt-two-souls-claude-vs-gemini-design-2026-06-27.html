@@ -175,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -454,9 +454,6 @@
     .knob-row {
       display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;
       margin-bottom: 0.9rem;
-    }
-    .knob-row .lab {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .knob-row input[type="range"] {
       flex: 1; min-width: 140px;
@@ -782,7 +779,7 @@
       <p class="deck">Claude and Gemini design the same screen differently. Ten moves for reading the split and steering either one.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 27 · June 27, 2026 · 10 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 27 · June 27, 2026 · 8 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> one prompt, two outputs, side by side</span>
@@ -1232,9 +1229,7 @@ stat tiles with ▲/▼ changes, monospace numbers (Gemini's instinct).
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 27 · 2026-06-27</small>
       </div>
-      <div class="end">
-        Next: <code>tools &gt; talk: letting the agent do the thing, not describe it</code> →
-      </div>
+      <div class="end">Next: <a href="show-your-work-extended-thinking-2026-06-27.html">Show Your Work</a></div>
     </footer>
   </div>
 

@@ -21,7 +21,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 STYLE = re.compile(r"<style[^>]*>(.*?)</style>", re.S)
 RULE = re.compile(r"([^{}]+)\{([^{}]*)\}")
 STRIPE = re.compile(r"border-(?:left|inline-start)(?:-width)?:\s*(?:[2-9]|\d\d)(?:\.\d+)?px|border-left-color:")
-CODE = re.compile(r"(^|[\s,>(])(code|pre|kbd)\b|\.(?:terminal|diff|raw|dbody|vline|snap|trow)\b")
+CODE = re.compile(r"(^|[\s,>(])(code|pre|kbd)\b|\.(?:terminal|diff|raw|dbody|snap|trow)\b")
 LABELS = re.compile(r'class="(?:[^"]* )?(crumbs|eyebrow|kicker|sbadge|badges)(?: [^"]*)?"')
 PILL = r'<span class="(?:pill|tag|entry-tag)\b'
 SUBTITLE = re.compile(r'<p class="(?:deck|dek|lede)">(.*?)</p>', re.S)
@@ -34,7 +34,7 @@ def visible(fragment):
 
 def check(rel, text):
     css = re.sub(r"/\*.*?\*/", "", "\n".join(STYLE.findall(text)), flags=re.S)
-    body = re.sub(r"<(pre|script|style|svg)\b.*?</\1>", " ", text[text.find("<body"):], flags=re.S)
+    body = re.sub(r"<(pre|code|script|style|svg)\b.*?</\1>", " ", text[text.find("<body"):], flags=re.S)
     for selector, rule in RULE.findall(css):
         name = " ".join(selector.split())
         if STRIPE.search(rule):
@@ -45,13 +45,15 @@ def check(rel, text):
             yield f"{name} forces capitals. Write the label in sentence case"
     if "border-left" in body:
         yield "an inline style draws a left stripe"
+    if re.search(r'style="[^"]*mono', body, re.I):
+        yield "an inline style uses the code font"
     for label in sorted(set(LABELS.findall(body))):
         yield f'"{label}" is back. Start with the title and put facts in the line under it'
     if rel == "index.html":
         return
     if re.search(rf"<h[23][^>]*>(?:(?!</h[23]>).)*{PILL}", body, re.S):
         yield "a heading has a pill in it"
-    if re.search(rf"<li>\s*{PILL}[^>]*>[^<]*</span>\s*<a href=\"#", body):
+    if re.search(rf"<li>(?:\s*<span[^>]*>)*\s*{PILL}[^>]*>[^<]*</span>\s*<a href=\"#", body):
         yield "the contents list has pills. They push each link into a narrow column"
     subtitle = SUBTITLE.search(body)
     if subtitle and len(visible(subtitle[1]).split()) > MAX_SUBTITLE:

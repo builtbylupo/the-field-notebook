@@ -167,7 +167,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -739,7 +739,7 @@
       <p class="deck">Ask Claude or Gemini for a typed object, check it, and render it straight into your UI. Ten moves.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 23 · June 23, 2026 · 12 min read · Updated Dec 30, 2026</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 23 · June 23, 2026 · 10 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> one API route + a render fn</span>
@@ -1257,9 +1257,7 @@ setLoading(<span class="key">false</span>);</pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 23 · 2026-06-23</small>
       </div>
-      <div class="end">
-        next entry · <code>the eval harness: grading the model's output before your users do</code> →
-      </div>
+      <div class="end">Next: <a href="grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></div>
     </footer>
   </div>
 

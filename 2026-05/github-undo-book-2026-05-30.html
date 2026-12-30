@@ -161,13 +161,6 @@
       max-width: 56ch;
       line-height: 1.5;
     }
-    .scrawl {
-      font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
-      color: var(--margin);
-      transform: rotate(-1.5deg);
-      line-height: 1.2;
-    }
     .byline {
       display: flex;
       gap: 0.9rem;
@@ -178,13 +171,6 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       margin-top: 0.4rem;
     }
-    .byline .pill {
-      background: var(--paper-alt);
-      border: 1px solid var(--paper-deep);
-      padding: 0.2em 0.7em;
-      border-radius: 999px;
-    }
-    .byline .pill.verified { color: var(--sage); border-color: var(--sage-wash); background: var(--sage-wash); }
 
     /* INTRO — the compass --------------------------------- */
     .lede {
@@ -268,28 +254,6 @@
       background: var(--ink);
       padding: 0.2em 0.7em;
       border-radius: 999px;
-    }
-    .oops {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-    }
-    .oops .label {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.8rem;
-      color: var(--danger);
-      background: var(--danger-wash);
-      border: 1px solid oklch(0.85 0.06 27);
-      padding: 0.18em 0.6em;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .oops .label.amber {
-      color: oklch(0.48 0.12 68);
-      background: var(--amber-wash);
-      border-color: oklch(0.85 0.08 80);
     }
     .card h3 {
       font-size: clamp(1.25rem, 1.05rem + 1vw, 1.7rem);
@@ -402,13 +366,6 @@
     }
     .closing h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); }
     .closing p { color: var(--ink-soft); }
-    .closing .mantra {
-      font-family: 'Caveat', cursive;
-      font-size: 1.7rem;
-      color: var(--margin);
-      transform: rotate(-1deg);
-      line-height: 1.25;
-    }
     .signoff {
       margin-top: 1.4rem;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -420,7 +377,6 @@
       flex-wrap: wrap;
     }
     .signoff span:last-child { min-width: 0; }
-    .signoff .dash { color: var(--margin); }
 
     .tldr {
       margin: 1.4rem 0 0;
@@ -439,13 +395,13 @@
       .compass .two { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 560px) {
-      .oops { gap: 0.4rem; }
+
       .terminal .body { font-size: 0.79rem; }
     }
   </style>
 </head>
 <body>
-  <div class="back-row"><a class="back" href="../index.html">&larr; all entries</a></div>
+  <div class="back-row"><a class="back" href="../index.html">&larr; All guides</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -605,6 +561,7 @@
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Undo just that commit. Files stay on disk, still staged.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span>echo <span class="s">".env"</span> &gt;&gt; .gitignore</span><span class="note">Tell Git to stop tracking .env from now on.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--staged</span> .env</span><span class="note">Unstage the secret so the next commit won't grab it.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> add .gitignore</span><span class="note">Stage the ignore rule.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit -m <span class="s">"ignore .env"</span> -- .gitignore</span><span class="note">Commit ONLY the ignore rule. The '-- .gitignore' keeps other staged work out of this commit.</span></span>
           </div>
         </div>

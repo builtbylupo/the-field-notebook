@@ -165,7 +165,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -394,33 +394,6 @@
       padding-top: 2px;
     }
 
-    /* the constraint checklist grid */
-    .shortcut-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); justify-content: start;
-      gap: 0.7rem;
-    }
-    .shortcut {
-      background: var(--paper-alt);
-      border: 1px solid oklch(0.86 0.03 80);
-      border-radius: var(--radius-sm);
-      padding: 0.7rem 0.85rem;
-      display: flex; gap: 0.7rem; align-items: center;
-    }
-    .shortcut .ks {
-      flex: 0 0 auto;
-      font-family: 'Caveat', cursive;
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: var(--margin);
-      line-height: 1;
-    }
-    .shortcut .what {
-      font-size: 0.88rem;
-      color: var(--ink-soft);
-    }
-    .shortcut .what b { color: var(--ink); }
-
     /* swap grid (say-this / not-that) */
     .url-grid {
       display: grid;
@@ -442,22 +415,6 @@
     .url-row .sharp::before { content: '✓ '; color: var(--sage); font-weight: 700; }
     @media (max-width: 560px) {
       .url-row { grid-template-columns: 1fr; gap: 0.3rem; }
-    }
-
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 38ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
     }
 
     /* pull stat */
@@ -511,12 +468,6 @@
     .cheat h2 {
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
-    }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
     }
     .cheat-grid {
       display: grid;
@@ -618,11 +569,11 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>The prompt that <span class="accent">stops the guessing</span></h1>
+      <h1>The prompt that <span class="accent">stops guessing</span></h1>
       <p class="deck">I read 874 of my own Cursor prompts. The ones that worked put the constraints first. Here are eight moves from that pile.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 18 · June 18, 2026 · 12 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 18 · June 18, 2026 · 8 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Cursor · Claude Code · any coding agent</span>
@@ -999,7 +950,7 @@ Fix only that. Touch nothing else.</span></pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-18</small>
       </div>
-      <div class="end">Next entry · <code>reading your own agent logs</code> →</div>
+      <div class="end">Next: <a href="give-the-agent-hands-mcp-2026-06-19.html">Give the Agent Hands</a></div>
     </footer>
   </div>
 </body>

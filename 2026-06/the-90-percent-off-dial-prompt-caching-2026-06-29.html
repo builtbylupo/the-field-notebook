@@ -175,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -352,7 +352,6 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
     .term .hit { color: var(--code-green); font-weight: 600; }
@@ -783,7 +782,7 @@
       <p class="deck">Prompt caching: mark the part you resend every call and pay about a tenth for it. Flip the ledger to watch the bill drop.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 30 · June 29, 2026 · 10 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 30 · June 29, 2026 · 9 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> one <code>cache_control</code> marker on a block</span>
@@ -1027,8 +1026,8 @@ response = client.messages.create(
           <strong>Agents</strong> gain the most. One (<a href="the-agent-loop-2026-06-01.html">Vol. 10</a>) loops
           dozens of times per task and re-sends the same system prompt and the same wall of tool schemas each time
           (<a href="give-the-agent-hands-mcp-2026-06-19.html">Vol. 19</a>; MCP tool definitions are big). None of
-          that changes within a run. Mark the end of the tools block and the instructions and tools cache as one
-          prefix.
+          that changes within a run. The cache reads tools first, then the system prompt, so a mark on the system prompt
+          covers both.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1043,7 +1042,7 @@ response = client.messages.create(
     ],
     messages=conversation,   <span class="cmt"># the only part that grows</span>
 )
-<span class="cmt"># everything up to the last tool is now one cached prefix.</span></pre>
+<span class="cmt"># the order is tools, then system, then messages. the system mark covers both.</span></pre>
         </div>
         <div class="tryit">
           <span class="badge">Try it</span>
@@ -1280,8 +1279,7 @@ u = ask(<span class="str">"real question"</span>).usage
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 30 · prompt caching</small>
       </div>
-      <div class="end">
-        Built from the <code>caching</code> cookbook</div>
+      <div class="end">Next: <a href="ship-the-tokens-first-design-systems-2026-06-30.html">Ship the Tokens First</a></div>
     </footer>
   </div>
 

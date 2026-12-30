@@ -28,7 +28,7 @@
     --gap-s: 0.5rem;
     --gap-m: 1rem;
     --gap-l: clamp(1.5rem, 2.4vw, 2.5rem);
-    --gap-xl: clamp(2.5rem, 5vw, 5rem);
+    --gap-xl: clamp(2rem, 4vw, 3.25rem);
     --display: "Oswald", "Inter Tight", system-ui, sans-serif;
     --body: "Inter", system-ui, -apple-system, sans-serif;
     --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -135,14 +135,6 @@
 
   /* ---------- hero ---------- */
   .hero { padding-block-start: clamp(2rem, 6vw, 5rem); }
-  .hero .eyebrow {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    font-size: 0.78rem;
-    color: var(--ink-quiet);
-    margin-bottom: 1.25rem;
-    display: flex; align-items: baseline; gap: 0.75rem;
-  }
-  .hero .eyebrow span { background: var(--accent); color: var(--paper); padding: 0.18rem 0.5rem; border-radius: 3px; font-weight: 600; }
   .hero .lede {
     font-size: clamp(1.05rem, 1.4vw, 1.25rem);
     color: var(--ink-soft);
@@ -273,7 +265,7 @@
   hr.rule {
     border: 0;
     border-top: 1px solid var(--rule);
-    margin: var(--gap-xl) 0;
+    margin: 0;
   }
   hr.rule.heavy { border-top: 2px solid var(--ink); }
 
@@ -305,16 +297,11 @@
     to   { transform: scaleX(1); }
   }
 
-  /* ---------- accent inline ---------- */
-  .accent-text { color: var(--accent); }
-  .hot-text    { color: var(--hot); }
-  .strike      { color: var(--ink-quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-
   ::selection { background: var(--accent); color: var(--paper); }
 </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
+  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-size:0.85rem;color:inherit;opacity:0.75;text-decoration:none;">&larr; All guides</a></div>
 
 
 <div class="progress" aria-hidden="true"></div>
@@ -338,7 +325,7 @@
       You need a laptop, a terminal, and mild curiosity. I learned GitHub by needing it to ship something real and making mistakes in public. Skim the headers, run the code, and send me the parts that broke.
     </p>
     <h4 style="margin-top:1.5rem">What's inside</h4>
-    <ol style="font-family:var(--mono);font-size:0.8rem;color:var(--ink-soft);padding-left:1.2rem;line-height:1.9">
+    <ol style="font-size:0.9rem;color:var(--ink-soft);padding-left:1.2rem;line-height:1.9">
       <li><a href="#why">Why bother with GitHub</a></li>
       <li><a href="#setup">The ten-minute setup</a></li>
       <li><a href="#daily">Four commands for every day</a></li>
@@ -425,6 +412,7 @@ git config --global init.defaultBranch main</code></pre>
         <div class="pre-label"><span>Terminal</span></div>
 <pre><code>cd ~/my-project
 git init
+git add . &amp;&amp; git commit -m "First commit"
 gh repo create --public --source=. --remote=origin --push</code></pre>
         <p>You now have a repo on github.com. Open it in your browser.</p>
       </li>

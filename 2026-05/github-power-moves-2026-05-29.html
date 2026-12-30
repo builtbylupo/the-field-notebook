@@ -165,7 +165,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -336,7 +336,6 @@
     .term .cmt { color: var(--code-mute); font-style: italic; }
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
-    .term .amb { color: var(--code-accent); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
 
@@ -467,12 +466,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -532,11 +525,6 @@
       color: var(--ink-mute);
       margin-top: 0.3rem;
     }
-    footer.sig .end {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-    }
 
     /* Selection */
     ::selection { background: oklch(0.78 0.13 68 / 0.55); color: var(--ink); }
@@ -569,7 +557,7 @@
       <p class="deck">Thirteen hacks I wish I knew on day one: keyboard tricks, URL shortcuts, and small <code>gh</code> commands.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 06 · May 29, 2026 · 14 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 06 · May 29, 2026 · 9 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> github.com + <code>gh</code></span>
@@ -874,9 +862,9 @@ prSections:
       <div class="body">
         <h2>Ask <code>gh copilot</code> for a command</h2>
         <p>
-          If you have Copilot, you can ask it questions right in your terminal. <code>suggest</code>
-          gives you the command you couldn't remember. <code>explain</code> tells you what the
-          cryptic one-liner you pasted from Stack Overflow does.
+          If you have Copilot, you can ask it questions right in your terminal. It gives
+          you the command you couldn't remember, or explains the cryptic one-liner you pasted from
+          Stack Overflow.
         </p>
 
         <div class="term">
@@ -884,14 +872,15 @@ prSections:
             <span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">gh copilot</span>
           </div>
-<pre><span class="prompt">$</span> gh extension install github/gh-copilot
+<pre><span class="cmt"># the first run installs it</span>
+<span class="prompt">$</span> gh copilot
 
 <span class="cmt"># ask for a command</span>
-<span class="prompt">$</span> gh copilot suggest <span class="str">&quot;find all js files modified in the last 2 days&quot;</span>
+<span class="prompt">$</span> gh copilot -p <span class="str">&quot;give me the command to find all js files modified in the last 2 days&quot;</span>
 <span class="out">Suggestion: find . -name &quot;*.js&quot; -mtime -2</span>
 
 <span class="cmt"># decode a wall of flags</span>
-<span class="prompt">$</span> gh copilot explain <span class="str">&quot;tar -czvf backup.tgz --exclude='*.log' ./src&quot;</span>
+<span class="prompt">$</span> gh copilot -p <span class="str">&quot;explain: tar -czvf backup.tgz --exclude='*.log' ./src&quot;</span>
 <span class="out">Creates a gzipped tarball &#39;backup.tgz&#39; from ./src,
 excluding any files matching *.log. Flags:
   c → create  z → gzip  v → verbose  f → file</span></pre>
@@ -900,8 +889,8 @@ excluding any files matching *.log. Flags:
         <div class="heads-up">
           <span class="badge">Heads up</span>
           <div>
-            You need an active Copilot subscription. Without one, <code>gh copilot</code> still
-            installs but every call returns an auth error.
+            You need a Copilot plan. The older <code>gh copilot -p</code> and
+            <code>explain</code> commands were retired in October 2025.
           </div>
         </div>
       </div>
@@ -924,7 +913,6 @@ excluding any files matching *.log. Flags:
           </div>
 <pre><span class="prompt">$</span> gh extension list
 <span class="out">dlvhdr/gh-dash         </span><span class="cmt"># PR + issue dashboard</span>
-<span class="out">github/gh-copilot      </span><span class="cmt"># suggest + explain</span>
 <span class="out">meiji163/gh-notify     </span><span class="cmt"># TUI for notifications</span>
 <span class="out">yusukebe/gh-markdown-preview</span><span class="cmt"> # render .md in browser</span>
 <span class="out">vilmibm/gh-screensaver </span><span class="cmt"># yes, really. why not.</span>
@@ -1171,7 +1159,7 @@ excluding any files matching *.log. Flags:
             <li><code>gh browse path:42</code><span>open a file at a line</span></li>
             <li><code>gh pr create --draft</code><span>park work-in-progress</span></li>
             <li><code>gh dash</code><span>terminal PR dashboard</span></li>
-            <li><code>gh copilot suggest</code><span>command from a sentence</span></li>
+            <li><code>gh copilot -p</code><span>command from a sentence</span></li>
             <li><code>gh extension browse</code><span>find plugins</span></li>
             <li><code>gh alias set shipit</code><span>make a shortcut</span></li>
             <li><code>gh gist create -</code><span>save input as a gist</span></li>

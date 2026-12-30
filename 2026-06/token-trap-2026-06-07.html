@@ -165,7 +165,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -400,22 +400,6 @@
     }
     .say em { font-style: normal; color: var(--ink); font-weight: 500; }
 
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 40ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
-    }
-
     /* Three-snippet comparison strip */
     .pick-grid {
       display: grid;
@@ -463,12 +447,6 @@
     .cheat h2 {
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
-    }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
     }
     .cheat-grid {
       display: grid;
@@ -563,7 +541,7 @@
       <p class="deck">Three browser snippets that cut a page from 50,000 tokens to about 3,000, so the model reads the part that matters.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 14 · June 7, 2026 · 11 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 14 · June 7, 2026 · 7 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Chrome DevTools console</span>
@@ -935,9 +913,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-07</small>
       </div>
-      <div class="end">
-        Next: <code>writing CLAUDE.md that earns its tokens</code> →
-      </div>
+      <div class="end">Next: <a href="fan-out-fleet-2026-06-08.html">Fan Out the Fleet</a></div>
     </footer>
   </div>
 </body>

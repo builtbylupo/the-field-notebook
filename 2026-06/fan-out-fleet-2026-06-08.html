@@ -164,7 +164,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -485,12 +485,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -582,10 +576,10 @@
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
       <h1>Fan out the <span class="accent">fleet</span></h1>
-      <p class="deck">How I went from running one agent at a time to directing several, and the one rule that keeps the bill sane.</p>
+      <p class="deck">How I went from running one agent at a time to directing several, and how I decide when it's worth it.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 15 · June 8, 2026 · 12 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 15 · June 8, 2026 · 7 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Claude Code + sub-agents</span>
@@ -822,7 +816,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-08</small>
       </div>
-      <div class="end">Next entry · <code>mcp: wiring tools into the model</code> →</div>
+      <div class="end">Next: <a href="devtools-context-extractor-2026-06-09.html">The Console Is a Context Machine</a></div>
     </footer>
   </div>
 </body>

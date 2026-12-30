@@ -164,7 +164,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -273,18 +273,6 @@
       border-radius: var(--radius-lg);
       padding: clamp(1.2rem, 2vw, 1.8rem);
       position: relative;
-    }
-    .model::before {
-      content: 'the one diagram that makes it click';
-      position: absolute;
-      top: -13px; left: 1.5rem;
-      background: oklch(0.78 0.13 68 / 0.55);
-      padding: 0.16em 0.8em;
-      font-family: 'Caveat', cursive;
-      font-size: 1.05rem;
-      color: var(--ink);
-      border-radius: 2px;
-      transform: rotate(-1.5deg);
     }
     .model h3 {
       font-size: 1.25rem;
@@ -535,12 +523,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -637,7 +619,7 @@
       <p class="deck">Eleven moves for connecting an AI to your real tools with MCP, plus the guardrails I use.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo <span class="facts">· Vol. 19 · June 19, 2026 · 13 min read</span></span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 19 · June 19, 2026 · 11 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>Uses</b> Claude / Cursor + MCP</span>
@@ -729,7 +711,7 @@
             <div class="does">Workflows the server <b>suggests</b>. Recipes like "review this PR" that you trigger by name.</div>
           </div>
         </div>
-        <p><b>Resources are safe, tools have teeth.</b> Reading your calendar can't hurt you. A tool named <code>delete_event</code> can. Moves 6 and 7 cover how to handle those.</p>
+        <p><b>Resources are safe, tools have teeth.</b> Reading your calendar changes nothing. A tool named <code>delete_event</code> does. Moves 6 and 7 cover how to handle those.</p>
       </div>
     </article>
 
@@ -873,7 +855,7 @@
             <div class="desc">Pushes to a URL real people hit.</div>
           </div>
           <div class="url-row">
-            <code>create_event</code> / <code>respond_to_event</code>
+            <code>create_event</code>
             <div class="desc">Pings other people's calendars the moment it fires.</div>
           </div>
         </div>
@@ -1048,7 +1030,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-19</small>
       </div>
-      <div class="end">Next entry · <code>writing your own MCP server in 40 lines</code> →</div>
+      <div class="end">Next: <a href="texture-layer-2026-06-21.html">The Texture Layer</a></div>
     </footer>
   </div>
 </body>
