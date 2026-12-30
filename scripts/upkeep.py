@@ -29,6 +29,7 @@ SOON = 90  # days
 
 CLAUDE_URL = "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
 GEMINI_URL = "https://ai.google.dev/gemini-api/docs/deprecations"
+GEMINI_TEXT = GEMINI_URL + ".md.txt"  # the page itself needs a browser to draw it
 
 CLAUDE_ID = re.compile(r"\bclaude-(?:[a-z]+-\d[\w-]*|\d[\w-]*)", re.I)
 GEMINI_ID = re.compile(r"\bgemini-\d[\w.-]*\w", re.I)
@@ -66,14 +67,21 @@ def claude_table(markdown):
 
 
 def gemini_table(page):
-    """{model id: (shutdown date or None, replacement)} from Google's tables."""
+    """{model id: (shutdown date or None, replacement)} from Google's tables.
+
+    Reads the plain-text copy (rows of | cells |) and the web page (<tr>).
+    """
     rows = {}
-    for row in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I):
-        cells = re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S | re.I)
-        cells = [" ".join(visible(c).split()) for c in cells]
+    lines = [re.split(r"(?<!\\)\|", x.strip().strip("|")) for x in page.splitlines() if x.strip().startswith("|")]
+    lines += [
+        re.findall(r"<t[dh]\b[^>]*>(.*?)</t[dh]>", row, re.S | re.I)
+        for row in re.findall(r"<tr\b.*?</tr>", page, re.S | re.I)
+    ]
+    for cells in lines:
+        cells = [" ".join(visible(c).replace("`", "").replace("*", "").split()) for c in cells]
         if len(cells) < 3:
             continue
-        match = GEMINI_ID.match(cells[0])
+        match = GEMINI_ID.search(cells[0])
         if match:
             swap = GEMINI_ID.search(cells[3]) if len(cells) > 3 else None
             rows[match.group()] = (find_date(cells[2]), swap.group() if swap else "")
@@ -105,9 +113,9 @@ def judge_gemini(name, table, today):
     when, swap = table[name]
     then = f" Google suggests `{swap}`." if swap else ""
     if when and when <= today:
-        return "broken", f"was shut down on {when}.{then}"
+        return "broken", f"passed its shutdown date, {when}. Calls may fail or go to another model.{then}"
     if when and (when - today).days <= SOON:
-        return "soon", f"shuts down on {when}.{then}"
+        return "soon", f"can shut down from {when}.{then}"
     return None
 
 
@@ -117,23 +125,24 @@ def fetch(url):
         return response.read().decode("utf-8", "replace")
 
 
-def load_table(name, url, parse, problems):
-    """A page we cannot read is a problem to report, never a quiet pass."""
-    try:
-        page = fetch(url)
+def load_table(name, urls, parse, problems):
+    """Try each address in turn. If none works, that is a problem to report,
+    never a quiet pass."""
+    why = ""
+    for url in urls:
+        try:
+            page = fetch(url)
+        except Exception as error:  # any network or decode failure
+            why = f"could not open it ({error})"
+            continue
         table = parse(page)
-    except Exception as error:  # any network or decode failure
-        problems.append(f"Could not open [{name}]({url}): {error}")
-        return None
-    if not table:
-        # Goes to the run log, so whoever fixes the parser can see the new layout.
-        rows = len(re.findall(r"<tr\b", page, re.I))
-        print(f"{url}: {len(page)} characters, {rows} table rows", file=sys.stderr)
-        for match in list(re.finditer(r"gemini-\d|claude-[a-z]+-\d", page))[:4]:
-            print(repr(page[max(0, match.start() - 300) : match.end() + 500]), file=sys.stderr)
-        problems.append(f"Opened [{name}]({url}) but found no model table. The page layout may have changed.")
-        return None
-    return table
+        if table:
+            return table
+        why = "opened it but found no model table. The layout may have changed"
+        # For the run log, so whoever fixes the parser can see what came back.
+        print(f"No table at {url}. It starts: {page[:300]!r}", file=sys.stderr)
+    problems.append(f"[{name}]({urls[-1]}): {why}.")
+    return None
 
 
 def scan(texts, facts, claude, gemini, today):
@@ -225,8 +234,8 @@ def main():
     if args.offline:
         problems.append("Ran offline, so no model names were checked.")
     else:
-        claude = load_table("Anthropic's model page", CLAUDE_URL, claude_table, problems)
-        gemini = load_table("Google's model page", GEMINI_URL, gemini_table, problems)
+        claude = load_table("Anthropic's model page", [CLAUDE_URL], claude_table, problems)
+        gemini = load_table("Google's model page", [GEMINI_TEXT, GEMINI_URL], gemini_table, problems)
 
     links = []
     if args.links:

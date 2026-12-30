@@ -5,8 +5,10 @@ A watcher that breaks quietly looks the same as a site with no problems, so
 this feeds upkeep.py small samples with known answers.
 """
 
+import contextlib
 import datetime as dt
 import importlib.util
+import io
 import json
 import pathlib
 import sys
@@ -39,6 +41,10 @@ def main():
         if got != want:
             errors.append(f"{what}: expected {want!r}, got {got!r}")
 
+    text_copy = "| Model | Release date | Shutdown date | Replacement |\n|---|---|---|---|\n" \
+        "| `gemini-1.0-gone` | June 17, 2025 | October 16, 2026 | `gemini-9-flash` |\n"
+    expect("Gemini plain-text row", upkeep.gemini_table(text_copy),
+           {"gemini-1.0-gone": (dt.date(2026, 10, 16), "gemini-9-flash")})
     claude, gemini = upkeep.claude_table(CLAUDE), upkeep.gemini_table(GEMINI)
     expect("Claude rows read", len(claude), 5)
     expect("Gemini rows read", len(gemini), 2)
@@ -62,7 +68,8 @@ def main():
 
     problems = []
     upkeep.fetch = lambda url: "<p>new layout</p>"
-    upkeep.load_table("page", "x", upkeep.gemini_table, problems)
+    with contextlib.redirect_stderr(io.StringIO()):
+        upkeep.load_table("page", ["x"], upkeep.gemini_table, problems)
     expect("an unreadable page is reported", len(problems), 1)
 
     facts = json.loads(upkeep.FACTS.read_text(encoding="utf-8"))
