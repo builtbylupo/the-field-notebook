@@ -45,7 +45,7 @@ This agent wants to refund $340. It can't until you say so.
       <br />Drag one slider and every piece of the card moves with it.
     </td>
     <td width="50%" valign="top">
-      <a href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html"><img src="readme/thinking.webp" alt="A slider that sets how many tokens a model may think with, and what that costs" /></a>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html"><img src="readme/thinking.webp" alt="A slider that sets how hard a model thinks, from low to max, and what each level is good for" /></a>
       <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html">Pay a model to think</a></b>
       <br />More thinking takes longer and costs more. Find the point where it's worth it.
     </td>
