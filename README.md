@@ -93,7 +93,7 @@ Found something wrong? [Tell me](https://github.com/builtbylupo/the-field-notebo
 
 ## Build log
 
-- **Dec 30, 2026.** The notebook started checking its own facts. The first run found four guides teaching something that has since been replaced.
+- **Dec 30, 2026.** The notebook started checking its own facts. The first run found five guides teaching something that has since been replaced.
 - **Dec 23.** The gradient headers came off the index and 14 guides. A cost chart that had never shown its bars got fixed.
 - **Dec 22.** This README, with real screenshots. The old one never mentioned the demos.
 - **Dec 11 to 22.** Six guides moved off one-off brand colors and onto the notebook palette.
@@ -103,7 +103,7 @@ Found something wrong? [Tell me](https://github.com/builtbylupo/the-field-notebo
 - **Oct 4 to 8.** Jules audited the design. Cursor fixed the spacing and the missing keyboard focus.
 - **Jul 25.** All 34 guides went public.
 
-**Still messy:** those four guides aren't fixed yet, a few others still wear the old label colors, and most still lean on em dashes.
+**Still messy:** those five guides aren't fixed yet, a few others still wear the old label colors, and most still lean on em dashes.
 
 ## Run it yourself
 
