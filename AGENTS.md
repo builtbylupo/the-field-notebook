@@ -15,6 +15,7 @@ Agents operating within this repository must adhere strictly to these structural
 ## 3. Creating New Entries
 - When creating a new page, you **must** use the most recent entry in the corresponding `YYYY-MM` directory as a skeleton to preserve the design system layout.
 - Naming convention: `kebab-slug-YYYY-MM-DD.html`.
+- After you add the card to `index.html`, run `python3 scripts/check-catalog.py --write`. It rebuilds `feed.xml` and `sitemap.xml` from the cards and tells you which guide counts still need changing. Never edit those two files by hand.
 - Maintain the signature format defined in `DOCS.md` ("—Lupo · The Mess is the Method"). Do not alter the author's voice or sign-off format.
 
 ## 4. Spacing and Layout
@@ -69,6 +70,7 @@ Use only these. If none fits, say so in the description instead of making a new 
 - `index.html`: the landing page and catalog.
 - `2026-05/`, `2026-06/`, `2026-07/`: the 34 guides, one HTML file each, named `kebab-slug-YYYY-MM-DD.html`.
 - `drafts/`: unpublished guides. Not linked from the index.
+- `feed.xml`, `sitemap.xml`: made from the index cards by `scripts/check-catalog.py --write`. `404.html` is the "not found" page. `icon.svg` is the browser tab icon.
 - `ship-*/`: launch kits (social card, launch cards, notes).
 - `readme/`: the pictures in `README.md`. They are real screenshots of the demos, so retake them when a demo's look changes. `cover.html` is the source for `cover.webp` and `social-preview.png`.
 - `smart-project-analysis/`: the health dashboard and its notes.
