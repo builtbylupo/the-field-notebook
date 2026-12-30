@@ -147,7 +147,7 @@ The signature is **—Lupo**, with **"The Mess is the Method"** as a secondary m
 
 ## Status
 
-On GitHub since July 2026 and live on [GitHub Pages](https://localwolfpackai.github.io/the-field-notebook/).
+On GitHub since July 2026 and live on [GitHub Pages](https://builtbylupo.github.io/the-field-notebook/).
 `index.html` is the entry point and this file is the contributor guide.
 
 —Lupo · The Mess is the Method · 2026-07-21

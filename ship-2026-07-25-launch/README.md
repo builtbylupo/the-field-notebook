@@ -1,6 +1,6 @@
 # The Field Notebook — launch surface
 
-**Ships:** the public launch of [The Field Notebook](https://localwolfpackai.github.io/the-field-notebook/) — a 34-issue field guide to building with AI, authored by a scheduled Claude routine over six weeks (May–July 2026), directed and shipped by Lupo.
+**Ships:** the public launch of [The Field Notebook](https://builtbylupo.github.io/the-field-notebook/) — a 34-issue field guide to building with AI, authored by a scheduled Claude routine over six weeks (May–July 2026), directed and shipped by Lupo.
 
 **Date:** 2026-07-25 · **Brand:** Lupo Studios · **Angle:** autonomous AI publishing as a portfolio / HumanLup proof piece.
 
@@ -22,7 +22,7 @@ Open `social-card.html` in a browser. The page scales the 1200×630 board to the
 >
 > This is what "directing AI" actually looks like now: you design the system, it does the volume, you own the taste and the final call.
 >
-> Live → localwolfpackai.github.io/the-field-notebook
+> Live → builtbylupo.github.io/the-field-notebook
 >
 > —Lupo
 

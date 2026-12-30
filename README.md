@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://localwolfpackai.github.io/the-field-notebook/"><img src="readme/cover.webp" width="100%" alt="The Field Notebook. 34 guides to building with AI. Three demos taped to a ruled notebook page: a support bot, a refund waiting for approval, and a set of design sliders." /></a>
+  <a href="https://builtbylupo.github.io/the-field-notebook/"><img src="readme/cover.webp" width="100%" alt="The Field Notebook. 34 guides to building with AI. Three demos taped to a ruled notebook page: a support bot, a refund waiting for approval, and a set of design sliders." /></a>
 </p>
 
 <p align="center">
-  <b><a href="https://localwolfpackai.github.io/the-field-notebook/">Open the notebook</a></b>
+  <b><a href="https://builtbylupo.github.io/the-field-notebook/">Open the notebook</a></b>
   &nbsp;·&nbsp; <a href="#break-something">Break something</a>
   &nbsp;·&nbsp; <a href="#how-it-got-made">How it got made</a>
   &nbsp;·&nbsp; <a href="#build-log">Build log</a>
@@ -21,44 +21,44 @@ A scheduled Claude routine wrote and designed them. Lupo set the brief and shipp
 
 This agent wants to refund $340. It can't until you say so.
 
-<a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html"><img src="readme/refund.gif" width="100%" alt="The agent looks up an order, asks to refund $340, stops, and only runs the refund after someone taps approve." /></a>
+<a href="https://builtbylupo.github.io/the-field-notebook/2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html"><img src="readme/refund.gif" width="100%" alt="The agent looks up an order, asks to refund $340, stops, and only runs the refund after someone taps approve." /></a>
 
-<p align="center"><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Approve it or deny it yourself</a></b></p>
+<p align="center"><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Approve it or deny it yourself</a></b></p>
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/the-first-weird-input-prompt-injection-2026-07-05.html"><img src="readme/injection.webp" alt="A support bot that has just been talked into dropping its rules" /></a>
-      <br /><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/the-first-weird-input-prompt-injection-2026-07-05.html">Hijack a support bot</a></b>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-first-weird-input-prompt-injection-2026-07-05.html"><img src="readme/injection.webp" alt="A support bot that has just been talked into dropping its rules" /></a>
+      <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-first-weird-input-prompt-injection-2026-07-05.html">Hijack a support bot</a></b>
       <br />Turn its guard off, tell it to ignore its rules, and watch it fold.
     </td>
     <td width="50%" valign="top">
-      <a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html"><img src="readme/prompt.webp" alt="Two versions of a prompt scored side by side on the same test cases" /></a>
-      <br /><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html">Race two prompts</a></b>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html"><img src="readme/prompt.webp" alt="Two versions of a prompt scored side by side on the same test cases" /></a>
+      <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html">Race two prompts</a></b>
       <br />The new one fixes a bug and quietly breaks something else. The tests catch it.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://localwolfpackai.github.io/the-field-notebook/2026-06/ship-the-tokens-first-design-systems-2026-06-30.html"><img src="readme/tokens.webp" alt="Sliders for color, corner radius, spacing and type size that restyle one card" /></a>
-      <br /><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-06/ship-the-tokens-first-design-systems-2026-06-30.html">Repaint a whole UI</a></b>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-06/ship-the-tokens-first-design-systems-2026-06-30.html"><img src="readme/tokens.webp" alt="Sliders for color, corner radius, spacing and type size that restyle one card" /></a>
+      <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-06/ship-the-tokens-first-design-systems-2026-06-30.html">Repaint a whole UI</a></b>
       <br />Drag one slider and every piece of the card moves with it.
     </td>
     <td width="50%" valign="top">
-      <a href="https://localwolfpackai.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html"><img src="readme/thinking.webp" alt="A slider that sets how many tokens a model may think with, and what that costs" /></a>
-      <br /><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html">Pay a model to think</a></b>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html"><img src="readme/thinking.webp" alt="A slider that sets how many tokens a model may think with, and what that costs" /></a>
+      <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html">Pay a model to think</a></b>
       <br />More thinking takes longer and costs more. Find the point where it's worth it.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://localwolfpackai.github.io/the-field-notebook/2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html"><img src="readme/souls.webp" alt="One dashboard card on a slider between a warm Claude look and a dense Gemini look" /></a>
-      <br /><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Slide from Claude to Gemini</a></b>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html"><img src="readme/souls.webp" alt="One dashboard card on a slider between a warm Claude look and a dense Gemini look" /></a>
+      <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Slide from Claude to Gemini</a></b>
       <br />One prompt, two very different instincts about design.
     </td>
     <td width="50%" valign="top">
-      <a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html"><img src="readme/deploy.webp" alt="A deploy button that has unlocked after four safety checks were switched on" /></a>
-      <br /><b><a href="https://localwolfpackai.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Unlock the deploy button</a></b>
+      <a href="https://builtbylupo.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html"><img src="readme/deploy.webp" alt="A deploy button that has unlocked after four safety checks were switched on" /></a>
+      <br /><b><a href="https://builtbylupo.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Unlock the deploy button</a></b>
       <br />Four guards stand between a stranger and your API bill. Flip them all on.
     </td>
   </tr>
@@ -66,9 +66,9 @@ This agent wants to refund $340. It can't until you say so.
 
 ## Where to start
 
-- **New to GitHub?** Read [GitHub Tips for Beginners](https://localwolfpackai.github.io/the-field-notebook/2026-05/github-tips-for-beginners.html), then keep [the Undo Book](https://localwolfpackai.github.io/the-field-notebook/2026-05/github-undo-book-2026-05-30.html) open for when it goes wrong.
-- **Want to make a thing today?** [Build an AI App in an Afternoon](https://localwolfpackai.github.io/the-field-notebook/2026-06/build-an-ai-app-2026-06-17.html).
-- **Already have an app?** [Grade it before your users do](https://localwolfpackai.github.io/the-field-notebook/2026-06/grade-it-before-they-do-evals-2026-06-24.html), then [ship it](https://localwolfpackai.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html).
+- **New to GitHub?** Read [GitHub Tips for Beginners](https://builtbylupo.github.io/the-field-notebook/2026-05/github-tips-for-beginners.html), then keep [the Undo Book](https://builtbylupo.github.io/the-field-notebook/2026-05/github-undo-book-2026-05-30.html) open for when it goes wrong.
+- **Want to make a thing today?** [Build an AI App in an Afternoon](https://builtbylupo.github.io/the-field-notebook/2026-06/build-an-ai-app-2026-06-17.html).
+- **Already have an app?** [Grade it before your users do](https://builtbylupo.github.io/the-field-notebook/2026-06/grade-it-before-they-do-evals-2026-06-24.html), then [ship it](https://builtbylupo.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html).
 
 [DOCS.md](DOCS.md) lists all 34 with a summary of each. The volume numbers run to 36 because two early drafts never shipped.
 
