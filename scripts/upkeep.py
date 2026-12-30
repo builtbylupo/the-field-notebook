@@ -120,11 +120,17 @@ def fetch(url):
 def load_table(name, url, parse, problems):
     """A page we cannot read is a problem to report, never a quiet pass."""
     try:
-        table = parse(fetch(url))
+        page = fetch(url)
+        table = parse(page)
     except Exception as error:  # any network or decode failure
         problems.append(f"Could not open [{name}]({url}): {error}")
         return None
     if not table:
+        # Goes to the run log, so whoever fixes the parser can see the new layout.
+        rows = len(re.findall(r"<tr\b", page, re.I))
+        print(f"{url}: {len(page)} characters, {rows} table rows", file=sys.stderr)
+        for match in list(re.finditer(r"gemini-\d|claude-[a-z]+-\d", page))[:4]:
+            print(repr(page[max(0, match.start() - 300) : match.end() + 500]), file=sys.stderr)
         problems.append(f"Opened [{name}]({url}) but found no model table. The page layout may have changed.")
         return None
     return table
