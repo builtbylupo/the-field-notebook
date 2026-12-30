@@ -5,7 +5,7 @@ The guides were written between May and July 2026. AI tools move faster than tha
 ## The loop
 
 1. **Find.** Every Monday, `.github/workflows/upkeep.yml` compares the guides with the live model pages from Anthropic and Google, looks for old code packages, and tries every link. It writes what it found into one issue called **Upkeep report**.
-2. **Fix.** An agent, or Lupo, takes the top item and opens one draft pull request.
+2. **Fix.** An agent, or Lupo, takes the top item and opens one pull request that is ready to merge.
 3. **Decide.** Lupo reads it and merges. Nothing here merges or changes a page by itself.
 4. **Learn.** If a check could have caught the problem, the same pull request adds that check. That is how the notebook gets better and not just newer.
 
@@ -21,7 +21,7 @@ Read `AGENTS.md` first. Then:
 4. Change one guide. Keep the voice and the look.
 5. A model name is rarely the only thing to change. Settings get dropped too. Check that the code around the name still works with the new model.
 6. Run `scripts/check.sh` and `python3 scripts/browser-check.py`.
-7. Open a draft pull request with the source link under Verify. Add `needs-lupo`.
+7. Open a pull request with the source link under Verify. Not a draft: finish it first. Add `needs-lupo`.
 
 ## Fact-checking a guide
 

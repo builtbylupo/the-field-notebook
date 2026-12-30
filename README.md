@@ -103,7 +103,7 @@ Found something wrong? [Tell me](https://github.com/builtbylupo/the-field-notebo
 - **Oct 4 to 8.** Jules audited the design. Cursor fixed the spacing and the missing keyboard focus.
 - **Jul 25.** All 34 guides went public.
 
-**Still messy:** those five guides aren't fixed yet, a few others still wear the old label colors, and most still lean on em dashes.
+**Still messy:** a few guides still wear the old label colors, and most still lean on em dashes.
 
 ## Run it yourself
 

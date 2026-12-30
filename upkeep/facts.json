@@ -1,7 +1,7 @@
 {
   "watch": [
     {
-      "match": "budget_tokens",
+      "match": "\"budget_tokens\"",
       "level": "soon",
       "say": "a fixed thinking budget is deprecated. Claude 4.7 and later reject it with an error. The replacement is adaptive thinking.",
       "source": "https://platform.claude.com/docs/en/build-with-claude/extended-thinking",
