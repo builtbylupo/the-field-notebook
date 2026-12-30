@@ -1,0 +1,12 @@
+# Settings for the link check. Used by .github/workflows/link-check.yml on pull
+# requests and by .github/workflows/upkeep.yml every week.
+timeout = 20
+max_retries = 3
+
+# Skipped on purpose: font addresses that only answer to CSS, files on Lupo's
+# Mac, and a GitHub page that needs a login.
+exclude = [
+  '^https://fonts\.(googleapis|gstatic)\.com',
+  '^file:///Users/',
+  '^https://github\.com/pulls$',
+]

@@ -87,9 +87,14 @@ Then the upkeep started. Different agents took different jobs, and every change 
 
 Agents drift. Left alone they invent new colors and cram sentences into tiny labels. So the [house rules](AGENTS.md) are written down, and small scripts flag any pull request that breaks them.
 
+Guides go stale too. Every Monday a script compares them with the live model pages and writes up what changed. Then an agent fixes one thing at a time. [How the upkeep works](upkeep/README.md).
+
+Found something wrong? [Tell me](https://github.com/builtbylupo/the-field-notebook/issues/new/choose).
+
 ## Build log
 
-- **Dec 23, 2026.** The gradient headers came off the index and 14 guides. A cost chart that had never shown its bars got fixed.
+- **Dec 30, 2026.** The notebook started checking its own facts. The first run found four guides teaching something that has since been replaced.
+- **Dec 23.** The gradient headers came off the index and 14 guides. A cost chart that had never shown its bars got fixed.
 - **Dec 22.** This README, with real screenshots. The old one never mentioned the demos.
 - **Dec 11 to 22.** Six guides moved off one-off brand colors and onto the notebook palette.
 - **Dec 15.** One command now runs every check.
@@ -98,7 +103,7 @@ Agents drift. Left alone they invent new colors and cram sentences into tiny lab
 - **Oct 4 to 8.** Jules audited the design. Cursor fixed the spacing and the missing keyboard focus.
 - **Jul 25.** All 34 guides went public.
 
-**Still messy:** a few guides still wear the old label colors, and most still lean on em dashes.
+**Still messy:** those four guides aren't fixed yet, a few others still wear the old label colors, and most still lean on em dashes.
 
 ## Run it yourself
 
@@ -131,6 +136,7 @@ GitHub Pages publishes whatever is on `main`.
 | [`DESIGN.md`](DESIGN.md) | colors, type and spacing |
 | [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | rules for the agents that work here |
 | `scripts/` | the checks |
+| [`upkeep/`](upkeep/README.md) | how the guides stay true |
 | `readme/` | the pictures on this page |
 | [`smart-project-analysis/`](smart-project-analysis/health-dashboard.html) | a health page for the repo |
 

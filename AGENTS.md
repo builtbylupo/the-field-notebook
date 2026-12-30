@@ -57,6 +57,7 @@ Use only these. If none fits, say so in the description instead of making a new 
 - Open `index.html` in a browser. That is the whole site. No install, no build.
 - To check it the way GitHub Pages serves it, serve the folder: `python3 -m http.server 8000`, then open `http://localhost:8000/`.
 - Run every check before you push: `scripts/check.sh`. Each `scripts/check-*.py` is one GitHub check. They use the Python 3 standard library only.
+- If you touched a page, also run `python3 scripts/browser-check.py`. It opens every page in Chrome and catches sideways scrolling and script errors. It needs Chrome, so `check.sh` leaves it out.
 
 ## 9. Stack
 - Plain HTML and CSS, one self-contained file per page. Fonts come from Google Fonts. Nothing else loads from outside.
@@ -71,7 +72,8 @@ Use only these. If none fits, say so in the description instead of making a new 
 - `ship-*/`: launch kits (social card, launch cards, notes).
 - `readme/`: the pictures in `README.md`. They are real screenshots of the demos, so retake them when a demo's look changes. `cover.html` is the source for `cover.webp` and `social-preview.png`.
 - `smart-project-analysis/`: the health dashboard and its notes.
-- `scripts/`: the checks, `check.sh` to run them all, and `branch-cleanup.sh` (section 6).
+- `scripts/`: the checks, `check.sh` to run them all, `upkeep.py` (the weekly report), and `branch-cleanup.sh` (section 6).
+- `upkeep/`: how the guides stay true. `README.md` is the steps for one round of upkeep. `facts.json` holds what to watch for and when each guide was last fact-checked.
 - `.github/workflows/`: one workflow per check, plus `labels.yml`. `.github/labeler.yml` maps branches and files to labels.
 - `.cursor/rules/`: the same house rules, written for Cursor.
 - `DESIGN.md`: the look and the tokens. `DOCS.md`: catalog, house style, how to add a guide. `SKILL.md`: the routine brief that wrote the guides. `AUDIT.md`: an older spacing audit.
@@ -81,6 +83,8 @@ Use only these. If none fits, say so in the description instead of making a new 
 - The checks are path-filtered. A pull request only runs the checks for the files it touches, so a green pull request does not mean every check ran. Run `scripts/check.sh`.
 - `check-chips.py` keeps two lists, DONE and LEGACY. When you restyle a guide's chips, move its line from LEGACY to DONE with the chip colors in order, or the check fails.
 - `check-entry-chrome.py` and `check-field-stamp.py` each watch named files only. `check-dashboard.py` fails on old phrases coming back to the dashboard, so do not paste stale counts or dates into it.
-- The link check runs on every `.html` and `.md` change. A broken link in a doc fails the pull request.
+- The link check runs on every `.html` and `.md` change. A broken link in a doc fails the pull request. What it skips is in `lychee.toml`.
+- Never swap a model name in a guide without reading the official page. Newer models drop old settings, so the code around the name can break. Steps: `upkeep/README.md`.
+- When you fix a problem a script could have caught, add that check in the same pull request.
 - Labels come from the branch name. A branch that does not start with `claude/`, `cursor/`, or `jules` gets no author label.
 - `.gitignore` drops every `*.txt` file. Use `.md` for notes you want kept.

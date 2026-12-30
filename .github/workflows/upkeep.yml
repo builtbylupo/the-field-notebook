@@ -1,0 +1,66 @@
+# Looks for what went out of date with nobody touching it: AI models that got
+# retired, old code packages, and links that died. Runs every Monday and keeps
+# one issue, "Upkeep report", up to date. What to do with it: upkeep/README.md
+# On a pull request it only prints the report. Local: python3 scripts/upkeep.py
+
+name: Upkeep
+
+on:
+  schedule:
+    - cron: "23 15 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "upkeep/**"
+      - "scripts/upkeep.py"
+      - "scripts/check-upkeep.py"
+      - "lychee.toml"
+      - ".github/workflows/upkeep.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upkeep-${{ github.ref }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Test the upkeep script
+        run: python3 scripts/check-upkeep.py
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          jobSummary: false
+          output: links.md
+          args: --no-progress './**/*.html' './**/*.md'
+
+      - name: Write the report
+        run: |
+          python3 scripts/upkeep.py --links links.md --out report.md
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the Upkeep report issue
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          number=$(gh api "repos/$GH_REPO/issues?state=open&per_page=100" --jq '[.[] | select(
+            .pull_request == null and .title == "Upkeep report" and .user.login == "github-actions[bot]"
+          )][0].number // empty')
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --body-file report.md
+          else
+            gh issue create --title "Upkeep report" --body-file report.md
+          fi
