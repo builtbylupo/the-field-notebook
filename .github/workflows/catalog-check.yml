@@ -1,0 +1,39 @@
+# Every guide is on the index once, every guide count is right, feed.xml and
+# sitemap.xml are current, and nothing links to the site's old address.
+# Local: python3 scripts/check-catalog.py
+# Run every local check at once: scripts/check.sh
+
+name: Catalog check
+
+on:
+  pull_request:
+    paths:
+      - "**/*.html"
+      - "**/*.md"
+      - "feed.xml"
+      - "sitemap.xml"
+      - "scripts/check-catalog.py"
+      - ".github/workflows/catalog-check.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "**/*.html"
+      - "**/*.md"
+      - "feed.xml"
+      - "sitemap.xml"
+      - "scripts/check-catalog.py"
+      - ".github/workflows/catalog-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Check the catalog
+        run: python3 scripts/check-catalog.py
