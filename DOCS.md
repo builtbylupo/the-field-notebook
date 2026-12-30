@@ -62,7 +62,7 @@ Filenames are `kebab-slug-YYYY-MM-DD.html`. The single legacy exception
 | 31 | 06-30 | Ship the Tokens First | design system — make the model author a token contract (scale, ramp, 8pt spacing, radius, motion) before any component, so the UI stops looking like AI slop |
 | 30 | 06-29 | The 90%-Off Dial | prompt caching — mark the stable prefix, order stable-first, read the hit counters, cut a repetitive bill ~90% |
 | 29 | 06-28 | Show the Model a Picture | multimodal vision — attach an image, ask for typed findings, point at a region, tune resolution, screenshot → build spec |
-| 28 | 06-27 | Show Your Work | extended thinking — enable, budget, stream, preserve across tools, when not to think |
+| 28 | 06-27 | Show Your Work | thinking: show it, set the effort, stream it, keep it across tools, turn it down |
 | 27 | 06-27 | Same Prompt, Two Souls | Claude vs Gemini design — warmth vs density, the steering words, the remix |
 | 26 | 06-26 | Retrieval Without the Hype | RAG in plain language — chunk, embed, search by meaning, cite |
 | 25 | 06-25 | The Two Dials | cost & latency — tiers, routing, caching, streaming, budget |
