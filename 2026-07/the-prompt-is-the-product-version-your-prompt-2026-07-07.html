@@ -1115,8 +1115,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
 <span class="key">export</span> <span class="key">const</span> ACTIVE = PROMPTS[wanted] ? wanted : <span class="str">'v2'</span>;   <span class="hit">// missing or mistyped = last known-good</span>
 
 <span class="cmt">// promote v3 with zero code change:</span>
-<span class="prompt">$</span> vercel env add PROMPT_VERSION production   <span class="out"># type v3 when it asks</span>
-<span class="prompt">$</span> vercel --prod                              <span class="out"># redeploy so the live app picks it up</span></pre>
+<span class="prompt">$</span> vercel env add PROMPT_VERSION --environment production   <span class="out"># type v3 when it asks</span>
+<span class="prompt">$</span> vercel --prod   <span class="out"># redeploy so the live app picks it up</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
@@ -1136,7 +1136,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">v3 is misbehaving in the wild</span></div>
-<pre><span class="prompt">$</span> vercel env rm PROMPT_VERSION production   <span class="cmt"># or set it back to v2</span>
+<pre><span class="prompt">$</span> vercel env remove PROMPT_VERSION --environment production
 <span class="out">✓ removed. ACTIVE falls back to 'v2' — the known-good champion</span>
 
 <span class="prompt">$</span> vercel --prod   <span class="hit"># v2 is live again once this finishes</span></pre>

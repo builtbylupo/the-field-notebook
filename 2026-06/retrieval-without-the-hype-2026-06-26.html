@@ -950,20 +950,27 @@
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">embed.ts</span></div>
-<pre><span class="cmt">// You run this ONCE per chunk, ahead of time, and store the result.</span>
+<pre><span class="key">import</span> { GoogleGenAI } <span class="key">from</span> <span class="str">"@google/genai"</span>;
+<span class="key">const</span> ai = <span class="key">new</span> GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+
+<span class="cmt">// You run this ONCE per chunk, ahead of time, and store the result.</span>
 <span class="key">async</span> <span class="key">function</span> embed(text: string): Promise&lt;number[]&gt; {
-  <span class="key">const</span> res = <span class="key">await</span> google.embedContent({
-    model: <span class="str">"text-embedding-004"</span>,
-    content: text,
+  <span class="key">const</span> res = <span class="key">await</span> ai.models.embedContent({
+    model: <span class="str">"gemini-embedding-2"</span>,
+    contents: text,
+    config: { outputDimensionality: <span class="amb">768</span> },   <span class="cmt">// it sends 3,072 unless you ask for fewer</span>
   });
-  <span class="key">return</span> res.embedding.values;   <span class="cmt">// e.g. [0.013, -0.21, 0.08, … ] × 768</span>
+  <span class="key">return</span> res.embeddings![<span class="amb">0</span>].values!;   <span class="cmt">// e.g. [0.013, -0.21, 0.08, … ] × 768</span>
 }
 
 <span class="cmt">// Embed the whole knowledge base, once:</span>
 <span class="key">const</span> index = <span class="key">await</span> Promise.all(
-  chunks.map(<span class="key">async</span> (text) =&gt; ({ text, vector: <span class="key">await</span> embed(text) }))
+  chunks.map(<span class="key">async</span> (text) =&gt; ({ text, vector: <span class="key">await</span> embed(<span class="str">`title: none | text: ${text}`</span>) }))
 );
-<span class="cmt">// `index` is now your searchable memory. Save it (Move 04).</span></pre>
+<span class="cmt">// `index` is now your searchable memory. Save it (Move 04).</span>
+
+<span class="cmt">// Google asks for a different label on the question (you'll need it in Move 05):</span>
+<span class="key">const</span> q = <span class="key">await</span> embed(<span class="str">`task: question answering | query: ${question}`</span>);</pre>
         </div>
         <div class="compare">
           <div class="col claude">
@@ -972,7 +979,7 @@
           </div>
           <div class="col gemini">
             <h4><span class="dot"></span>Gemini</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Google has its own, <code>text-embedding-004</code>, right in the SDK. One call, 768 numbers back. Convenient when you're already on Google's stack.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">Google has its own, <code>gemini-embedding-2</code>, right in the SDK. If you used the older <code>text-embedding-004</code>, embed everything again. Numbers from two models don't compare.</p>
           </div>
         </div>
         <p class="scribble">embedding is far cheaper than generating. 10k chunks cost pennies.</p>
@@ -1269,13 +1276,13 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           rows: [
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase, no questions asked.", score: 0.91, hit: true },
             { src: "returns.md",  txt: "Items must be sent back in original packaging to the warehouse.", score: 0.58 },
-            { src: "hours.md",    txt: "Our store is open Monday through Friday, 9am to 6pm Pacific.", score: 0.11, faint: true },
+            { src: "hours.md",    txt: "Monday through Friday, 9am to 6pm Pacific. Closed on holidays.", score: 0.11, faint: true },
           ]
         },
         hours: {
           verdict: '<b>Found by meaning.</b> "When are you open?" finds "9am to 6pm" because the embedding matched the <em>idea</em> of opening times.',
           rows: [
-            { src: "hours.md",    txt: "Our store is open Monday through Friday, 9am to 6pm Pacific.", score: 0.88, hit: true },
+            { src: "hours.md",    txt: "Monday through Friday, 9am to 6pm Pacific. Closed on holidays.", score: 0.88, hit: true },
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase.", score: 0.19, faint: true },
             { src: "returns.md",  txt: "Items must be sent back in original packaging.", score: 0.14, faint: true },
           ]
@@ -1284,7 +1291,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           verdict: '<b>No match.</b> Nothing in the docs is about founders, so every score is low. That\'s the cue to answer <em>"I don\'t have that"</em> (Move 07).',
           rows: [
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase.", score: 0.27, faint: true },
-            { src: "hours.md",    txt: "Our store is open Monday through Friday, 9am to 6pm Pacific.", score: 0.22, faint: true },
+            { src: "hours.md",    txt: "Monday through Friday, 9am to 6pm Pacific. Closed on holidays.", score: 0.22, faint: true },
             { src: "returns.md",  txt: "Items must be sent back in original packaging.", score: 0.18, faint: true },
           ]
         }

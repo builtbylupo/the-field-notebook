@@ -772,7 +772,7 @@
   <span class="key">const</span> { prompt } <span class="amb">=</span> <span class="key">await</span> req.<span class="vio">json</span>()
 
   <span class="cmt">// ask the model for a stream, not a string</span>
-  <span class="key">const</span> modelStream <span class="amb">=</span> <span class="key">await</span> <span class="vio">callModel</span>(prompt)   <span class="cmt">// move 05 fills this in</span>
+  <span class="key">const</span> modelStream <span class="amb">=</span> <span class="vio">callModel</span>(prompt, req.signal)   <span class="cmt">// move 05 fills this in</span>
 
   <span class="cmt">// hand the browser a readable stream of SSE chunks</span>
   <span class="key">const</span> stream <span class="amb">=</span> <span class="key">new</span> <span class="vio">ReadableStream</span>({
@@ -805,10 +805,10 @@
         <div class="heads-up">
           <span class="badge">Heads up</span>
           <div>
-            On Vercel, add <code>export const runtime = "edge"</code>. The
-            default Node serverless runtime will sometimes buffer the whole
-            response before sending it, which undoes everything you just
-            built.
+            Older tutorials tell you to add
+            <code>export const runtime = "edge"</code> on Vercel. Skip it.
+            Vercel now recommends its default Node.js runtime, which streams
+            fine, and Next.js 16.3 marks the edge setting as deprecated.
           </div>
         </div>
       </div>
@@ -840,11 +840,15 @@
 
   <span class="key">const</span> reader <span class="amb">=</span> res.body.<span class="vio">getReader</span>()
   <span class="key">const</span> dec <span class="amb">=</span> <span class="key">new</span> <span class="vio">TextDecoder</span>()
+  <span class="key">let</span> buf <span class="amb">=</span> <span class="str">""</span>
 
   <span class="key">while</span> (<span class="key">true</span>) {
     <span class="key">const</span> { value, done } <span class="amb">=</span> <span class="key">await</span> reader.<span class="vio">read</span>()
     <span class="key">if</span> (done) <span class="key">break</span>
-    <span class="key">for</span> (<span class="key">const</span> line <span class="key">of</span> dec.<span class="vio">decode</span>(value).<span class="vio">split</span>(<span class="str">"\n\n"</span>)) {
+    buf <span class="amb">+=</span> dec.<span class="vio">decode</span>(value, { stream<span class="amb">:</span> <span class="key">true</span> })
+    <span class="key">const</span> lines <span class="amb">=</span> buf.<span class="vio">split</span>(<span class="str">"\n\n"</span>)
+    buf <span class="amb">=</span> lines.<span class="vio">pop</span>()   <span class="cmt">// the last piece may be cut in half, so keep it</span>
+    <span class="key">for</span> (<span class="key">const</span> line <span class="key">of</span> lines) {
       <span class="key">if</span> (!line.<span class="vio">startsWith</span>(<span class="str">"data: "</span>)) <span class="key">continue</span>
       <span class="key">const</span> payload <span class="amb">=</span> line.<span class="vio">slice</span>(<span class="amb">6</span>)
       <span class="key">if</span> (payload <span class="amb">===</span> <span class="str">"[DONE]"</span>) <span class="key">return</span>
@@ -937,14 +941,15 @@
 <pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">"@anthropic-ai/sdk"</span>
 <span class="key">const</span> a <span class="amb">=</span> <span class="key">new</span> <span class="vio">Anthropic</span>()
 
-<span class="key">async</span> <span class="key">function*</span> <span class="vio">callModel</span>(p) {
+<span class="key">async</span> <span class="key">function*</span> <span class="vio">callModel</span>(p, signal) {
   <span class="key">const</span> s <span class="amb">=</span> a.messages.<span class="vio">stream</span>({
     model<span class="amb">:</span> <span class="str">"claude-opus-4-8"</span>,
     max_tokens<span class="amb">:</span> <span class="amb">1024</span>,
     messages<span class="amb">:</span> [{ role<span class="amb">:</span> <span class="str">"user"</span>, content<span class="amb">:</span> p }],
-  })
+  }, { signal })
   <span class="key">for</span> <span class="key">await</span> (<span class="key">const</span> e <span class="key">of</span> s) {
-    <span class="key">if</span> (e.type <span class="amb">===</span> <span class="str">"content_block_delta"</span>)
+    <span class="key">if</span> (e.type <span class="amb">===</span> <span class="str">"content_block_delta"</span>
+        <span class="amb">&amp;&amp;</span> e.delta.type <span class="amb">===</span> <span class="str">"text_delta"</span>)
       <span class="key">yield</span> e.delta.text
   }
 }</pre>
@@ -958,10 +963,11 @@
 <pre><span class="key">import</span> { GoogleGenAI } <span class="key">from</span> <span class="str">"@google/genai"</span>
 <span class="key">const</span> g <span class="amb">=</span> <span class="key">new</span> <span class="vio">GoogleGenAI</span>({ apiKey<span class="amb">:</span> key })
 
-<span class="key">async</span> <span class="key">function*</span> <span class="vio">callModel</span>(p) {
+<span class="key">async</span> <span class="key">function*</span> <span class="vio">callModel</span>(p, signal) {
   <span class="key">const</span> r <span class="amb">=</span> <span class="key">await</span> g.models.<span class="vio">generateContentStream</span>({
     model<span class="amb">:</span> <span class="str">"gemini-3.5-flash-lite"</span>,
     contents<span class="amb">:</span> p,
+    config<span class="amb">:</span> { abortSignal<span class="amb">:</span> signal },
   })
   <span class="key">for</span> <span class="key">await</span> (<span class="key">const</span> c <span class="key">of</span> r) {
     <span class="key">if</span> (c.text) <span class="key">yield</span> c.text
@@ -997,9 +1003,9 @@
         <p>
           Say the user asks a question and realizes it was wrong. Without a
           stop button they sit through 800 tokens they don't want, and you're
-          paying for them. An <code>AbortController</code> fixes both: it
-          kills the fetch and passes the stop upstream so the model call winds
-          down too.
+          paying for them. An <code>AbortController</code> cancels the request
+          from the browser. Your route sees that on <code>req.signal</code>,
+          which moves 02 and 05 already hand to the model call.
         </p>
 
         <div class="term">
@@ -1013,7 +1019,7 @@
 <span class="key">const</span> res <span class="amb">=</span> <span class="key">await</span> <span class="vio">fetch</span>(<span class="str">"/api/stream"</span>, {
   method<span class="amb">:</span> <span class="str">"POST"</span>,
   body<span class="amb">:</span> JSON.<span class="vio">stringify</span>({ prompt }),
-  signal<span class="amb">:</span> ctrl.signal,   <span class="cmt">// ← this line is the whole feature</span>
+  signal<span class="amb">:</span> ctrl.signal,   <span class="cmt">// ← the browser half</span>
 })
 
 <span class="cmt">// ...and the Stop button just calls:</span>
@@ -1031,6 +1037,17 @@
           ref to the current one so the Stop button always aborts the live
           stream and never a stale one.
         </p>
+
+        <div class="heads-up">
+          <span class="badge">Heads up</span>
+          <div>
+            On Vercel the server half is off until you set
+            <code>supportsCancellation</code> to <code>true</code> for this
+            route in <code>vercel.json</code>. And with Gemini, stopping only
+            hangs up on your side. Google's SDK notes say you still pay for
+            the answer.
+          </div>
+        </div>
       </div>
     </article>
 
@@ -1141,7 +1158,7 @@
         </p>
 
         <div class="rubric">
-          <div class="row"><span class="mark">✓</span><span class="what"><b>First token under ~500ms.</b> Any longer and your route is probably buffering. Check the edge runtime.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>First token under ~500ms.</b> Any longer and your route is probably waiting for the whole answer before it sends any.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>The caret blinks during stalls.</b> It reads as thinking. An empty pause reads as frozen.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>Cadence is steady, not bursty.</b> The queue from move 04 handles this.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>Auto-scroll follows the text</b> and stops the moment the user scrolls up. Hijacked scrolling is rage-inducing.</span></div>
