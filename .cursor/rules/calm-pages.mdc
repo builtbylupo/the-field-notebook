@@ -1,0 +1,15 @@
+---
+description: Calm pages. No left stripes, no code font outside code, no label rows, short plain copy
+globs: index.html,20*/**/*.html,scripts/check-clutter.py
+alwaysApply: false
+---
+
+# Calm pages
+
+Lupo's call, December 30, 2026: too much going on for a reader. `scripts/check-clutter.py` holds these.
+
+- No thick colored border down the left of a box. A thing to do gets a dashed outline (`.tryit`). A warning gets a soft red wash and no border (`.heads-up`). A state (good, bad, live) gets a full one-pixel outline in its color.
+- `Geist Mono` is for code. Labels, dates, numbers and captions use `Inter`, in sentence case.
+- The title comes first. No label row above it. One subtitle, 30 words or fewer, then one line of facts.
+- No pills in headings or contents lists. One pill per card on the index.
+- Cut the sentence that announces the next one. No "it's not X, it's Y", no slogan after every section, no em dashes.

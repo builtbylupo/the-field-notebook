@@ -104,10 +104,10 @@ Every entry shares one design system so the collection reads as a single noteboo
 - **Type** — Geist (display), Inter (body), Geist Mono (code), Caveat (handwritten accents).
 - **Palette** — OKLCH cream paper, electric-blue accent, warm-red margin, sage / amber /
   violet washes. Defined as CSS custom properties in each file's `:root`.
-- **Anatomy** — hole-punch row, masthead with crumbs + deck + byline, a table-of-contents
-  card, numbered "moves," dark terminal code blocks, try-it / heads-up sidecards, margin
-  scribbles, a one-page cheat sheet, and a signed footer.
-- **Density rules** — a pill/tag/badge holds exactly ONE word, number, or category (no
+- **Anatomy** — hole-punch row, title, one short subtitle, one line of facts, a contents
+  card, numbered "moves," dark code blocks, try-it and heads-up boxes, two or three
+  handwritten notes, a one-page cheat sheet, and a signed footer.
+- **Density rules** — one pill per index card, none in headings or lists. A pill/tag/badge holds exactly ONE word, number, or category (no
   dots, no phrases; split or demote to caption text instead). Index cards are 1–2 sentence
   teasers, never paragraphs. No code walls in hero sections. Label copy in plain words a
   non-developer understands.
@@ -126,7 +126,7 @@ Numbered moves, real commands, honest commentary, no fluff.
 
 The signature is **—Lupo**, with **"The Mess is the Method"** as a secondary motto.
 
-- Byline: `—Lupo · The Mess is the Method` (motto in a muted secondary style)
+- Byline on a guide: `—Lupo · Vol. N · date · minutes`. The motto is on the index and in the footer.
 - Footer: `—Lupo` bold in the display font (Geist); motto lives in the adjacent small/meta line
 - **Never set the signature in Caveat/cursive** (retired 2026-07-21). Caveat stays for
   margin scribbles and kickers only — not for Lupo's name.
@@ -139,9 +139,9 @@ The signature is **—Lupo**, with **"The Mess is the Method"** as a secondary m
 1. Copy the most recent entry as a skeleton (it carries the current design system).
 2. Save as `your-slug-YYYY-MM-DD.html` in the matching `YYYY-MM/` folder (create it if the
    month is new).
-3. Set the masthead crumbs (`Vol. N`, date, tag) and the `← all entries` link to
-   `../index.html`.
-4. Sign off per the Sign-off section: `—Lupo` + the motto in byline and footer, motto in the `<title>`.
+3. Set the title, a subtitle of 30 words or fewer, the byline (`Vol. N`, date, minutes)
+   and the `← All guides` link to `../index.html`.
+4. Sign off per the Sign-off section: `—Lupo` in the byline, the motto in the footer, motto in the `<title>`.
 5. Add a feature swap + a card to `index.html` (newest first) and bump the entry count.
 6. Update the catalog table above.
 7. Add the page to `reviewed` in `upkeep/facts.json`, with the day you checked its facts.

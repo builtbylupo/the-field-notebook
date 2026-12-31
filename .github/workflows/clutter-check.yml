@@ -1,0 +1,34 @@
+# Calm pages: no left stripes, no code font outside code, no label rows, short subtitles, no em dashes.
+# Runs when a page or scripts/check-clutter.py changes. Local: python3 scripts/check-clutter.py
+# Run every local check at once: scripts/check.sh
+
+name: Clutter check
+
+on:
+  pull_request:
+    paths:
+      - "index.html"
+      - "20*/**/*.html"
+      - "scripts/check-clutter.py"
+      - ".github/workflows/clutter-check.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "index.html"
+      - "20*/**/*.html"
+      - "scripts/check-clutter.py"
+      - ".github/workflows/clutter-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  clutter:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Check every page for old clutter
+        run: python3 scripts/check-clutter.py

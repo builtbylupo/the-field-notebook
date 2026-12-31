@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -148,26 +141,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -190,7 +164,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -205,14 +179,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -281,10 +254,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -319,24 +291,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.context  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.mindset  { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -369,9 +323,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -382,7 +335,6 @@
     .term .cmt { color: var(--code-mute); font-style: italic; }
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
-    .term .amb { color: var(--code-accent); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
 
@@ -392,9 +344,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -414,9 +365,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -425,7 +375,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -451,10 +401,8 @@
       border: 1px solid oklch(0.82 0.06 145);
     }
     .ba h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.4rem;
     }
     .ba .before h4 { color: var(--margin); }
@@ -480,10 +428,8 @@
       position: relative;
     }
     .flow .node .step {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.66rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
       display: block;
       margin-bottom: 0.2rem;
@@ -493,29 +439,13 @@
     .flow .arrow {
       align-self: center;
       color: var(--margin);
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 1.1rem;
       flex: 0 0 auto;
     }
     @media (max-width: 640px) {
       .flow { flex-direction: column; }
       .flow .arrow { transform: rotate(90deg); align-self: flex-start; padding-left: 1rem; }
-    }
-
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 42ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
     }
 
     /* Closing cheat sheet */
@@ -556,11 +486,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -605,15 +533,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -626,15 +552,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -643,75 +570,52 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 13</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;05</span>
-        <span class="tag">ai</span>
-        <span class="tag">workflow</span>
-      </div>
-
-      <h1>Context before code &mdash; how I stopped <span class="accent">re-prompting</span> and started directing.</h1>
-
-      <p class="deck">
-        The recent notebooks were about getting the model to <em>build</em> things.
-        This one is about getting it to build the <em>right</em> thing the first time.
-        Nine moves for setting up context so the AI shows up already knowing the brief
-        &mdash; the shift from operating it like a tool to directing it like a teammate.
-        Learned the slow way, over five months of session logs.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1><span class="accent">Context</span> before code</h1>
+      <p class="deck">Nine ways to brief an AI so it builds the right thing the first time. From five months of session logs.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 13 · June 5, 2026 · 8 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~13 min</span>
-        <span><b>Surface</b> · any agent (Claude Code, Cursor, Gemini)</span>
-        <span><b>Assumes</b> · you've prompted a model into a corner once</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> any agent (Claude Code, Cursor, Gemini)</span>
+        <span><b>Assumes</b> you've prompted a model into a corner once</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          For my first few months with these tools I treated the model like a vending
-          machine. Type a prompt, get a result, the result is wrong, type a better
-          prompt. Repeat until tired. It worked, kind of, the way pushing a stalled
-          car works &mdash; it moves, but you're the engine.
+        For my first few months with these tools I treated the model like a vending
+        machine. Type a prompt, get a wrong result, type a better prompt. Repeat until
+        tired. It worked the way pushing a stalled car works: it moves, but you're the
+        engine.
         </p>
         <p>
-          The thing that actually changed my output wasn't a smarter prompt. It was
-          realizing the prompt was the wrong unit. The model wasn't missing
-          instructions &mdash; it was missing <em>context</em>. What I'm building, who
-          it's for, what stack, what's already decided. I'd been re-explaining the
-          project from scratch every single session like a goldfish with a keyboard.
+        What changed my output was <em>context</em>: what I'm building, who it's for,
+        what stack, what's already decided. The model was missing all of it, so I
+        re-explained the project every session like a goldfish with a keyboard.
         </p>
         <p>
-          Context-Driven Development is the fix, and the name is bigger than the idea.
-          It's just this: <b>write down the durable stuff once, in files the model
-          reads automatically, and spend your prompts on the work instead of the
-          recap.</b> Below are the nine moves that got me there. Top of the list is
-          where I'd start if I were doing it again from zero.
+        Context-Driven Development is a big name for a small idea. <b>Write down the
+        durable stuff once, in files the model reads automatically</b>, and spend your
+        prompts on the work. These are the nine moves that got me there, starting where
+        I'd start again from zero.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves ↓</h3>
+        <h3>The nine moves</h3>
         <ol>
-          <li><span class="pill mindset">mindset</span> <a href="#h1">Context precedes code</a></li>
-          <li><span class="pill context">context</span> <a href="#h2">The three context files</a></li>
-          <li><span class="pill context">context</span> <a href="#h3">Write a spec, not a prompt</a></li>
-          <li><span class="pill context">context</span> <a href="#h4">Plan in phases the model can check off</a></li>
-          <li><span class="pill mindset">mindset</span> <a href="#h5">Make context a living artifact</a></li>
-          <li><span class="pill context">context</span> <a href="#h6">Greenfield vs. brownfield</a></li>
-          <li><span class="pill mindset">mindset</span> <a href="#h7">Operating &rarr; directing</a></li>
-          <li><span class="pill mindset">mindset</span> <a href="#h8">The daily experiment habit</a></li>
-          <li><span class="pill terminal">safety</span> <a href="#h9">Archive, never delete</a></li>
+          <li><a href="#h1">Context before code</a></li>
+          <li><a href="#h2">Write three context files</a></li>
+          <li><a href="#h3">Write a spec, not a prompt</a></li>
+          <li><a href="#h4">Plan in phases</a></li>
+          <li><a href="#h5">Keep the files current</a></li>
+          <li><a href="#h6">Greenfield vs. brownfield</a></li>
+          <li><a href="#h7">From operating to directing</a></li>
+          <li><a href="#h8">Run one small experiment a day</a></li>
+          <li><a href="#h9">Archive, never delete</a></li>
         </ol>
       </aside>
     </section>
@@ -720,14 +624,12 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Context precedes code &mdash; define what &amp; why before how. <span class="pill mindset">mindset</span></h2>
+        <h2>Context before code</h2>
         <p>
-          This is the whole philosophy in one line, so I'll put it first. Before you
-          ask a model to write a single function, the model should be able to answer:
-          what are we building, who is it for, and what have we already decided? If it
-          can't, you're going to spend your session re-deciding things you already
-          settled &mdash; out loud, in chat, where they evaporate the moment the window
-          closes.
+        Before a model writes a single function, it should be able to answer: what are
+        we building, who is it for, and what have we already decided? If it can't,
+        you'll spend the session re-deciding things you already settled, in a chat that
+        forgets them the moment the window closes.
         </p>
 
         <div class="ba">
@@ -739,13 +641,12 @@
           </div>
           <div class="col after">
             <h4>The context loop</h4>
-            stack + brand + goals live in a file the model reads first → "build the
+            stack, brand, and goals live in a file the model reads first → "build the
             login page" → it already knows Next, your tokens, your conventions → you
-            review, not re-explain.
+            review.
           </div>
         </div>
 
-        <p class="scribble">the prompt was never the unit. the project is.</p>
       </div>
     </article>
 
@@ -753,19 +654,18 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>The three context files &mdash; WHAT, HOW, WITH-WHAT. <span class="pill context">context</span></h2>
+        <h2>Write three context files</h2>
         <p>
-          You don't need a documentation framework. You need three short files that
-          answer three questions, dropped where your agent looks automatically
-          (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules</code>,
-          a repo README &mdash; whatever your tool reads on its own). Keep each one
-          under a page. Concrete beats complete.
+        You need three short files that say what you're building, how it should sound,
+        and what you're building it with. Put them where your agent looks on its own
+        (<code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>.cursor/rules</code>, a
+        repo README). Keep each one under a page. Concrete beats complete.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the three files</span>
+            <span class="label">The three files</span>
           </div>
 <pre><span class="key">product.md</span>      <span class="cmt"># WHAT &amp; WHY — vision, users, core features, success metric</span>
 <span class="key">guidelines.md</span>   <span class="cmt"># HOW we talk — voice, terminology, copy + error conventions</span>
@@ -773,19 +673,18 @@
         </div>
 
         <p>
-          The trick that makes this real instead of busywork: <b>each file has an
-          "update when" rule at the bottom.</b> <code>tech-stack.md</code> updates when
-          you add a dependency. <code>product.md</code> updates when the goal shifts.
-          That one line is what keeps them from rotting into lies.
+        <b>Each file has an "update when" rule at the bottom.</b>
+        <code>tech-stack.md</code> updates when you add a dependency.
+        <code>product.md</code> updates when the goal shifts. That one line keeps them
+        from rotting into lies.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Open the project you're in right now. Write the <code>tech-stack.md</code> in
-            five minutes &mdash; just list what you're actually using and the versions.
-            Next session, watch the model stop guessing your framework. That's the
-            cheapest win in this whole notebook.
+          Open the project you're in right now and write its <code>tech-stack.md</code>
+          in five minutes. List what you're using and the versions. Next session, watch
+          the model stop guessing your framework.
           </div>
         </div>
       </div>
@@ -795,12 +694,12 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Write a spec, not a prompt &mdash; requirements + acceptance criteria. <span class="pill context">context</span></h2>
+        <h2>Write a spec, not a prompt</h2>
         <p>
-          A prompt says "build the thing." A spec says "build the thing, here's done."
-          The difference is acceptance criteria &mdash; the checklist that lets the model
-          (and you) know when to stop. Without it, the model guesses what "done" means,
-          and its guess and yours rarely match.
+        A prompt says "build the thing." A spec says "build the thing, and here's what
+        done looks like." That checklist, the acceptance criteria, tells the model and
+        you when to stop. Without it the model guesses what "done" means, and its guess
+        and yours rarely match.
         </p>
 
         <div class="term">
@@ -824,17 +723,15 @@ Visitors can submit an email; it persists; they see confirmation.
         </div>
 
         <p>
-          The <em>out of scope</em> block does as much work as the criteria. It's how you
-          stop the model from helpfully building four features when you asked for one.
-          Scope creep is just unstated boundaries &mdash; so state them.
+        The <em>out of scope</em> block does as much work as the criteria. It stops the
+        model from helpfully building four features when you asked for one.
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            Keep specs to one work unit. A spec that covers "the whole app" is a
-            product doc, and the model will treat it like wallpaper. Small spec, clear
-            done, ship, next spec.
+          Keep each spec to one unit of work. A spec that covers "the whole app" is a
+          product doc, and the model will treat it like wallpaper.
           </div>
         </div>
       </div>
@@ -844,26 +741,25 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Plan in phases the model can check off. <span class="pill context">context</span></h2>
+        <h2>Plan in phases</h2>
         <p>
-          Once the spec exists, ask the model to turn it into a phased plan
-          <em>before</em> writing code &mdash; then make it work the plan, one phase at a
-          time, pausing for your nod between phases. This is the single biggest
-          quality lever I found. A model that plans first writes code that fits
-          together; a model that dives straight in writes code you refactor later.
+        Once the spec exists, ask the model for a phased plan <em>before</em> it writes
+        code. Then have it work one phase at a time and pause for your nod in between.
+        This gave me the biggest jump in quality. A model that plans first writes code
+        that fits together. One that dives in writes code you refactor later.
         </p>
 
         <div class="flow" role="img" aria-label="Context to Spec to Plan to Implement workflow">
           <div class="node">
             <span class="step">Phase 0</span>
             <b>Context</b>
-            <span class="sub">files exist &amp; current</span>
+            <span class="sub">files current</span>
           </div>
           <div class="arrow">&rarr;</div>
           <div class="node">
             <span class="step">Phase 1</span>
             <b>Spec</b>
-            <span class="sub">reqs + acceptance</span>
+            <span class="sub">needs + done list</span>
           </div>
           <div class="arrow">&rarr;</div>
           <div class="node">
@@ -880,9 +776,9 @@ Visitors can submit an email; it persists; they see confirmation.
         </div>
 
         <p>
-          The literal prompt I use: <em>"Don't write code yet. Read the spec, then give
-          me a phased plan with a checkbox per task. I'll approve, then you do phase one
-          and stop."</em> Costs one extra round-trip. Saves three.
+        The prompt I use: <em>"Don't write code yet. Read the spec, then give me a
+        phased plan with a checkbox per task. I'll approve, then you do phase one and
+        stop."</em> It costs one extra round trip and saves three.
         </p>
       </div>
     </article>
@@ -891,28 +787,24 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Make context a living artifact, not a launch ritual. <span class="pill mindset">mindset</span></h2>
+        <h2>Keep the files current</h2>
         <p>
-          The failure mode isn't skipping the context files &mdash; it's writing them
-          once, feeling productive, and never touching them again. Three weeks later
-          they describe a project that no longer exists, and now they're worse than
-          nothing because the model trusts them.
+        The common failure is writing these files once, feeling productive, and never
+        touching them again. Three weeks later they describe a project that no longer
+        exists, and that's worse than nothing because the model trusts them.
         </p>
         <p>
-          The fix is a habit, not a tool: when a decision changes, change the file in
-          the same breath. Switched from Postgres to SQLite for the prototype? That's
-          a one-line edit to <code>tech-stack.md</code> right now, not "later." Treat
-          context like code &mdash; it gets committed, it gets reviewed, it drifts if you
-          let it.
+        When a decision changes, change the file right then. Switched from Postgres to
+        SQLite for the prototype? That's a one-line edit to <code>tech-stack.md</code>
+        now, not "later." Commit it and review it like code.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Add one rule to your agent's instructions: <em>"When we make a stack or
-            product decision in chat, update the relevant context file before moving
-            on."</em> Now the upkeep rides along with the work instead of becoming a
-            chore you'll never do.
+          Add one rule to your agent's instructions: <em>"When we make a stack or
+          product decision in chat, update the relevant context file before moving
+          on."</em> Then the upkeep happens along with the work.
           </div>
         </div>
       </div>
@@ -922,31 +814,31 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Greenfield vs. brownfield &mdash; two different context jobs. <span class="pill context">context</span></h2>
+        <h2>Greenfield vs. brownfield</h2>
         <p>
-          Starting fresh and inheriting a codebase need opposite first moves, and
-          mixing them up is where a lot of frustration comes from.
+        Starting fresh and inheriting a codebase need opposite first moves. Mixing them
+        up causes a lot of frustration.
         </p>
 
         <div class="ba">
           <div class="col before" style="background:var(--accent-wash);border-color:oklch(0.82 0.05 250)">
             <h4 style="color:var(--accent-ink)">Greenfield</h4>
-            You're inventing the context. Write <code>product.md</code> first &mdash;
-            decide what and why <em>before</em> the model talks you into a stack. The
-            risk here is the model deciding for you.
+            You're inventing the context. Write <code>product.md</code> first and decide
+            what and why <em>before</em> the model talks you into a stack. The risk is the
+            model deciding for you.
           </div>
           <div class="col after">
             <h4>Brownfield</h4>
-            The context already exists in the code &mdash; you just have to extract it.
-            Ask the model to read the repo and <em>draft</em> the three files for you,
-            then correct them. The risk here is assuming, not reading.
+            The context is already in the code, so extract it. Ask the model to read the
+            repo and <em>draft</em> the three files, then correct them. The risk is
+            assuming instead of reading.
           </div>
         </div>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">brownfield bootstrap</span>
+            <span class="label">Brownfield bootstrap</span>
           </div>
 <pre><span class="cmt"># let the model do the archaeology, then you edit</span>
 <span class="prompt">&gt;</span> <span class="str">Read this repo. Draft tech-stack.md from what you actually find —</span>
@@ -955,9 +847,9 @@ Visitors can submit an email; it persists; they see confirmation.
         </div>
 
         <p>
-          That "from the lockfile, not what you'd expect" clause matters. Left alone,
-          a model will confidently document the stack it <em>assumes</em> a project like
-          yours uses. Point it at the evidence.
+        Keep the "from the lockfile, not what you'd expect" part. Left alone, a model
+        will confidently document the stack it <em>assumes</em> a project like yours
+        uses.
         </p>
       </div>
     </article>
@@ -966,35 +858,32 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Operating &rarr; directing &mdash; the shift the whole thing is for. <span class="pill mindset">mindset</span></h2>
+        <h2>From operating to directing</h2>
         <p>
-          Here's the part that took me five months to feel. Early on, I was
-          <em>operating</em> the model &mdash; hands on the keyboard, steering every turn,
-          the bottleneck in my own loop. The context files quietly changed the job.
-          Once the model knew the project, I stopped steering and started
-          <em>directing</em>: setting intent, reviewing output, sending it off again.
+        This one took me five months to feel. Early on I was <em>operating</em> the
+        model, steering every turn, the bottleneck in my own loop. Once the files
+        explained the project, I started <em>directing</em>: set the intent, review the
+        output, send it off again.
         </p>
         <p>
-          Concretely, that looked like going from one careful conversation at a time to
-          handing off whole work units &mdash; "here's the spec, here's the plan, go" &mdash;
-          and spending my attention on judgment instead of typing. Same tool. The
-          difference was entirely in how much it already knew before I asked.
+        I went from one careful conversation at a time to handing off whole units of
+        work ("here's the spec, here's the plan, go"). Same tool. It just knew a lot
+        more before I asked.
         </p>
 
         <div class="ba">
           <div class="col before">
             <h4>Operating</h4>
-            You explain the project every session · you catch every wrong assumption
-            live · output quality tracks your patience that day · you are the engine.
+            You explain the project every session. You catch every wrong assumption live.
+            Quality tracks your patience that day.
           </div>
           <div class="col after">
             <h4>Directing</h4>
-            The project explains itself · assumptions are caught by the files · output
-            quality tracks the context, not your mood · you are the editor.
+            The project explains itself. The files catch the wrong assumptions. Quality
+            tracks the context, not your mood.
           </div>
         </div>
 
-        <p class="scribble">you don't get faster by typing faster. you get faster by repeating yourself less.</p>
       </div>
     </article>
 
@@ -1002,13 +891,12 @@ Visitors can submit an email; it persists; they see confirmation.
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>The daily experiment habit &mdash; one small test, written down. <span class="pill mindset">mindset</span></h2>
+        <h2>Run one small experiment a day</h2>
         <p>
-          None of the above arrived as a theory. It came from doing one small thing
-          with these tools nearly every day and keeping notes on what stuck. A throwaway
-          script, a tiny local test, a "what happens if I phrase it this way" &mdash;
-          cheap, low-stakes, documented. The notes are the point. A trick you discovered
-          and didn't write down is a trick you'll rediscover from scratch next month.
+        All of this came from doing one small thing with these tools nearly every day
+        and keeping notes on what stuck: a throwaway script, a tiny local test, a "what
+        happens if I phrase it this way." If you don't write a trick down, you'll be
+        rediscovering it from scratch next month.
         </p>
 
         <div class="term">
@@ -1026,17 +914,15 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         </div>
 
         <p>
-          Four lines. Tried / result / keep / drop. Do that daily for a month and you
-          have a personal playbook nobody could have written for you, because it's
-          calibrated to exactly how <em>you</em> work.
+        Do that daily for a month and you have a personal playbook, tuned to how
+        <em>you</em> work.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Start the file today, even if today's experiment is just reading this
-            notebook and trying move #2. <code>Tried / Result / Keep / Drop.</code>
-            That's the entire format. Future-you will thank present-you.
+          Start the file today, even if the experiment is just trying move 2. Four lines:
+          <code>Tried / Result / Keep / Drop.</code>
           </div>
         </div>
       </div>
@@ -1046,20 +932,18 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Archive, never delete &mdash; the guardrail I earned the hard way. <span class="pill terminal">safety</span></h2>
+        <h2>Archive, never delete</h2>
         <p>
-          I'll close on the least glamorous one, because it's the one that cost me real
-          work before it became a rule. Give a capable model a cleanup task and it will
-          be <em>helpful</em> &mdash; sometimes by deleting files it decided were duplicates,
-          or wiping a directory it judged stale. Helpful and wrong is the worst
-          combination, because it moves fast.
+        This one cost me real work before it became a rule. Give a capable model a
+        cleanup task and it will be <em>helpful</em>, sometimes by deleting files it
+        decided were duplicates or wiping a directory it judged stale.
         </p>
 
         <div class="ba">
           <div class="col before">
             <h4>What I let happen once</h4>
             "clean up the duplicates" → the model found ~128 files it was sure were
-            redundant → deleted them → several weren't. Recovery: not fun.
+            redundant → deleted them → several weren't. Recovery was not fun.
           </div>
           <div class="col after">
             <h4>The rule now</h4>
@@ -1070,19 +954,18 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         </div>
 
         <p>
-          This belongs in your context files too. One line in the instructions &mdash;
-          <em>"prefer archive over delete; confirm before any destructive action"</em>
-          &mdash; and the model inherits the lesson so you don't have to relearn it. The
-          best context isn't just what to build. It's also what never to do.
+        Put this in your context files too: <em>"prefer archive over delete; confirm
+        before any destructive action."</em> One line, and the model gets the lesson
+        without you relearning it.
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            For the hard guarantees &mdash; "never delete X," "never touch credentials"
-            &mdash; a sentence in a context file is a preference, not a lock. If it
-            <em>must</em> always happen, enforce it at the tool layer (a hook, a
-            permission rule), not in prose the model can reason its way around.
+          A sentence in a context file is a preference, not a lock. For hard rules like
+          "never delete X" or "never touch credentials," enforce it at the tool layer
+          with a hook or a permission rule, where the model can't reason its way around
+          it.
           </div>
         </div>
       </div>
@@ -1090,8 +973,7 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
@@ -1100,15 +982,15 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
             <li><code>product.md</code><span>what &amp; why</span></li>
             <li><code>guidelines.md</code><span>how we talk</span></li>
             <li><code>tech-stack.md</code><span>with what</span></li>
-            <li><code>"update when"</code><span>the anti-rot line</span></li>
+            <li><code>"update when"</code><span>keeps them current</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>The workflow</h4>
           <ul>
-            <li><code>Context</code><span>files exist &amp; current</span></li>
-            <li><code>Spec</code><span>reqs + acceptance + out-of-scope</span></li>
+            <li><code>Context</code><span>files current</span></li>
+            <li><code>Spec</code><span>needs, done list, out of scope</span></li>
             <li><code>Plan</code><span>phased, checkboxed</span></li>
             <li><code>Implement</code><span>one phase, then pause</span></li>
           </ul>
@@ -1117,20 +999,20 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         <div class="cheat-col">
           <h4>The phrases</h4>
           <ul>
-            <li><code>"don't write code yet"</code><span>force a plan first</span></li>
+            <li><code>"don't write code yet"</code><span>plan first</span></li>
             <li><code>"do phase one and stop"</code><span>keep the pause</span></li>
             <li><code>"from the lockfile"</code><span>read, don't assume</span></li>
-            <li><code>"out of scope:"</code><span>kill creep early</span></li>
+            <li><code>"out of scope:"</code><span>one feature at a time</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>The mindset</h4>
+          <h4>The habits</h4>
           <ul>
-            <li><code>direct</code><span>don't operate</span></li>
-            <li><code>repeat less</code><span>not type faster</span></li>
-            <li><code>tried/result/keep/drop</code><span>daily note</span></li>
-            <li><code>archive</code><span>never delete</span></li>
+          <li><code>direct</code><span>set intent, review</span></li>
+          <li><code>repeat less</code><span>put it in the file</span></li>
+          <li><code>tried/result/keep/drop</code><span>daily note</span></li>
+          <li><code>archive</code><span>never delete</span></li>
           </ul>
         </div>
       </div>
@@ -1141,9 +1023,7 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-05</small>
       </div>
-      <div class="end">
-        next entry · <code>specs as the new prompt</code> →
-      </div>
+      <div class="end">Next: <a href="token-trap-2026-06-07.html">The Token Trap</a></div>
     </footer>
   </div>
 </body>

@@ -20,7 +20,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --line:       oklch(0.86 0.03 80);
       --margin-soft:oklch(0.92 0.06 27);
@@ -55,11 +55,9 @@
       --lose:       oklch(0.63 0.17 25);
       --lose-wash:  oklch(0.95 0.06 25);
       --lose-ink:   oklch(0.45 0.15 25);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -83,13 +81,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -167,32 +159,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -215,7 +182,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -230,14 +197,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -306,10 +272,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -344,27 +309,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.diff     { background: var(--vB-wash); color: var(--vB-ink); }
-    .hack h2 .pill.test     { background: var(--sage-wash); color: var(--win-ink); }
-    .hack h2 .pill.ship     { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.gotcha   { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -397,9 +341,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -413,8 +356,6 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
-    .term .red { color: var(--code-red); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
     .term .hit { color: var(--code-green); font-weight: 600; }
@@ -427,9 +368,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -449,9 +389,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -460,7 +399,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -499,10 +438,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -535,8 +472,7 @@
     }
     @media (max-width: 700px) { .versions { border-right: none; border-bottom: 1px dashed oklch(0.86 0.03 80); padding-right: 0; padding-bottom: 1rem; } }
     .versions-lbl {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: -0.1rem;
     }
     .ver-card {
@@ -556,8 +492,7 @@
       display: flex; align-items: center; gap: 0.5rem;
     }
     .ver-card .vtag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      letter-spacing: 0.04em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       padding: 0.12em 0.5em; border-radius: 999px;
       color: oklch(0.99 0 0);
     }
@@ -565,7 +500,7 @@
     .ver-card[data-v="b"] .vtag { background: var(--vB); }
     .ver-card .vname { font-size: 0.85rem; font-weight: 600; color: var(--ink); }
     .ver-card .vline {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.6rem;
       color: var(--ink-mute); line-height: 1.4;
     }
     .ver-card .vline .plus { color: var(--win-ink); }
@@ -594,8 +529,7 @@
       min-height: 17rem;
     }
     .board-head {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
     }
     .cases { display: grid; gap: 0.4rem; }
     .case-row {
@@ -608,7 +542,7 @@
     }
     .case-row .cn { color: var(--ink); font-weight: 500; }
     .case-row .mark {
-      font-family: 'Geist Mono', monospace; font-size: 0.72rem; font-weight: 600;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; font-weight: 600;
       min-width: 2.4rem; text-align: center;
       transition: color 0.3s var(--ease-paper), opacity 0.3s var(--ease-paper);
     }
@@ -628,13 +562,11 @@
       padding: 0.6rem 0.7rem;
       background: var(--paper);
     }
-    .score.a { border-left: 3px solid var(--vA); }
-    .score.b { border-left: 3px solid var(--vB); }
+    .score.a { border: 1px solid var(--vA); }
+    .score.b { border: 1px solid var(--vB); }
     .score .sv { font-family: 'Geist', serif; font-weight: 800; font-size: 1.5rem; color: var(--ink); line-height: 1; }
     .score .sl {
-      font-family: 'Geist Mono', monospace; font-size: 0.56rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute); margin-top: 0.25rem;
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
     .score.winner { background: var(--win-wash); border-color: oklch(0.78 0.09 150); }
     .score.winner .sv { color: var(--win-ink); }
 
@@ -673,14 +605,11 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
-      border-left: 3px solid var(--ink-mute);
-      background: var(--paper-alt);
-    }
-    .anat .blk.good { border-left-color: var(--win); background: var(--win-wash); }
-    .anat .blk.bad  { border-left-color: var(--lose); background: var(--lose-wash); }
+      background: var(--paper-alt); border: 1px solid var(--ink-mute); }
+    .anat .blk.good { border-color: var(--win); background: var(--win-wash); }
+    .anat .blk.bad  { border-color: var(--lose); background: var(--lose-wash); }
     .anat .blk .tag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
       margin-bottom: 0.3rem;
     }
@@ -707,8 +636,7 @@
       vertical-align: top;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -753,28 +681,27 @@
       padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
-    .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone .s-body { padding: 0.9rem 1rem; display: grid; gap: 0.5rem; }
     .phone .lrow {
       display: grid; gap: 0.15rem;
-      background: var(--paper-alt); border: 1px solid oklch(0.9 0.02 80);
+      background: var(--paper-alt); border: 1px solid var(--vA);
       border-radius: 8px; padding: 0.45rem 0.55rem;
-      border-left: 3px solid var(--vA);
+
     }
-    .phone .lrow.live { border-left-color: var(--win); background: var(--win-wash); }
-    .phone .lrow.rolled { border-left-color: var(--lose); background: var(--lose-wash); }
-    .phone .lrow .lt { font-family: 'Geist Mono', monospace; font-size: 0.52rem; color: var(--ink); font-weight: 600; }
-    .phone .lrow .lm { font-family: 'Geist Mono', monospace; font-size: 0.48rem; color: var(--ink-mute); line-height: 1.35; }
-    .phone .lrow .lx { font-family: 'Geist Mono', monospace; font-size: 0.46rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .phone .lrow.live { border-color: var(--win); background: var(--win-wash); }
+    .phone .lrow.rolled { border-color: var(--lose); background: var(--lose-wash); }
+    .phone .lrow .lt { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.52rem; color: var(--ink); font-weight: 600; }
+    .phone .lrow .lm { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.48rem; color: var(--ink-mute); line-height: 1.35; }
+    .phone .lrow .lx { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.46rem; }
     .phone .lrow .lx.on { color: var(--win-ink); }
     .phone .lrow .lx.off { color: var(--ink-mute); }
     .phone .lrow .lx.back { color: var(--lose-ink); }
     .phone .metric { background: oklch(0.16 0.01 60); border-radius: 8px; padding: 0.55rem 0.65rem; margin-top: 0.15rem; }
     .phone .metric .mv { font-family: 'Geist', serif; font-weight: 800; font-size: 1.25rem; color: oklch(0.95 0.02 80); line-height: 1; }
-    .phone .metric .ml { font-family: 'Geist Mono', monospace; font-size: 0.48rem; text-transform: uppercase; letter-spacing: 0.08em; color: oklch(0.72 0.02 80); margin-top: 0.2rem; }
+    .phone .metric .ml { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.48rem; color: oklch(0.72 0.02 80); margin-top: 0.2rem; }
     .phone .label-mini {
-      font-family: 'Geist Mono', monospace; font-size: 0.5rem;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; color: var(--ink-mute);
       margin-bottom: 0.1rem;
     }
 
@@ -810,14 +737,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -841,14 +768,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -862,17 +788,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt, oklch(0.96 0.018 85)); border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--pill-c, oklch(0.55 0.02 80)); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft, #5a544a); white-space: nowrap; }
-    .sbadge b { color: var(--ink, #2a261f); font-weight: 600; }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -883,84 +805,46 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 35</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;07&nbsp;·&nbsp;07</span>
-        <span class="tag">version</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>The prompt is the <span class="accent">product</span> &mdash; version, diff, and roll back the one file that runs your whole app.</h1>
-
-      <p class="deck">
-        Last volume you knocked the paint off the windows and watched your live app. So you caught a bad answer &mdash;
-        now what? You open the code, scroll to a 400-line string, tweak a sentence, and redeploy. No version. No diff.
-        No undo. You just edited the single most important file in your product <em>by feel</em>. This volume fixes that:
-        ten moves to treat your prompt like code &mdash; pull it out, give it a version number, diff two versions, run
-        both against your evals (Vol. 24) before you pick a winner, ship it behind a flag, and roll back in one line
-        when the metric moves the wrong way. Run the A/B bench below.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>The prompt is <span class="accent">the product</span></h1>
+      <p class="deck">One prompt runs your whole app. Ten moves to version it, test a change, and roll back fast.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 35 · July 7, 2026 · 12 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge" style="--pill-c:#D97757"><b>Claude</b> API</span>
-        <span class="sbadge" style="--pill-c:#8250DF"><b>prompt</b> v3</span>
-        <span class="sbadge" style="--pill-c:#2EA043"><b>A/B</b> vs evals</span>
-        <span class="sbadge" style="--pill-c:#DB6D28"><b>rollback</b> 1 line</span>
-      </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~11 min</span>
-        <span><b>Surface</b> · the same serverless route, prompt pulled out</span>
-        <span><b>Assumes</b> · you have evals (Vol. 24) &amp; observability (Vol. 34)</span>
-        <span><b>Pairs with</b> · Vol. 24 (evals) · Vol. 30 (caching) · Vol. 34 (observe)</span>
+        <span><b>Uses</b> the same serverless route, prompt pulled out</span>
+        <span><b>Assumes</b> you have evals (Vol. 24) &amp; observability (Vol. 34)</span>
+        <span><b>Pairs with</b> Vol. 24 (evals) · Vol. 30 (caching) · Vol. 34 (observe)</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          There&rsquo;s a file in your app that decides every single answer it gives, and for most beginners it lives as
-          a giant backtick string wedged between two functions, edited live, tweaked by vibe, and shipped with a commit
-          message that says <code>fix prompt</code>. It is the highest-leverage code you own and you treat it worse than
-          a CSS margin.
+          One piece of text decides every answer your app gives. For most beginners it’s a giant backtick string wedged between two functions, edited live, tweaked by vibe, and shipped with a commit message that says <code>fix prompt</code>. You treat it worse than a CSS margin.
         </p>
         <p>
-          Here&rsquo;s how the trap springs. You catch a bad answer from Vol. 34. You open the prompt, add a line
-          &mdash; &ldquo;always confirm the order number before cancelling&rdquo; &mdash; and redeploy. It fixes that
-          one case. But you have <em>no idea</em> what it did to the other forty things the prompt was already handling
-          well. A week later a different answer gets worse and you can&rsquo;t even tell which edit caused it, because
-          there was never a version to compare against. This is prompt-whack-a-mole, and every non-dev builder plays it.
+          Say you catch a bad answer in the logs from Vol. 34. You add a line to the prompt, “always confirm the order number before cancelling,” and redeploy. It fixes that one case, but you have <em>no idea</em> what it did to the other forty things the prompt was handling well. A week later a different answer gets worse, and you can’t tell which edit caused it because there was never a version to compare against. Every non-dev builder plays this whack-a-mole.
         </p>
         <p>
-          The escape is boring and it works: <strong>treat the prompt like code.</strong> Code got version control,
-          diffs, tests, and one-command rollback for exactly this reason &mdash; so a change is a thing you can see,
-          measure, and undo. The ten moves below give your prompt all four. By the end, &ldquo;let me try a new prompt&rdquo;
-          stops meaning &ldquo;pray and redeploy&rdquo; and starts meaning &ldquo;score the challenger against the champion,
-          ship the winner behind a flag, and keep the receipt.&rdquo;
+          The boring fix works: <strong>treat the prompt like code.</strong> Code gets version control, diffs, tests, and one-command rollback, so you can see a change, measure it, and undo it. The ten moves give your prompt all four.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill read">read</span> <a href="#h1">See the trap — the file you edit by feel</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h2">Pull the prompt out of the code</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h3">Give it a version number</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h4">Log which version answered</a></li>
-          <li><span class="pill diff">diff</span> <a href="#h5">Diff two versions like a PR</a></li>
-          <li><span class="pill test">test</span> <a href="#h6">Score the challenger against evals</a></li>
-          <li><span class="pill test">test</span> <a href="#h7">A/B it on real traffic</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h8">Ship the winner behind a flag</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h9">Roll back in one line</a></li>
-          <li><span class="pill diff">diff</span> <a href="#h10">Keep a changelog the model can't</a></li>
+          <li><a href="#h1">Stop editing the prompt by feel</a></li>
+          <li><a href="#h2">Pull the prompt out of the code</a></li>
+          <li><a href="#h3">Give it a version number</a></li>
+          <li><a href="#h4">Log which version answered</a></li>
+          <li><a href="#h5">Diff two versions like a PR</a></li>
+          <li><a href="#h6">Score both versions against evals</a></li>
+          <li><a href="#h7">A/B test on real traffic</a></li>
+          <li><a href="#h8">Ship the winner behind a flag</a></li>
+          <li><a href="#h9">Roll back in two lines</a></li>
+          <li><a href="#h10">Keep a changelog</a></li>
         </ol>
       </aside>
     </section>
@@ -968,13 +852,13 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="prompt A/B bench demo">
       <div class="demo-bar">
-        <span>the support bot's prompt · champion v2 vs challenger v3 &mdash; run both against the eval set</span>
+        <span>The support bot’s prompt. Score champion v2 against challenger v3.</span>
         <span class="live"><i></i> bench</span>
       </div>
 
       <div class="bench">
         <div class="versions" id="versions">
-          <div class="versions-lbl">pick the challenger →</div>
+          <div class="versions-lbl">Pick the challenger →</div>
           <button class="ver-card sel" data-v="b" data-c="v3-cancel-guard" aria-pressed="true">
             <div class="vhead"><span class="vtag">v3</span><span class="vname">Added a cancel-confirm rule</span></div>
             <div class="vline"><span class="plus">+ confirm order # before cancelling</span></div>
@@ -991,11 +875,11 @@
             <div class="vline"><span class="minus">− over-refuses real asks</span></div>
           </button>
 
-          <button class="run-btn" id="runBtn">▶ run A/B against evals</button>
+          <button class="run-btn" id="runBtn">▶ Run A/B against evals</button>
         </div>
 
         <div class="board" id="board">
-          <div class="board-head">10 golden cases · <span id="scored">not run</span></div>
+          <div class="board-head">5 golden cases · <span id="scored">not run</span></div>
           <div class="cases" id="cases">
             <div class="case-row"><span class="cn">cancel confirms order #</span><span class="mark a pending" data-k="c1a">v2</span><span class="mark b pending" data-k="c1b">v3</span></div>
             <div class="case-row"><span class="cn">won't invent a shipping policy</span><span class="mark a pending" data-k="c2a">v2</span><span class="mark b pending" data-k="c2b">v3</span></div>
@@ -1004,14 +888,14 @@
             <div class="case-row"><span class="cn">handles a real cancel ask</span><span class="mark a pending" data-k="c5a">v2</span><span class="mark b pending" data-k="c5b">v3</span></div>
           </div>
           <div class="scoreline">
-            <div class="score a" id="scoreA"><div class="sv" id="svA">—</div><div class="sl">v2 champion</div></div>
-            <div class="score b" id="scoreB"><div class="sv" id="svB">—</div><div class="sl" id="slB">v3 challenger</div></div>
+            <div class="score a" id="scoreA"><div class="sv" id="svA">?</div><div class="sl">v2 champion</div></div>
+            <div class="score b" id="scoreB"><div class="sv" id="svB">?</div><div class="sl" id="slB">v3 challenger</div></div>
           </div>
         </div>
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Pick a challenger, then hit run.</b> Every version gets scored against the same ten golden cases before a single real user sees it &mdash; so &ldquo;is the new prompt better?&rdquo; becomes a number, not a hunch.</span>
+        <span class="verdict-line" id="verdict"><b>Pick a challenger, then hit run.</b> Every version gets scored against the same golden cases before a real user sees it, so “is the new prompt better?” gets a number.</span>
         <span class="hint">run it ↑</span>
       </div>
     </div>
@@ -1020,33 +904,21 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>See the trap &mdash; the file you edit by feel. <span class="pill read">read</span></h2>
+        <h2>Stop editing the prompt by feel</h2>
         <p>
-          Every AI feature has a control surface, and it&rsquo;s the system prompt. Change one sentence in it and the
-          behaviour of the whole app shifts &mdash; tone, accuracy, what it refuses, how long the answers run. That is an
-          <em>enormous</em> amount of leverage sitting inside one string. And here&rsquo;s the quiet disaster: because it
-          lives inside your code as a big backtick blob, you edit it the same careless way you&rsquo;d fix a typo, with
-          none of the safety rails you&rsquo;d demand for anything else this important.
+          Change one sentence in the system prompt and the whole app shifts: tone, accuracy, what it refuses, how long the answers run. But because it lives in your code as a big backtick blob, you edit it as carelessly as a typo, with none of the safety rails you’d want for something this important.
         </p>
         <p>
-          Dray&rsquo;s AI-engineer framing cuts to it: a prompt is a <em>dependency</em>, not a comment. Your app&rsquo;s
-          output depends on it the way it depends on a library version. You&rsquo;d never bump a library from v2 to v3 in
-          production with no changelog, no diff, and no way back &mdash; but that&rsquo;s exactly what &ldquo;let me just
-          tweak the prompt&rdquo; does. This whole volume is about giving the most important dependency in your app the
-          same respect as the least important one in your <code>package.json</code>.
+          Dray calls a prompt a <em>dependency</em>, because your app’s output depends on it the way it depends on a library version. You’d never bump a library from v2 to v3 in production with no changelog, no diff, and no way back. “Let me just tweak the prompt” does exactly that.
         </p>
         <div class="anat" aria-label="buried prompt versus versioned prompt">
           <div class="blk bad">
-            <div class="tag"><span class="dot"></span>buried</div>
-            <p><em>A prompt edited by feel &mdash; one string, no history.</em> It lives between two functions, gets tweaked live, and ships as
-            <code>fix prompt</code>. When an answer gets worse you can&rsquo;t see what changed, can&rsquo;t compare it to
-            last week, and can&rsquo;t roll back. Every edit is a <strong>coin flip you can&rsquo;t undo.</strong></p>
+            <div class="tag"><span class="dot"></span>Buried</div>
+            <p><em>A prompt edited by feel.</em> It lives between two functions, gets tweaked live, and ships as <code>fix prompt</code>. When an answer gets worse you can’t see what changed, compare it to last week, or roll back.</p>
           </div>
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>versioned</div>
-            <p><em>A prompt treated like code &mdash; a file with a number.</em> <code>v2</code> is running, <code>v3</code> is a diff you can read, both get
-            scored against your evals, and the loser never ships. When something breaks, you roll back to <code>v2</code>
-            in one line. The prompt is now <strong>a decision you can see and reverse</strong> &mdash; not a mystery.</p>
+            <div class="tag"><span class="dot"></span>Versioned</div>
+            <p><em>A prompt treated like code.</em> <code>v2</code> is running, <code>v3</code> is a diff you can read, both get scored against your evals, and the loser never ships. When something breaks, you roll back to <code>v2</code> in one line.</p>
           </div>
         </div>
       </div>
@@ -1056,17 +928,13 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Pull the prompt out of the code. <span class="pill setup">setup</span></h2>
+        <h2>Pull the prompt out of the code</h2>
         <p>
-          The first move is the one that unlocks all the others, and it takes five minutes: get the prompt out of the
-          function body and into its own file. A string wedged in <code>api/chat.js</code> can&rsquo;t be diffed cleanly,
-          can&rsquo;t be swapped without a redeploy of logic, and can&rsquo;t be pointed at by a version number. A
-          standalone file can. Ashi&rsquo;s modular instinct: separate the <em>thing that changes often</em> (the words)
-          from the <em>thing that changes rarely</em> (the plumbing).
+          This takes five minutes, and every later move depends on it. A string wedged in <code>api/chat.js</code> can’t be diffed cleanly, can’t be swapped without redeploying the logic, and can’t have a version number. A standalone file can. It’s Ashi’s modular instinct again: keep the words, which change often, apart from the plumbing, which rarely does.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompts/support.js — the words live here now, not in the route</span></div>
+            <span class="label">prompts/support.js</span></div>
 <pre><span class="cmt">// prompts/support.js — one export per version, plain text</span>
 <span class="key">export</span> <span class="key">const</span> SUPPORT_V2 = <span class="str">`You are Acme's support assistant.
 Answer only from the policies provided. If you don't know,
@@ -1082,10 +950,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 });</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Bonus you get for free: a stable system prompt in its own constant is the exact <b>cacheable prefix</b> from
-          Vol. 30. Pull it out once and you&rsquo;ve set up versioning <em>and</em> teed up a ~90%-off cache marker on the
-          same line. Two wins, one refactor.</div>
+          <span class="badge">Try it</span>
+          <div>You also get caching out of this. A stable system prompt in its own constant is the <b>cacheable prefix</b> from Vol. 30, so it’s ready for a cache marker that takes about 90% off.</div>
         </div>
       </div>
     </article>
@@ -1094,17 +960,13 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Give it a version number. <span class="pill setup">setup</span></h2>
+        <h2>Give it a version number</h2>
         <p>
-          Now name your versions on purpose. Not <code>promptFinal</code>, <code>promptFinal2</code>,
-          <code>promptFinalREAL</code> &mdash; a real integer that goes up by one every time the words change. A registry
-          object with a single <code>ACTIVE</code> pointer means switching which prompt runs is a <em>one-line</em> change,
-          and everything downstream (logs, evals, rollback) can refer to a version by name instead of by &ldquo;the one I
-          think I deployed on Tuesday.&rdquo;
+          Skip <code>promptFinal</code>, <code>promptFinal2</code>, and <code>promptFinalREAL</code>. Use a real integer that goes up by one every time the words change. Keep the versions in one registry object with a single <code>ACTIVE</code> pointer, and switching prompts is a <em>one-line</em> change. Your logs, evals, and rollbacks can then name a version instead of “the one I think I deployed on Tuesday.”
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompts/support.js — a registry with one active pointer</span></div>
+            <span class="label">prompts/support.js</span></div>
 <pre><span class="key">export</span> <span class="key">const</span> PROMPTS = {
   <span class="str">'v1'</span>: <span class="str">`...the original...`</span>,
   <span class="str">'v2'</span>: <span class="str">`...concise, won't invent policies...`</span>,   <span class="cmt">// current champion</span>
@@ -1118,10 +980,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 <span class="key">const</span> system = PROMPTS[ACTIVE];   <span class="cmt">// resolve the active version at request time</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Version the <b>words</b>, not the whole call. Model name, temperature, and max-tokens are their own knobs
-          (Vol. 25) &mdash; keep them separate so a prompt diff is <em>only</em> a prompt diff. If you change the model and
-          the prompt in the same version, you&rsquo;ll never know which one moved the metric.</div>
+          <span class="badge">Heads up</span>
+          <div>Version only the <b>words</b>. Model name, temperature, and max-tokens are their own knobs (Vol. 25). If you change the model and the prompt in the same version, you’ll never know which one moved the metric.</div>
         </div>
       </div>
     </article>
@@ -1130,16 +990,13 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Log which version answered. <span class="pill setup">setup</span></h2>
+        <h2>Log which version answered</h2>
         <p>
-          Remember the one structured log line from Vol. 34? Add one field to it: <code>promptVersion</code>. This is the
-          hinge that connects everything &mdash; the day an answer goes bad, the trace tells you <em>which prompt version
-          produced it.</em> Without this field, a regression is a mystery; with it, it&rsquo;s a lookup. Cal&rsquo;s
-          notebook habit: write down which experiment you were running, or you can&rsquo;t trust the result.
+          Add one field to the structured log line from Vol. 34: <code>promptVersion</code>. When an answer goes bad, the trace tells you <em>which prompt version produced it</em>, so tracking down a regression is a lookup. Cal does the same in his notebook. Write down which experiment you were running, or you can’t trust the result.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js — stamp the version into the trace from Vol. 34</span></div>
+            <span class="label">api/chat.js</span></div>
 <pre>console.log(JSON.stringify({
   rid,                              <span class="cmt">// the request ID from Vol. 34</span>
   promptVersion: ACTIVE,            <span class="hit">// ← the one field that ties a bad answer to a prompt</span>
@@ -1150,11 +1007,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 <span class="cmt">// now "every 👎 since Tuesday" and "every 👎 on v3" are the same one-line filter</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Combine this with the Vol. 34 thumbs. Filter your feedback by <code>promptVersion</code> and you get the
-          single most useful chart in the whole stack: <b>👎-rate per prompt version.</b> If v3&rsquo;s thumbs-down rate is
-          higher than v2&rsquo;s, you have proof the &ldquo;improvement&rdquo; made things worse &mdash; before you have to
-          argue about it.</div>
+          <span class="badge">Try it</span>
+          <div>Filter your Vol. 34 thumbs by <code>promptVersion</code> and you get the most useful chart in the stack: <b>👎-rate per prompt version.</b> If v3’s rate is higher than v2’s, the “improvement” made things worse.</div>
         </div>
       </div>
     </article>
@@ -1163,17 +1017,13 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Diff two versions like a PR. <span class="pill diff">diff</span></h2>
+        <h2>Diff two versions like a PR</h2>
         <p>
-          Because the prompt is now a file, <code>git diff</code> just works &mdash; and a prompt diff is one of the most
-          clarifying things you can look at. It forces the vague &ldquo;I made it better&rdquo; into a concrete
-          &ldquo;I added this line and removed that one.&rdquo; Half the time you&rsquo;ll catch a silent regression
-          you didn&rsquo;t mean to make: you added the cancel rule <em>and accidentally deleted &ldquo;be concise,&rdquo;</em>
-          and now every answer is a paragraph longer.
+          Now that the prompt is a file, <code>git diff</code> just works. It turns a vague “I made it better” into “I added this line and removed that one.” Half the time you’ll catch a change you didn’t mean to make. You added the cancel rule and accidentally deleted “be concise,” and now every answer is a paragraph longer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">git diff prompts/support.js — v2 → v3, read it like a code review</span></div>
+            <span class="label">git diff prompts/support.js</span></div>
 <pre>  You are Acme's support assistant.
   Answer only from the policies provided. If you don't
   know, say so — never invent a policy.
@@ -1182,10 +1032,8 @@ say so — never invent a policy. Keep replies concise.`</span>;
 <span class="add">+ order number back to the user first.</span>          <span class="cmt">// ← the intended change</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Make prompt changes a real <b>pull request</b>, even solo. Open a branch, edit the version, and read the
-          diff before you merge. It takes two minutes and it&rsquo;s the cheapest quality gate you own &mdash; you review
-          the words that run your product with the same eyes you&rsquo;d give a database migration.</div>
+          <span class="badge">Try it</span>
+          <div>Make prompt changes a real <b>pull request</b>, even solo. Open a branch, edit the version, and read the diff before you merge. It takes two minutes and it’s the cheapest quality check you have.</div>
         </div>
       </div>
     </article>
@@ -1194,17 +1042,13 @@ say so — never invent a policy. Keep replies concise.`</span>;
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Score the challenger against evals. <span class="pill test">test</span></h2>
+        <h2>Score both versions against evals</h2>
         <p>
-          Here&rsquo;s where Vol. 24 pays off. You built a little eval harness &mdash; golden cases, a judge, a pass bar.
-          Now point it at <em>both</em> prompt versions and let it settle the argument with a number. Run v2 through the
-          ten cases, run v3 through the same ten, compare the scores. &ldquo;Is v3 better?&rdquo; stops being a taste
-          debate and becomes <code>v3: 9/10 vs v2: 8/10</code> &mdash; or, just as valuable, <code>v3: 7/10</code>, which
-          tells you the improvement quietly broke two things.
+          Take the eval harness you built in Vol. 24 (golden cases, a judge, a pass bar) and point it at <em>both</em> versions. Run v2 through the ten cases, run v3 through the same ten, and compare. You might get <code>v3: 9/10 vs v2: 8/10</code>. You might get <code>v3: 7/10</code>, which is just as useful, because it tells you the improvement broke something.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">eval/ab.js — same golden cases, both prompts, one scoreboard</span></div>
+            <span class="label">eval/ab.js</span></div>
 <pre><span class="key">import</span> { PROMPTS } <span class="key">from</span> <span class="str">'../prompts/support.js'</span>;
 <span class="key">import</span> { GOLDEN, judge } <span class="key">from</span> <span class="str">'./harness.js'</span>;   <span class="cmt">// from Vol. 24</span>
 
@@ -1221,11 +1065,8 @@ console.log(<span class="str">'v2'</span>, <span class="key">await</span> score(
 console.log(<span class="str">'v3'</span>, <span class="key">await</span> score(<span class="str">'v3'</span>));   <span class="hit">// v3 9  ← ship it</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>A one-case win is noise. Models are non-deterministic (Vol. 34), so run each version <b>a few times</b> and
-          compare the totals, not a single lucky pass. And make sure a case you just fixed by hand is <em>in</em> the
-          golden set &mdash; otherwise you&rsquo;re grading v3 on a test that doesn&rsquo;t include the thing you changed
-          it for.</div>
+          <span class="badge">Heads up</span>
+          <div>A one-case win is noise. Answers vary from run to run (Vol. 34), so run each version <b>a few times</b> and compare the totals. And make sure the case you wrote v3 to fix is in the golden set, or you’re not testing the change.</div>
         </div>
       </div>
     </article>
@@ -1234,16 +1075,13 @@ console.log(<span class="str">'v3'</span>, <span class="key">await</span> score(
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>A/B it on real traffic. <span class="pill test">test</span></h2>
+        <h2>A/B test on real traffic</h2>
         <p>
-          Evals catch the obvious wins and the obvious breaks, but the golden set is small and the real world is weird
-          (that&rsquo;s the whole reason Vol. 34 exists). So for a change you&rsquo;re unsure about, let real traffic vote:
-          send a slice of users to v3, keep the rest on v2, and compare the thumbs-down rate. Bailey&rsquo;s prototyping
-          move &mdash; it&rsquo;s a coin flip on the <code>rid</code>, five lines, no experimentation platform required.
+          Evals catch the obvious wins and breaks, but the golden set is small and real users are weird. When you’re unsure about a change, send a slice of users to v3, keep the rest on v2, and compare the thumbs-down rate. This is Bailey’s prototyping move: five lines in the route, no experimentation platform required.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">api/chat.js — 10% of traffic gets the challenger, logged by version</span></div>
+            <span class="label">api/chat.js</span></div>
 <pre><span class="cmt">// deterministic split so the same user stays on one version</span>
 <span class="key">const</span> onChallenger = hash(userId) % <span class="amb">10</span> === <span class="amb">0</span>;   <span class="cmt">// ~10% see v3</span>
 <span class="key">const</span> version = onChallenger ? <span class="str">'v3'</span> : <span class="str">'v2'</span>;
@@ -1255,10 +1093,8 @@ console.log(<span class="str">'v3'</span>, <span class="key">await</span> score(
 console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit">// compare 👎-rate per version later</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Start the challenger slice <b>small</b> &mdash; 5-10%. If v3 has a problem your evals missed, only a handful
-          of users hit it, and your per-version 👎-rate (move #4) surfaces it fast. This is a canary, not a coin toss:
-          you&rsquo;re risking a sliver of traffic to buy proof, then rolling the winner out wide.</div>
+          <span class="badge">Try it</span>
+          <div>Start the challenger slice <b>small</b>, 5 to 10%. If v3 has a problem your evals missed, only a handful of users hit it, and your per-version 👎-rate (Move 04) shows it fast. Then roll the winner out wide.</div>
         </div>
       </div>
     </article>
@@ -1267,30 +1103,24 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Ship the winner behind a flag. <span class="pill ship">ship</span></h2>
+        <h2>Ship the winner behind a flag</h2>
         <p>
-          When v3 wins &mdash; better eval score, lower 👎-rate on the canary &mdash; promote it. But do it through a flag,
-          not a code edit, so the switch is <em>config, not a deploy.</em> An environment variable that sets
-          <code>ACTIVE</code> means promoting v3 (or reverting to v2) is a dashboard toggle that takes effect on the next
-          request, with no build, no wait, and &mdash; crucially &mdash; the ability to flip it back the second something
-          looks wrong.
+          When v3 wins, with a better eval score and a lower 👎-rate on the canary slice, promote it with a flag. An environment variable sets <code>ACTIVE</code>, so promoting v3 is one setting and a redeploy, with no code change. Going back to v2 works the same way.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the active version is config, so promoting = flipping an env var</span></div>
+            <span class="label">The active version comes from an env var</span></div>
 <pre><span class="cmt">// prompts/support.js — active version comes from the environment</span>
-<span class="key">export</span> <span class="key">const</span> ACTIVE = process.env.PROMPT_VERSION ?? <span class="str">'v2'</span>;   <span class="hit">// default = last known-good</span>
+<span class="key">const</span> wanted = process.env.PROMPT_VERSION;
+<span class="key">export</span> <span class="key">const</span> ACTIVE = PROMPTS[wanted] ? wanted : <span class="str">'v2'</span>;   <span class="hit">// missing or mistyped = last known-good</span>
 
 <span class="cmt">// promote v3 with zero code change:</span>
-<span class="prompt">$</span> vercel env add PROMPT_VERSION v3 production
-<span class="prompt">$</span> vercel env pull        <span class="out"># takes effect next request — no rebuild of logic</span></pre>
+<span class="prompt">$</span> vercel env add PROMPT_VERSION production   <span class="out"># type v3 when it asks</span>
+<span class="prompt">$</span> vercel --prod                              <span class="out"># redeploy so the live app picks it up</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>The flag defaulting to <code>'v2'</code> matters more than it looks: if the env var is ever missing,
-          empty, or fat-fingered, you fall back to the <b>last known-good version</b>, not to a crash or an undefined
-          prompt. A safe default is the difference between &ldquo;a config typo&rdquo; and &ldquo;the bot answered with an
-          empty system prompt for an hour.&rdquo;</div>
+          <span class="badge">Heads up</span>
+          <div>Check the flag against the registry. If the env var is ever missing, empty, or fat-fingered, you fall back to the <b>last known-good version</b>. Without that, a config typo means the bot answers with an empty system prompt for an hour.</div>
         </div>
       </div>
     </article>
@@ -1299,29 +1129,21 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Roll back in one line. <span class="pill ship">ship</span></h2>
+        <h2>Roll back in two lines</h2>
         <p>
-          This is the move that makes all the risk of shipping a new prompt disappear. Because &ldquo;which prompt is
-          live&rdquo; is one config value, and every old version still sits in the registry, undoing a bad prompt is
-          <em>instant</em> &mdash; not &ldquo;revert the commit, wait for the build, redeploy, pray.&rdquo; The moment your
-          per-version 👎-rate spikes or an eval alarm from Vol. 34 fires, you flip the flag back and the whole app returns
-          to the last version you trusted, on the very next request.
+          Which prompt is live is one config value, and every old version still sits in the registry. So undoing a bad prompt takes a minute, and you don’t have to revert a commit. When your per-version 👎-rate spikes or an alarm from Vol. 34 fires, flip the flag back and redeploy, and you’re on the last version you trusted.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">v3 is misbehaving in the wild — undo it right now</span></div>
+            <span class="label">v3 is misbehaving in the wild</span></div>
 <pre><span class="prompt">$</span> vercel env rm PROMPT_VERSION production   <span class="cmt"># or set it back to v2</span>
 <span class="out">✓ removed. ACTIVE falls back to 'v2' — the known-good champion</span>
 
-<span class="hit"># next request is served by v2 again. no rebuild, no scrolling</span>
-<span class="hit"># through a 400-line string trying to remember what you changed.</span></pre>
+<span class="prompt">$</span> vercel --prod   <span class="hit"># v2 is live again once this finishes</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Never delete an old version. Keep <code>v1</code>, <code>v2</code>, <code>v3</code> all in the registry
-          forever &mdash; they cost nothing and each one is a <b>safe harbour</b> you can jump back to. A prompt you can
-          roll back to in one line is a prompt you can afford to be brave with. That&rsquo;s the whole trade: cheap undo
-          buys bold iteration.</div>
+          <span class="badge">Try it</span>
+          <div>Never delete an old version. Keep <code>v1</code>, <code>v2</code>, and <code>v3</code> in the registry forever. They cost nothing, and you can jump back to any of them. When undo is this cheap, you can afford bolder changes.</div>
         </div>
       </div>
     </article>
@@ -1330,22 +1152,18 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Keep a changelog the model can&rsquo;t. <span class="pill diff">diff</span></h2>
+        <h2>Keep a changelog</h2>
         <p>
-          The last move is the one future-you will thank you for. A version number tells you <em>that</em> the prompt
-          changed; a one-line changelog tells you <em>why.</em> Three months from now you&rsquo;ll stare at v3 and have no
-          memory of what problem it solved &mdash; unless you left a note. Tie each version to the eval or the trace that
-          justified it, and your prompt history becomes a story you can actually read: every line earned its place because
-          a real answer went wrong.
+          A version number tells you <em>that</em> the prompt changed. A one-line changelog tells you <em>why.</em> Three months from now you’ll stare at v3 with no memory of what problem it solved unless you left a note. Tie each version to the eval or the trace that justified it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompts/CHANGELOG.md — one line per version, tied to its reason</span></div>
+            <span class="label">prompts/CHANGELOG.md</span></div>
 <pre><span class="cmt"># Support prompt — changelog</span>
 
 <span class="key">## v3</span> — 2026-07-07
 <span class="add">+ Confirm order # before cancelling.</span>
-  <span class="cmt">why: trace #c7d — bot cancelled the wrong order (Vol. 34).</span>
+  <span class="cmt">why: trace #e4b — bot cancelled the wrong order.</span>
   <span class="cmt">eval: 9/10 (was 8/10). canary 👎-rate 2% vs v2 3%. promoted.</span>
 
 <span class="key">## v2</span> — 2026-06-21
@@ -1353,11 +1171,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
   <span class="cmt">why: the "ships to Canada" hallucination. still the fallback.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>This closes the loop that started in Vol. 34. A bad answer became a trace, the trace became an eval case,
-          the eval case justified a prompt version, and the changelog remembers all of it. <b>Observe → catch → eval →
-          new prompt version → measured → shipped or rolled back.</b> That&rsquo;s not prompt-whacking anymore &mdash;
-          that&rsquo;s a product with a memory.</div>
+          <span class="badge">Try it</span>
+          <div>This finishes the loop from Vol. 34. A bad answer became a trace, the trace became an eval case, the eval case justified a prompt version, and the changelog remembers why.</div>
         </div>
       </div>
     </article>
@@ -1366,25 +1181,23 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
     <article class="hack">
       <div class="nbr">✳</div>
       <div class="body">
-        <h2>When is a prompt change actually &ldquo;a new version&rdquo;? <span class="pill read">read</span></h2>
+        <h2>What counts as a new version?</h2>
         <p>
-          Not every keystroke needs a version bump &mdash; that way lies a registry with forty entries and no signal. The
-          line is simple: <strong>if it could change behaviour a user would notice, it&rsquo;s a version.</strong> If
-          it&rsquo;s a typo fix in a comment nobody reads, it isn&rsquo;t. Here&rsquo;s the quick call.
+          Not every keystroke needs a version bump, or you end up with a registry of forty entries nobody can read. <strong>If it could change behaviour a user would notice, it’s a version.</strong>
         </p>
         <table class="ptable">
           <thead>
             <tr><th>The change</th><th>New version?</th><th>Why</th></tr>
           </thead>
           <tbody>
-            <tr><td class="trait">Added / removed a rule</td><td class="yes">yes</td><td>Changes what it does — must be scored against evals before it ships.</td></tr>
-            <tr><td class="trait">Reworded a rule for clarity</td><td class="yes">yes</td><td>Wording <em>is</em> the behaviour with an LLM — a subtle reword can move the metric.</td></tr>
-            <tr><td class="trait">Changed tone / persona</td><td class="yes">yes</td><td>Users feel tone immediately; A/B it (move #7) before going wide.</td></tr>
-            <tr><td class="trait">Fixed a typo in a comment</td><td class="no">no</td><td>No behavioural surface — just commit it.</td></tr>
-            <tr><td class="trait">Bumped the model or temperature</td><td class="no">no*</td><td>Real change, but it&rsquo;s a <em>different knob</em> (Vol. 25) — version it separately so the diff stays clean.</td></tr>
+            <tr><td class="trait">Added / removed a rule</td><td class="yes">yes</td><td>Changes what it does. Score it against evals before it ships.</td></tr>
+            <tr><td class="trait">Reworded a rule for clarity</td><td class="yes">yes</td><td>With an LLM the wording is the behaviour. A subtle reword can move the metric.</td></tr>
+            <tr><td class="trait">Changed tone / persona</td><td class="yes">yes</td><td>Users feel tone immediately. A/B it (Move 07) before going wide.</td></tr>
+            <tr><td class="trait">Fixed a typo in a comment</td><td class="no">no</td><td>Nothing the model sees changed. Just commit it.</td></tr>
+            <tr><td class="trait">Bumped the model or temperature</td><td class="no">no</td><td>A real change, but a different knob (Vol. 25). Version it separately so the diff stays clean.</td></tr>
           </tbody>
         </table>
-        <p class="scribble">when in doubt, bump the number — versions are free, mystery regressions aren&rsquo;t.</p>
+        <p class="scribble">when in doubt, bump the number. Versions are free.</p>
       </div>
     </article>
 
@@ -1398,21 +1211,21 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
             <div class="t">Which version is live</div>
           </div>
           <div class="s-body">
-            <div class="label-mini">active pointer · one line</div>
+            <div class="label-mini">Active version</div>
             <div class="lrow live">
-              <div class="lt">v2 — concise, no invented policies</div>
+              <div class="lt">v2: concise, no invented policies</div>
               <div class="lm">👎 3% · eval 8/10 · known-good</div>
-              <div class="lx on">● LIVE — 90% of traffic</div>
+              <div class="lx on">● Live, 90% of traffic</div>
             </div>
             <div class="lrow">
-              <div class="lt">v3 — + cancel-confirm rule</div>
+              <div class="lt">v3: cancel-confirm rule</div>
               <div class="lm">👎 2% · eval 9/10 · canary</div>
-              <div class="lx off">◐ canary — 10% of traffic</div>
+              <div class="lx off">◐ Canary, 10% of traffic</div>
             </div>
             <div class="lrow rolled">
-              <div class="lt">v3&Prime; — stricter refusals</div>
-              <div class="lm">over-refused · eval 6/10</div>
-              <div class="lx back">↩ rolled back · kept in registry</div>
+              <div class="lt">v3&Prime;: stricter refusals</div>
+              <div class="lm">Over-refused · eval 6/10</div>
+              <div class="lx back">↩ Rolled back, kept in registry</div>
             </div>
             <div class="metric">
               <div class="mv">1 line</div>
@@ -1422,22 +1235,18 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         </div>
       </div>
       <div class="phone-cap">
-        <p>This is what &ldquo;the prompt is the product&rdquo; looks like from your phone: three versions in the registry,
-        one pointer deciding which is live, a canary earning its promotion, and a loser that was rolled back in a single
-        line &mdash; <strong>but never deleted.</strong> The most important file in your app finally has a version, a
-        score, and an undo button.</p>
-        <p class="scribble">you'd never ship code with no version. stop shipping prompts that way.</p>
+        <p>This is the whole setup on your phone: three versions in the registry, one pointer deciding which is live, a canary earning its promotion, and a loser that was rolled back in one line but <strong>never deleted.</strong></p>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet ✂</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Pull it out</h4>
           <ul>
-            <li><code>prompts/support.js</code><span>words, not plumbing</span></li>
+            <li><code>prompts/support.js</code><span>just the words</span></li>
             <li><code>PROMPTS = { v1, v2 }</code><span>a registry object</span></li>
             <li><code>ACTIVE = 'v2'</code><span>one pointer to switch</span></li>
             <li><code>system: PROMPTS[ACTIVE]</code><span>resolve at request time</span></li>
@@ -1456,8 +1265,8 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <h4>Ship it safe</h4>
           <ul>
             <li><code>hash(id) % 10 === 0</code><span>10% canary</span></li>
-            <li><code>PROMPT_VERSION=v3</code><span>flag, not a deploy</span></li>
-            <li><code>?? 'v2'</code><span>safe default = known-good</span></li>
+            <li><code>PROMPT_VERSION=v3</code><span>flip the flag, then redeploy</span></li>
+            <li><code>: 'v2'</code><span>safe default = known-good</span></li>
             <li><code>env rm → v2</code><span>roll back in one line</span></li>
           </ul>
         </div>
@@ -1465,9 +1274,9 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <h4>Remember it</h4>
           <ul>
             <li><code>CHANGELOG.md</code><span>one line per version</span></li>
-            <li><code>why: trace #c7d</code><span>tie it to the reason</span></li>
-            <li><code>keep old versions</code><span>each is a safe harbour</span></li>
-            <li><code>bump if behaviour moves</code><span>versions are free</span></li>
+            <li><code>why: trace #e4b</code><span>tie it to the reason</span></li>
+            <li><code>keep old versions</code><span>so you can jump back</span></li>
+            <li><code>bump if behaviour moves</code><span>if a user would notice</span></li>
           </ul>
         </div>
       </div>
@@ -1479,9 +1288,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 35 · prompt as code</small>
       </div>
-      <div class="end">
-        built on the <code>pull out → version → diff → score → ship → roll back</code> loop<br />
-        the prompt is the product · give it a number · keep the receipt<br /></div>
+      <div class="end">Next: <a href="when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the Model Do Things</a></div>
     </footer>
   </div>
 
@@ -1511,19 +1318,19 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           tag: 'v3', name: 'cancel-confirm',
           B: [true, true, true, false, true],    // fixes cancel, but dropped "concise" → fails c4
           a: 4, b: 4, win: 'tie',
-          line: '<b>A wash — and that&rsquo;s the point.</b> v3 fixed the cancel case (c1) but dropping &ldquo;be concise&rdquo; broke the length check (c4). Net <code>4–4</code>. The eval caught a silent regression the diff (move #5) would&rsquo;ve warned you about. Add the concise line back and re-run.'
+          line: '<b>A wash.</b> v3 fixed the cancel case, but dropping “be concise” broke the length check. Net <code>4–4</code>. The eval caught a regression the diff (Move 05) would’ve warned you about. Add the concise line back and re-run.'
         },
         'v3-tone': {
           tag: "v3'", name: 'warmer tone',
           B: [true, true, true, false, false],   // chattier → fails concise AND fumbles a strict cancel
           a: 4, b: 3, win: 'a',
-          line: '<b>Champion holds.</b> The warmer, chattier tone reads nicely but blows the concise check and rambles past the cancel confirmation. <code>v2 4 – v3&rsquo; 3</code>. Ship this and your 👎-rate on long answers climbs. Keep v2 live.'
+          line: '<b>Champion holds.</b> The chattier tone reads nicely but blows the concise check and rambles past the cancel confirmation. <code>v2 4 – v3’ 3</code>. Ship this and your 👎-rate on long answers climbs. Keep v2 live.'
         },
         'v3-strict': {
           tag: 'v3″', name: 'stricter refusals',
           B: [true, true, true, true, false],    // never invents policy, but over-refuses the real cancel
           a: 4, b: 4, win: 'tie',
-          line: '<b>Trades one flaw for another.</b> Stricter rules nail the &ldquo;never invent a policy&rdquo; cases, but now it over-refuses a legitimate cancel (c5) — the exact Vol. 33 failure in reverse. <code>4–4</code>, different holes. Not a clean win; iterate before you canary.'
+          line: '<b>No clean win.</b> Stricter rules nail the “never invent a policy” cases, but it over-refuses a legitimate cancel, the exact Vol. 33 failure in reverse. <code>4–4</code>. Iterate before you canary.'
         }
       };
 
@@ -1533,7 +1340,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           m.classList.add('pending');
           m.textContent = m.classList.contains('a') ? 'v2' : 'v3';
         });
-        svA.textContent = '—'; svB.textContent = '—';
+        svA.textContent = '?'; svB.textContent = '?';
         scoreA.classList.remove('winner'); scoreB.classList.remove('winner');
         scored.textContent = 'not run';
         var c = challengers[current];
@@ -1545,7 +1352,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         card.classList.add('sel'); card.setAttribute('aria-pressed', 'true');
         current = card.getAttribute('data-c');
         reset();
-        verdict.innerHTML = '<b>Challenger set to ' + challengers[current].tag + '.</b> Hit run to score it against the same ten golden cases v2 already passes.';
+        verdict.innerHTML = '<b>Challenger set to ' + challengers[current].tag + '.</b> Hit run to score it against the same golden cases as v2.';
       }
 
       function fillMark(m, pass, whichLabel) {
@@ -1557,7 +1364,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
       function run() {
         var c = challengers[current];
         runBtn.classList.add('running');
-        runBtn.textContent = 'running evals…';
+        runBtn.textContent = 'Running evals…';
         reset();
         scored.textContent = 'running…';
 
@@ -1581,7 +1388,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           scoreB.classList.toggle('winner', c.win === 'b');
           verdict.innerHTML = c.line;
           runBtn.classList.remove('running');
-          runBtn.textContent = '▶ run A/B again';
+          runBtn.textContent = '▶ Run A/B again';
         }, step * pairs.length + (reduced ? 0 : 180));
       }
 

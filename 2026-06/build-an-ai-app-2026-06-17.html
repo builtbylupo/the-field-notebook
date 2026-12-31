@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -148,26 +141,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -190,7 +164,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -205,14 +179,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -281,10 +254,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -319,24 +291,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.design  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.model { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -369,9 +323,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -392,9 +345,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -414,9 +366,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -425,7 +376,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -445,10 +396,8 @@
     .compare .card.claude { background: var(--amber-wash); border-color: oklch(0.82 0.07 70); }
     .compare .card.gemini { background: var(--accent-wash); border-color: oklch(0.82 0.05 250); }
     .compare .card h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.4rem;
     }
     .compare .card.claude h4 { color: oklch(0.42 0.13 68); }
@@ -489,10 +438,9 @@
     }
     .ladder .rung b { color: var(--ink); }
     .ladder .rung .n {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      color: var(--margin);
-    }
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
+      color: var(--margin); font-variant-numeric: tabular-nums; }
 
     /* Closing cheat sheet */
     .cheat {
@@ -519,12 +467,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -532,11 +474,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -581,15 +521,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -602,15 +540,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -619,80 +558,44 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 17</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;17</span>
-        <span class="tag">build</span>
-        <span class="tag">ai-app</span>
-      </div>
-
-      <h1>Build an AI app in an <span class="accent">afternoon</span> &mdash; frontend + model, the non-dev way.</h1>
-
-      <p class="deck">
-        Past notebooks were about the model in a chat box. This one is about the
-        model behind glass &mdash; wired into a real interface that streams, renders,
-        and looks like you meant it. Nine steps from a one-line idea to a styled,
-        working app. No CS degree. A model that does the heavy lifting, and a
-        contract that keeps it honest.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Build an AI app <span class="accent">in an afternoon</span></h1>
+      <p class="deck">Nine steps from a one-line idea to a styled, working app. You don't need a CS degree.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 17 · June 17, 2026 · 10 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~15 min</span>
-        <span><b>Stack</b> · Next.js + Tailwind + a model API</span>
-        <span><b>Assumes</b> · you can run <code>npm</code></span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Next.js + Tailwind + a model API</span>
+        <span><b>Assumes</b> you can run <code>npm</code></span>
       </div>
     </header>
 
     <section class="intro">
       <div>
-        <p class="lede">
-          The thing nobody tells you when you're not a developer: the model is the
-          easy part. The model has been trained to write your function. What it
-          can't read your mind about is the <em>shape</em> of what comes back, and
-          where on the page it lands. So that's where I learned to spend my effort
-          &mdash; not on the AI, on the contract around it.
-        </p>
-        <p>
-          I built three of these before it clicked. Every time I tried to design the
-          screen first and bolt the model on later, I'd end up with a beautiful box
-          that received an unpredictable blob of text. The flip &mdash; decide the
-          data shape first, make the model promise to fill it, <em>then</em> design
-          around that shape &mdash; is the whole trick. Roma Armstrong calls the shape
-          a <b>PageConfig</b>. I just call it the contract.
-        </p>
-        <p>
-          Here's the order I follow now. Steal the steps that fit; the closer to the
-          top, the more it matters if you skip it.
-        </p>
+        <p class="lede">The model is the easy part. It's been trained to write your function. What it can't guess is the <em>shape</em> of what should come back and where on the page it lands, so that's where I learned to spend my effort.</p>
+        <p>I built three of these before it clicked. Every time I designed the screen first and bolted the model on later, I ended up with a beautiful box that received an unpredictable blob of text. Now I decide the data shape first, make the model promise to fill it, and <em>then</em> design around it. Roma Armstrong calls the shape a <b>PageConfig</b>. I just call it the contract.</p>
+        <p>This is the order I follow. The closer a step is to the top, the more it matters if you skip it.</p>
 
         <div class="ladder" aria-hidden="true">
-          <div class="rung"><span class="n">01–03</span><span><b>The contract</b> — idea, JSON shape, the prompt that fills it</span></div>
-          <div class="rung"><span class="n">04–06</span><span><b>The wiring</b> — server route, the stream, render the shape</span></div>
-          <div class="rung"><span class="n">07–09</span><span><b>The polish</b> — design pass, the empty/error states, ship it</span></div>
+          <div class="rung"><span class="n">01–03</span><span><b>The contract.</b> Idea, JSON shape, the prompt that fills it</span></div>
+          <div class="rung"><span class="n">04–06</span><span><b>The wiring.</b> Server route, the stream, render the shape</span></div>
+          <div class="rung"><span class="n">07–09</span><span><b>The polish.</b> Design pass, empty and error states, ship it</span></div>
         </div>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill">scope</span> <a href="#h1">One sentence, then scope it down</a></li>
-          <li><span class="pill model">contract</span> <a href="#h2">Decide the shape first (the contract)</a></li>
-          <li><span class="pill model">model</span> <a href="#h3">Write the prompt that fills the shape</a></li>
-          <li><span class="pill terminal">wiring</span> <a href="#h4">A server route that holds the key</a></li>
-          <li><span class="pill terminal">wiring</span> <a href="#h5">Stream it, don't make them wait</a></li>
-          <li><span class="pill design">render</span> <a href="#h6">Render the shape into panels</a></li>
-          <li><span class="pill design">design</span> <a href="#h7">The design pass — Claude vs Gemini</a></li>
-          <li><span class="pill design">render</span> <a href="#h8">Empty, loading, broken — the unglamorous states</a></li>
-          <li><span class="pill terminal">ship</span> <a href="#h9">Ship it free, share the link</a></li>
+          <li><a href="#h1">Say it in one sentence</a></li>
+          <li><a href="#h2">Decide the output shape first</a></li>
+          <li><a href="#h3">Write the prompt that fills it</a></li>
+          <li><a href="#h4">Keep the key on the server</a></li>
+          <li><a href="#h5">Stream the response</a></li>
+          <li><a href="#h6">Render the shape</a></li>
+          <li><a href="#h7">The design pass: Claude vs Gemini</a></li>
+          <li><a href="#h8">Empty, loading and broken states</a></li>
+          <li><a href="#h9">Ship it and share the link</a></li>
         </ol>
       </aside>
     </section>
@@ -701,24 +604,14 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Say it in one sentence &mdash; then cut it in half. <span class="pill">scope</span></h2>
-        <p>
-          Every app I've actually finished started as a sentence I could say out loud.
-          "A page where I paste a job description and it spits back three resume
-          bullet points." Notice what that sentence does: it names <b>one input</b>,
-          <b>one model call</b>, and <b>one shaped output</b>. That's an afternoon.
-        </p>
-        <p>
-          The version that never ships sounds like "a career platform with profiles
-          and saved history and a dashboard." Same idea, fifty times the surface.
-          The cut is the skill. For a first build, if your sentence has the word
-          "and" twice, delete one.
-        </p>
+        <h2>Say it in one sentence</h2>
+        <p>Every app I've actually finished started as a sentence I could say out loud. "A page where I paste a job description and it spits back three resume bullet points." That names <b>one input, one model call, and one shaped output</b>, which is about an afternoon.</p>
+        <p>The version that never ships sounds like "a career platform with profiles and saved history and a dashboard." Same idea, fifty times the surface. For a first build, if your sentence has the word "and" twice, delete one.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">scoping out loud</span>
+            <span class="label">Scoping out loud</span>
           </div>
 <pre><span class="cmt"># too big — three apps wearing a trenchcoat</span>
 <span class="out">"a tool that writes posts AND schedules them AND tracks analytics"</span>
@@ -730,11 +623,8 @@
         </div>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
-          <div>
-            Write your idea as <b>input → call → output</b> on one line. If you can't,
-            you don't have an app yet &mdash; you have a category. Narrow until it fits.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Write your idea as <b>input → call → output</b> on one line. If you can't, what you have is a category. Narrow it until it fits.</div>
         </div>
       </div>
     </article>
@@ -743,18 +633,9 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Decide the output <em>shape</em> before you design anything. <span class="pill model">contract</span></h2>
-        <p>
-          This is the step I skipped for months and the one that changed everything.
-          Before I touch a single pixel, I write down the exact JSON the model has to
-          return. Not the prose &mdash; the <b>structure</b>. Once that shape exists, the
-          UI almost designs itself, because every field is a thing on the screen.
-        </p>
-        <p>
-          Roma's PageConfig idea is just this taken seriously: the model doesn't
-          return text, it returns a typed object, and your frontend is a renderer for
-          that object. The model becomes a content database that thinks.
-        </p>
+        <h2>Decide the output shape first</h2>
+        <p>I skipped this step for months. Before I touch a single pixel, I write down the exact JSON the model has to return. Once that <b>structure</b> exists, the UI almost designs itself, because every field is a thing on the screen.</p>
+        <p>Roma's PageConfig idea is this taken seriously. The model returns a typed object, and your frontend is a renderer for that object.</p>
 
         <div class="term">
           <div class="bar">
@@ -772,12 +653,7 @@
 }</pre>
         </div>
 
-        <p>
-          Notice <code>charCount</code> is in there even though the model doesn't
-          strictly need it. I put it in because the <em>screen</em> needs it &mdash; I want
-          a little "248 / 280" counter under each draft. Designing the shape <em>is</em>
-          designing the app. You just don't know it yet.
-        </p>
+        <p><code>charCount</code> is in there even though the model doesn't strictly need it. The <em>screen</em> needs it, because I want a little "248 / 280" counter under each draft. By this point you're already designing the app.</p>
 
         <p class="scribble">if a field isn't going to show up on screen, ask why the model is returning it.</p>
       </div>
@@ -787,19 +663,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Write the prompt that <em>fills</em> the shape, not one that "writes posts." <span class="pill model">model</span></h2>
-        <p>
-          Now the prompt has an easy job. It isn't being asked to be creative in a
-          vacuum &mdash; it's being asked to fill in a form you already drew. I give the
-          model the schema, one good example, and a hard rule: return only the JSON.
-          Both Claude and Gemini have a real <b>JSON mode</b> for this; turn it on and
-          half your parsing bugs disappear.
-        </p>
+        <h2>Write the prompt that fills it</h2>
+        <p>Now the model just has to fill in a form you already drew. I give it the schema, one good example, and a hard rule: return only the JSON. Both Claude and Gemini have a real <b>JSON mode</b> for this. Turn it on and half your parsing bugs disappear.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the prompt</span>
+            <span class="label">The prompt</span>
           </div>
 <pre><span class="cmt">// system</span>
 <span class="out">You turn a rough idea into 3 social drafts.
@@ -812,21 +682,11 @@ Return ONLY valid JSON matching this shape:</span>
 - if the idea is empty, return drafts: []   <span class="cmt">← defines the edge case now</span></pre>
         </div>
 
-        <p>
-          That last rule is doing a lot of quiet work. By telling the model what to
-          do with bad input <em>in the prompt</em>, I've defined my empty state before I
-          ever build it (see step 8). The prompt and the contract are the same
-          document seen from two sides.
-        </p>
+        <p>The last rule tells the model what to do with bad input, so my empty state is defined before I ever build it (see step 8).</p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            Ask for JSON and you'll still get a model that occasionally wraps it in
-            <code>```json</code> fences or a "Sure! Here you go:". Strip fences and
-            <code>JSON.parse</code> inside a <code>try/catch</code>. Never trust the first
-            token to be <code>{</code>.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>The model will still occasionally wrap its JSON in <code>```json</code> fences or open with "Sure! Here you go:". Strip the fences and run <code>JSON.parse</code> inside a <code>try/catch</code>. Never trust the first token to be <code>{</code>.</div>
         </div>
       </div>
     </article>
@@ -835,13 +695,8 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Put the API key on a server route &mdash; never in the browser. <span class="pill terminal">wiring</span></h2>
-        <p>
-          The one rule that isn't optional. Your model API key is a password to your
-          credit card. If it ships to the browser, anyone who opens DevTools can read
-          it and spend your money. So the call happens on a server route; the browser
-          talks to <em>your</em> route, your route talks to the model.
-        </p>
+        <h2>Keep the key on the server</h2>
+        <p>This rule isn't optional. Your model API key is a password to your credit card. If it ships to the browser, anyone who opens DevTools can read it and spend your money. So the browser talks to <em>your</em> server route, and your route talks to the model.</p>
         <p>
           In Next.js that's one file. The key lives in <code>.env.local</code>, which
           never leaves your machine and never gets committed.
@@ -872,12 +727,8 @@ Return ONLY valid JSON matching this shape:</span>
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            Add <code>.env.local</code> to <code>.gitignore</code> <b>before</b> your first
-            commit, not after. A leaked key in git history is leaked forever, even if
-            you delete the file in the next commit. Rotate it immediately if it slips.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Add <code>.env.local</code> to <code>.gitignore</code> <b>before</b> your first commit. A key in git history is leaked forever, even if you delete the file in the next commit. If one slips, rotate it immediately.</div>
         </div>
       </div>
     </article>
@@ -886,19 +737,13 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Stream the response &mdash; the wait is what makes it feel cheap. <span class="pill terminal">wiring</span></h2>
-        <p>
-          A model call takes a few seconds. If your app shows a dead spinner the whole
-          time, it feels broken even when it's working. The fix is streaming: the
-          model sends tokens as it writes them, and you paint them as they arrive.
-          Same total time, completely different feeling &mdash; the difference between
-          "is this thing on?" and "oh, it's thinking."
-        </p>
+        <h2>Stream the response</h2>
+        <p>A model call takes a few seconds. If your app shows a dead spinner the whole time, it feels broken even when it's working. With streaming, the model sends tokens as it writes them and you paint them as they arrive. The total time is the same, but now people can see it thinking.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the browser side — read the stream</span>
+            <span class="label">The browser side</span>
           </div>
 <pre><span class="key">const</span> res = <span class="key">await</span> fetch(<span class="str">"/api/draft"</span>, {
   method: <span class="str">"POST"</span>,
@@ -917,22 +762,11 @@ Return ONLY valid JSON matching this shape:</span>
 }</pre>
         </div>
 
-        <p>
-          For a structured-JSON app there's a wrinkle: half-streamed JSON isn't valid
-          JSON yet. So while it streams I show the raw text in a "thinking" panel,
-          and only parse into the real shape once <code>done</code> is true. Cal's
-          open-notebook move here is to just <code>console.log(buffer)</code> on every
-          chunk the first time, watch it fill in your terminal, and <em>then</em> decide
-          how to display it. See the machine work before you dress it up.
-        </p>
+        <p>Half-streamed JSON isn't valid JSON yet. So while it streams I show the raw text in a "thinking" panel, and only parse it into the real shape once <code>done</code> is true.</p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
-          <div>
-            Before building any UI, log each chunk to the console and just watch the
-            text assemble itself. It's weirdly satisfying, and it tells you exactly
-            what your render code has to handle.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Before building any UI, steal Cal's open-notebook move: <code>console.log(buffer)</code> on every chunk and watch the text assemble itself. It's weirdly satisfying, and it tells you exactly what your render code has to handle.</div>
         </div>
       </div>
     </article>
@@ -941,14 +775,8 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Render the shape into panels &mdash; one field, one element. <span class="pill design">render</span></h2>
-        <p>
-          Because you wrote the contract in step 2, this part is almost boring &mdash; in
-          the good way. You <code>.map()</code> over <code>drafts</code> and each field
-          becomes a thing you can see. The hook is a heading, the body is a paragraph,
-          the <code>charCount</code> is the little counter you planned for. No surprises,
-          because you decided the shape before the model ever ran.
-        </p>
+        <h2>Render the shape</h2>
+        <p>You wrote the contract in step 2, so this part is almost boring. You <code>.map()</code> over <code>drafts</code> and each field becomes a thing you can see. The hook is a heading, the body is a paragraph, and <code>charCount</code> is the little counter you planned for.</p>
 
         <div class="term">
           <div class="bar">
@@ -966,12 +794,7 @@ Return ONLY valid JSON matching this shape:</span>
 ))}</pre>
         </div>
 
-        <p>
-          That's the whole render. The contract did the architecture; the JSX is just
-          reading it out loud. This is the moment the "model is the easy part" claim
-          from the intro pays off &mdash; you're not wrestling text, you're displaying a
-          known object.
-        </p>
+        <p>That's all the rendering there is. You're displaying an object you already know, so there's no text to wrestle with.</p>
       </div>
     </article>
 
@@ -979,51 +802,32 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The design pass &mdash; and why Claude and Gemini feel different here. <span class="pill design">design</span></h2>
-        <p>
-          Now it works and looks like a homework assignment. The design pass is where
-          you hand the model your bare component and ask it to make it feel made. This
-          is also where the two big models show their personalities &mdash; and knowing
-          the difference saves you a lot of nudging.
-        </p>
+        <h2>The design pass: Claude vs Gemini</h2>
+        <p>Now it works and looks like a homework assignment. Hand the model your bare component and ask it to make it feel made. Claude and Gemini behave differently here, and knowing how saves you a lot of nudging.</p>
 
         <div class="compare">
           <div class="card claude">
-            <h4>Claude leans warm + editorial</h4>
-            <p>
-              Reaches for <b>generous padding</b>, softer neutrals, real type hierarchy,
-              and restraint. Ask for "a clean tool" and you tend to get whitespace and
-              calm. Great default for anything content-shaped.
-            </p>
+            <h4>Claude leans warm and editorial</h4>
+            <p>Generous padding, softer neutrals, real type hierarchy, and restraint. Ask for "a clean tool" and you tend to get whitespace and calm. Great default for anything content-shaped.</p>
             <p>
               <b>Nudge it with:</b> "denser, more data per screen" when it gets too airy.
             </p>
           </div>
           <div class="card gemini">
-            <h4>Gemini leans dense + structural</h4>
-            <p>
-              Reaches for <b>data-rich layouts</b> &mdash; tables, multi-panel grids, tight
-              rows, dashboard energy. Strong when your app is genuinely information-
-              heavy. Can feel cramped for a simple tool.
-            </p>
+            <h4>Gemini leans dense and structural</h4>
+            <p>Data-rich layouts: tables, multi-panel grids, tight rows. Strong when your app is information-heavy. Can feel cramped for a simple tool.</p>
             <p>
               <b>Nudge it with:</b> "more breathing room, fewer elements" to loosen it up.
             </p>
           </div>
         </div>
 
-        <p>
-          Whichever you use, give it the same guardrails I keep in my own design notes
-          so the output is consistent instead of vibes: a <b>4px spacing grid</b>
-          (8 / 16 / 32 / 64), a <b>1200px max content width</b>, body text contrast at
-          <b>4.5:1</b>, and <b>44px touch targets</b>. Hand those numbers to the model and
-          "make it nicer" stops being a coin flip.
-        </p>
+        <p>Give either one the guardrails I keep in my own design notes: a 4px spacing grid (8 / 16 / 32 / 64), a 1200px max content width, body text contrast at 4.5:1, and 44px touch targets. With those numbers in the prompt, "make it nicer" stops being a coin flip.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the design-pass prompt</span>
+            <span class="label">The design-pass prompt</span>
           </div>
 <pre><span class="out">Restyle this component. Constraints, not suggestions:</span>
 - spacing on a 4px grid (8 / 16 / 32 / 64 only)
@@ -1033,7 +837,7 @@ Return ONLY valid JSON matching this shape:</span>
 <span class="out">Keep the markup and props identical. Style only.</span></pre>
         </div>
 
-        <p class="scribble">"keep the markup identical, style only" stops the model from quietly rewriting your working logic.</p>
+        <p class="scribble">"keep the markup identical, style only" stops the model from rewriting your working logic.</p>
       </div>
     </article>
 
@@ -1041,18 +845,13 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Build the unglamorous states &mdash; empty, loading, broken. <span class="pill design">render</span></h2>
-        <p>
-          This is the gap between a demo and a thing people can actually use. A demo
-          handles the happy path. An app handles the moment the model returns nothing,
-          times out, or sends back garbage. The good news: you defined two of these
-          back in step 3, so you're just building what the contract already promised.
-        </p>
+        <h2>Empty, loading and broken states</h2>
+        <p>A demo handles the happy path. An app people can use also handles the moment the model returns nothing, times out, or sends back garbage. You already defined two of these back in step 3.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the three states you owe the user</span>
+            <span class="label">The three states you owe the user</span>
           </div>
 <pre><span class="cmt">// 1. empty — they haven't run it yet</span>
 <span class="key">if</span> (!data &amp;&amp; !loading)  → <span class="str">"Paste an idea above to get started."</span>
@@ -1065,20 +864,11 @@ Return ONLY valid JSON matching this shape:</span>
                           + a retry button, not a stack trace</pre>
         </div>
 
-        <p>
-          The error message is a copy decision, not just an engineering one. "That
-          didn't come back clean. Try again?" tells a real person what to do.
-          <code>Error: SyntaxError unexpected token &lt;</code> tells them your app is
-          broken and they should leave. Same failure, opposite outcome.
-        </p>
+        <p>The error message is a copy decision too. "That didn't come back clean. Try again?" tells a real person what to do. <code>Error: SyntaxError unexpected token &lt;</code> tells them your app is broken and they should leave.</p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            Test the broken path on purpose: unplug your wifi mid-request, or feed the
-            model an empty idea. If your app explodes, your users found the bug before
-            you did. Break it yourself first.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Test the broken path on purpose. Unplug your wifi mid-request, or feed the model an empty idea. If you don't, your users will find the bug for you.</div>
         </div>
       </div>
     </article>
@@ -1087,18 +877,13 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Ship it free, get the link, send it to one person. <span class="pill terminal">ship</span></h2>
-        <p>
-          The last 10% that never happens for most people. A project on your laptop
-          isn't real until someone else can open it. Push to GitHub, point Vercel at
-          the repo, paste your key into their environment variables UI (not the repo),
-          and you get a live URL in about two minutes.
-        </p>
+        <h2>Ship it and share the link</h2>
+        <p>Most people never get to this last 10%. Push to GitHub, point Vercel at the repo, and paste your key into their environment variables UI. You get a live URL in about two minutes. Keep the key out of the code, same as step 4, and the repo stays clean enough to make public.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">ship it</span>
+            <span class="label">Ship it</span>
           </div>
 <pre><span class="prompt">$</span> git init &amp;&amp; git add . &amp;&amp; git commit -m <span class="str">"first draft"</span>
 <span class="prompt">$</span> gh repo create my-draft-tool --public --source=. --push
@@ -1110,28 +895,14 @@ Return ONLY valid JSON matching this shape:</span>
 <span class="out">✓ https://my-draft-tool.vercel.app  — live, shareable, free tier</span></pre>
         </div>
 
-        <p>
-          Then do the part that actually matters: send the link to <em>one</em> person who
-          fits the use case and watch them use it without explaining anything. Every
-          place they hesitate is your real next step &mdash; not the feature you imagined,
-          the friction they hit. That's how an afternoon project becomes a second one.
-        </p>
+        <p>Then send the link to <em>one</em> person who fits the use case and watch them use it without explaining anything. Every place they hesitate is your next step.</p>
 
-        <div class="tryit">
-          <span class="badge">try it ↳</span>
-          <div>
-            Set the key in <b>Vercel's environment variables</b>, never in the code.
-            Same rule as step 4, one layer up: the platform holds the secret, the repo
-            stays clean enough to make public.
-          </div>
-        </div>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
-      <div class="sub">The whole build, on a sticky note.</div>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
@@ -1139,37 +910,37 @@ Return ONLY valid JSON matching this shape:</span>
           <ul>
             <li><code>1</code><span>one sentence: input → call → output</span></li>
             <li><code>2</code><span>write the JSON shape by hand</span></li>
-            <li><code>3</code><span>prompt fills the shape, JSON mode on</span></li>
-            <li><code>·</code><span>define the empty case in the prompt</span></li>
+            <li><code>3</code><span>prompt fills it, JSON mode on</span></li>
+            <li><code>·</code><span>define the empty case there too</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>The wiring</h4>
           <ul>
-            <li><code>4</code><span>key on a server route, never browser</span></li>
+            <li><code>4</code><span>key on the server, never the browser</span></li>
             <li><code>·</code><span><code>.env.local</code> in <code>.gitignore</code> first</span></li>
-            <li><code>5</code><span>stream tokens, paint as they arrive</span></li>
-            <li><code>6</code><span>map the shape → one field, one element</span></li>
+            <li><code>5</code><span>paint tokens as they arrive</span></li>
+            <li><code>6</code><span>one field, one element</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>Design constraints</h4>
           <ul>
-            <li><code>grid</code><span>4px base — 8 / 16 / 32 / 64</span></li>
+            <li><code>grid</code><span>4px base: 8 / 16 / 32 / 64</span></li>
             <li><code>width</code><span>1200px max, centered</span></li>
             <li><code>a11y</code><span>4.5:1 text, 44px targets</span></li>
-            <li><code>style</code><span>"keep markup, style only"</span></li>
+            <li><code>style</code><span>"keep the markup, style only"</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>Model personalities</h4>
+          <h4>Models and shipping</h4>
           <ul>
-            <li><code>claude</code><span>warm, airy, editorial — content tools</span></li>
-            <li><code>gemini</code><span>dense, structural — data dashboards</span></li>
-            <li><code>states</code><span>empty / loading / broken — owe all 3</span></li>
+            <li><code>claude</code><span>warm, airy: content tools</span></li>
+            <li><code>gemini</code><span>dense: data dashboards</span></li>
+            <li><code>states</code><span>empty, loading, broken</span></li>
             <li><code>ship</code><span>Vercel + env var, link to one human</span></li>
           </ul>
         </div>
@@ -1181,9 +952,7 @@ Return ONLY valid JSON matching this shape:</span>
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-17</small>
       </div>
-      <div class="end">
-        next entry · <code>the contract is the app</code> →
-      </div>
+      <div class="end">Next: <a href="the-prompt-that-stops-guessing-2026-06-18.html">The Prompt That Stops Guessing</a></div>
     </footer>
   </div>
 </body>

@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -48,11 +48,9 @@
       --slop:       oklch(0.65 0.14 25);
       --slop-wash:  oklch(0.95 0.06 25);
       --slop-ink:   oklch(0.45 0.14 25);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -76,13 +74,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -160,32 +152,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -208,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -223,14 +190,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -302,10 +268,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -340,27 +305,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.system   { background: var(--sys-wash); color: var(--sys-ink); }
-    .hack h2 .pill.design   { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.ship     { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.gotcha   { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -393,9 +337,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -420,9 +363,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -442,9 +384,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -453,7 +394,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -492,10 +433,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -529,8 +468,7 @@
     @media (max-width: 700px) { .tokens { border-right: none; border-bottom: 1px dashed oklch(0.86 0.03 80); padding-right: 0; padding-bottom: 1rem; } }
     .tk label {
       display: flex; justify-content: space-between; align-items: baseline;
-      font-family: 'Geist Mono', monospace; font-size: 0.66rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: 0.35rem;
     }
     .tk label b { font-size: 0.82rem; color: var(--ink); letter-spacing: 0; text-transform: none; }
@@ -578,11 +516,6 @@
       transition: border-radius 0.35s var(--ease-paper);
     }
     .preview-card .pc-body { padding: var(--pc-pad); transition: padding 0.35s var(--ease-paper); }
-    .preview-card .pc-eyebrow {
-      font-family: 'Geist Mono', monospace; font-size: 0.6rem;
-      text-transform: uppercase; letter-spacing: 0.1em;
-      color: var(--pc-accent);
-    }
     .preview-card .pc-title {
       font-family: 'Geist', serif; font-weight: 700; color: var(--ink);
       font-size: calc(0.82rem * var(--pc-scale));
@@ -600,7 +533,7 @@
     }
     .preview-card .pc-chip {
       display: inline-block; margin-top: 0.9rem; margin-left: 0.4rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.64rem;
       color: var(--pc-accent); background: var(--pc-accent-wash);
       padding: 0.3em 0.7em; border-radius: 999px;
       transition: background 0.35s var(--ease-paper), color 0.35s var(--ease-paper);
@@ -640,14 +573,11 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
-      border-left: 3px solid var(--ink-mute);
-      background: var(--paper-alt);
-    }
-    .anat .blk.good { border-left-color: var(--sys); background: var(--sys-wash); }
-    .anat .blk.bad  { border-left-color: var(--slop); background: var(--slop-wash); }
+      background: var(--paper-alt); border: 1px solid var(--ink-mute); }
+    .anat .blk.good { border-color: var(--sys); background: var(--sys-wash); }
+    .anat .blk.bad  { border-color: var(--slop); background: var(--slop-wash); }
     .anat .blk .tag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
       margin-bottom: 0.3rem;
     }
@@ -658,11 +588,6 @@
     .anat .blk.bad .tag .dot { background: var(--slop); }
     .anat .blk p { color: var(--ink-soft); }
     .anat .blk em { color: var(--ink); font-style: normal; font-weight: 600; }
-    .anat .cutline {
-      display: flex; align-items: center; gap: 0.6rem;
-      font-family: 'Caveat', cursive; font-size: 1.15rem; color: var(--margin);
-    }
-    .anat .cutline hr { flex: 1; border: none; border-top: 1.5px dashed var(--margin); opacity: 0.6; }
 
     /* ── Decision / when-to-use table ─────────────────────── */
     .ptable {
@@ -679,8 +604,7 @@
       vertical-align: top;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
@@ -725,7 +649,7 @@
       padding: 1.9rem 1.1rem 0.8rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
-    .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone .s-body { padding: 0.9rem 1rem; display: grid; gap: 0.6rem; }
     .phone .trow {
       display: flex; align-items: center; gap: 0.5rem;
@@ -740,8 +664,7 @@
     .phone .tspace { display: flex; align-items: flex-end; gap: 0.3rem; margin-top: 0.3rem; }
     .phone .tspace i { display: block; background: var(--sys-wash); border: 1px solid oklch(0.8 0.05 200); border-radius: 3px; }
     .phone .label-mini {
-      font-family: 'Geist Mono', monospace; font-size: 0.5rem;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; color: var(--ink-mute);
       margin-bottom: 0.1rem;
     }
 
@@ -777,14 +700,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -808,14 +731,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -829,22 +751,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.amber { border-left-color: var(--amber); background: var(--amber-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -855,86 +768,54 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 31</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;30</span>
-        <span class="tag">design</span>
-        <span class="tag">tokens</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Ship the <span class="accent">tokens first</span> &mdash; author the design system before you let the model touch a single component.</h1>
-
-      <p class="deck">
-        You ask for a &ldquo;nice, modern landing page&rdquo; and get AI slop &mdash; because the model is
-        inventing a padding value, a blue, a font size <em>per div</em>, and none of them agree. The fix is
-        boring and it works: make it write the <strong>tokens</strong> first &mdash; one small JSON contract of
-        color scale, type ramp, spacing, radius, motion &mdash; then build every component <em>against</em> that
-        contract. Ten moves to a UI that looks made, not auto-spat. The knob below is live &mdash; drag it and
-        watch every component in the card move together.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Ship the <span class="accent">tokens</span> first</h1>
+      <p class="deck">Have the model write the colors, type, and spacing before it builds a single component. Drag the knob below to see why.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 31 · June 30, 2026 · 10 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>tokens</b></span>
-        <span class="sbadge amber"><b>slop</b></span>
-      </div>
-      <p class="chip-note">Claude Artifacts. Gemini Build Apps. Tokens come first. That is what kills the slop.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~10 min</span>
-        <span><b>Surface</b> · one <code>tokens.json</code> the model authors first</span>
-        <span><b>Assumes</b> · you can paste a prompt into Claude or Gemini</span>
-        <span><b>Pairs with</b> · Vol. 11 (directing Artifacts) · Vol. 27 (two models)</span>
+        <span><b>Uses</b> one <code>tokens.json</code> the model authors first</span>
+        <span><b>Assumes</b> you can paste a prompt into Claude or Gemini</span>
+        <span><b>Pairs with</b> Vol. 11 (directing Artifacts) · Vol. 27 (two models)</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          The tell of an AI-generated UI isn't ugliness &mdash; it's <em>disagreement</em>. One card has a 16px
-          radius, the next has 8. The hero blue is <code>#3B82F6</code>; the button blue is
-          <code>#2563EB</code>; the link blue is something else again. Padding is 12px here, 20px there, 14px
-          for no reason at all. Nothing is <em>wrong</em>, exactly &mdash; it's that nothing was <em>decided</em>.
-          The model made a fresh style choice for every element and never checked its own earlier choices.
+          You can tell an AI-generated UI because its parts disagree. One card has a 16px radius, the next has 8.
+          The hero blue is <code>#3B82F6</code>, the button blue is <code>#2563EB</code>, and the link blue is
+          something else again. Padding is 12px here, 20px there, 14px for no reason at all. The model made a fresh
+          choice for every element and never checked its earlier ones.
         </p>
         <p>
-          Designers solved this decades ago with a <strong>design system</strong>: decide the values once &mdash;
-          the color scale, the type ramp, the spacing steps, the corner radii &mdash; and then every component
-          just <em>references</em> them. A button doesn't invent a blue; it reaches for <code>--accent</code>. A
-          card doesn't guess a gap; it uses <code>--space-4</code>. The model is fully capable of working this
-          way. It just won't <em>unless you make the system the first thing it produces.</em>
+          Designers solved this decades ago with a <strong>design system</strong>. You decide the colors, type
+          sizes, spacing, and corner radii once, and every component refers back to them. A button uses
+          <code>--accent</code>. A card uses <code>--space-4</code>. Those named values are called tokens. The model
+          can work this way, but only if you make the system the first thing it produces.
         </p>
         <p>
-          So flip the order. Don't say &ldquo;build me a landing page.&rdquo; Say &ldquo;first, author the design
-          tokens as JSON; show me only that.&rdquo; Approve the contract, <em>then</em> ask for components. Every
-          div now snaps to the same grid, because the grid existed before the div did. Ten moves below to run it
-          on purpose &mdash; on Claude Artifacts, on Gemini, or in Claude Code.
+          So before &ldquo;build me a landing page,&rdquo; say &ldquo;first, author the design tokens as JSON; show
+          me only that.&rdquo; Approve those, then ask for components. It works in Claude Artifacts, Gemini, and
+          Claude Code.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill read">read</span> <a href="#h1">Name the slop — it's disagreement, not ugliness</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h2">Make tokens the first deliverable</a></li>
-          <li><span class="pill design">design</span> <a href="#h3">The five tokens that carry the load</a></li>
-          <li><span class="pill system">system</span> <a href="#h4">Build a scale, not one color</a></li>
-          <li><span class="pill system">system</span> <a href="#h5">Ramp the type, step the space</a></li>
-          <li><span class="pill design">design</span> <a href="#h6">Approve the contract before any component</a></li>
-          <li><span class="pill system">system</span> <a href="#h7">Ban magic numbers — reference or nothing</a></li>
-          <li><span class="pill design">design</span> <a href="#h8">Give it a soul — the vibe words that steer</a></li>
-          <li><span class="pill system">system</span> <a href="#h9">Reuse the tokens across screens</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h10">Verify — grep for the raw hex</a></li>
+          <li><a href="#h1">Spot the disagreement</a></li>
+          <li><a href="#h2">Ask for tokens first</a></li>
+          <li><a href="#h3">Decide five kinds of token</a></li>
+          <li><a href="#h4">Build a full color scale</a></li>
+          <li><a href="#h5">Set type and spacing steps</a></li>
+          <li><a href="#h6">Approve the tokens before building</a></li>
+          <li><a href="#h7">Ban one-off numbers</a></li>
+          <li><a href="#h8">Pick words that steer</a></li>
+          <li><a href="#h9">Reuse the tokens across screens</a></li>
+          <li><a href="#h10">Search for raw values</a></li>
         </ol>
       </aside>
     </section>
@@ -942,30 +823,30 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="token knob demo">
       <div class="demo-bar">
-        <span>one contract, every component moves together · drag the tokens</span>
-        <span class="live"><i></i> live</span>
+        <span>Drag a token and the whole card follows</span>
+        <span class="live"><i></i> Live</span>
       </div>
 
       <div class="studio">
         <div class="tokens">
           <div class="tk">
-            <label>accent hue <b id="v-hue">264 · violet</b></label>
+            <label>Accent hue <b id="v-hue">264 · violet</b></label>
             <input id="k-hue" type="range" min="20" max="330" value="264" step="1" aria-label="accent hue" />
           </div>
           <div class="tk">
-            <label>radius <b id="v-rad">12px</b></label>
+            <label>Radius <b id="v-rad">12px</b></label>
             <input id="k-rad" type="range" min="0" max="26" value="12" step="1" aria-label="corner radius" />
           </div>
           <div class="tk">
-            <label>density <b id="v-pad">comfortable</b></label>
+            <label>Density <b id="v-pad">comfortable</b></label>
             <input id="k-pad" type="range" min="0" max="2" value="1" step="1" aria-label="density" />
           </div>
           <div class="tk">
-            <label>type scale <b id="v-scale">1.32 · major third</b></label>
+            <label>Type scale <b id="v-scale">1.32 · major third</b></label>
             <input id="k-scale" type="range" min="112" max="150" value="132" step="1" aria-label="type scale ratio" />
           </div>
           <div class="tk">
-            <label>preset</label>
+            <label>Preset</label>
             <div class="swatches" role="group" aria-label="preset vibe">
               <button data-p="calm"  class="on" title="calm / editorial" style="background:oklch(0.55 0.16 264)"></button>
               <button data-p="fresh" title="fresh / product" style="background:oklch(0.6 0.13 200)"></button>
@@ -978,9 +859,8 @@
         <div class="stage">
           <div class="preview-card" id="pc">
             <div class="pc-body">
-              <div class="pc-eyebrow">from the token contract</div>
-              <div class="pc-title">Same card, one source of truth</div>
-              <div class="pc-sub">Every value here — the blue, the corners, the gaps, the heading size — reads from the same tokens. Move one dial, the whole thing stays coherent.</div>
+              <div class="pc-title">One set of tokens</div>
+              <div class="pc-sub">The color, the corners, the gaps, and the heading size on this card all come from the tokens.</div>
               <div>
                 <span class="pc-btn">Get started</span>
                 <span class="pc-chip">tokens.json</span>
@@ -991,8 +871,8 @@
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>This is the point.</b> There's no per-element styling here — the card, the button, the chip, and the heading all reference <code>--accent</code>, <code>--radius</code>, <code>--space</code>, <code>--scale</code>. Change the contract, everything moves as one. That coherence is what &ldquo;not AI slop&rdquo; actually means.</span>
-        <span class="hint">drag me ↑</span>
+        <span class="verdict-line" id="verdict">Nothing here is styled on its own. The card, button, chip, and heading all read <code>--accent</code>, <code>--radius</code>, <code>--space</code>, and <code>--scale</code>, so they change together.</span>
+        <span class="hint">drag a slider ↑</span>
       </div>
     </div>
 
@@ -1000,30 +880,28 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Name the slop &mdash; it's disagreement, not ugliness. <span class="pill read">read</span></h2>
+        <h2>Spot the disagreement</h2>
         <p>
-          Before you can prompt your way out of AI slop you have to see it correctly. It's rarely that a single
-          element looks bad. It's that the elements don't <em>agree</em>: three shades of the &ldquo;same&rdquo;
-          blue, four unrelated radii, spacing that lands on 11px and 19px and 26px like it was scattered. The eye
-          reads that incoherence as cheap long before it can name why.
+          In AI slop, each element usually looks fine by itself. Together they <strong>don't agree</strong>: three
+          shades of the &ldquo;same&rdquo; blue, four unrelated radii, spacing that lands on 11px and 19px and 26px
+          like it was scattered. Your eye reads that as cheap long before you can say why.
         </p>
         <p>
-          Luis P (<a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a> is the
-          companion read) puts it well when he lines Claude and Gemini layouts side by side: the models that
-          feel &ldquo;designed&rdquo; are the ones being <em>consistent</em> about warmth, padding, and grid.
-          Consistency is the whole trick, and consistency comes from a shared source of values &mdash; not from
-          asking nicely for &ldquo;polish.&rdquo;
+          Luis P makes this point when he lines Claude and Gemini layouts up side by side
+          (<a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a> goes with this one).
+          The ones that feel &ldquo;designed&rdquo; are consistent about warmth, padding, and grid. You get that from
+          a shared set of values. Asking for &ldquo;polish&rdquo; won't do it.
         </p>
         <div class="anat" aria-label="slop versus system">
           <div class="blk bad">
-            <div class="tag"><span class="dot"></span>slop</div>
-            <p><em>Decided per-div — every element picks its own values.</em> Button blue ≠ hero blue. Card radius 16, input radius
-            8. Gaps at 12 / 14 / 20 with no rule. Looks &ldquo;fine&rdquo; in isolation, incoherent as a set.</p>
+            <div class="tag"><span class="dot"></span>Slop</div>
+            <p><em>Every element picks its own values.</em> Button blue ≠ hero blue. Card radius 16, input radius
+            8. Gaps at 12 / 14 / 20 with no rule.</p>
           </div>
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>system</div>
-            <p><em>Decided once — every element references the same tokens.</em> One <code>--accent</code>, one radius scale,
-            one spacing step. Nothing invents; everything reaches. The set reads as one hand made it.</p>
+            <div class="tag"><span class="dot"></span>System</div>
+            <p><em>Every element uses the same tokens.</em> One <code>--accent</code>, one radius scale,
+            one set of spacing steps. It looks like one person made it.</p>
           </div>
         </div>
       </div>
@@ -1033,16 +911,15 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Make tokens the first deliverable &mdash; not the page. <span class="pill setup">setup</span></h2>
+        <h2>Ask for tokens first</h2>
         <p>
-          This is the entire move, and it's an ordering trick. Instead of asking for the artifact, ask for the
-          <em>system that the artifact will be built from</em> &mdash; and ask for <strong>only</strong> that.
-          You want the model to stop and hand you a small JSON object before it has written one line of markup.
-          Approving that object is you doing the one job that's actually yours: taste.
+          Ask for the system the page will be built from, and ask for <strong>only</strong> that. The model stops and
+          hands you a small JSON object before it writes a line of markup. You read it and approve it. That part is
+          your job, because it's the taste part.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompt — the tokens-first opener (paste into Claude or Gemini)</span></div>
+            <span class="label">prompt</span></div>
 <pre><span class="cmt"># DON'T say this:</span>
 <span class="str">"Build me a modern landing page for a productivity app."</span>
 
@@ -1056,10 +933,9 @@
 Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>The magic words are <b>&ldquo;output only the JSON&rdquo;</b> and <b>&ldquo;wait for my
-          approval.&rdquo;</b> They stop the model's reflex to helpfully build the whole page in one shot &mdash;
-          the exact reflex that produces slop. You've turned one big vague ask into two small precise ones.</div>
+          <span class="badge">Try it</span>
+          <div>Don't skip <b>&ldquo;output only the JSON&rdquo;</b> and &ldquo;wait for my approval.&rdquo; Without
+          them the model builds the whole page in one shot, and that's where slop comes from.</div>
         </div>
       </div>
     </article>
@@ -1068,15 +944,14 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>The five tokens that carry the load. <span class="pill design">design</span></h2>
+        <h2>Decide five kinds of token</h2>
         <p>
-          You don't need the 400-variable enterprise system. Five families do ~90% of the work, and every
-          component you'll ever ask for reads from them. Get these five decided and coherent and the UI has a
-          spine.
+          You don't need a 400-variable enterprise system. <strong>Five families</strong> do about 90% of the work:
+          color, type, spacing, radius, and motion. Every component you ask for reads from them.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">tokens.json — the contract the model returns in stage 1</span></div>
+            <span class="label">tokens.json</span></div>
 <pre>{
   <span class="key">"color"</span>: {
     <span class="key">"accent"</span>:  <span class="str">"oklch(0.55 0.16 264)"</span>,   <span class="cmt"># one hue, one truth</span>
@@ -1090,10 +965,9 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
 }</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Ask for the colors in <b>OKLCH</b>, not hex. OKLCH is perceptually uniform, so &ldquo;same
-          lightness, different hue&rdquo; actually looks the same &mdash; which is exactly how you build a scale
-          that doesn't have one muddy step. It's the format this whole notebook is written in.</div>
+          <span class="badge">Try it</span>
+          <div>Ask for the colors in <b>OKLCH</b> instead of hex. In OKLCH, two colors with the same lightness number
+          look equally light, so your scale doesn't end up with one muddy step.</div>
         </div>
       </div>
     </article>
@@ -1102,18 +976,18 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Build a scale, not one color. <span class="pill system">system</span></h2>
+        <h2>Build a full color scale</h2>
         <p>
-          The single most common slop tell is a lonely accent color with no relatives. Real systems have a
-          <strong>scale</strong> &mdash; the same hue at a run of lightness steps &mdash; so a hover state, a
-          wash background, a border, and a pressed state are all obviously <em>the same color, dimmed or
-          lifted</em>. Ask for the scale explicitly or the model gives you one blue and then improvises the rest.
+          The most common sign of slop is a lonely accent color with no relatives. Real systems have a
+          <strong>scale</strong>, the same hue at several lightness steps, so a hover state, a pale background, a
+          border, and a pressed state all look like the same color. Ask for the scale, or the model gives you one
+          blue and improvises the rest.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompt — turn one hue into a usable scale</span></div>
-<pre><span class="str">"From the accent hue, generate a 6-step scale by varying ONLY
- lightness in OKLCH — keep chroma and hue locked. Label them
+            <span class="label">prompt</span></div>
+<pre><span class="str">"From the accent hue, generate a 6-step scale by varying
+ lightness in OKLCH. Lock the hue, and ease chroma down on the palest steps. Label them
  50 / 100 / 300 / 500 / 700 / 900. 500 is the base accent.
  Use 100 for washes, 700 for hover, 900 for pressed text."</span>
 
@@ -1123,10 +997,9 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
 <span class="key">accent-700</span>: <span class="str">oklch(0.42 0.16 264)</span>   <span class="cmt"># hover / link ink</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>If you let it vary <b>chroma and hue too</b>, the &ldquo;scale&rdquo; drifts &mdash; step 300
-          leans teal, step 700 leans indigo, and you're back to three blues that don't agree. Lock hue, lock
-          chroma, move only lightness. That one constraint is what makes it a scale instead of a mood board.</div>
+          <span class="badge">Heads up</span>
+          <div>If the hue drifts too, step 300 leans teal, step 700 leans indigo, and you're back to three blues
+          that don't agree. <b>Lock the hue</b> and let lightness do the work.</div>
         </div>
       </div>
     </article>
@@ -1135,27 +1008,25 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Ramp the type, step the space &mdash; on an 8pt grid. <span class="pill system">system</span></h2>
+        <h2>Set type and spacing steps</h2>
         <p>
-          Font sizes should come from a <strong>ratio</strong>, not vibes. Pick a base (16px) and a ratio
-          (1.25 &ldquo;major third&rdquo; is safe; 1.33 is punchier) and every heading is
-          <code>base × ratio<sup>n</sup></code>. Spacing works the same way: pick an 8pt unit and only ever use
-          multiples of it. Now every gap and every heading is a <em>derived</em> value, and derived values
-          can't disagree.
+          Font sizes should come from a <strong>ratio</strong>. Pick a base (16px) and a ratio (1.25, the
+          &ldquo;major third,&rdquo; is safe; 1.33 is punchier) and every heading is
+          <code>base × ratio<sup>n</sup></code>. For spacing, pick an 8pt unit and stick to its steps. Sizes that
+          come from a rule can't disagree.
         </p>
         <div class="anat" aria-label="ramp and grid">
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>ramp</div>
-            <p><em>Base 16 × 1.32 — 16 → 21 → 28 → 37 → 49.</em> Five steps, one ratio. The relationship between any two sizes is
-            constant, so headings feel like a family instead of five arbitrary numbers.</p>
+            <div class="tag"><span class="dot"></span>Type</div>
+            <p><em>16 → 21 → 28 → 37 → 49.</em> Base 16, five steps, each 1.32 times the last, so the
+            headings look related.</p>
           </div>
           <div class="blk good">
-            <div class="tag"><span class="dot"></span>spacing</div>
-            <p><em>8pt grid — 4 · 8 · 16 · 24 · 40 · 64.</em> Every margin, gap, and pad snaps to a step. No 11px, no 19px.
-            The rhythm is what makes a layout feel engineered rather than nudged-by-hand.</p>
+            <div class="tag"><span class="dot"></span>Spacing</div>
+            <p><em>4, 8, 16, 24, 40, 64.</em> Every margin, gap, and pad snaps to a step. No 11px, no 19px.</p>
           </div>
         </div>
-        <p class="scribble">no magic numbers — if a value isn't on the grid or the ramp, it's a bug.</p>
+        <p class="scribble">if a value isn't on one of these lists, it's a bug.</p>
       </div>
     </article>
 
@@ -1163,28 +1034,25 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Approve the contract before any component exists. <span class="pill design">design</span></h2>
+        <h2>Approve the tokens before building</h2>
         <p>
-          This is where <em>you</em> earn your keep. The model just handed you a small JSON object &mdash; that's
-          the entire design of the product, compressed. Read it. Nudge it in plain language:
-          <em>&ldquo;accent's too cold, warm it 20 degrees,&rdquo;</em> <em>&ldquo;bump the ratio to 1.4, I want
-          more drama in the headings,&rdquo;</em> <em>&ldquo;tighten radius to 8, this should feel
-          sharper.&rdquo;</em> Iterate on the <strong>contract</strong>, which is cheap, not on rendered pages,
-          which is slow.
+          That small JSON object holds the whole design. Read it and nudge it in plain language:
+          &ldquo;accent's too cold, warm it 20 degrees,&rdquo; &ldquo;bump the ratio to 1.4, I want more drama in
+          the headings,&rdquo; &ldquo;tighten radius to 8, this should feel sharper.&rdquo; Make your changes
+          <strong>here</strong>, where they're cheap. Changing rendered pages is slow.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the approval loop — plain-language nudges on the JSON</span></div>
+            <span class="label">Approving the tokens</span></div>
 <pre><span class="prompt">you  ▸</span> warmer accent, tighter corners, one notch more spacing.
 <span class="out">ai   ▸ updated: accent hue 264 → 40, radius md 12 → 8, unit 8 → 8 (steps up one).</span>
 <span class="prompt">you  ▸</span> perfect. lock it. NOW build the hero + pricing cards
         using ONLY these tokens. No new colors, no off-grid spacing.</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Say <b>&ldquo;lock it&rdquo;</b> explicitly, then <b>&ldquo;using ONLY these tokens.&rdquo;</b>
-          You're converting an approved spec into a hard constraint for stage 2. The model now has a rubric to
-          build against instead of a blank canvas to improvise on &mdash; and improvisation was the slop.</div>
+          <span class="badge">Try it</span>
+          <div>Type <b>&ldquo;lock it&rdquo;</b>, then &ldquo;using ONLY these tokens.&rdquo; Now the model
+          has rules to build against and less room to improvise.</div>
         </div>
       </div>
     </article>
@@ -1193,16 +1061,16 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Ban magic numbers &mdash; reference a token or don't ship it. <span class="pill system">system</span></h2>
+        <h2>Ban one-off numbers</h2>
         <p>
-          Stage 2 is where discipline slips: the model builds three clean components off the tokens, then quietly
-          drops a <code>margin-top: 13px</code> or a <code>#eee</code> border because it felt right in the
-          moment. That one raw value is the crack that spreads. Put the rule in the prompt as a hard negative
-          constraint, the way you'd constrain a coding agent (<a href="the-prompt-that-stops-guessing-2026-06-18.html">Vol. 18</a>).
+          The model will build three clean components off the tokens, then slip in a <code>margin-top: 13px</code> or
+          a <code>#eee</code> border. Once one gets in, more follow. Put <strong>a hard rule against it</strong> in
+          the prompt, the way you'd constrain a coding agent
+          (<a href="the-prompt-that-stops-guessing-2026-06-18.html">Vol. 18</a>).
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">CSS — every value points back at the contract</span></div>
+            <span class="label">CSS</span></div>
 <pre>:root {
   <span class="key">--accent</span>: oklch(0.55 0.16 264);
   <span class="key">--radius-md</span>: 12px;
@@ -1219,10 +1087,10 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
 <span class="cmt"># the point: change the token, the whole UI follows. that's a system.</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
+          <span class="badge">Heads up</span>
           <div>Watch for the sneaky ones: a <code>box-shadow</code> with a hand-picked blur, a
-          <code>line-height: 1.45</code>, a one-off <code>gap</code>. Shadows, line-heights, and durations are
-          tokens too. If it's a number that affects how it looks, it belongs in the contract.</div>
+          <code>line-height: 1.45</code>, a one-off <code>gap</code>. If a number changes how it looks, it should be
+          a token.</div>
         </div>
       </div>
     </article>
@@ -1231,26 +1099,25 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Give it a soul &mdash; the vibe words that steer the tokens. <span class="pill design">design</span></h2>
+        <h2>Pick words that steer</h2>
         <p>
-          A coherent system can still be <em>generic</em>. Coherence kills slop; character is what's left to add.
-          The lever is the adjectives you feed stage 1 &mdash; and, per <a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a>,
-          Claude and Gemini lean different directions, so the same words land differently. A few that reliably
-          move tokens in a real direction:
+          A consistent system can still be generic. The character comes from <strong>the adjectives</strong> you use
+          when you ask for the tokens. Claude and Gemini lean different ways
+          (<a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a>), so the same words
+          land differently. These reliably move the tokens:
         </p>
         <table class="ptable" aria-label="vibe words and what they change">
           <thead>
-            <tr><th>Say this</th><th>What it moves in the tokens</th><th>Result</th></tr>
+            <tr><th>Say this</th><th>What changes</th><th>Result</th></tr>
           </thead>
           <tbody>
             <tr><td class="trait">&ldquo;editorial, warm&rdquo;</td><td>serif display, low chroma, generous line-height, cream paper</td><td class="yes">calm, human</td></tr>
             <tr><td class="trait">&ldquo;dense, technical&rdquo;</td><td>tight spacing steps, small ramp ratio, mono accents, cooler neutrals</td><td class="yes">data-forward</td></tr>
             <tr><td class="trait">&ldquo;punchy, product&rdquo;</td><td>high-chroma accent, bigger ratio, larger radius, bold weights</td><td class="yes">energetic</td></tr>
-            <tr><td class="trait">&ldquo;quiet, premium&rdquo;</td><td>near-neutral accent, wide spacing, subtle shadows, restraint</td><td class="yes">expensive</td></tr>
-            <tr><td class="trait">&ldquo;modern &amp; clean&rdquo;</td><td>nothing — it's a null instruction the model averages away</td><td class="no">slop</td></tr>
+            <tr><td class="trait">&ldquo;quiet, premium&rdquo;</td><td>near-neutral accent, wide spacing, subtle shadows</td><td class="yes">expensive</td></tr>
+            <tr><td class="trait">&ldquo;modern &amp; clean&rdquo;</td><td>nothing, the model ignores it</td><td class="no">slop</td></tr>
           </tbody>
         </table>
-        <p class="scribble">"modern and clean" means nothing — give it a direction with an edge.</p>
       </div>
     </article>
 
@@ -1258,18 +1125,17 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Reuse the tokens across screens &mdash; one contract, many pages. <span class="pill system">system</span></h2>
+        <h2>Reuse the tokens across screens</h2>
         <p>
-          The payoff compounds the moment you build a second screen. Because the design lives in one small object,
-          the settings page, the dashboard, and the marketing site all read from the <em>same</em> tokens &mdash;
-          so they look like one product instead of three freelancers. Paste the approved <code>tokens.json</code>
-          back in as the header of every new request. It's the same stable-prefix discipline as prompt caching
-          (<a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">Vol. 30</a>): the system is the part
-          that doesn't change.
+          The payoff grows with your second screen. The settings page, the dashboard, and the marketing site all read
+          the same tokens, so they look like <strong>one product</strong> instead of three freelancers. Paste the
+          approved <code>tokens.json</code> at the top of every new request. Keeping the part that never changes up
+          front also helps with prompt caching
+          (<a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">Vol. 30</a>).
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">prompt — carry the contract into every new screen</span></div>
+            <span class="label">prompt</span></div>
 <pre><span class="str">"Here is the approved design contract (do not change it):
 &lt;paste tokens.json&gt;
 
@@ -1278,10 +1144,10 @@ scale, same 8pt spacing, same radius set, same type ramp.
 Match the visual language of the landing page exactly."</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Keep <code>tokens.json</code> in a file you own, not just in a chat. It's the single most
-          reusable asset in the whole project &mdash; the thing that makes screen #7 as coherent as screen #1
-          without you re-deciding anything. This is exactly the <code>DESIGN.md</code> habit, in machine form.</div>
+          <span class="badge">Try it</span>
+          <div>Save <code>tokens.json</code> in <b>a file you own</b>, outside the chat. It keeps screen #7 matching
+          screen #1 without deciding anything twice. It's the <code>DESIGN.md</code> habit in a form a machine can
+          read.</div>
         </div>
       </div>
     </article>
@@ -1290,19 +1156,18 @@ Match the visual language of the landing page exactly."</span></pre>
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Verify &mdash; grep for the raw hex. <span class="pill ship">ship</span></h2>
+        <h2>Search for raw values</h2>
         <p>
-          Don't trust that the model held the line &mdash; check it, the way you'd verify any output on a rubric
-          (<a href="grade-it-before-they-do-evals-2026-06-24.html">Vol. 24</a>). The test is mechanical and
-          brutal: search the generated code for raw color literals and off-grid numbers. A clean token-based UI
-          has almost none outside the <code>:root</code> block. Every hex or rando-pixel you find in a component
-          is a place the system leaked.
+          Check that the model stuck to the tokens, the way you'd grade any output
+          (<a href="grade-it-before-they-do-evals-2026-06-24.html">Vol. 24</a>). <strong>Search the code</strong> for
+          raw colors and off-grid numbers. A clean UI has almost none outside the <code>:root</code> block, where the
+          tokens live.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">verify.sh — hunt raw values outside the token block</span></div>
+            <span class="label">verify.sh</span></div>
 <pre><span class="cmt"># any hex colors hiding in components?</span>
-<span class="prompt">$</span> grep -nE <span class="str">'#[0-9a-fA-F]{3,6}'</span> app.css | grep -v <span class="str">':root'</span>
+<span class="prompt">$</span> grep -nE <span class="str">'#[0-9a-fA-F]{3,6}'</span> app.css | grep -vE <span class="str">'^[0-9]+: *--'</span>
 <span class="hit">(no output = every color came from a token ✓)</span>
 
 <span class="cmt"># any spacing that isn't a multiple of 8 or 4?</span>
@@ -1311,11 +1176,9 @@ Match the visual language of the landing page exactly."</span></pre>
 <span class="out">13px                                    # &lt;-- the one leak. fix it.</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Found a leak? Don't hand-fix the <code>13px</code>. Feed the grep output <b>back to the model</b>:
-          &ldquo;these values violate the token contract &mdash; replace each with the nearest token.&rdquo;
-          You're closing the loop the same way an eval gate does &mdash; the machine made it, the machine fixes
-          it, you just hold the standard.</div>
+          <span class="badge">Try it</span>
+          <div>Found a <code>13px</code>? Paste the search results <b>back to the model</b>: &ldquo;these values
+          violate the token contract. Replace each with the nearest token.&rdquo;</div>
         </div>
       </div>
     </article>
@@ -1326,18 +1189,18 @@ Match the visual language of the landing page exactly."</span></pre>
         <div class="screen">
           <div class="notch" aria-hidden="true"></div>
           <div class="s-head">
-            <div class="k">tokens.json · the contract</div>
+            <div class="k">tokens.json</div>
             <div class="t">Decided once, reused everywhere</div>
           </div>
           <div class="s-body">
             <div>
-              <div class="label-mini">color scale</div>
+              <div class="label-mini">Color</div>
               <div class="trow"><span class="sw" style="background:oklch(0.93 0.05 264)"></span><span class="nm">accent-100</span><span class="vl">wash</span></div>
               <div class="trow"><span class="sw" style="background:oklch(0.55 0.16 264)"></span><span class="nm">accent-500</span><span class="vl">base</span></div>
               <div class="trow"><span class="sw" style="background:oklch(0.42 0.16 264)"></span><span class="nm">accent-700</span><span class="vl">hover</span></div>
             </div>
             <div>
-              <div class="label-mini">type ramp · ×1.32</div>
+              <div class="label-mini">Type, ×1.32</div>
               <div class="tramp">
                 <div class="r" style="font-size:1.4rem">Aa</div>
                 <div class="r" style="font-size:1.05rem">Aa heading</div>
@@ -1345,7 +1208,7 @@ Match the visual language of the landing page exactly."</span></pre>
               </div>
             </div>
             <div>
-              <div class="label-mini">spacing · 8pt</div>
+              <div class="label-mini">Spacing, 8pt</div>
               <div class="tspace">
                 <i style="width:4px;height:4px"></i>
                 <i style="width:8px;height:8px"></i>
@@ -1357,24 +1220,22 @@ Match the visual language of the landing page exactly."</span></pre>
         </div>
       </div>
       <div class="phone-cap">
-        <p>The whole product, compressed into one screen you can approve in ten seconds: a color scale, a type
-        ramp, a spacing grid. <strong>Decide these once</strong> and every component you ask for afterward inherits
-        them &mdash; the button, the card, the nav, the next three pages.</p>
-        <p class="scribble">approve the spec, not the pixels — the pixels follow the spec.</p>
+        <p>The whole design fits on one screen you can approve in ten seconds. <strong>Decide it once</strong> and the
+        button, the card, the nav, and the next three pages all pick it up.</p>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Order it</h4>
           <ul>
             <li><code>tokens first</code><span>before any UI</span></li>
-            <li><code>"JSON only"</code><span>stops the one-shot</span></li>
-            <li><code>"wait for me"</code><span>you approve the spec</span></li>
-            <li><code>then components</code><span>built against it</span></li>
+            <li><code>"JSON only"</code><span>no page yet</span></li>
+            <li><code>"wait for me"</code><span>you approve it</span></li>
+            <li><code>then components</code><span>built from the tokens</span></li>
           </ul>
         </div>
         <div class="cheat-col">
@@ -1384,20 +1245,20 @@ Match the visual language of the landing page exactly."</span></pre>
             <li><code>type ramp</code><span>base × ratio</span></li>
             <li><code>space</code><span>8pt grid, no 13px</span></li>
             <li><code>radius</code><span>sm / md / lg</span></li>
-            <li><code>motion</code><span>one dur, one ease</span></li>
+            <li><code>motion</code><span>one duration, one easing</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Steer it</h4>
           <ul>
-            <li><code>OKLCH</code><span>uniform, real scales</span></li>
+            <li><code>OKLCH</code><span>even lightness steps</span></li>
             <li><code>lock hue</code><span>vary lightness only</span></li>
             <li><code>vibe words</code><span>editorial / dense / punchy</span></li>
-            <li><code>not "clean"</code><span>null instruction = slop</span></li>
+            <li><code>not "clean"</code><span>it changes nothing</span></li>
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>Hold the line</h4>
+          <h4>Keep it consistent</h4>
           <ul>
             <li><code>"only these"</code><span>no new values</span></li>
             <li><code>reuse the file</code><span>every screen agrees</span></li>
@@ -1414,9 +1275,7 @@ Match the visual language of the landing page exactly."</span></pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 31 · tokens before components</small>
       </div>
-      <div class="end">
-        built from the <code>design-mode</code> habit<br />
-        author the system · then the screen<br /></div>
+      <div class="end">Next: <a href="../2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Ship It to the World</a></div>
     </footer>
   </div>
 

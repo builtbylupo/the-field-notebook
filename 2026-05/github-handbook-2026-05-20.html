@@ -28,8 +28,7 @@
     --gap-s: 0.5rem;
     --gap-m: 1rem;
     --gap-l: clamp(1.5rem, 2.4vw, 2.5rem);
-    --gap-xl: clamp(2.5rem, 5vw, 5rem);
-
+    --gap-xl: clamp(2rem, 4vw, 3.25rem);
     --display: "Oswald", "Inter Tight", system-ui, sans-serif;
     --body: "Inter", system-ui, -apple-system, sans-serif;
     --mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
@@ -96,7 +95,7 @@
     line-height: 1.08;
   }
   h3 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); margin-block: var(--gap-m) 0.25rem; }
-  h4 { font-family: var(--mono); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-quiet); font-weight: 600; }
+  h4 { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-quiet); font-weight: 600; }
 
   p { margin: 0 0 var(--gap-m); max-width: var(--measure); }
   a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
@@ -118,7 +117,6 @@
     margin: var(--gap-m) 0 var(--gap-l);
     background: var(--paper-2);
     border: 1px solid var(--line);
-    border-left: 3px solid var(--accent);
     padding: 1rem 1.15rem;
     border-radius: 6px;
     overflow-x: auto;
@@ -130,24 +128,13 @@
   pre code { background: none; border: none; padding: 0; }
   .pre-label {
     display: flex; gap: 0.6rem; align-items: center;
-    font-family: var(--mono); font-size: 0.72rem; text-transform: uppercase;
-    letter-spacing: 0.14em; color: var(--ink-quiet);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-quiet);
     margin-block: var(--gap-l) calc(var(--gap-s) * -0.25);
   }
   .pre-label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
 
   /* ---------- hero ---------- */
   .hero { padding-block-start: clamp(2rem, 6vw, 5rem); }
-  .hero .eyebrow {
-    font-family: var(--mono);
-    font-size: 0.78rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--ink-quiet);
-    margin-bottom: 1.25rem;
-    display: flex; align-items: baseline; gap: 0.75rem;
-  }
-  .hero .eyebrow span { background: var(--accent); color: var(--paper); padding: 0.18rem 0.5rem; border-radius: 3px; font-weight: 600; }
   .hero .lede {
     font-size: clamp(1.05rem, 1.4vw, 1.25rem);
     color: var(--ink-soft);
@@ -160,7 +147,7 @@
     padding-top: var(--gap-m);
     border-top: 1px solid var(--rule);
     display: flex; flex-wrap: wrap; gap: 1.25rem 2rem;
-    font-family: var(--mono); font-size: 0.78rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem;
     color: var(--ink-quiet);
   }
   .hero .meta b { color: var(--ink); font-weight: 600; }
@@ -171,15 +158,14 @@
     background: var(--paper-2);
     padding: 1.1rem 1.25rem;
     border-radius: 6px;
-    border-left: 3px solid var(--warm);
     margin-block: var(--gap-l);
     max-width: var(--measure);
   }
   .note h4 { margin-bottom: 0.45rem; color: var(--warm); }
   .note p:last-child { margin-bottom: 0; }
-  .note.hot { border-left-color: var(--hot); }
+  .note.hot { border-color: var(--hot); }
   .note.hot h4 { color: var(--hot); }
-  .note.sage { border-left-color: var(--sage); }
+  .note.sage { border-color: var(--sage); }
   .note.sage h4 { color: var(--sage); }
 
   /* ---------- step ladders ---------- */
@@ -213,8 +199,7 @@
   @media (max-width: 720px) { .twoup { grid-template-columns: minmax(0, 1fr); } }
   .twoup > * { min-width: 0; }
   .twoup .label {
-    font-family: var(--mono); font-size: 0.78rem;
-    text-transform: uppercase; letter-spacing: 0.16em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem;
     color: var(--ink-quiet); padding-top: 0.35rem;
   }
 
@@ -236,9 +221,9 @@
   .finds h3 { font-size: 1.05rem; }
   .finds p { font-size: 0.88rem; color: var(--ink-soft); margin: 0; }
   .finds .tag {
-    font-family: var(--mono); font-size: 0.7rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
     color: var(--ink-quiet); margin-top: auto; padding-top: 0.6rem;
-    border-top: 1px dashed var(--rule); letter-spacing: 0.08em; text-transform: uppercase;
+    border-top: 1px dashed var(--rule);
   }
 
   /* ---------- actions table ---------- */
@@ -256,7 +241,7 @@
     align-items: baseline;
   }
   .actions .row:last-child { border-bottom: none; }
-  .actions .n { font-family: var(--mono); color: var(--accent); font-weight: 600; }
+  .actions .n { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
   .actions .what { font-family: var(--display); font-size: 1.1rem; font-weight: 600; line-height: 1.2; }
   .actions .why { font-size: 0.92rem; color: var(--ink-soft); }
   @media (max-width: 640px) {
@@ -267,8 +252,7 @@
   /* ---------- tag pills ---------- */
   .pill {
     display: inline-block;
-    font-family: var(--mono); font-size: 0.7rem;
-    text-transform: uppercase; letter-spacing: 0.12em;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
     padding: 0.15rem 0.5rem; border-radius: 999px;
     border: 1px solid var(--rule); color: var(--ink-soft);
     margin-right: 0.3rem;
@@ -281,7 +265,7 @@
   hr.rule {
     border: 0;
     border-top: 1px solid var(--rule);
-    margin: var(--gap-xl) 0;
+    margin: 0;
   }
   hr.rule.heavy { border-top: 2px solid var(--ink); }
 
@@ -295,7 +279,7 @@
     font-family: var(--display); font-size: 1.4rem; font-weight: 700;
   }
   footer .small {
-    font-family: var(--mono); font-size: 0.78rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem;
     color: var(--ink-quiet); margin-top: 0.4rem;
   }
 
@@ -313,16 +297,11 @@
     to   { transform: scaleX(1); }
   }
 
-  /* ---------- accent inline ---------- */
-  .accent-text { color: var(--accent); }
-  .hot-text    { color: var(--hot); }
-  .strike      { color: var(--ink-quiet); text-decoration: line-through; text-decoration-thickness: 1.5px; }
-
   ::selection { background: var(--accent); color: var(--paper); }
 </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
+  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-size:0.85rem;color:inherit;opacity:0.75;text-decoration:none;">&larr; All guides</a></div>
 
 
 <div class="progress" aria-hidden="true"></div>
@@ -331,38 +310,30 @@
 
   <!-- ============ HERO ============ -->
   <header class="hero main">
-    <p class="eyebrow"><span>Vol. 02</span> Field Handbook · GitHub for AI-era operators · 2026-05-20</p>
-    <h1>The GitHub Field<br>Handbook.</h1>
+    <h1>The GitHub handbook</h1>
     <p class="lede">
-      For people who orchestrate AI more than they write loops. No CS degree required.
-      I learned GitHub the same way you're about to — by needing it to ship something real,
-      then making mistakes in public. Here's the version I wish someone had handed me.
+      A beginner's walkthrough for people who build with AI. Set up a repo, open a pull request, and run your first GitHub Action.
     </p>
     <div class="meta">
-      <span><b>Time to read:</b> 14 min</span>
-      <span><b>Difficulty:</b> Beginner → confident</span>
-      <span><b>Prereqs:</b> A laptop, a terminal, mild curiosity</span>
-      <span><b>You'll leave with:</b> A repo, a PR, an Action that does work while you sleep</span>
+      <span>&mdash;Lupo · Vol. 02 · May 20, 2026</span>
     </div>
   </header>
 
   <aside class="rail">
-    <h4>What this is</h4>
+    <h4>How to use it</h4>
     <p style="font-size:0.88rem;color:var(--ink-soft)">
-      A diary-style walkthrough — not a reference. We move from <code>git init</code>
-      to <code>gh pr create</code> to GitHub Actions, with the actual hot takes and
-      gotchas I hit. Skim the headers, run the code, send me the parts that broke.
+      You need a laptop, a terminal, and mild curiosity. I learned GitHub by needing it to ship something real and making mistakes in public. Skim the headers, run the code, and send me the parts that broke.
     </p>
-    <h4 style="margin-top:1.5rem">In this issue</h4>
-    <ol style="font-family:var(--mono);font-size:0.8rem;color:var(--ink-soft);padding-left:1.2rem;line-height:1.9">
-      <li><a href="#why">Why even bother</a></li>
-      <li><a href="#setup">The 10-minute setup</a></li>
-      <li><a href="#daily">Daily moves</a></li>
-      <li><a href="#pr">Your first PR</a></li>
-      <li><a href="#safety">Git safety, AI edition</a></li>
-      <li><a href="#actions">5 Actions worth stealing</a></li>
-      <li><a href="#finds">Cool finds, Vol. 1</a></li>
-      <li><a href="#cheat">Cheat sheet</a></li>
+    <h4 style="margin-top:1.5rem">What's inside</h4>
+    <ol style="font-size:0.9rem;color:var(--ink-soft);padding-left:1.2rem;line-height:1.9">
+      <li><a href="#why">Why bother with GitHub</a></li>
+      <li><a href="#setup">The ten-minute setup</a></li>
+      <li><a href="#daily">Four commands for every day</a></li>
+      <li><a href="#pr">Your first pull request</a></li>
+      <li><a href="#safety">Git safety with AI agents</a></li>
+      <li><a href="#actions">Five Actions worth stealing</a></li>
+      <li><a href="#finds">Cool finds on GitHub</a></li>
+      <li><a href="#cheat">The cheat sheet</a></li>
     </ol>
   </aside>
 
@@ -370,26 +341,17 @@
 
   <!-- ============ WHY ============ -->
   <section class="main" id="why">
-    <h4>00 · Premise</h4>
-    <h2>If you can't put it on GitHub, you can't really build with AI.</h2>
+    <h2>Why bother with GitHub</h2>
     <p>
-      Here's the unlock: every serious AI tool — Claude Code, Codex, Cursor, Copilot — assumes you
-      live inside a git repo. Your AI gets <strong>10x sharper</strong> the moment it can see history,
-      branches, diffs, and the blame trail. The repo is the memory.
+      Every serious AI tool (Claude Code, Codex, Cursor, Copilot) assumes you work inside a git repo. Your AI gets <strong>10x sharper</strong> once it can see the history, the branches, and the diffs. The repo is its memory.
     </p>
     <p>
-      I'm a sales-trained operator who can't write a recursion to save my life. GitHub
-      didn't click for me as a developer tool. It clicked as a <strong>journal with superpowers</strong>:
-      every save is timestamped, every change is reversible, every collaborator (human or agent)
-      sees the same source of truth.
+      I'm a sales-trained operator who can't write a recursion to save my life. GitHub clicked for me as a journal. Every save is timestamped, every change is reversible, and every collaborator, human or agent, sees the same version.
     </p>
 
     <div class="note">
-      <h4>Hot take</h4>
       <p>
-        Stop thinking of git as version control. Think of it as <strong>checkpoints in a video game</strong>.
-        You're going to die. The point is to die having saved recently. Everything else is
-        terminology getting in your way.
+        Think of git as <strong>checkpoints in a video game</strong>. You're going to die, so make sure you saved recently.
       </p>
     </div>
   </section>
@@ -398,53 +360,47 @@
 
   <!-- ============ SETUP ============ -->
   <section class="main" id="setup">
-    <h4>01 · Setup</h4>
-    <h2>The ten-minute starter pack.</h2>
+    <h2>The ten-minute setup</h2>
     <p>
-      Three installs, one auth flow, one repo. Do this once and you never have to think about it again.
+      Three installs, one login, one repo. You only do this once.
     </p>
 
     <ol class="ladder">
       <li>
         <h3>Install Homebrew if you haven't</h3>
         <p>
-          Homebrew is the package manager that makes installing CLI tools a single command.
-          If you're on a Mac and you don't have it yet, paste this into Terminal.
+          Homebrew installs command-line tools with a single command. If you're on a Mac and don't have it yet, paste this into Terminal.
         </p>
-        <div class="pre-label"><span>terminal</span></div>
+        <div class="pre-label"><span>Terminal</span></div>
 <pre><code>/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"</code></pre>
       </li>
 
       <li>
         <h3>Install git and the GitHub CLI</h3>
         <p>
-          <code>git</code> is the local engine. <code>gh</code> is the polished wrapper that
-          talks to github.com — creating PRs, opening issues, viewing checks. You want both.
+          <code>git</code> runs on your machine. <code>gh</code> talks to github.com, so it creates PRs, opens issues, and shows checks. You want both.
         </p>
-        <div class="pre-label"><span>terminal</span></div>
+        <div class="pre-label"><span>Terminal</span></div>
 <pre><code>brew install git gh</code></pre>
       </li>
 
       <li>
-        <h3>Authenticate once</h3>
-        <p>This logs you in via browser. Pick HTTPS, pick "Login with web browser", paste the code, done.</p>
-        <div class="pre-label"><span>terminal</span></div>
+        <h3>Log in once</h3>
+        <p>Pick HTTPS, pick "Login with web browser", and paste the code.</p>
+        <div class="pre-label"><span>Terminal</span></div>
 <pre><code>gh auth login</code></pre>
         <div class="note sage">
-          <h4>Field note</h4>
+          <h4>Heads up</h4>
           <p>
-            Once <code>gh</code> is authed, regular <code>git push</code> commands work too —
-            <code>gh</code> handles the credential dance behind the scenes. This is the single
-            biggest reason beginners get stuck. Skip <code>gh</code> and you'll spend two hours
-            fighting SSH keys.
+            Don't skip <code>gh</code>. It handles the login for regular <code>git push</code> too, and without it you'll spend two hours fighting SSH keys. That's the biggest reason beginners get stuck.
           </p>
         </div>
       </li>
 
       <li>
         <h3>Set your identity</h3>
-        <p>This is just so commits have your name on them. Replace with your real values.</p>
-        <div class="pre-label"><span>terminal</span></div>
+        <p>This puts your name on your commits. Swap in your real values.</p>
+        <div class="pre-label"><span>Terminal</span></div>
 <pre><code>git config --global user.name  "Your Name"
 git config --global user.email "you@example.com"
 git config --global init.defaultBranch main</code></pre>
@@ -452,12 +408,13 @@ git config --global init.defaultBranch main</code></pre>
 
       <li>
         <h3>Make your first repo</h3>
-        <p>From inside any project folder. <code>gh repo create</code> handles both the local <em>and</em> remote in one shot.</p>
-        <div class="pre-label"><span>terminal</span></div>
+        <p>Run this inside any project folder. <code>gh repo create</code> sets up both the local <em>and</em> remote side.</p>
+        <div class="pre-label"><span>Terminal</span></div>
 <pre><code>cd ~/my-project
 git init
+git add . &amp;&amp; git commit -m "First commit"
 gh repo create --public --source=. --remote=origin --push</code></pre>
-        <p>You now have a repo on github.com. Pull it up in your browser. That's it. You're in.</p>
+        <p>You now have a repo on github.com. Open it in your browser.</p>
       </li>
     </ol>
   </section>
@@ -466,26 +423,25 @@ gh repo create --public --source=. --remote=origin --push</code></pre>
 
   <!-- ============ DAILY MOVES ============ -->
   <section class="main" id="daily">
-    <h4>02 · Daily moves</h4>
-    <h2>The four commands that cover 90% of the work.</h2>
+    <h2>Four commands for every day</h2>
     <p>
-      Forget the 30-command cheat sheets. Here's the loop I actually run, in order, every day.
+      These cover 90% of the work. I run them in this order, every day.
     </p>
 
     <div class="twoup">
       <div class="label">See what changed</div>
       <div>
         <h3 style="margin-top:0">git status</h3>
-        <p>What's modified, what's staged, what's untracked. Your dashboard. Run it constantly.</p>
+        <p>Shows what's modified, staged, and untracked. Run it constantly.</p>
 <pre><code>git status</code></pre>
       </div>
     </div>
 
     <div class="twoup">
-      <div class="label">Stage + commit</div>
+      <div class="label">Stage and commit</div>
       <div>
         <h3 style="margin-top:0">git add + git commit</h3>
-        <p>Save a checkpoint. Write commit messages like you're texting future-you at 2am.</p>
+        <p>Save a checkpoint. Write the message like you're texting future-you at 2am.</p>
 <pre><code>git add .
 git commit -m "fix: header padding on mobile"</code></pre>
       </div>
@@ -495,7 +451,7 @@ git commit -m "fix: header padding on mobile"</code></pre>
       <div class="label">Send it up</div>
       <div>
         <h3 style="margin-top:0">git push</h3>
-        <p>Pushes your local commits to GitHub. First push on a new branch wants <code>-u origin branchname</code>; after that it's just <code>git push</code>.</p>
+        <p>Sends your commits to GitHub. The first push on a new branch wants <code>-u origin branchname</code>. After that it's just <code>git push</code>.</p>
 <pre><code>git push -u origin main</code></pre>
       </div>
     </div>
@@ -504,17 +460,15 @@ git commit -m "fix: header padding on mobile"</code></pre>
       <div class="label">Pull others' work</div>
       <div>
         <h3 style="margin-top:0">git pull</h3>
-        <p>Grab anything new from GitHub. If you're solo, you'll rarely need it. The second you collaborate (or use codespaces, or push from your phone), it's the move.</p>
+        <p>Gets anything new from GitHub. If you're solo, you'll rarely need it. You will once you collaborate, use Codespaces, or push from your phone.</p>
 <pre><code>git pull</code></pre>
       </div>
     </div>
 
     <div class="note">
-      <h4>The mantra</h4>
+      <h4>Tape this to your monitor</h4>
       <p>
-        <strong>status → add → commit → push.</strong> Four words. That's the loop. Tape it
-        to your monitor. The fancy stuff — rebasing, cherry-picking, interactive history surgery —
-        is for when you've earned the right to break things on purpose.
+        <strong>status → add → commit → push.</strong> Rebasing, cherry-picking, and editing old history can wait.
       </p>
     </div>
   </section>
@@ -523,18 +477,15 @@ git commit -m "fix: header padding on mobile"</code></pre>
 
   <!-- ============ FIRST PR ============ -->
   <section class="main" id="pr">
-    <h4>03 · Pull requests</h4>
-    <h2>Your first PR, the lazy way.</h2>
+    <h2>Your first pull request</h2>
     <p>
-      A pull request is a proposal: "here's a change, please review it before it lands."
-      Even solo, PRs are useful — they're the natural unit of work, and the AI tools all
-      key off them. Branches → PRs → merge. That's the rhythm.
+      A pull request is a proposal: "here's a change, please review it before it lands." PRs are useful even when you're solo, because the AI tools all work in them. You branch, open a PR, and merge.
     </p>
 
     <ol class="ladder">
       <li>
         <h3>Branch off main</h3>
-        <p>Name it after what you're doing. Kebab-case. Short.</p>
+        <p>Name it after what you're doing, short, with dashes between words.</p>
 <pre><code>git checkout -b add-pricing-page</code></pre>
       </li>
       <li>
@@ -548,24 +499,21 @@ git commit -m "feat: pricing page hero + tiers"</code></pre>
       </li>
       <li>
         <h3>Open the PR from the terminal</h3>
-        <p>This is where <code>gh</code> earns its keep. Skips the browser entirely.</p>
 <pre><code>gh pr create --title "Pricing page" --body "Adds tier comparison + CTA"</code></pre>
-        <p>You'll get a URL. Open it. Watch CI run. Merge it when you're happy.</p>
+        <p>You'll get a URL. Open it, watch the checks run, and merge when you're happy.</p>
       </li>
       <li>
         <h3>Merge and clean up</h3>
 <pre><code>gh pr merge --squash --delete-branch
 git checkout main && git pull</code></pre>
-        <p><code>--squash</code> flattens all your messy in-progress commits into one clean one on main. <code>--delete-branch</code> tidies up.</p>
+        <p><code>--squash</code> turns your messy in-progress commits into one clean commit on main. <code>--delete-branch</code> removes the branch.</p>
       </li>
     </ol>
 
     <div class="note sage">
-      <h4>The AI handshake</h4>
+      <h4>Keep PRs small</h4>
       <p>
-        This is the exact loop Claude Code, Codex, and Cursor expect. They <em>love</em>
-        small, scoped PRs because they fit in context windows. Train yourself on small PRs early —
-        you're not just learning git, you're learning how to collaborate with agents.
+        Claude Code, Codex, and Cursor all expect this loop, and small PRs fit in their context windows. Get in the habit early.
       </p>
     </div>
   </section>
@@ -574,35 +522,33 @@ git checkout main && git pull</code></pre>
 
   <!-- ============ SAFETY ============ -->
   <section class="main" id="safety">
-    <h4>04 · Safety</h4>
-    <h2>Git safety in the agent era.</h2>
+    <h2>Git safety with AI agents</h2>
     <p>
-      AI coding assistants will execute <code>git push --force</code> if you let them.
-      Here are the rails I keep up. None of this is paranoid — it's just earned.
+      AI coding assistants will run <code>git push --force</code> if you let them. These are the rules I keep, and I earned all of them.
     </p>
 
     <ul class="ladder" style="counter-reset: rung">
       <li>
         <h3>Never amend a published commit</h3>
-        <p>Amending changes history. If you've already pushed, amending rewrites what others (or your other machines) already have. Use <code>git revert</code> instead — it makes a new commit that undoes the old one.</p>
+        <p>If you've already pushed, amending rewrites what other people (or your other machines) already have. Use <code>git revert</code> instead. It makes a new commit that undoes the old one.</p>
 <pre><code># instead of: git commit --amend
 git revert &lt;commit-sha&gt;</code></pre>
       </li>
       <li>
         <h3>Stash before you experiment</h3>
-        <p>About to try something wild? Stash first. It's a temporary save you can pop back any time.</p>
+        <p>About to try something wild? Stash is a temporary save you can bring back any time.</p>
 <pre><code>git stash               # save current changes
 # ...try the wild thing...
 git stash pop           # bring them back</code></pre>
       </li>
       <li>
         <h3>Read diffs before commits</h3>
-        <p>Two seconds of <code>git diff</code> catches the <code>console.log</code> you forgot, the API key you almost shipped, the half-finished sentence in a CHANGELOG.</p>
+        <p>Two seconds of <code>git diff</code> catches the <code>console.log</code> you forgot and the API key you almost shipped.</p>
 <pre><code>git diff --staged</code></pre>
       </li>
       <li>
         <h3>Never push <code>.env</code></h3>
-        <p>Add this to your <code>.gitignore</code> before your first commit. Once secrets land on GitHub, treat them as compromised — even if you delete them later, they're in the history.</p>
+        <p>Add this to your <code>.gitignore</code> before your first commit. Once a secret lands on GitHub, treat it as compromised. It stays in the history even if you delete it later.</p>
 <pre><code># .gitignore
 .env
 .env.local
@@ -612,7 +558,7 @@ node_modules/
       </li>
       <li>
         <h3>Tell your AI the rules</h3>
-        <p>If you're using Claude Code or similar, put guardrails in <code>CLAUDE.md</code> at the repo root. Mine includes:</p>
+        <p>Put guardrails in <code>CLAUDE.md</code> at the root of the repo. Mine includes:</p>
 <pre><code>## Git Safety
 - Never run `git push --force` without explicit confirmation
 - Never delete branches without confirmation
@@ -623,11 +569,9 @@ node_modules/
     </ul>
 
     <div class="note hot">
-      <h4>Heard this one before</h4>
+      <h4>Heads up</h4>
       <p>
-        <strong>If a command starts with <code>--force</code>, <code>--hard</code>, or <code>-D</code>,
-        slow down.</strong> Those are the three flags that have eaten more weekend work than any
-        single mistake in tech. Read what's about to happen. Then read it again.
+        <strong>If a command has <code>--force</code>, <code>--hard</code>, or <code>-D</code> in it, slow down.</strong> Those three flags have eaten a lot of weekend work. Read what's about to happen, then read it again.
       </p>
     </div>
   </section>
@@ -636,44 +580,41 @@ node_modules/
 
   <!-- ============ ACTIONS ============ -->
   <section class="main" id="actions">
-    <h4>05 · Automation</h4>
-    <h2>Five GitHub Actions worth stealing.</h2>
+    <h2>Five Actions worth stealing</h2>
     <p>
-      GitHub Actions is your quiet coworker. The mental model is one sentence:
-      <strong>when X happens in the repo, do Y automatically.</strong> A push, a PR, a label,
-      a schedule — any of those can be your X. Here are the five I install on every project.
+      GitHub Actions means <strong>when X happens in the repo, do Y automatically.</strong> X can be a push, a PR, a label, or a schedule. I install these five on every project.
     </p>
 
     <div class="actions">
       <div class="row">
         <div class="n">01</div>
         <div class="what">Run tests on every PR</div>
-        <div class="why">Catches breakage before merge. Even one passing test gates real bugs from shipping. The cheapest insurance you can buy.</div>
+        <div class="why">Catches breakage before merge. Even one test stops real bugs from shipping.</div>
       </div>
       <div class="row">
         <div class="n">02</div>
         <div class="what">Auto-deploy on push to main</div>
-        <div class="why">Vercel, Netlify, Cloudflare Pages — all do this natively. Your <code>git push</code> is your deploy. Closes the loop between editor and production.</div>
+        <div class="why">Vercel, Netlify, and Cloudflare Pages all do this natively. Your <code>git push</code> is your deploy.</div>
       </div>
       <div class="row">
         <div class="n">03</div>
         <div class="what">Lint and format checks</div>
-        <div class="why">Biome or ESLint + Prettier runs on every PR. Stops style debates dead. Your code looks the same as your collaborators' code, automatically.</div>
+        <div class="why">Biome or ESLint + Prettier runs on every PR, so everyone's code looks the same and nobody argues about style.</div>
       </div>
       <div class="row">
         <div class="n">04</div>
         <div class="what">Triage labels on new issues</div>
-        <div class="why">Auto-label by file path, title keyword, or author. Future-you opens the inbox and the work is already sorted.</div>
+        <div class="why">Labels by file path, title keyword, or author. You open the inbox and the work is already sorted.</div>
       </div>
       <div class="row">
         <div class="n">05</div>
-        <div class="what">Changelog + release notes</div>
-        <div class="why"><code>release-drafter</code> assembles release notes from merged PRs. Tag a version, ship the notes, look professional. Zero manual writeup.</div>
+        <div class="what">Changelog and release notes</div>
+        <div class="why"><code>release-drafter</code> builds release notes from merged PRs. Tag a version and ship the notes.</div>
       </div>
     </div>
 
-    <h3>A starter workflow, top to bottom</h3>
-    <p>Drop this in <code>.github/workflows/ci.yml</code>. It runs on every PR. It's deliberately simple — start here and add only when something breaks.</p>
+    <h3>A starter workflow</h3>
+    <p>Drop this in <code>.github/workflows/ci.yml</code> and it runs on every PR. It's simple on purpose. Add to it when something breaks.</p>
 
     <div class="pre-label"><span>.github/workflows/ci.yml</span></div>
 <pre><code>name: CI
@@ -697,10 +638,9 @@ jobs:
 </code></pre>
 
     <div class="note">
-      <h4>The leverage move</h4>
+      <h4>Why it pays off</h4>
       <p>
-        Automation is <strong>pre-decisions</strong>. You decide once how the project handles
-        a class of event, and it benefits every time forward. The win compounds.
+        You decide once how the project handles something, and it happens that way every time after.
       </p>
     </div>
   </section>
@@ -709,11 +649,9 @@ jobs:
 
   <!-- ============ COOL FINDS ============ -->
   <section class="main" id="finds">
-    <h4>06 · Curation</h4>
-    <h2>Cool finds in the depths of GitHub.</h2>
+    <h2>Cool finds on GitHub</h2>
     <p>
-      Every week I fall down a rabbit hole. Here's the haul that justifies the habit.
-      Skim, star, steal.
+      Every week I fall down a rabbit hole. This is the haul.
     </p>
   </section>
 
@@ -723,56 +661,56 @@ jobs:
         <span class="pill accent">repo</span>
         <h4>cli/cli</h4>
         <h3>The official GitHub CLI</h3>
-        <p>This is <code>gh</code>. Everything you do on github.com, you can do from your terminal — faster. Star it, read the README, you'll be a power user inside a week.</p>
+        <p>This is <code>gh</code>. You can do almost anything from github.com in your terminal, faster. Star it and read the README.</p>
         <div class="tag">github.com/cli/cli</div>
       </article>
       <article>
         <span class="pill warm">action</span>
         <h4>release-drafter/release-drafter</h4>
         <h3>Changelogs that write themselves</h3>
-        <p>Drops merged PRs into a draft release. Categorizes them by label. You hit "publish" once and look like you spent an hour writing release notes.</p>
+        <p>Collects merged PRs into a draft release, sorted by label. You hit "publish" and look like you spent an hour on it.</p>
         <div class="tag">github.com/release-drafter</div>
       </article>
       <article>
         <span class="pill hot">tool</span>
         <h4>lazygit</h4>
-        <h3>A terminal UI that makes git approachable</h3>
-        <p>Run <code>brew install lazygit</code>, then <code>lazygit</code> in any repo. Diffs, staging, branches, merges — all in a keyboard-driven dashboard. Beginners actually <em>get</em> git after a week here.</p>
+        <h3>A friendlier git in your terminal</h3>
+        <p>Run <code>brew install lazygit</code>, then <code>lazygit</code> in any repo. Diffs, staging, branches, and merges in one keyboard-driven dashboard. After a week in it, beginners <em>get</em> git.</p>
         <div class="tag">github.com/jesseduffield/lazygit</div>
       </article>
       <article>
         <span class="pill accent">repo</span>
         <h4>github/gitignore</h4>
         <h3>Every <code>.gitignore</code> you'll ever need</h3>
-        <p>Official, curated <code>.gitignore</code> templates for every language and framework. Copy the right one once. Never wonder again.</p>
+        <p>Official <code>.gitignore</code> templates for every language and framework. Copy the right one.</p>
         <div class="tag">github.com/github/gitignore</div>
       </article>
       <article>
         <span class="pill warm">action</span>
         <h4>actions/labeler</h4>
         <h3>Auto-label PRs by file path</h3>
-        <p>Changes in <code>/docs</code>? Gets a <code>docs</code> label. Changes in <code>/api</code>? Gets a <code>backend</code> label. Five-minute setup, lifetime payoff.</p>
+        <p>Changes in <code>/docs</code> get a <code>docs</code> label. Changes in <code>/api</code> get a <code>backend</code> label. Takes five minutes to set up.</p>
         <div class="tag">github.com/actions/labeler</div>
       </article>
       <article>
         <span class="pill hot">tool</span>
         <h4>act</h4>
         <h3>Run GitHub Actions on your laptop</h3>
-        <p>Test your CI workflow locally before pushing. Stops the "push, wait two minutes, watch it fail, push again" loop that eats afternoons.</p>
+        <p>Test your CI workflow before pushing. Saves you from "push, wait two minutes, watch it fail, push again."</p>
         <div class="tag">github.com/nektos/act</div>
       </article>
       <article>
         <span class="pill accent">extension</span>
         <h4>refined-github</h4>
-        <h3>Browser extension that fixes github.com</h3>
-        <p>A pile of small UX improvements to the GitHub web UI. Once you have it, you can't go back. Browse PRs, issues, and diffs at twice the speed.</p>
+        <h3>Fixes for the github.com website</h3>
+        <p>A browser extension with a pile of small improvements for PRs, issues, and diffs. Once you have it, you can't go back.</p>
         <div class="tag">github.com/refined-github</div>
       </article>
       <article>
         <span class="pill warm">workflow</span>
         <h4>peter-evans/create-pull-request</h4>
         <h3>Have a bot open PRs for you</h3>
-        <p>Need to bump a dependency, regenerate types, sync a translation file? This action stages the change and opens a PR. Quiet coworker, working overnight.</p>
+        <p>Need to bump a dependency, regenerate types, or sync a translation file? This action makes the change and opens a PR while you sleep.</p>
         <div class="tag">github.com/peter-evans</div>
       </article>
     </div>
@@ -782,8 +720,7 @@ jobs:
 
   <!-- ============ CHEAT SHEET ============ -->
   <section class="main" id="cheat">
-    <h4>07 · Cheat sheet</h4>
-    <h2>The page you screenshot.</h2>
+    <h2>The cheat sheet</h2>
 
     <div class="twoup">
       <div class="label">Daily loop</div>
@@ -794,7 +731,7 @@ git push</code></pre>
     </div>
 
     <div class="twoup">
-      <div class="label">Branch + PR</div>
+      <div class="label">Branch and PR</div>
 <pre style="margin-top:0"><code>git checkout -b my-branch
 # ...edit, commit, push...
 gh pr create
@@ -833,39 +770,35 @@ gh run watch                # watch CI run live</code></pre>
 
   <!-- ============ CLOSE ============ -->
   <section class="main">
-    <h4>08 · Going further</h4>
-    <h2>What to learn next, in order.</h2>
+    <h2>What to learn next</h2>
 
     <ol class="ladder">
       <li>
         <h3>Get fluent with <code>gh</code></h3>
-        <p>Replace browser tabs with terminal commands one at a time. PRs, issues, releases, even repo creation. Velocity compounds.</p>
+        <p>Replace browser tabs with terminal commands one at a time: PRs, issues, releases, even creating repos.</p>
       </li>
       <li>
         <h3>Write a real Action</h3>
-        <p>Pick one repetitive task — running tests, deploying, sending Slack notifications. Automate it. The first one is hardest. After that you'll see opportunities everywhere.</p>
+        <p>Pick one repetitive task, like running tests, deploying, or sending Slack notifications, and automate it. The first one is the hardest.</p>
       </li>
       <li>
-        <h3>Set up branch protection on main</h3>
-        <p>In Settings → Branches, require PRs before merging to main. Even solo, this is the move. It enforces the rhythm.</p>
+        <h3>Protect your main branch</h3>
+        <p>In Settings → Branches, require PRs before merging to main. Do it even if you're solo.</p>
       </li>
       <li>
         <h3>Add a <code>CLAUDE.md</code> or <code>AGENTS.md</code></h3>
-        <p>Document the repo's architecture, conventions, and safety rules in a markdown file at the root. Your AI assistants read it on every session. Future-you reads it on Monday mornings.</p>
+        <p>Write down the repo's architecture, conventions, and safety rules in a markdown file at the root. Your AI assistant reads it every session.</p>
       </li>
       <li>
-        <h3>Use Codespaces for the messy experiments</h3>
-        <p>A full dev environment in the browser, spun up from any repo, for free up to a limit. Perfect for "I want to try this on a fresh setup without messing up my laptop."</p>
+        <h3>Try messy ideas in Codespaces</h3>
+        <p>A full dev environment in the browser, spun up from any repo, free up to a limit. Good for trying a fresh setup without messing up your laptop.</p>
       </li>
     </ol>
 
     <div class="note">
-      <h4>The point</h4>
+      <h4>Start with four</h4>
       <p>
-        You don't need to memorize git. You need to memorize <em>four commands and one mantra</em>:
-        <strong>status → add → commit → push.</strong> Everything else is something you Google
-        in the moment, once, ever. The rest of GitHub — PRs, Actions, the CLI — gets cheaper to
-        use the more you use it. Start small. Ship often. Every L is a W.
+        Memorize <strong>status → add → commit → push.</strong> You can look up everything else when you need it. Start small, ship often. Every L is a W.
       </p>
     </div>
   </section>
@@ -873,9 +806,7 @@ gh run watch                # watch CI run live</code></pre>
   <footer class="signoff main">
     <p class="name">—Lupo</p>
     <p class="small">
-      Field Handbook · Vol. 02 · 2026-05-20 · Built in a single HTML file because that's the point.<br>
-      Sources: <code>~/Agents/05-ai-insights/claude-code/</code> · <code>~/Agents/ObsidianVault/01_Ideas/blog-post-topics.md</code><br>
-      Voice: direct, no slop, every L is a W. Find the next volume in your inbox.
+      The Mess is the Method
     </p>
   </footer>
 

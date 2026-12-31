@@ -21,7 +21,7 @@
       --paper-deep: oklch(0.93 0.022 85);
       --line:       oklch(0.86 0.03 80);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -40,7 +40,6 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.82 0.14 145);
       --code-red:   oklch(0.74 0.16 25);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
@@ -67,13 +66,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -108,9 +101,8 @@
       padding: 0.9rem clamp(1rem, 7vw, 5rem) 0;
     }
     a.back {
-      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
-      letter-spacing: 0.03em;
       color: var(--ink-mute);
       text-decoration: none;
     }
@@ -151,26 +143,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.1rem);
       font-weight: 800;
@@ -188,13 +161,6 @@
       max-width: 56ch;
       line-height: 1.5;
     }
-    .scrawl {
-      font-family: 'Caveat', cursive;
-      font-size: 1.5rem;
-      color: var(--margin);
-      transform: rotate(-1.5deg);
-      line-height: 1.2;
-    }
     .byline {
       display: flex;
       gap: 0.9rem;
@@ -202,16 +168,9 @@
       flex-wrap: wrap;
       font-size: 0.86rem;
       color: var(--ink-mute);
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       margin-top: 0.4rem;
     }
-    .byline .pill {
-      background: var(--paper-alt);
-      border: 1px solid var(--paper-deep);
-      padding: 0.2em 0.7em;
-      border-radius: 999px;
-    }
-    .byline .pill.verified { color: var(--sage); border-color: var(--sage-wash); background: var(--sage-wash); }
 
     /* INTRO — the compass --------------------------------- */
     .lede {
@@ -266,13 +225,10 @@
       margin: 3.2rem 0 1.8rem;
     }
     .section-rule .num {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
-      letter-spacing: 0.1em;
       color: var(--margin);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
+      white-space: nowrap; font-variant-numeric: tabular-nums; }
     .section-rule .line { flex: 1; height: 1px; background: var(--rule); }
 
     /* CARDS ----------------------------------------------- */
@@ -291,38 +247,13 @@
       content: attr(data-n);
       position: absolute;
       top: -0.7rem; left: 1.4rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
       color: var(--paper);
       background: var(--ink);
       padding: 0.2em 0.7em;
       border-radius: 999px;
-    }
-    .oops {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 0.55rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.5rem;
-    }
-    .oops .label {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--danger);
-      background: var(--danger-wash);
-      border: 1px solid oklch(0.85 0.06 27);
-      padding: 0.18em 0.6em;
-      border-radius: 6px;
-      white-space: nowrap;
-    }
-    .oops .label.amber {
-      color: oklch(0.48 0.12 68);
-      background: var(--amber-wash);
-      border-color: oklch(0.85 0.08 80);
     }
     .card h3 {
       font-size: clamp(1.25rem, 1.05rem + 1vw, 1.7rem);
@@ -357,10 +288,9 @@
     .terminal .bar i.g { background: oklch(0.72 0.16 145); }
     .terminal .bar .title {
       margin-left: 0.5rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--code-mute);
-      letter-spacing: 0.03em;
     }
     .terminal .body {
       padding: 0.95rem 1.1rem 1.05rem;
@@ -409,10 +339,8 @@
     }
     .footgun b, .tip b {
       display: inline-flex; align-items: center; gap: 0.4rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-right: 0.4rem;
     }
     .footgun b { color: var(--danger); }
@@ -438,16 +366,9 @@
     }
     .closing h2 { font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.1rem); }
     .closing p { color: var(--ink-soft); }
-    .closing .mantra {
-      font-family: 'Caveat', cursive;
-      font-size: 1.7rem;
-      color: var(--margin);
-      transform: rotate(-1deg);
-      line-height: 1.25;
-    }
     .signoff {
       margin-top: 1.4rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.84rem;
       color: var(--ink-mute);
       display: flex;
@@ -456,7 +377,6 @@
       flex-wrap: wrap;
     }
     .signoff span:last-child { min-width: 0; }
-    .signoff .dash { color: var(--margin); }
 
     .tldr {
       margin: 1.4rem 0 0;
@@ -467,7 +387,7 @@
       font-size: 0.92rem;
       color: oklch(0.3 0.06 145);
     }
-    .tldr b { font-family: 'Geist Mono', monospace; font-size: 0.72rem; letter-spacing: 0.07em; text-transform: uppercase; }
+    .tldr b { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; }
 
     ::selection { background: var(--margin-soft); }
     @media (max-width: 760px) {
@@ -475,13 +395,13 @@
       .compass .two { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 560px) {
-      .oops { gap: 0.4rem; }
+
       .terminal .body { font-size: 0.79rem; }
     }
   </style>
 </head>
 <body>
-  <div class="back-row"><a class="back" href="../index.html">&larr; all entries</a></div>
+  <div class="back-row"><a class="back" href="../index.html">&larr; All guides</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -489,42 +409,34 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>FIELD NOTES</span><span class="dot">●</span>
-        <span>GIT &amp; GITHUB</span><span class="dot">●</span>
-        <span>2026-05-30</span>
-        <span class="tag">07</span>
-      </div>
       <h1>The Undo Book <span class="arrow">↩</span></h1>
-      <p class="scrawl">"oh no" → "oh phew" in one command</p>
-      <p class="dek">Twelve panics every beginner hits with Git, and the calm fix for each. The thing nobody tells you up front: <strong>Git almost never throws your work away.</strong> It just stops pointing at it. Once that clicks, most "I broke everything" moments turn into a one-line walk-back.</p>
+      <p class="dek">Twelve panics every Git beginner hits, and the calm fix for each. Git almost never throws your work away, so most of them are one command from fixed.</p>
       <div class="byline">
-        <span class="pill verified">verified</span>
-        <span>Open notebook · keep it bookmarked · every command adversarially verified</span>
+        <span>&mdash;Lupo · Vol. 07 · May 30, 2026</span>
       </div>
     </header>
 
     <section class="lede">
-      <p>I used to treat Git like a tripwire. One wrong command and the work was gone — that was the story in my head. It took getting burned a few times to learn the opposite: a commit is just a <strong>snapshot plus a label</strong>, and labels are the cheapest thing in Git to move. "I lost my commits" almost always means "the label slid off them," not "they're deleted." The work is usually still on disk, waiting to be pointed at again.</p>
-      <p>So before the twelve scenarios, here are the two tools that make nearly everything on this page recoverable. When the panic hits, I reach for these first — they tell me what state I'm actually in before I touch anything.</p>
+      <p>I used to treat Git like a tripwire. One wrong command and the work was gone, or so I thought. It took getting burned a few times to learn that a commit is a <strong>snapshot plus a label</strong>, and labels are easy to move. "I lost my commits" almost always means the label slid off. The work is usually still on disk.</p>
+      <p>Two tools make nearly everything on this page recoverable. When panic hits, I run these first to see what state I'm in before I touch anything.</p>
 
       <div class="compass">
-        <h3>🧭 The two-tool compass</h3>
+        <h3>Look before you fix</h3>
         <div class="two">
           <div class="tool">
             <code>git status</code>
-            <p>Where am I, what's changed, what's staged. The map. Run it before <em>and</em> after any fix — half of all panics evaporate the moment you can see the actual state instead of imagining the worst.</p>
+            <p>Shows which branch you're on, what's changed, and what's staged. Run it before <em>and</em> after any fix. Half of all panics end once you can see what actually happened.</p>
           </div>
           <div class="tool">
             <code>git reflog</code>
-            <p>Git's private logbook of every place HEAD has ever stood. This is the undo-for-the-undo. If a commit "vanished," its hash is almost certainly still written here — read it back and re-attach a label.</p>
+            <p>Git's log of every place HEAD (the commit you're on) has been. If a commit "vanished," its hash is almost certainly still in here, and you can point a branch back at it.</p>
           </div>
         </div>
       </div>
     </section>
 
     <div class="section-rule">
-      <span class="num">// the twelve panics</span>
+      <span class="num">The twelve panics</span>
       <span class="line"></span>
     </div>
 
@@ -532,246 +444,234 @@
 
       <!-- 01 -->
       <article class="card" data-n="01" id="wrong-message">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The garbage commit message you already hit enter on</h3>
-        <p class="what">Nothing's broken. A commit is a snapshot plus a message, and since this one hasn't been pushed, it lives only on this machine. The message isn't carved in stone — it's just metadata on the latest commit, and Git lets you rewrite the latest commit's message any time before it leaves your laptop.</p>
+        <h3>You typed a garbage commit message</h3>
+        <p class="what">Nothing's broken. This commit hasn't been pushed, so it lives only on this machine, and Git lets you rewrite the latest commit's message any time before it leaves your laptop.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">fix the message — unpushed</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Fix the message</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit <span class="f">--amend</span> -m <span class="s">"the message you actually meant"</span></span><span class="note">Replaces the last commit's message in one shot. Files stay exactly as they were.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit <span class="f">--amend</span> -m <span class="s">"the message you actually meant"</span></span><span class="note">Replaces the last commit's message. Files stay exactly as they were.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit <span class="f">--amend</span></span><span class="note">Same thing, but opens your editor for a longer message. Save and close to apply.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log -1 <span class="f">--oneline</span></span><span class="note">Confirms the new message stuck.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b><code>--amend</code> only rewrites the <em>most recent</em> commit, and only safely while it's unpushed. If it already went up, amending makes local history disagree with the remote and the next plain push gets rejected (that's card 08's territory). And if the bad message is two or three commits back, amend can't reach it.</p>
-          <p class="tip"><b>◆ claude code</b>Tell it <em>"fix my last commit message to say X"</em> and it runs the amend for you — handy when you can't remember whether it's <code>--amend</code>, <code>--edit</code>, or something else.</p>
+          <p class="footgun"><b>Heads up</b><code>--amend</code> only reaches the <em>most recent</em> commit, and it's only safe while that commit is unpushed. If it already went up, your history stops matching the remote and the next plain push gets rejected (see card 08).</p>
+          <p class="tip"><b>Claude Code</b>Say <em>"fix my last commit message to say X"</em> and it runs the amend for you. Handy when you can't remember whether it's <code>--amend</code>, <code>--edit</code>, or something else.</p>
         </div>
       </article>
 
       <!-- 02 -->
       <article class="card" data-n="02" id="forgot-file">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The file you left out of the commit</h3>
-        <p class="what">A commit is a snapshot of whatever was <em>staged</em> the moment you ran it. The forgotten file wasn't staged, so Git didn't include it. Nothing's lost — the file is still in your folder, just not recorded in that snapshot yet. Stage it now and fold it into the same commit instead of making a second one.</p>
+        <h3>You left a file out of the commit</h3>
+        <p class="what">A commit only includes what was <em>staged</em> when you ran it, and the forgotten file wasn't. It's still in your folder. Stage it now and fold it into the same commit.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">fold the file into the last commit</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Fold the file into the last commit</span></div>
           <div class="body">
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> add path/to/forgotten-file</span><span class="note">Stage what you left out (or 'git add .' to grab everything that changed).</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit <span class="f">--amend --no-edit</span></span><span class="note">Re-do the last commit with the file folded in. --no-edit keeps your original message.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit <span class="f">--amend --no-edit</span></span><span class="note">Redo the last commit with the file in it. --no-edit keeps your original message.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>Amend gives the commit a brand-new ID — fine while it only lives on your machine. If you already pushed, a plain <code>git push</code> gets rejected and you'd need <code>git push --force-with-lease</code>, which can stomp a teammate's work. If it's already shared, just make a fresh second commit. No shame in two commits.</p>
-          <p class="tip"><b>◆ claude code</b>Say <em>"I forgot to include a file in my last commit"</em> and it checks whether that commit was pushed before picking amend vs. a follow-up — so you never rewrite shared history by accident.</p>
+          <p class="footgun"><b>Heads up</b>Amend gives the commit a brand-new ID, which is fine while it only lives on your machine. If you already pushed, you'd need <code>git push --force-with-lease</code>, which can stomp a teammate's work. Just make a second commit instead.</p>
+          <p class="tip"><b>Claude Code</b>Say <em>"I forgot to include a file in my last commit."</em> It checks whether that commit was pushed before picking amend or a follow-up.</p>
         </div>
       </article>
 
       <!-- 03 -->
       <article class="card" data-n="03" id="undo-keep-changes">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>Undo the last commit, keep every change</h3>
-        <p class="what">A commit is a bookmark pointing at a snapshot — it isn't your files. <code>git reset --soft HEAD~1</code> moves the bookmark back by one commit and leaves every edit exactly where it was, now staged and ready to re-commit. The commit disappears from the log; the work stays in <code>git status</code>. And the move itself is logged in the reflog, so even this undo is undoable.</p>
+        <h3>You committed too soon</h3>
+        <p class="what"><code>git reset --soft HEAD~1</code> moves your branch back one commit and leaves every edit where it was, staged and ready to re-commit. The commit disappears from the log and the work shows up in <code>git status</code>. The reflog records the move too, so you can undo this undo.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">un-commit, keep the work</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Un-commit, keep the work</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Removes the last commit, keeps all its changes staged, ready to re-commit.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">Confirms your work is still there — files show as staged, nothing lost.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Removes the last commit, keeps all its changes staged.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">Confirms your work is still there. Files show as staged.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The trap is reaching for <code>--hard</code>. <code>git reset --hard HEAD~1</code> undoes the commit <em>and wipes the changes</em> — the exact opposite of what you want here. For this panic it's always <code>--soft</code>. Want the changes unstaged instead (back to plain edits)? Use <code>--mixed</code>. Both keep your work; only <code>--hard</code> destroys it.</p>
-          <p class="tip"><b>◆ claude code</b>Not sure which reset flag you ran? Ask it to read <code>git reflog</code> — it shows every move HEAD made, so even an accidental commit can be pointed back to.</p>
+          <p class="footgun"><b>Heads up</b><code>git reset --hard HEAD~1</code> undoes the commit <em>and wipes the changes</em>, so use <code>--soft</code> here. If you want the changes unstaged, use <code>--mixed</code>. Both keep your work.</p>
+          <p class="tip"><b>Claude Code</b>Not sure which reset flag you ran? Ask it to read <code>git reflog</code>, which shows every move HEAD made.</p>
         </div>
       </article>
 
       <!-- 04 -->
       <article class="card" data-n="04" id="throw-away-edits">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The edits you wish you never made</h3>
-        <p class="what">When you edit a file but haven't committed, Git still has a clean copy of the last committed version in its back pocket. Your ugly edits only live in the file on disk — Git hasn't recorded them. "Getting the file back" isn't undoing anything deep; it's telling Git to overwrite the mess with the copy it already saved. The lesson that dropped my panic: nothing's lost until you commit, and even after you save garbage, the good version is one command away.</p>
+        <h3>You want to throw away your edits</h3>
+        <p class="what">If you haven't committed your edits, Git still has a clean copy of the last committed version. "Getting the file back" means telling Git to overwrite the mess with that copy. Even after you save garbage, the good version is one command away.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">snap a file back to its committed state</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Put a file back to its committed state</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">If the file shows as 'modified' (red), your edits were never committed — the clean copy is safe.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore path/to/file.txt</span><span class="note">Throw away your edits, pull back the last committed version of that one file.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--staged</span> path/to/file.txt</span><span class="note">Only if you already 'git add'-ed it (shows green). Un-stages it, then run the line above.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">If the file shows as 'modified' (red), your edits were never committed and the clean copy is safe.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore path/to/file.txt</span><span class="note">Throws away your edits and brings back the last committed version of that one file.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--staged</span> path/to/file.txt</span><span class="note">Only if you already 'git add'-ed it (shows green). Unstages it, then run the line above.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b><code>git restore</code> deletes your current edits with no trash can — if there's any chance you want a scrap of what you typed, copy it somewhere first. And it only rescues files you <em>never committed</em>. Once the bad version is committed, restore won't reach back past it — that's a job for revert or reflog.</p>
-          <p class="tip"><b>◆ claude code</b>Say <em>"I hate my changes to this file, give me back the committed version"</em> — it reads <code>git status</code>, spots whether the file is staged, and runs the right restore so you don't guess which path you're on.</p>
+          <p class="footgun"><b>Heads up</b><code>git restore</code> deletes your current edits with no trash can, so copy anything you might want first. It only helps with edits you <em>never committed</em>. Once the bad version is committed, you need revert or reflog.</p>
+          <p class="tip"><b>Claude Code</b>Say <em>"I hate my changes to this file, give me back the committed version."</em> It checks whether the file is staged and runs the right restore.</p>
         </div>
       </article>
 
       <!-- 05 -->
       <article class="card" data-n="05" id="committed-to-main">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>Committed straight to main</h3>
-        <p class="what">Nothing is broken. A commit on <code>main</code> is just a labeled save point, and the <code>main</code> label is one of the cheapest things to move. The work is safe in that commit — all you're doing is copying the label onto a new branch, then sliding <code>main</code> back one step to where it was.</p>
+        <h3>You committed straight to main</h3>
+        <p class="what">Your work is safe in that commit. You're making a new branch that points at it, then sliding <code>main</code> back one step to where it was.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">move the commit onto a branch where it belongs</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Move the commit onto a branch</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c feature-branch</span><span class="note">New branch right here — it points at your commit, so the work is safe.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Hop back to main so you can rewind it.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Move main back one commit. --soft keeps the changes; they're already safe on feature-branch.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch feature-branch</span><span class="note">Back to your branch — keep working like you meant to all along.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c feature-branch</span><span class="note">New branch right here. It points at your commit, so the work is safe.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Go back to main so you can rewind it.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Moves main back one commit. --soft keeps the changes, which are already safe on feature-branch.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch feature-branch</span><span class="note">Back to your branch. Keep working.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>This rewinds local history, so it's only safe before you've pushed <code>main</code>. If the commit already went up, don't reset — run <code>git revert HEAD</code> instead, which adds a fresh commit that cancels the change without rewriting what others pulled.</p>
-          <p class="tip"><b>◆ claude code</b>I had it read my reflog and confirm the commit was still local before touching reset, so I knew the rewind was safe.</p>
+          <p class="footgun"><b>Heads up</b>This is only safe before you've pushed <code>main</code>. If the commit already went up, run <code>git revert HEAD</code> instead, which adds a new commit that cancels the change without rewriting what others pulled.</p>
+          <p class="tip"><b>Claude Code</b>I had it read my reflog and confirm the commit was still local before I touched reset.</p>
         </div>
       </article>
 
       <!-- 06 -->
       <article class="card" data-n="06" id="lost-commits">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The commits that "vanished" after a bad reset</h3>
-        <p class="what">The first time a hard reset ate my work, I was sure it was gone. It wasn't. Git almost never throws commits away — <code>reset</code> just moved the branch pointer backward, leaving the old commits floating, still on disk, just unlabeled. The reflog remembers every place HEAD has stood, so "vanished" really means "no longer pointed at." Find the old position, point a branch back at it.</p>
+        <h3>Your commits "vanished" after a reset</h3>
+        <p class="what">The first time a hard reset ate my work, I was sure it was gone. It wasn't. <code>reset</code> had moved the branch pointer backward and left the old commits on disk with no label. Find the old position in the reflog and point a branch back at it.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">recover floating commits via the reflog</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Recover commits from the reflog</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reflog</span><span class="note">Every recent HEAD position, newest first. The line just before your bad reset is the one you want — note its short hash.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> show a1b2c3d</span><span class="note">Peek at that hash to confirm it's the work you thought you lost, before touching anything.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c rescue a1b2c3d</span><span class="note">Safest move: bring it back on a NEW branch, leaving your current one untouched.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--hard</span> a1b2c3d</span><span class="note">Or, if you're sure: snap the current branch back. Only with a clean working tree.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reflog</span><span class="note">Every recent HEAD position, newest first. You want the line just before your bad reset. Note its short hash.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> show a1b2c3d</span><span class="note">Look at that hash to confirm it's the work you lost, before touching anything.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c rescue a1b2c3d</span><span class="note">Safest move: bring it back on a NEW branch and leave your current one alone.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--hard</span> a1b2c3d</span><span class="note">Or, if you're sure, move the current branch back. Only with a clean working tree.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>Running <code>git reset --hard</code> to recover while you have uncommitted edits open — the hard reset wipes the working tree too, trading one loss for another. Recover onto <code>git switch -c rescue &lt;hash&gt;</code> first, look at it, then decide. And don't wait forever: unreachable reflog entries get pruned eventually (weeks, not months), so the rescue window isn't open indefinitely.</p>
-          <p class="tip"><b>◆ claude code</b>Paste your <code>git reflog</code> output and it points at the exact line your good commit lives on — no squinting at a wall of SHAs guessing which hash to recover.</p>
+          <p class="footgun"><b>Heads up</b><code>git reset --hard</code> also wipes any uncommitted edits you have open, trading one loss for another. Recover onto a rescue branch first, look at it, then decide. Don't wait too long, because unreachable reflog entries get pruned after weeks, not months.</p>
+          <p class="tip"><b>Claude Code</b>Paste your <code>git reflog</code> output and it points at the line your good commit lives on.</p>
         </div>
       </article>
 
       <!-- 07 -->
       <article class="card" data-n="07" id="committed-secret">
-        <div class="oops"><span class="label">oh no</span> <span class="label amber">secret</span></div>
-        <h3>You committed your .env (or an API key)</h3>
-        <p class="what">Git did exactly what you told it — it photographed every staged file, <code>.env</code> included, and froze it into history. The file isn't so much "in" the repo as <em>photographed by it</em>: deleting the line now doesn't remove it from the old snapshot. That's the part that trips everyone up — undoing the commit and scrubbing the secret from history are two separate jobs. And the first question isn't a Git question at all: <strong>did this leave your machine yet?</strong></p>
+        <h3>You committed your .env or an API key</h3>
+        <p class="what">Git saved every staged file into history, <code>.env</code> included, and deleting the line now doesn't remove it from the old snapshot. Undoing the commit and scrubbing the secret from history are two separate jobs. Which one you need depends on this: <strong>did it leave your machine yet?</strong></p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">un-commit + ignore — secret was NOT pushed</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Un-commit and ignore</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log <span class="f">--oneline</span> -1</span><span class="note">Confirm the bad commit is the most recent one.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Undo just that commit — files stay on disk, still staged, nothing lost.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log <span class="f">--oneline</span> -1</span><span class="note">Confirm the bad commit is the latest one.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reset <span class="f">--soft</span> HEAD~1</span><span class="note">Undo just that commit. Files stay on disk, still staged.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span>echo <span class="s">".env"</span> &gt;&gt; .gitignore</span><span class="note">Tell Git to stop tracking .env from now on.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--staged</span> .env</span><span class="note">Unstage the secret so the next commit won't grab it again.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit -m <span class="s">"ignore .env"</span> -- .gitignore</span><span class="note">Commit ONLY the ignore rule (the '-- .gitignore' keeps unrelated staged work out of this commit).</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--staged</span> .env</span><span class="note">Unstage the secret so the next commit won't grab it.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> add .gitignore</span><span class="note">Stage the ignore rule.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> commit -m <span class="s">"ignore .env"</span> -- .gitignore</span><span class="note">Commit ONLY the ignore rule. The '-- .gitignore' keeps other staged work out of this commit.</span></span>
           </div>
         </div>
-        <p class="tldr"><b>where did my secret go?</b> &nbsp;Your <code>.env</code> is intentionally still on disk — just untracked now. That's correct; you want your local env file. It's only gone from Git's tracking, not from your folder.</p>
+        <p class="tldr"><b>Where did my secret go?</b> &nbsp;Your <code>.env</code> is still in your folder, because you need it locally. Git just isn't tracking it anymore.</p>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The trap is thinking this is enough <em>after you've pushed</em>. The moment a secret hits a shared remote, treat it as leaked — bots scrape public commits for keys within minutes. <code>reset --soft</code> only rewrites local history; it can't claw back what GitHub already has. So if it pushed: <strong>rotate the key first</strong> (revoke, regenerate), <em>then</em> clean history. And if the secret is buried several commits back or already shared, the real scrub tool is <code>git filter-repo</code> (or the BFG) — not <code>git rebase -i</code>, which blindly rewrites shared history.</p>
-          <p class="tip"><b>◆ claude code</b>It can read your <code>git log</code>, tell you whether the bad commit actually pushed, and walk the exact reset-or-rotate path for your case instead of guessing.</p>
+          <p class="footgun"><b>Heads up</b>This isn't enough <em>after you've pushed</em>. Bots scrape public commits for keys within minutes, so treat the key as leaked: <strong>rotate it first</strong> (revoke, regenerate), <em>then</em> clean history. If the secret is several commits back or already shared, scrub it with <code>git filter-repo</code> or the BFG, not <code>git rebase -i</code>, which blindly rewrites shared history.</p>
+          <p class="tip"><b>Claude Code</b>It can read your <code>git log</code>, tell you whether the bad commit was pushed, and walk you through the reset or the rotation.</p>
         </div>
       </article>
 
       <!-- 08 -->
       <article class="card" data-n="08" id="undo-pushed">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>I pushed a broken commit and people may have pulled it</h3>
-        <p class="what">Here's what unstuck me: once a commit is on the remote and someone might have pulled it, the history isn't mine alone anymore. Rewriting it (reset, force-push) would yank the ground out from under everyone else's clone. The clean move is to add a <em>new</em> commit that cancels the old one out. <code>git revert</code> builds the inverse of the bad commit and stacks it on top — the broken change is gone, the timeline stays honest, everyone's pull still lines up.</p>
+        <h3>You pushed a broken commit</h3>
+        <p class="what">Once a commit is on the remote and someone might have pulled it, the history isn't only yours. Rewriting it with a reset and force-push breaks everyone else's clone. <code>git revert</code> adds a <em>new</em> commit that cancels the bad one out, so the broken change is gone and everyone's pull still lines up.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">cancel a shared commit safely</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Cancel a shared commit safely</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log <span class="f">--oneline</span> -5</span><span class="note">Find the broken commit, copy its short hash from the list.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> revert &lt;hash&gt;</span><span class="note">Builds a new commit that undoes that one. An editor opens for the message — save and close.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push</span><span class="note">A plain push, no force — the fix goes out as a normal commit everyone pulls cleanly.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log <span class="f">--oneline</span> -5</span><span class="note">Find the broken commit and copy its short hash.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> revert &lt;hash&gt;</span><span class="note">Makes a new commit that undoes that one. An editor opens for the message. Save and close.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push</span><span class="note">A plain push, no force. Everyone pulls the fix cleanly.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The reflex is <code>git reset</code> + <code>git push --force</code> to make the bad commit "never happen." On a shared branch that rewrites history out from under your teammates — their next pull conflicts or silently drops the fix. Force-push is for branches only <em>you</em> touch. The second anyone else has the commit, <code>revert</code> is the safe path.</p>
-          <p class="tip"><b>◆ claude code</b>Paste the broken diff and ask which commit to revert — it reads <code>git log</code>, spots the right hash, and writes the revert message for you.</p>
+          <p class="footgun"><b>Heads up</b>On a shared branch, <code>git reset</code> plus <code>git push --force</code> means your teammates' next pull conflicts or silently drops the fix. Only force-push branches that nobody but <em>you</em> touches.</p>
+          <p class="tip"><b>Claude Code</b>Paste the broken diff and ask which commit to revert. It finds the hash in <code>git log</code> and writes the revert message.</p>
         </div>
       </article>
 
       <!-- 09 -->
       <article class="card" data-n="09" id="pull-conflict-mess">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The pull that started a fight</h3>
-        <p class="what">A pull is two moves stitched together: fetch the remote work, then merge it into yours. The merge is where it bit me. Git tried to fold their changes into mine, hit spots where both sides edited the same lines, and stopped cold rather than guess. Those <code>CONFLICT</code> lines aren't broken code or lost work — they're Git handing you both versions and saying "I won't pick for you." Nothing's committed yet, so there's always a clean way back out.</p>
+        <h3>Your pull hit a conflict</h3>
+        <p class="what">A pull fetches the remote work, then merges it into yours. If both sides edited the same lines, Git stops instead of guessing. Those <code>CONFLICT</code> lines are Git handing you both versions so you can pick. Nothing's committed yet, so you can always back out.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">bail out, or resolve and finish</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Bail out, or resolve and finish</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> merge <span class="f">--abort</span></span><span class="note">The panic button — rewinds the pull, puts you back exactly where you were, conflicts gone.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">After aborting, confirms you're clean. Or if you want to push through: lists every file still in conflict.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--ours</span> path/to/file</span><span class="note">Keep YOUR version of one file (or --theirs for the incoming one). The standard "I want this side" idiom.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> merge <span class="f">--abort</span></span><span class="note">The panic button. Undoes the merge and puts you back where you were.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">After aborting, confirms you're clean. If you're resolving instead, it lists every file still in conflict.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> restore <span class="f">--ours</span> path/to/file</span><span class="note">Keep YOUR version of one file (or --theirs for the incoming one).</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> add . &amp;&amp; <span class="g">git</span> commit</span><span class="note">Once you've removed the conflict markers and kept the lines you want, this finishes the merge.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The reflex is to delete the whole repo and re-clone. Don't — your unpushed commits live only on this machine and a fresh clone wipes them. <code>git merge --abort</code> is the real undo. Also: the <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> lines are Git's markers, not your code — leaving even one ships a broken file. And restoring or editing a file alone doesn't end the merge; you still need to <code>commit</code> (or <code>--abort</code>) to close it out.</p>
-          <p class="tip"><b>◆ claude code</b>Drop a conflicted file in and ask what each side was trying to do — it reads both branches' intent so you resolve by meaning, not by guessing which block to keep.</p>
+          <p class="footgun"><b>Heads up</b>Don't delete the repo and re-clone. Your unpushed commits live only on this machine, and that wipes them. Leaving even one <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt;</code> / <code>=======</code> / <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt;</code> marker ships a broken file. Editing the files doesn't end the merge either, so finish with <code>commit</code> or <code>--abort</code>.</p>
+          <p class="tip"><b>Claude Code</b>Give it a conflicted file and ask what each side was trying to do, so you can resolve by meaning.</p>
         </div>
       </article>
 
       <!-- 10 -->
       <article class="card" data-n="10" id="forgot-stash">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The stash that vanished days ago</h3>
-        <p class="what">Nothing got lost. A stash is just a saved bundle of changes Git set aside on a hidden shelf so your working tree could go back to clean. It doesn't expire on its own. The panic comes from forgetting the shelf exists, not from Git throwing the work away. Every stash you ever made is still in a list, newest first, waiting to come back.</p>
+        <h3>You forgot about a stash</h3>
+        <p class="what">A stash is a bundle of changes Git set aside so your working tree could go back to clean. It doesn't expire on its own. Every stash you made and didn't drop is still in a list, newest first.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">find it, preview it, bring it back safely</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Find it, preview it, bring it back</span></div>
           <div class="body">
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash list</span><span class="note">Every stash, newest first, labeled stash@{0}, stash@{1}, …</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash show -p stash@{0}</span><span class="note">Preview the actual diff so you confirm it's the one you want before touching anything.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash apply stash@{0}</span><span class="note">Drops the changes back into your files but KEEPS the stash on the shelf as a safety copy.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash drop stash@{0}</span><span class="note">Deletes that one stash — only after you've confirmed the changes landed safely.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash show -p stash@{0}</span><span class="note">Preview the diff to confirm it's the one you want.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash apply stash@{0}</span><span class="note">Puts the changes back in your files but KEEPS the stash as a safety copy.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> stash drop stash@{0}</span><span class="note">Deletes that one stash. Do it after you've confirmed the changes landed.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The reflex is <code>git stash pop</code>, which applies <em>and</em> deletes in one move. Using <code>apply</code> first, then <code>drop</code> once the files look right, means there's always a copy on the shelf if something goes sideways mid-conflict. One more: a stash comes back onto whatever branch you're standing on <em>now</em>, not the one you made it on — check where you are with <code>git status</code> first.</p>
-          <p class="tip"><b>◆ claude code</b>Paste <code>git stash list</code> and it reads the diffs, tells you which stash holds which work, and walks you through applying the right one without nuking the others.</p>
+          <p class="footgun"><b>Heads up</b><code>git stash pop</code> applies <em>and</em> deletes in one move. Use <code>apply</code> first, then <code>drop</code> once the files look right, so there's always a copy. A stash also comes back onto whatever branch you're on <em>now</em>, not the one you made it on, so check <code>git status</code> first.</p>
+          <p class="tip"><b>Claude Code</b>Paste <code>git stash list</code> and it reads the diffs, tells you which stash holds which work, and helps you apply the right one.</p>
         </div>
       </article>
 
       <!-- 11 -->
       <article class="card" data-n="11" id="detached-head">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>"HEAD detached" and you're lost in space</h3>
-        <p class="what">Nothing broke. Detached HEAD just means you checked out a specific commit directly instead of a branch, so you're standing on a snapshot with no branch name attached. Git's fine — it's warning you that any new commits made here won't belong to a branch, so they'd be easy to lose. The fix is just deciding where you actually want to be.</p>
+        <h3>Git says "HEAD detached"</h3>
+        <p class="what">Nothing broke. You checked out a specific commit instead of a branch. Git is warning you that new commits made here won't belong to any branch, so they'd be easy to lose. Decide where you want to be.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">re-attach to a branch</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Get back on a branch</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">Confirms the detached state and shows the commit you're sitting on.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -</span><span class="note">If you just want OUT — jumps back to the branch you were on before.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Or land on a named branch directly (swap main for yours).</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c rescue-branch</span><span class="note">If you made commits here and want to KEEP them — names this spot as a branch so nothing's lost.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> status</span><span class="note">Confirms the detached state and shows the commit you're on.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -</span><span class="note">If you just want OUT. Jumps back to the branch you were on before.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Or go to a named branch (swap main for yours).</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c rescue-branch</span><span class="note">If you made commits here and want to KEEP them. Turns this spot into a branch.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The trap is making commits while detached, then running <code>git switch main</code> to leave — those commits aren't on any branch and look gone. The order that saves you: if you did work here, <code>git switch -c a-new-branch</code> <em>first</em> to anchor it, then switch away. Already left and panicking? <code>git reflog</code> still shows the hash so you can recover it. Detached HEAD isn't the danger — leaving without naming your work is.</p>
-          <p class="tip"><b>◆ claude code</b>Paste the full <code>git status</code> and it reads which commit you're parked on, then tells you whether you have unsaved commits to rescue before switching away.</p>
+          <p class="footgun"><b>Heads up</b>If you did work here, run <code>git switch -c a-new-branch</code> <em>before</em> you switch away. Otherwise those commits aren't on any branch and look gone. If you already left, <code>git reflog</code> still shows the hash.</p>
+          <p class="tip"><b>Claude Code</b>Paste the full <code>git status</code> and it tells you whether you have commits to rescue before you switch.</p>
         </div>
       </article>
 
       <!-- 12 -->
       <article class="card" data-n="12" id="deleted-branch">
-        <div class="oops"><span class="label">oh no</span></div>
-        <h3>The branch I swore I was done with</h3>
-        <p class="what">Here's what calmed me down: deleting a branch doesn't delete the work. A branch is just a sticky note pointing at a commit. I tore off the note, but the commit is still in Git's history. The reflog records every place HEAD has been, so the commit my branch pointed at is still written down — I just read it back and stick a new note on it.</p>
+        <h3>You deleted a branch you needed</h3>
+        <p class="what">A branch is a sticky note pointing at a commit. Deleting it tears off the note, but the commit is still in Git's history. The reflog has the commit my branch pointed at, so I read it back and stick a new note on it.</p>
         <div class="terminal">
-          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">rebuild a deleted branch from the reflog</span></div>
+          <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Rebuild a branch from the reflog</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reflog</span><span class="note">Scroll for the line naming your branch, like 'commit: work on feature'. The 7-char code at the start is the commit.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c feature-thing b12505d</span><span class="note">Rebuild the branch — swap in your real name and the code you found. Recreates it exactly where it was.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log <span class="f">--oneline</span> -1</span><span class="note">Confirm your commits are back — the top line should be the work you thought you lost.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> reflog</span><span class="note">Look for a line about your branch's work, like 'commit: work on feature'. The 7-char code at the start is the commit.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c feature-thing b12505d</span><span class="note">Rebuilds the branch where it was. Swap in your real name and the code you found.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> log <span class="f">--oneline</span> -1</span><span class="note">Confirm it worked. The top line should be the work you thought you lost.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>⚠ footgun</b>The thing that almost tripped me up: if the branch was already <em>merged</em> when I deleted it, none of this is needed — the commits live on the branch I merged into, so I just keep working there. The reflog rescue is for branches deleted with <em>unmerged</em> work on them. And the reflog is local-only and gets pruned over time, so this works on the machine where the branch lived — not a fresh clone, and not forever.</p>
-          <p class="tip"><b>◆ claude code</b>I had it read my reflog and tell me which line was the branch I deleted — saved me squinting at a wall of SHAs guessing which one was mine.</p>
+          <p class="footgun"><b>Heads up</b>If the branch was already <em>merged</em>, you don't need any of this. The commits live on the branch you merged into. The reflog is also local and gets pruned over time, so this only works on the machine where the branch lived, and not forever.</p>
+          <p class="tip"><b>Claude Code</b>I had it read my reflog and tell me which line was the branch I deleted. Beats squinting at a wall of SHAs.</p>
         </div>
       </article>
 
     </div>
 
     <section class="closing">
-      <h2>The one habit underneath all twelve</h2>
-      <p>Look at the cards again and the same shape repeats: <code>git status</code> to see where you are, <code>git reflog</code> when something "disappeared," and a strong bias toward <strong>recovering onto a new branch</strong> instead of resetting in place. Almost nothing on this page is actually destructive except <code>reset --hard</code> and <code>push --force</code> — so those are the only two commands worth slowing down for.</p>
-      <p>What changed things for me wasn't memorizing the fixes. It was believing the premise: the work is usually still there, just unlabeled. Once you stop assuming Git deleted your stuff, the panic drops and the right command gets obvious. Steal what's useful here, and the next time the terminal yells in red, you'll already know it's a "phew," not an "oh no."</p>
-      <p class="mantra">commit small, push often, and let the reflog be your safety net.</p>
-      <div class="signoff"><span class="dash">—</span><span>Lupo · The Mess is the Method · field note no. 07 · 2026-05-30</span></div>
+      <h2>Check first, then fix</h2>
+      <p>Run <code>git status</code> to see where you are and <code>git reflog</code> when something "disappeared," then <strong>recover onto a new branch</strong> instead of resetting in place. The two commands worth slowing down for are <code>reset --hard</code> and <code>push --force</code>.</p>
+      <p>For me, what helped most was believing the work is usually still there. Once you stop assuming Git deleted your stuff, the right command is easier to see.</p>
+      <div class="signoff"><span>&mdash;Lupo</span> <span>The Mess is the Method</span></div>
     </section>
 
   </div>

@@ -36,3 +36,7 @@ Start with `AGENTS.md`. It covers how to run the site, the stack, where things l
 - Visible copy never contains `//`. Do not use a slash comment as a caption.
 - Never pair a huge or clamped number with a side label. Put the count in the sentence, same size as the text around it.
 - Avoid the em dash in copy. Use a period or a comma. Keep the sign-off `—Lupo`.
+- No colored left border on any box. Try-it boxes are dashed, warnings are a soft wash, states get a full hairline.
+- `Geist Mono` is for code. Everything else is `Inter` in sentence case, with no forced capitals.
+- Title first, then a subtitle of 30 words or fewer. No label row above a title.
+- Cut before you add. If a sentence only announces the next one, delete it.

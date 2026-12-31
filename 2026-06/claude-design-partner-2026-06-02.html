@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -39,11 +40,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-plum:  oklch(0.80 0.10 320);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -67,13 +66,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -151,26 +144,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -193,7 +167,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -208,14 +182,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -284,10 +257,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -322,25 +294,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.prompt   { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.design   { background: var(--plum-wash); color: oklch(0.42 0.14 320); }
-    .hack h2 .pill.canvas   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.workflow { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -373,9 +326,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -397,16 +349,13 @@
     .promptcard {
       background: var(--paper-alt);
       border: 1px solid oklch(0.86 0.03 80);
-      border-left: 3px solid var(--accent);
       border-radius: var(--radius-md);
       padding: 0.95rem 1.1rem;
       font-size: 0.95rem;
     }
     .promptcard .lbl {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--accent-ink);
       margin-bottom: 0.4rem;
     }
@@ -420,9 +369,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -442,9 +390,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -453,7 +400,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -474,10 +421,8 @@
     .compare .col.claude { border-top: 3px solid var(--amber); }
     .compare .col.gemini { border-top: 3px solid var(--accent); }
     .compare .col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.5rem;
     }
     .compare .col.claude h4 { color: oklch(0.50 0.13 68); }
@@ -519,7 +464,7 @@
       background: var(--plum); flex: 0 0 auto;
     }
     .knob .say {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--accent-ink);
       margin-top: 0.35rem;
@@ -586,12 +531,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -599,11 +538,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -648,15 +585,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -669,15 +604,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -686,79 +622,53 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 11</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;02</span>
-        <span class="tag">claude</span>
-        <span class="tag">design</span>
-      </div>
-
-      <h1>Designed, not <span class="accent">generated</span> &mdash; twelve moves for directing Claude like a design partner.</h1>
-
-      <p class="deck">
-        Last notebook covered <em>building</em> the app. This one is narrower and
-        harder: making it look like a person made it. Claude can output a real
-        interface from one sentence &mdash; but the default sentence gets you the
-        default look. These are the moves I use to push past that: the design
-        vocabulary, the visual knobs, the AI tells worth killing, and where
-        Gemini still earns a seat. Mostly Artifacts. All learned by iterating
-        in the panel until it stopped looking auto-generated.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Designed, <span class="accent">not generated</span></h1>
+      <p class="deck">Twelve moves for getting Claude past its default look, mostly in Artifacts.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 11 · June 2, 2026 · 11 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~13 min</span>
-        <span><b>Surface</b> · Claude Artifacts + a little Gemini</span>
-        <span><b>Assumes</b> · you've prompted one UI before</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Claude Artifacts + a little Gemini</span>
+        <span><b>Assumes</b> you've prompted one UI before</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          The model writes the markup. You direct the taste. That split is the
-          whole job now, and almost nobody talks about the second half. A blank
-          prompt gets you the house style &mdash; centered everything, a purple
-          gradient, system fonts, padding that's either zero or a mile. Fine for
-          a sketch. Embarrassing for a portfolio.
+        The model writes the markup. You direct the taste. A blank prompt gets you the
+        house style: centered everything, a purple gradient, system fonts, padding
+        that's either zero or a mile. Fine for a sketch, embarrassing for a portfolio.
         </p>
         <p>
-          I'm not a developer by trade. I supply direction, the model supplies
-          the floor, and the gap between "generated" and "designed" turns out to
-          be vocabulary &mdash; knowing the words for what you can already see is
-          off. Say "more editorial," "tighter rhythm," "warmer paper," and Claude
-          moves in a specific, repeatable direction.
+        I'm not a developer by trade. What gets me from "generated" to "designed" is
+        vocabulary, knowing the words for what I can already see is off. Say "more
+        editorial," "tighter rhythm," or "warmer paper," and Claude moves in a
+        specific, repeatable direction.
         </p>
         <p>
-          Format below: each move gets a number, a one-line claim, a real prompt
-          or comparison, and a try-it crumb. The closer to the top, the more I
-          reach for it. Steal what fits how you work.
+        The closer a move is to the top, the more I reach for it. Steal what fits how
+        you work.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill design">design</span> <a href="#m1">Pick your partner — warmth vs. density</a></li>
-          <li><span class="pill prompt">prompt</span> <a href="#m2">Prompt the design, not the feature</a></li>
-          <li><span class="pill canvas">canvas</span> <a href="#m3">Artifacts as a live canvas</a></li>
-          <li><span class="pill design">design</span> <a href="#m4">The five design knobs</a></li>
-          <li><span class="pill design">design</span> <a href="#m5">Kill the AI tells</a></li>
-          <li><span class="pill design">design</span> <a href="#m6">Let type carry the layout</a></li>
-          <li><span class="pill design">design</span> <a href="#m7">Warmth is a recipe, not a vibe</a></li>
-          <li><span class="pill design">design</span> <a href="#m8">Ask for the grid out loud</a></li>
-          <li><span class="pill prompt">prompt</span> <a href="#m9">The PageConfig move</a></li>
-          <li><span class="pill canvas">canvas</span> <a href="#m10">Iterate by screenshot</a></li>
-          <li><span class="pill design">design</span> <a href="#m11">Light by default, dark on purpose</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#m12">Lift it out of the panel</a></li>
+          <li><a href="#m1">Pick your partner</a></li>
+          <li><a href="#m2">Prompt the design, not the feature</a></li>
+          <li><a href="#m3">Iterate in the Artifact</a></li>
+          <li><a href="#m4">The five design knobs</a></li>
+          <li><a href="#m5">Kill the AI tells</a></li>
+          <li><a href="#m6">Let type carry the layout</a></li>
+          <li><a href="#m7">Use the warmth recipe</a></li>
+          <li><a href="#m8">Ask for the grid out loud</a></li>
+          <li><a href="#m9">Data first, style second</a></li>
+          <li><a href="#m10">Iterate by screenshot</a></li>
+          <li><a href="#m11">Light by default, dark on purpose</a></li>
+          <li><a href="#m12">Move it into a real project</a></li>
         </ol>
       </aside>
     </section>
@@ -767,38 +677,39 @@
     <article class="hack" id="m1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Pick your partner &mdash; warmth vs. density. <span class="pill design">design</span></h2>
+        <h2>Pick your partner</h2>
         <p>
-          First decision before you type anything: who's the better fit for this
-          screen? After enough side-by-sides, the split is consistent enough to
-          plan around. Claude reaches for warmth &mdash; off-white paper, generous
-          padding, editorial type, a real type scale. Gemini reaches for density
-          &mdash; data-forward, compact, tables and panels that pack a lot in a small
-          box. Neither is "better." They're tuned for different jobs.
+        Before you type anything, decide who's the better fit for this screen. After
+        enough side-by-sides, the split is consistent enough to plan around. Claude
+        leans warm and editorial. Gemini leans dense and packs a lot into a small box.
+        They're tuned for different jobs.
         </p>
 
         <div class="compare">
           <div class="col claude">
             <h4>Claude leans</h4>
             <ul>
-              <li><b>Editorial</b> — type as the design, breathing room</li>
-              <li><b>Warm</b> — off-white grounds, soft shadows, oklch color</li>
-              <li><b>Opinionated</b> — picks a hierarchy and commits</li>
-              <li>Best for: <b>landing pages, articles, portfolios, brand surfaces</b></li>
+              <li><b>Editorial:</b> big type, breathing room</li>
+              <li><b>Warm:</b> off-white grounds, soft shadows, oklch color</li>
+              <li><b>Opinionated:</b> picks a hierarchy and commits</li>
+              <li>Best for landing pages, articles, portfolios, brand surfaces</li>
             </ul>
           </div>
           <div class="col gemini">
             <h4>Gemini leans</h4>
             <ul>
-              <li><b>Structural</b> — grids, panels, multi-column dashboards</li>
-              <li><b>Dense</b> — fits more per screen, table-friendly</li>
-              <li><b>Literal</b> — does what you said, fewer surprises</li>
-              <li>Best for: <b>dashboards, admin tools, data UIs, internal apps</b></li>
+              <li><b>Structural:</b> grids, panels, multi-column dashboards</li>
+              <li><b>Dense:</b> fits more per screen, table-friendly</li>
+              <li><b>Literal:</b> does what you said, fewer surprises</li>
+              <li>Best for dashboards, admin tools, data UIs, internal apps</li>
             </ul>
           </div>
         </div>
 
-        <p class="scribble">if you can't decide, start in Claude for taste, then port the structure to Gemini if it gets data-heavy.</p>
+        <p>
+        If you can't decide, start in Claude for taste, then port the structure to
+        Gemini if it gets data-heavy.
+        </p>
       </div>
     </article>
 
@@ -806,45 +717,41 @@
     <article class="hack" id="m2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Prompt the design, not the feature. <span class="pill prompt">prompt</span></h2>
+        <h2>Prompt the design, not the feature</h2>
         <p>
-          The single biggest jump in quality came when I stopped describing
-          <em>what the page does</em> and started describing <em>how it should
-          feel</em>. "Build a pricing page" gets you the house style. The same
-          request with three feel-words and one reference gets you something with
-          a point of view. Treat the prompt like a creative brief, not a ticket.
+        My biggest jump in quality came when I stopped describing <em>what the page
+        does</em> and started describing <em>how it should feel</em>. "Build a pricing
+        page" gets you the house style. Add three feel-words and one reference and you
+        get something with a point of view.
         </p>
 
         <div class="promptcard">
-          <div class="lbl">the wish (don't)</div>
+          <div class="lbl">The wish (don't)</div>
           <p>Build a pricing page with three tiers and a FAQ.</p>
         </div>
 
         <div class="promptcard">
-          <div class="lbl">the brief (do)</div>
+          <div class="lbl">The brief (do)</div>
           <p>
-            Build a pricing page, three tiers. <em>Feel:</em> calm, editorial,
-            premium &mdash; think a print magazine, not a SaaS dashboard. Off-white
-            background, one accent color, lots of negative space, a real type
-            scale with a serif display face. Left-align everything; no centered
-            hero. The middle tier is the hero &mdash; make it obviously the choice
-            without a loud "POPULAR" badge.
+          Build a pricing page, three tiers. <em>Feel:</em> calm, editorial, premium,
+          like a print magazine, not a SaaS dashboard. Off-white background, one accent
+          color, lots of negative space, a real type scale with a serif display face.
+          Left-align everything; no centered hero. Make the middle tier obviously the
+          choice without a loud "POPULAR" badge.
           </p>
         </div>
 
         <p>
-          Five extra sentences. Completely different output. The model had the
-          ability the whole time &mdash; I just wasn't telling it which direction to
-          point the ability.
+        A few extra sentences, completely different output. The model could do it the
+        whole time. I just wasn't telling it where to aim.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Take any UI you've prompted before and re-run it with three feel-words
-            (<code>calm</code>, <code>editorial</code>, <code>premium</code>) and
-            one reference (<em>"like a print magazine"</em>) bolted on. Watch the
-            floor jump.
+          Take any UI you've prompted before and re-run it with three feel-words
+          (<code>calm</code>, <code>editorial</code>, <code>premium</code>) and
+          one reference (<em>"like a print magazine"</em>) added.
           </div>
         </div>
       </div>
@@ -854,19 +761,17 @@
     <article class="hack" id="m3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Artifacts as a live canvas &mdash; iterate in the panel. <span class="pill canvas">canvas</span></h2>
+        <h2>Iterate in the Artifact</h2>
         <p>
-          The Artifact panel is the design surface, not a preview. The page
-          renders on the right while you talk on the left, and every follow-up
-          edits the <em>same</em> file instead of starting over. That's the
-          actual loop: don't re-prompt the whole thing, nudge one thing at a time
-          and watch it land. Diary-style. Small steps, visible each step.
+        The page renders on the right while you talk on the left, and every follow-up
+        edits the <em>same</em> file instead of starting over. Nudge one thing at a
+        time and watch it land.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the iteration loop</span>
+            <span class="label">The iteration loop</span>
           </div>
 <pre><span class="cmt"># 1. first pass — get the bones on screen</span>
 <span class="prompt">›</span> <span class="str">pricing page, 3 tiers, editorial + warm, left-aligned</span>
@@ -881,10 +786,9 @@
         </div>
 
         <p>
-          The mistake I made early was treating a near-miss as a failure and
-          re-prompting the whole page. Don't. A near-miss is 90% done &mdash; name
-          the 10% and let it patch. You keep all the good decisions and only move
-          the one that's off.
+        Early on I treated every near-miss as a failure and re-prompted the whole
+        page. A near-miss is 90% done. Name the 10% and let it patch, and you keep all
+        the good decisions.
         </p>
       </div>
     </article>
@@ -893,29 +797,29 @@
     <article class="hack" id="m4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>The five design knobs &mdash; the words that actually move it. <span class="pill design">design</span></h2>
+        <h2>The five design knobs</h2>
         <p>
-          You don't need a design degree, you need five dials and the phrase that
-          turns each one. These are the levers I reach for in basically every
-          session. Say the phrase, the model moves the dial in a predictable
-          direction. That predictability is the whole game.
+        You don't need a design degree. These are the five dials I reach for in
+        basically every session, with the phrase that turns each one. The model
+        responds to them predictably, so memorize the phrases and you can redirect any
+        AI layout without touching CSS.
         </p>
 
         <div class="knobs">
           <div class="knob">
             <div class="name"><span class="dial"></span>Density</div>
             <div class="say">"tighten the rhythm" / "more breathing room"</div>
-            <div class="why">Controls padding + line-height + gap together. The fastest fix for "feels generated."</div>
+            <div class="why">Moves padding, line-height, and gap together. The fastest fix for "feels generated."</div>
           </div>
           <div class="knob">
             <div class="name"><span class="dial"></span>Type scale</div>
             <div class="say">"more dramatic scale" / "bigger jump h1→body"</div>
-            <div class="why">Widens the ratio between sizes. Flat scale reads cheap; dramatic scale reads designed.</div>
+            <div class="why">Widens the ratio between sizes. A flat scale reads cheap.</div>
           </div>
           <div class="knob">
             <div class="name"><span class="dial"></span>Color temp</div>
             <div class="say">"warmer paper" / "desaturate the accent one notch"</div>
-            <div class="why">Pulls off pure-white and pure-saturation. Warmth is what makes Claude output feel human.</div>
+            <div class="why">Pulls off pure white and full saturation. Warmth is what makes Claude output feel human.</div>
           </div>
           <div class="knob">
             <div class="name"><span class="dial"></span>Alignment</div>
@@ -925,11 +829,10 @@
           <div class="knob">
             <div class="name"><span class="dial"></span>Depth</div>
             <div class="say">"flatten the shadows" / "softer, lower elevation"</div>
-            <div class="why">Heavy drop-shadows scream template. Soft, low shadows read intentional.</div>
+            <div class="why">Heavy drop shadows scream template. Soft, low ones look intentional.</div>
           </div>
         </div>
 
-        <p class="scribble">memorize these five phrases and you can re-direct any AI layout without touching a line of CSS.</p>
       </div>
     </article>
 
@@ -937,17 +840,16 @@
     <article class="hack" id="m5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Kill the AI tells. <span class="pill design">design</span></h2>
+        <h2>Kill the AI tells</h2>
         <p>
-          Generated UI has a tell, the same way generated prose has "delve." Once
-          you can name the tells, you can ask for them out before they ship. Here
-          are the ones I catch most often, and the one-line fix for each.
+        Once you can name what makes a page look generated, you can ask for it out
+        before it ships. These are the ones I catch most often.
         </p>
 
         <div class="tells">
           <div class="tell">
             <div class="bad"><b>Purple-to-blue gradient</b> on the hero</div>
-            <div class="fix"><b>Fix:</b> "one flat accent color, no gradients" — or name a real palette</div>
+            <div class="fix"><b>Fix:</b> "one flat accent color, no gradients," or name a real palette</div>
           </div>
           <div class="tell">
             <div class="bad"><b>Everything centered</b>, max-width 600, dead middle</div>
@@ -955,29 +857,29 @@
           </div>
           <div class="tell">
             <div class="bad"><b>Emoji in every heading</b> 🚀 ✨ 🎯</div>
-            <div class="fix"><b>Fix:</b> "no emoji; use type weight + size for emphasis instead"</div>
+            <div class="fix"><b>Fix:</b> "no emoji; use type weight and size for emphasis"</div>
           </div>
           <div class="tell">
             <div class="bad"><b>System font stack</b>, flat type scale</div>
-            <div class="fix"><b>Fix:</b> name two fonts — a display face + a body face — and a scale ratio</div>
+            <div class="fix"><b>Fix:</b> name a display face, a body face, and a scale ratio</div>
           </div>
           <div class="tell">
             <div class="bad"><b>Three identical cards</b> with a heavy drop-shadow</div>
-            <div class="fix"><b>Fix:</b> "vary the cards; soft shadows; one card is the hero, not all three"</div>
+            <div class="fix"><b>Fix:</b> "vary the cards; soft shadows; one card is the hero"</div>
           </div>
           <div class="tell">
-            <div class="bad"><b>"Lorem ipsum" energy</b> — generic copy in real slots</div>
+            <div class="bad"><b>"Lorem ipsum" energy</b>, generic copy in real slots</div>
             <div class="fix"><b>Fix:</b> hand it the real copy; bad copy makes good layout look bad</div>
           </div>
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            You can fold all of these into one reusable line at the top of a
-            prompt: <em>"avoid the generated look &mdash; no purple gradients, no
-            centered hero, no emoji headers, name real fonts, soft shadows."</em>
-            I keep it as a saved snippet and paste it into every design session.
+          Fold these into one line at the top of a prompt: <em>"avoid the generated
+          look: no purple gradients, no centered hero, no emoji headers, name real
+          fonts, soft shadows."</em> I keep it as a saved snippet and paste it into every
+          design session.
           </div>
         </div>
       </div>
@@ -987,19 +889,18 @@
     <article class="hack" id="m6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Let type carry the layout. <span class="pill design">design</span></h2>
+        <h2>Let type carry the layout</h2>
         <p>
-          Claude's real strength is typography, so lean on it. Half of what reads
-          as "designed" is just a confident type system: one display face, one
-          body face, and a scale with real jumps between steps. When you're stuck,
-          the fix is usually <em>more contrast in the type</em>, not more
-          decoration around it.
+        Typography is Claude's real strength, so lean on it. Half of what reads as
+        "designed" is one display face, one body face, and a scale with real jumps
+        between steps. When you're stuck, try more contrast in the type before you add
+        decoration.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">a type brief that lands</span>
+            <span class="label">A type brief that lands</span>
           </div>
 <pre><span class="cmt"># name the faces — don't leave it to the system stack</span>
 <span class="plm">Display</span>: a tight, modern sans — <span class="str">Geist</span> or <span class="str">Inter Tight</span>, weight 700–800
@@ -1014,10 +915,9 @@
         </div>
 
         <p>
-          One more: ask for <code>text-wrap: balance</code> on headings and
-          <code>text-wrap: pretty</code> on paragraphs. Tiny CSS, but it's the
-          difference between "typeset" and "dumped into a div." Claude knows these
-          &mdash; you just have to ask.
+        Also ask for <code>text-wrap: balance</code> on headings and
+        <code>text-wrap: pretty</code> on paragraphs. It's tiny CSS that makes a page
+        look typeset. Claude knows both, you just have to ask.
         </p>
       </div>
     </article>
@@ -1026,18 +926,16 @@
     <article class="hack" id="m7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Warmth is a recipe, not a vibe. <span class="pill design">design</span></h2>
+        <h2>Use the warmth recipe</h2>
         <p>
-          "Make it warmer" works, but you get more control if you know what warmth
-          is actually made of. It's four ingredients, and you can dial each. This
-          is the recipe I hand the model when I want the page to feel human instead
-          of clinical.
+        "Make it warmer" works, but you get more control when you know what warmth is
+        made of. It's four ingredients, and you can adjust each one.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the warmth recipe</span>
+            <span class="label">The warmth recipe</span>
           </div>
 <pre><span class="cmt">// 1. never pure white — ground it in oklch, a hair of hue</span>
 <span class="key">--paper</span>: <span class="amb">oklch(0.985 0.012 85)</span>;  <span class="cmt">// off-white, warm</span>
@@ -1053,18 +951,17 @@
         </div>
 
         <p>
-          The oklch part matters more than it looks. Off-white and soft-black give
-          the whole page a temperature; pure <code>#fff</code> on pure
-          <code>#000</code> is the clinical default that makes generated UI feel
-          cold. I ask for oklch by name now &mdash; the model is fluent in it.
+        Off-white and soft-black give the whole page a temperature. Pure
+        <code>#fff</code> with pure <code>#000</code> is the default that makes
+        generated UI feel cold. I ask for oklch by name now, and the model is fluent
+        in it.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            On your next artifact, add one line: <em>"use oklch color, off-white
-            paper, soft-black ink, no pure white or pure black anywhere."</em>
-            It's the cheapest warmth upgrade there is.
+          On your next artifact, add one line: <em>"use oklch color, off-white
+          paper, soft-black ink, no pure white or pure black anywhere."</em>
           </div>
         </div>
       </div>
@@ -1074,31 +971,28 @@
     <article class="hack" id="m8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Ask for the grid out loud. <span class="pill design">design</span></h2>
+        <h2>Ask for the grid out loud</h2>
         <p>
-          Left to itself, a model stacks everything in one column &mdash; safe,
-          boring, and the reason a lot of AI pages feel flat. If you want
-          structure, say the structure. Name the columns, name the asymmetry,
-          name what spans full-width. This is where you borrow Gemini's instinct
-          even while building in Claude.
+        Left to itself, a model stacks everything in one column, which is why a lot of
+        AI pages feel flat. If you want structure, name it: the columns, the
+        asymmetry, what spans full width. This borrows Gemini's instinct while you're
+        building in Claude.
         </p>
 
         <div class="promptcard">
-          <div class="lbl">naming the grid</div>
+          <div class="lbl">Naming the grid</div>
           <p>
-            Layout: a 12-column grid. The intro is two columns &mdash; copy on the
-            left at 7 cols, a sticky table-of-contents card on the right at 5,
-            rotated a hair off-axis like it's taped on. Below that, content
-            returns to a single 8-column measure, left-anchored. Section dividers
-            span full bleed. <em>Asymmetric, not centered.</em>
+          Layout: a 12-column grid. The intro is two columns: copy on the left at 7
+          cols, a sticky table-of-contents card on the right at 5, rotated a hair
+          off-axis like it's taped on. Below that, content returns to a single 8-column
+          measure, left-anchored. Section dividers span full bleed. <em>Asymmetric, not
+          centered.</em>
           </p>
         </div>
 
         <p>
-          The phrase "asymmetric, not centered" does a lot of work on its own.
-          Centered symmetry is the safe default; asymmetry with a clear anchor
-          is what editorial design actually does. You're giving the model
-          permission to be less safe.
+        "Asymmetric, not centered" does a lot of work on its own. Centered is the safe
+        default, and that phrase gives the model permission to be less safe.
         </p>
       </div>
     </article>
@@ -1107,20 +1001,19 @@
     <article class="hack" id="m9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>The PageConfig move &mdash; structure first, style second. <span class="pill prompt">prompt</span></h2>
+        <h2>Data first, style second</h2>
         <p>
-          For anything with repeating parts &mdash; a feature grid, a changelog, a
-          team page &mdash; describe the <em>content as data</em> first, then ask for
-          the styling pass. You hand over a JSON-ish config, the model maps it to
-          a layout, and you've cleanly split "what's on the page" from "how it
-          looks." Change the data without touching the design; restyle without
-          touching the data.
+        For anything with repeating parts, like a feature grid, a changelog, or a team
+        page, describe the <em>content as data</em> first, then ask for the styling
+        pass. Hand over a JSON-ish config and the model maps
+        it to a layout. You can change the data without touching the design, and the
+        other way around.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">config → layout</span>
+            <span class="label">Config, then layout</span>
           </div>
 <pre><span class="cmt">// step 1: hand it the shape</span>
 <span class="key">const</span> page = {
@@ -1139,10 +1032,9 @@
         </div>
 
         <p>
-          This is the trick frontend folks use to get clean, repeatable layouts
-          out of a model: the config is the contract. It also makes a second pass
-          trivial &mdash; "same data, now as a vertical timeline" reuses everything
-          you already wrote.
+        Frontend folks do this to get clean, repeatable layouts out of a model. It also
+        makes a second pass easy. "Same data, now as a vertical timeline" reuses
+        everything you already wrote.
         </p>
       </div>
     </article>
@@ -1151,19 +1043,17 @@
     <article class="hack" id="m10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Iterate by screenshot &mdash; the diary-style pass. <span class="pill canvas">canvas</span></h2>
+        <h2>Iterate by screenshot</h2>
         <p>
-          The fastest design feedback loop isn't words &mdash; it's a picture. When
-          something's off but I can't name it, I screenshot the artifact, paste it
-          back, and point at the part. The model reads its own output as an image
-          and fixes what it sees. This closes the gap between "I know it's wrong"
-          and "I know the word for what's wrong."
+        When something's off but I can't name it, I screenshot the artifact, paste it
+        back, and point at the part. The model reads its own output as an image and
+        fixes what it sees. It's the fastest design feedback I've found.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">screenshot → critique → patch</span>
+            <span class="label">Screenshot, critique, patch</span>
           </div>
 <pre><span class="cmt"># paste the screenshot, then point</span>
 <span class="prompt">›</span> <span class="str">[screenshot] the hero feels top-heavy and the cards
@@ -1175,19 +1065,17 @@
         </div>
 
         <p>
-          The self-critique prompt is the sleeper. Asking the model to <em>name</em>
-          its own AI tells before fixing them gets better results than asking for
-          the fix directly &mdash; it has to diagnose before it patches, same as a
-          person would. Diary-style design: shoot it, mark it up, run it back.
+        The self-critique prompt is the sleeper. Asking the model to <em>name</em> its
+        own AI tells before fixing them beats asking for the fix directly, because it
+        has to diagnose before it patches.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Next time an artifact is <em>almost</em> right, don't describe the
-            problem &mdash; screenshot it and say <em>"critique this like a design
-            lead, then fix the top three."</em> The diagnosis it writes is half
-            the value.
+          Next time an artifact is <em>almost</em> right, screenshot it and say
+          <em>"critique this like a design lead, then fix the top three."</em> The
+          diagnosis it writes is half the value.
           </div>
         </div>
       </div>
@@ -1197,37 +1085,35 @@
     <article class="hack" id="m11">
       <div class="nbr">11</div>
       <div class="body">
-        <h2>Light by default, dark on purpose. <span class="pill design">design</span></h2>
+        <h2>Light by default, dark on purpose</h2>
         <p>
-          Dark mode is the reflexive "make it look cool" move, and it's usually
-          the wrong reflex for the kind of work that needs to read as crafted.
-          Light, warm, editorial surfaces feel premium and considered; dark
-          surfaces feel like a dev tool. Both are right sometimes &mdash; just pick
-          on purpose, not by default.
+        Dark mode is the reflexive "make it look cool" move, and it's usually wrong for
+        work that needs to read as crafted. Light, warm surfaces feel premium. Dark
+        ones feel like a dev tool. Both are right sometimes, so choose on purpose.
         </p>
 
         <div class="compare">
           <div class="col claude">
             <h4>Reach for light when</h4>
             <ul>
-              <li>It's a <b>brand or marketing</b> surface</li>
-              <li>The content is <b>long-form / editorial</b></li>
-              <li>You want <b>warmth and trust</b></li>
-              <li>It'll be <b>printed or screenshotted</b> for a portfolio</li>
+              <li>It's a brand or marketing surface</li>
+              <li>The content is long-form or editorial</li>
+              <li>You want warmth and trust</li>
+              <li>It'll be printed or screenshotted for a portfolio</li>
             </ul>
           </div>
           <div class="col gemini">
             <h4>Reach for dark when</h4>
             <ul>
-              <li>It's a <b>tool, dashboard, or code surface</b></li>
-              <li>There's <b>media or charts</b> that pop on dark</li>
-              <li>It runs <b>at night / long sessions</b></li>
-              <li>The mood is <b>technical, focused, heads-down</b></li>
+              <li>It's a tool, dashboard, or code surface</li>
+              <li>There's media or charts that pop on dark</li>
+              <li>It's for night use or long sessions</li>
+              <li>The mood is technical and heads-down</li>
             </ul>
           </div>
         </div>
 
-        <p class="scribble">a single dark terminal block on a light page gives you the "cool" hit without going full dark mode. best of both.</p>
+        <p class="scribble">one dark terminal block on a light page gets you the "cool" hit without going full dark mode.</p>
       </div>
     </article>
 
@@ -1235,18 +1121,17 @@
     <article class="hack" id="m12">
       <div class="nbr">12</div>
       <div class="body">
-        <h2>Lift it out of the panel &mdash; the last mile is short now. <span class="pill workflow">workflow</span></h2>
+        <h2>Move it into a real project</h2>
         <p>
-          The artifact isn't the destination, it's the design comp that happens to
-          run. Once it looks right, get it into a real project. For a self-contained
-          HTML artifact that's a copy-paste; for a React one it's a component and
-          its tokens. The model that designed it can also do the port &mdash; ask.
+        Once the artifact looks right, get it into a real project. A self-contained
+        HTML artifact is a copy-paste. A React one is a component and its tokens. The
+        model that designed it can also do the port, so ask.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">artifact → repo</span>
+            <span class="label">Artifact to repo</span>
           </div>
 <pre><span class="cmt"># ask for the port explicitly — don't hand-translate</span>
 <span class="prompt">›</span> <span class="str">extract the color + type tokens into a :root block
@@ -1260,18 +1145,16 @@
         </div>
 
         <p>
-          The thing that changed isn't that the model can design &mdash; it's that
-          the distance from "looks right in the panel" to "lives in the repo"
-          collapsed to a couple of prompts. The bottleneck moved all the way back
-          up to taste and direction. Which is exactly where you want it.
+        Getting from "looks right in the panel" to "lives in the repo" now takes a
+        couple of prompts. The slow part is taste and direction, which is exactly where
+        you want it.
         </p>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
@@ -1279,7 +1162,7 @@
           <ul>
             <li><code>density</code><span>"tighten the rhythm"</span></li>
             <li><code>type scale</code><span>"more dramatic jump h1→body"</span></li>
-            <li><code>color temp</code><span>"warmer paper, desaturate accent"</span></li>
+            <li><code>color temp</code><span>"warmer paper"</span></li>
             <li><code>alignment</code><span>"left-align, no centered hero"</span></li>
             <li><code>depth</code><span>"softer, lower shadows"</span></li>
           </ul>
@@ -1292,7 +1175,7 @@
             <li><code>no</code><span>everything centered</span></li>
             <li><code>no</code><span>emoji headers</span></li>
             <li><code>no</code><span>system font, flat scale</span></li>
-            <li><code>no</code><span>three identical heavy-shadow cards</span></li>
+            <li><code>no</code><span>identical heavy-shadow cards</span></li>
           </ul>
         </div>
 
@@ -1300,8 +1183,8 @@
           <h4>The warmth recipe</h4>
           <ul>
             <li><code>oklch</code><span>off-white paper, soft-black ink</span></li>
-            <li><code>shadow</code><span>soft + low, not heavy</span></li>
-            <li><code>accent</code><span>one color, desaturated a notch</span></li>
+            <li><code>shadow</code><span>soft + low</span></li>
+            <li><code>accent</code><span>one color, a notch desaturated</span></li>
             <li><code>wrap</code><span>balance headings, pretty paragraphs</span></li>
           </ul>
         </div>
@@ -1309,11 +1192,11 @@
         <div class="cheat-col">
           <h4>The loop</h4>
           <ul>
-            <li><code>brief</code><span>feel-words + a reference, not a ticket</span></li>
-            <li><code>nudge</code><span>one knob per turn, edits in place</span></li>
-            <li><code>screenshot</code><span>"critique like a design lead, then fix"</span></li>
+            <li><code>brief</code><span>feel-words + a reference</span></li>
+            <li><code>nudge</code><span>one knob per turn</span></li>
+            <li><code>screenshot</code><span>"critique, then fix"</span></li>
             <li><code>config</code><span>data first, style second</span></li>
-            <li><code>lift</code><span>ask for the tokens + component port</span></li>
+            <li><code>lift</code><span>ask for tokens + component port</span></li>
           </ul>
         </div>
       </div>
@@ -1324,9 +1207,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-02</small>
       </div>
-      <div class="end">
-        next entry · <code>tokens before components</code> →
-      </div>
+      <div class="end">Next: <a href="model-driven-frontend-2026-06-03.html">Prompt → Config → UI</a></div>
     </footer>
   </div>
 </body>

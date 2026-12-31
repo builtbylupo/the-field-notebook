@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -148,26 +141,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -190,7 +164,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -205,14 +179,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -281,10 +254,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -301,18 +273,6 @@
       border-radius: var(--radius-lg);
       padding: clamp(1.2rem, 2vw, 1.8rem);
       position: relative;
-    }
-    .model::before {
-      content: 'the one diagram that makes it click';
-      position: absolute;
-      top: -13px; left: 1.5rem;
-      background: oklch(0.78 0.13 68 / 0.55);
-      padding: 0.16em 0.8em;
-      font-family: 'Caveat', cursive;
-      font-size: 1.05rem;
-      color: var(--ink);
-      border-radius: 2px;
-      transform: rotate(-1.5deg);
     }
     .model h3 {
       font-size: 1.25rem;
@@ -338,10 +298,8 @@
       justify-content: center;
     }
     .node .lab {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .node .big { font-family: 'Geist', serif; font-weight: 700; font-size: 1.02rem; color: var(--ink); }
@@ -351,7 +309,7 @@
     .node.mcp   { border-color: oklch(0.78 0.10 68); background: var(--amber-wash); }
     .arrow {
       display: flex; align-items: center; justify-content: center;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--margin);
       font-size: 1.3rem;
       font-weight: 600;
@@ -390,25 +348,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.concept  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.safety   { background: var(--margin-soft); color: var(--margin); }
-    .hack h2 .pill.workflow { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -441,9 +380,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -464,9 +402,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -486,9 +423,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -497,7 +433,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -515,7 +451,7 @@
       padding: 0.75rem 0.85rem;
     }
     .conn .name {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.82rem;
       font-weight: 600;
       color: var(--accent-ink);
@@ -587,12 +523,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -600,11 +530,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -649,15 +577,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -670,15 +596,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -687,144 +614,79 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 19</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;19</span>
-        <span class="tag">agents</span>
-        <span class="tag">mcp</span>
-      </div>
-
-      <h1>Give the agent <span class="accent">hands</span> &mdash; eleven moves for wiring MCP into your real tools.</h1>
-
-      <p class="deck">
-        We taught the agent to plan without guessing and to build a frontend in
-        an afternoon. But a model that can only <em>talk</em> about your Gmail, your
-        repos, your Figma file is still a very smart person locked in a room.
-        MCP is the door. This notebook is the part nobody explains: the mental
-        model, the setup, and the guardrails &mdash; learned by actually running a
-        dozen connectors at once.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Give the agent <span class="accent">hands</span></h1>
+      <p class="deck">Eleven moves for connecting an AI to your real tools with MCP, plus the guardrails I use.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 19 · June 19, 2026 · 11 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~13 min</span>
-        <span><b>Surface</b> · Claude / Cursor + MCP</span>
-        <span><b>Assumes</b> · you've talked to an agent before</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> Claude / Cursor + MCP</span>
+        <span><b>Assumes</b> you've talked to an agent before</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
-        <p class="lede">
-          For months I treated my AI like a brilliant intern with no badge. I'd
-          ask it to draft a reply, then copy-paste from Gmail. Ask it to check a
-          PR, then alt-tab to GitHub and read the diff back to it like a bedtime
-          story. The thinking was great. The reaching was all me. I was the
-          agent's hands.
-        </p>
-        <p>
-          MCP &mdash; the Model Context Protocol &mdash; is the thing that ends that.
-          It's a small, boring standard with a huge payoff: one common plug so an
-          agent can reach into a real tool, read what's there, and act. Think USB-C
-          for AI. Once a connector is plugged in, the model stops asking you to
-          fetch things and just&hellip; fetches them.
-        </p>
-        <p>
-          This isn't theory for me. As I write this, the agent on the other side of
-          the screen has live connectors into GitHub, Figma, Sanity, Gmail,
-          Calendar, Vercel, Box, and my actual Mac. That's the material below.
-          Eleven moves, from "what even is this" to "don't let it email your boss
-          by accident." The closer to the top, the sooner you'll feel it.
-        </p>
+        <p class="lede">For months I treated my AI like a brilliant intern with no badge. I'd ask it to draft a reply, then copy-paste from Gmail. I'd ask it to check a PR, then alt-tab to GitHub and read the diff back to it like a bedtime story. I was the agent's hands.</p>
+        <p>MCP, the Model Context Protocol, ends that. It's a small, boring standard with a huge payoff: one common plug so an agent can reach into a real tool, read what's there, and act. Once a connector is plugged in, the model stops asking you to fetch things and just&hellip; fetches them.</p>
+        <p>As I write this, my agent has live connectors into GitHub, Figma, Sanity, Gmail, Calendar, Vercel, Box, and my actual Mac. These eleven moves run from "what even is this" to "don't let it email your boss by accident."</p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill concept">concept</span> <a href="#h1">The mental model: USB-C for AI</a></li>
-          <li><span class="pill concept">concept</span> <a href="#h2">Tools vs. resources vs. prompts</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h3">Your first connector (the easy way)</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h4">Local servers via <code>claude mcp add</code></a></li>
-          <li><span class="pill setup">setup</span> <a href="#h5">The config file, demystified</a></li>
-          <li><span class="pill safety">safety</span> <a href="#h6">Read-only first, always</a></li>
-          <li><span class="pill safety">safety</span> <a href="#h7">The "write" actions that bite</a></li>
-          <li><span class="pill safety">safety</span> <a href="#h8">Scope the keys, not the vibes</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h9">Stack connectors into a workflow</a></li>
-          <li><span class="pill concept">concept</span> <a href="#h10">When NOT to reach for MCP</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h11">Where the registry lives</a></li>
+          <li><a href="#h1">MCP is USB-C for AI</a></li>
+          <li><a href="#h2">Tools, resources and prompts</a></li>
+          <li><a href="#h3">Your first connector</a></li>
+          <li><a href="#h4">Local servers with <code>claude mcp add</code></a></li>
+          <li><a href="#h5">What's in the config file</a></li>
+          <li><a href="#h6">Start read-only</a></li>
+          <li><a href="#h7">Write actions that bite</a></li>
+          <li><a href="#h8">Scope the keys</a></li>
+          <li><a href="#h9">Chain connectors into a workflow</a></li>
+          <li><a href="#h10">When to skip MCP</a></li>
+          <li><a href="#h11">Find connectors in the registry</a></li>
         </ol>
       </aside>
     </section>
 
     <!-- MENTAL MODEL -->
     <section class="model" aria-label="MCP mental model">
-      <h3>How a request actually travels.</h3>
+      <h3>How a request travels</h3>
       <div class="flow">
         <div class="node you">
-          <span class="lab">you</span>
+          <span class="lab">You</span>
           <span class="big">"Draft a reply to the latest invoice email."</span>
         </div>
         <div class="arrow">→</div>
         <div class="node agent">
-          <span class="lab">the agent</span>
+          <span class="lab">The agent</span>
           <span class="big">decides it needs Gmail</span>
           <span class="sm">picks the right tool</span>
         </div>
         <div class="arrow">→</div>
         <div class="node mcp">
-          <span class="lab">mcp server</span>
+          <span class="lab">MCP server</span>
           <span class="big">Gmail connector</span>
           <span class="sm">reads the thread, returns it</span>
         </div>
       </div>
-      <p class="legend">
-        The agent never touches Gmail directly. It speaks one standard language to
-        an <b>MCP server</b> &mdash; a tiny program that knows how to talk to Gmail on
-        its behalf. Swap "Gmail" for "GitHub," "Figma," or "your filesystem" and the
-        picture is identical. <b>That's the whole idea:</b> the model learns one
-        protocol, and every connector that speaks it just works. No custom glue per
-        app.
-      </p>
+      <p class="legend">The agent never touches Gmail directly. It talks to an <b>MCP server</b>, a tiny program that knows how to talk to Gmail on its behalf. Swap Gmail for GitHub, Figma or your filesystem and the picture is identical. The model learns one protocol, so nobody writes custom glue per app.</p>
     </section>
 
     <!-- HACK 1 -->
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>The mental model: MCP is USB-C for your AI. <span class="pill concept">concept</span></h2>
-        <p>
-          Before USB-C, every device had its own cable. Your camera, your phone, your
-          mouse &mdash; a drawer full of incompatible plugs. USB-C made one shape work
-          for everything. MCP is that, for AI tools.
-        </p>
-        <p>
-          Without it, every "let my AI use tool X" integration was a custom, brittle,
-          one-off. With it, anyone can ship a connector once, and <em>any</em>
-          MCP-aware agent &mdash; Claude, Cursor, VS Code, whatever comes next &mdash; can
-          use it. The protocol is open. That's why the ecosystem went from a handful
-          of servers to thousands in about a year.
-        </p>
-        <p>
-          You don't need to understand the wire format any more than you need to
-          understand USB-C's pin layout to charge your laptop. You need exactly one
-          sentence: <b>an MCP server exposes a tool's abilities; your agent calls
-          them.</b> Hold that and the rest is plumbing.
-        </p>
+        <h2>MCP is USB-C for AI</h2>
+        <p>Before USB-C, your camera, your phone and your mouse each had their own cable. USB-C made one shape work for everything, and MCP does the same for AI tools.</p>
+        <p>Without it, every "let my AI use tool X" integration was a brittle one-off. With it, anyone can ship a connector once, and <em>any</em> MCP-aware agent can use it: Claude, Cursor, VS Code, whatever comes next. The protocol is open, which is why the ecosystem went from a handful of servers to thousands in about a year.</p>
+        <p>You don't need to understand the wire format. You need this: <b>an MCP server exposes a tool's abilities, and your agent calls them.</b></p>
         <div class="tryit">
-          <span class="badge">try it ↳</span>
-          <div>
-            Next time your agent says "I can't access that, please paste it" &mdash;
-            don't paste. Ask: <em>"is there an MCP connector for this?"</em> Half the
-            time the answer is yes and you've been doing manual labor for nothing.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Next time your agent says "I can't access that, please paste it," ask: <em>"is there an MCP connector for this?"</em> Half the time the answer is yes and you've been doing manual labor for nothing.</div>
         </div>
       </div>
     </article>
@@ -833,31 +695,23 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Three words to know: tools, resources, prompts. <span class="pill concept">concept</span></h2>
-        <p>
-          Every MCP server can offer three kinds of things, and knowing which is
-          which saves a lot of confusion the first week.
-        </p>
+        <h2>Tools, resources and prompts</h2>
+        <p>Every MCP server can offer three kinds of things. Knowing which is which saves a lot of confusion the first week.</p>
         <div class="conn-grid">
           <div class="conn">
-            <div class="name"><span class="led"></span>tools</div>
-            <div class="does">Verbs the agent can <b>do</b>. <code>create_issue</code>, <code>send_email</code>, <code>query_documents</code>. This is the action layer &mdash; the part with consequences.</div>
+            <div class="name"><span class="led"></span>Tools</div>
+            <div class="does">Verbs the agent can <b>do</b>. <code>create_issue</code>, <code>send_email</code>, <code>query_documents</code>. These have consequences.</div>
           </div>
           <div class="conn">
-            <div class="name"><span class="led"></span>resources</div>
-            <div class="does">Nouns the agent can <b>read</b>. A file, a calendar, a doc. Context it pulls in, no side effects.</div>
+            <div class="name"><span class="led"></span>Resources</div>
+            <div class="does">Nouns the agent can <b>read</b>. A file, a calendar, a doc. No side effects.</div>
           </div>
           <div class="conn">
-            <div class="name"><span class="led"></span>prompts</div>
-            <div class="does">Canned workflows the server <b>suggests</b>. Pre-baked recipes like "review this PR" you can trigger by name.</div>
+            <div class="name"><span class="led"></span>Prompts</div>
+            <div class="does">Workflows the server <b>suggests</b>. Recipes like "review this PR" that you trigger by name.</div>
           </div>
         </div>
-        <p>
-          The line that matters: <b>resources are safe, tools have teeth.</b> Reading
-          your calendar can't hurt you. A tool named <code>delete_event</code> can. We
-          come back to this hard in moves 6 and 7 &mdash; it's the difference between
-          a connector that helps and one that surprises you.
-        </p>
+        <p><b>Resources are safe, tools have teeth.</b> Reading your calendar changes nothing. A tool named <code>delete_event</code> does. Moves 6 and 7 cover how to handle those.</p>
       </div>
     </article>
 
@@ -865,24 +719,13 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Your first connector: the click-to-connect path. <span class="pill setup">setup</span></h2>
-        <p>
-          Forget the terminal for your first one. The big tools now ship hosted
-          ("remote") MCP servers you connect with an OAuth click &mdash; same flow as
-          "Sign in with Google." No install, no token files, no JSON. Inside Claude
-          or Cursor you open the connectors panel, pick the service, approve the
-          login, done.
-        </p>
-        <p>
-          This is the path I'd start anyone on. GitHub, Figma, Notion, Vercel,
-          Linear, Sentry &mdash; most have an official hosted server now. The hosted
-          ones also handle their own auth refresh, so you're not babysitting expired
-          tokens.
-        </p>
+        <h2>Your first connector</h2>
+        <p>Skip the terminal for your first one. The big tools now ship hosted ("remote") MCP servers you connect with an OAuth click, the same flow as "Sign in with Google." Inside Claude or Cursor, open the connectors panel, pick the service, and approve the login.</p>
+        <p>I'd start anyone here. GitHub, Figma, Notion, Vercel, Linear, Sentry: most have an official hosted server now. The hosted ones also handle their own auth refresh, so you're not babysitting expired tokens.</p>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the click path (no terminal)</span>
+            <span class="label">The click path</span>
           </div>
 <pre><span class="cmt"># in Claude / Cursor / your agent app:</span>
 <span class="out">Settings → Connectors → Browse</span>
@@ -895,13 +738,8 @@
 <span class="out">→ agent calls search_repositories, returns them</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            Hosted servers are easiest but they route through someone else's
-            infrastructure. For anything sensitive (a private client repo, internal
-            docs) check who hosts it &mdash; <b>prefer the <em>official</em> vendor
-            server</b> over a random community proxy. Move 8 has the rule.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Hosted servers route through someone else's infrastructure. For anything sensitive (a private client repo, internal docs), check who hosts it and <b>prefer the official vendor server</b> over a random community proxy.</div>
         </div>
       </div>
     </article>
@@ -910,16 +748,12 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2><code>claude mcp add</code> &mdash; local servers, one line. <span class="pill setup">setup</span></h2>
-        <p>
-          When you want the agent to touch <em>your machine</em> &mdash; the filesystem,
-          a local Postgres, a script &mdash; you run a local ("stdio") server. The
-          CLI makes this a one-liner. No editing JSON if you don't want to.
-        </p>
+        <h2>Local servers with <code>claude mcp add</code></h2>
+        <p>When you want the agent to touch <em>your machine</em> (the filesystem, a local Postgres, a script), you run a local ("stdio") server. The CLI makes it one line, so you don't have to edit JSON.</p>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">terminal · claude mcp</span>
+            <span class="label">Terminal · claude mcp</span>
           </div>
 <pre><span class="cmt"># add the filesystem server, scoped to one folder</span>
 <span class="prompt">$</span> claude mcp add files <span class="amb">--</span> \
@@ -938,11 +772,7 @@
 <span class="prompt">$</span> claude mcp get github
 <span class="prompt">$</span> claude mcp remove github</pre>
         </div>
-        <p>
-          The <code>--</code> separator matters: everything after it is the command
-          that <em>launches</em> the server. <code>npx -y</code> means "fetch and run
-          without a global install," which is why most quick-starts use it.
-        </p>
+        <p>The <code>--</code> separator matters: everything after it is the command that <em>launches</em> the server. <code>npx -y</code> means "fetch and run without a global install."</p>
         <p class="scribble">scope the filesystem server to a folder, never your whole home dir. you'll thank yourself.</p>
       </div>
     </article>
@@ -951,16 +781,12 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>The config file, demystified. <span class="pill setup">setup</span></h2>
-        <p>
-          Under the click-paths and one-liners, it all lands in a plain JSON file.
-          Knowing its shape means you can read, debug, and copy-paste a setup someone
-          shares without it being magic. Every MCP-aware app uses the same skeleton.
-        </p>
+        <h2>What's in the config file</h2>
+        <p>The click path and the one-liners all land in a plain JSON file, and every MCP-aware app uses the same skeleton. Once you know the shape, you can read, debug, and copy-paste a setup someone shares.</p>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">mcp config (the shape is universal)</span>
+            <span class="label">MCP config</span>
           </div>
 <pre>{
   <span class="key">"mcpServers"</span>: {
@@ -976,21 +802,10 @@
   }
 }</pre>
         </div>
-        <p>
-          That's the entire vocabulary: a name, a <code>command</code> to launch it,
-          its <code>args</code>, and optional <code>env</code> for secrets. Remote
-          servers swap <code>command</code> for a <code>url</code> + auth. When a
-          tutorial hands you a JSON blob, this is what you're pasting into &mdash; and
-          now you can read it instead of trusting it blind.
-        </p>
+        <p>Each entry has a name, a <code>command</code> to launch it, its <code>args</code>, and optional <code>env</code> for secrets. Remote servers swap <code>command</code> for a <code>url</code> + auth. When a tutorial hands you a JSON blob, this is what you're pasting into.</p>
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            Write secrets as <code>${GITHUB_TOKEN}</code> referencing an environment
-            variable &mdash; <b>never paste the raw token</b> into a config you might
-            commit or share. A leaked token in a screenshot is the classic day-one
-            mistake.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Write secrets as <code>${GITHUB_TOKEN}</code>, which points to an environment variable. <b>Never paste the raw token</b> into a config you might commit or share. A leaked token in a screenshot is the classic day-one mistake.</div>
         </div>
       </div>
     </article>
@@ -999,35 +814,24 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Read-only first. Earn the write access. <span class="pill safety">safety</span></h2>
-        <p>
-          The single habit that's saved me the most grief: <b>when you add a new
-          connector, use it read-only for a few days before you let it write
-          anything.</b> Let it list your issues, read your calendar, summarize a
-          thread. Watch how it picks tools. Build trust before you hand it a pen.
-        </p>
-        <p>
-          Most servers expose far more than you need on day one. The filesystem
-          server can be added in read-only mode. GitHub doesn't need
-          <code>merge_pull_request</code> just to help you triage. Start with the
-          nouns (resources), graduate to the safe verbs, and only then the
-          consequential ones.
-        </p>
+        <h2>Start read-only</h2>
+        <p>This habit has saved me the most grief: <b>use a new connector read-only for a few days before you let it write anything.</b> Let it list your issues, read your calendar, summarize a thread. Watch how it picks tools.</p>
+        <p>Most servers expose far more than you need on day one. The filesystem server can be added in read-only mode. GitHub doesn't need <code>merge_pull_request</code> just to help you triage. Start with resources, move up to the safe verbs, and leave the consequential ones for last.</p>
         <div class="conn-grid">
           <div class="conn">
-            <div class="name"><span class="led"></span>day 1 · read</div>
-            <div class="does"><code>list</code>, <code>get</code>, <code>search</code>, <code>read</code>. Zero side effects. Just looking.</div>
+            <div class="name"><span class="led"></span>Day 1 · read</div>
+            <div class="does"><code>list</code>, <code>get</code>, <code>search</code>, <code>read</code>. Just looking.</div>
           </div>
           <div class="conn">
-            <div class="name"><span class="led"></span>week 1 · soft write</div>
+            <div class="name"><span class="led"></span>Week 1 · soft write</div>
             <div class="does"><code>create_draft</code>, <code>create_issue</code>, <code>create_branch</code>. Reversible, visible, low blast radius.</div>
           </div>
           <div class="conn">
-            <div class="name"><span class="led"></span>earned · hard write</div>
-            <div class="does"><code>send</code>, <code>merge</code>, <code>delete</code>, <code>deploy</code>. Only once you trust the tool selection.</div>
+            <div class="name"><span class="led"></span>Earned · hard write</div>
+            <div class="does"><code>send</code>, <code>merge</code>, <code>delete</code>, <code>deploy</code>. Only once you trust how it picks tools.</div>
           </div>
         </div>
-        <p class="scribble">a draft you review beats an email you can't un-send. always.</p>
+        <p class="scribble">a draft you review beats an email you can't un-send.</p>
       </div>
     </article>
 
@@ -1035,13 +839,8 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>The "write" actions that actually bite. <span class="pill safety">safety</span></h2>
-        <p>
-          Here's the lesson the hard way so you don't have to live it. The dangerous
-          tools aren't the obviously scary ones &mdash; you're already careful with
-          <code>delete</code>. The bites come from the <em>helpful-sounding</em> ones
-          the agent reaches for a little too eagerly.
-        </p>
+        <h2>Write actions that bite</h2>
+        <p>You're already careful with <code>delete</code>. The bites come from the <em>helpful-sounding</em> tools the agent reaches for a little too eagerly.</p>
         <div class="url-grid">
           <div class="url-row">
             <code>send_email</code>
@@ -1049,32 +848,21 @@
           </div>
           <div class="url-row">
             <code>merge_pull_request</code>
-            <div class="desc">Changes shared state. One confident-but-wrong merge can ruin an afternoon for a team.</div>
+            <div class="desc">Changes shared state. One wrong merge can ruin an afternoon for a team.</div>
           </div>
           <div class="url-row">
             <code>deploy_to_vercel</code>
-            <div class="desc">Pushes to a URL real people hit. Great when intended, rough when assumed.</div>
+            <div class="desc">Pushes to a URL real people hit.</div>
           </div>
           <div class="url-row">
-            <code>create_event</code> / <code>respond_to_event</code>
-            <div class="desc">Pings other people's calendars. Outward-facing the moment it fires.</div>
+            <code>create_event</code>
+            <div class="desc">Pings other people's calendars the moment it fires.</div>
           </div>
         </div>
-        <p>
-          The rule I keep taped up: <b>anything outward-facing or hard to reverse gets
-          a confirm-first leash.</b> Most agent apps let you set tools to "ask every
-          time" instead of auto-run. Do that for the four above on day one. The
-          friction is two seconds; the alternative is an email to a client that
-          starts with "Hi {{first_name}}."
-        </p>
+        <p><b>Anything outward-facing or hard to reverse gets a confirm-first leash.</b> Most agent apps let you set tools to "ask every time" instead of auto-run. Do that for the four above on day one. It costs you two seconds. The alternative is an email to a client that starts with "Hi {{first_name}}."</p>
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            A connector with both read <em>and</em> write to the same account is a real
-            attack surface: a poisoned doc the agent <em>reads</em> can contain
-            instructions that trigger a <em>write</em>. This is "prompt injection," and
-            it's why read-only-by-default isn't paranoia &mdash; it's the seatbelt.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>A connector that can read <em>and</em> write to the same account is a real attack surface. A poisoned doc the agent reads can contain instructions that trigger a write. This is "prompt injection," and it's the reason to keep connectors read-only by default.</div>
         </div>
       </div>
     </article>
@@ -1083,17 +871,12 @@
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Scope the keys, not the vibes. <span class="pill safety">safety</span></h2>
-        <p>
-          When a connector wants a token, your instinct is to grab the easiest one &mdash;
-          the all-powerful personal access token that does everything. Resist it.
-          The whole game is <b>least privilege</b>: give the connector exactly the
-          access the job needs and not one scope more.
-        </p>
+        <h2>Scope the keys</h2>
+        <p>When a connector wants a token, your instinct is to grab the all-powerful personal access token that does everything. Resist it. Go for <b>least privilege</b>: exactly the access the job needs and not one scope more.</p>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">scoping a github token, the right way</span>
+            <span class="label">Scoping a GitHub token</span>
           </div>
 <pre><span class="cmt"># BAD — classic token, every scope, never expires</span>
 <span class="out">[x] repo   [x] admin:org   [x] delete_repo   [x] workflow ...</span>
@@ -1103,13 +886,7 @@
 <span class="out">Permissions:        Contents (read)  ·  Issues (read/write)</span>
 <span class="out">Expiration:         90 days</span></pre>
         </div>
-        <p>
-          Three habits that compound: <b>fine-grained over classic</b> tokens,
-          <b>one repo / one scope</b> over org-wide, and <b>an expiration date</b> so
-          a leaked key dies on its own. If a connector breaks because the token's too
-          narrow, widen it deliberately &mdash; that's the system working, not failing.
-        </p>
-        <p class="scribble">a token that can do everything is a key that opens every door. don't hand the agent the master.</p>
+        <p>Pick fine-grained tokens over classic, one repo or one scope over org-wide, and always set an expiration date so a leaked key dies on its own. If a connector breaks because the token's too narrow, widen it deliberately.</p>
       </div>
     </article>
 
@@ -1117,21 +894,13 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Stack connectors into one real workflow. <span class="pill workflow">workflow</span></h2>
-        <p>
-          One connector is a feature. Several connectors is where it stops feeling
-          like a chatbot and starts feeling like a teammate &mdash; because the agent
-          can chain them in a single ask, no alt-tabbing.
-        </p>
-        <p>
-          This is a real shape I run for HumanLup client work. Notice every step is
-          a different connector, and the human (me) only shows up at the gate that
-          matters:
-        </p>
+        <h2>Chain connectors into a workflow</h2>
+        <p>With several connectors plugged in, the agent can chain them in a single ask, and it starts to feel like a teammate.</p>
+        <p>This is a real shape I run for HumanLup client work. Every step is a different connector, and I only show up at the end to approve:</p>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">one prompt, four tools, one human gate</span>
+            <span class="label">One prompt, four tools</span>
           </div>
 <pre><span class="prompt">you ›</span> <span class="str">"Pull the homepage copy from our Sanity dataset, draft a
        revision in our brand voice, open a PR on the site repo,
@@ -1144,20 +913,10 @@
 
 <span class="prompt">agent ›</span> <span class="out">"PR #41 opened, email draft saved. Both await your OK."</span></pre>
         </div>
-        <p>
-          Four tools, one sentence, and the only thing left for me is judgment &mdash;
-          read the PR, read the draft, hit go. That's the operating-to-directing
-          shift the whole notebook keeps circling. MCP is the wiring that makes it
-          literal.
-        </p>
+        <p>What's left for me is judgment. I read the PR, read the draft, and hit go.</p>
         <div class="tryit">
-          <span class="badge">try it ↳</span>
-          <div>
-            Pick two connectors you already have and write <b>one</b> prompt that
-            needs both &mdash; "find the issue I opened yesterday and add it to my
-            calendar for Friday." If it chains them without you copy-pasting, you've
-            felt the point of this entire entry.
-          </div>
+          <span class="badge">Try it</span>
+          <div>Pick two connectors you already have and write <b>one</b> prompt that needs both, like "find the issue I opened yesterday and add it to my calendar for Friday." See if it chains them without you copy-pasting.</div>
         </div>
       </div>
     </article>
@@ -1166,36 +925,23 @@
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>When NOT to reach for MCP. <span class="pill concept">concept</span></h2>
-        <p>
-          Counter-intuitive, but the people who get the most out of MCP are the ones
-          who don't bolt a connector onto everything. More tools in the agent's hands
-          means more for it to read every turn &mdash; which means slower, pricier, and
-          more likely to pick the wrong one. Connectors aren't free; each one is
-          context tax.
-        </p>
-        <p>
-          My actual decision order, lifted straight from how I work: <b>a quick ask
-          &gt; a native feature &gt; a slash command &gt; a one-line shell pipe &gt; a
-          connector.</b> Reach for MCP only when the task genuinely needs to touch a
-          live system you can't easily paste in. If you can copy three lines and move
-          on, copy three lines.
-        </p>
+        <h2>When to skip MCP</h2>
+        <p>The people who get the most out of MCP don't bolt a connector onto everything. Every tool you add is more for the agent to read each turn, which makes it slower, pricier, and more likely to pick the wrong one.</p>
+        <p>My actual decision order: <b>a quick ask &gt; a native feature &gt; a slash command &gt; a one-line shell pipe &gt; a connector.</b> Reach for MCP when the task needs to touch a live system you can't easily paste in. If you can copy three lines and move on, copy three lines.</p>
         <div class="url-grid">
           <div class="url-row">
-            <code>one-off lookup</code>
+            <code>One-off lookup</code>
             <div class="desc">Just paste it. A connector for a thing you'll do once is overhead.</div>
           </div>
           <div class="url-row">
-            <code>daily, live, multi-step</code>
-            <div class="desc">This is the MCP sweet spot. Wire it.</div>
+            <code>Daily, live, multi-step</code>
+            <div class="desc">This is what MCP is for. Wire it.</div>
           </div>
           <div class="url-row">
-            <code>sensitive + no audit trail</code>
-            <div class="desc">Think twice. If you can't review what the agent did, don't grant the write.</div>
+            <code>Sensitive, no audit trail</code>
+            <div class="desc">If you can't review what the agent did, don't grant the write.</div>
           </div>
         </div>
-        <p class="scribble">the goal is fewer moving parts that do more, not more parts.</p>
       </div>
     </article>
 
@@ -1203,17 +949,12 @@
     <article class="hack" id="h11">
       <div class="nbr">11</div>
       <div class="body">
-        <h2>Where the connectors live &mdash; the registry. <span class="pill workflow">workflow</span></h2>
-        <p>
-          You don't have to know what exists. There's now an open MCP registry &mdash;
-          a searchable index of available servers &mdash; plus curated directories.
-          Before you build a connector or hand-roll an integration, search first.
-          The thing you need almost certainly already exists.
-        </p>
+        <h2>Find connectors in the registry</h2>
+        <p>There's an open MCP registry, a searchable index of available servers, plus curated directories. Search there before you build an integration by hand. The thing you need almost certainly already exists.</p>
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">finding a connector</span>
+            <span class="label">Finding a connector</span>
           </div>
 <pre><span class="cmt"># the official open registry (browse / API)</span>
 <span class="out">registry.modelcontextprotocol.io</span>
@@ -1225,68 +966,57 @@
 <span class="cmt"># inside a capable agent, just ask:</span>
 <span class="prompt">you ›</span> <span class="str">"is there an MCP server for Linear? suggest one."</span></pre>
         </div>
-        <p>
-          The reference servers (filesystem, fetch, memory, git) are the ones to read
-          if you ever want to <em>write</em> your own &mdash; they're small, official, and
-          deliberately boring. But that's a later notebook. For now: connect, scope,
-          read-only first, and let the agent start reaching for itself.
-        </p>
+        <p>If you ever want to <em>write</em> your own, read the reference servers (filesystem, fetch, memory, git). They're small, official, and deliberately boring. For now, connect one tool, scope its key, and start read-only.</p>
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
-          <div>
-            The flip side of "anyone can publish a connector" is "anyone can publish a
-            connector." Before installing a community server that wants your tokens,
-            check the stars, the author, and that the source is open. Prefer official
-            vendor servers for anything that holds real credentials.
-          </div>
+          <span class="badge">Heads up</span>
+          <div>Anyone can publish a connector. Before installing a community server that wants your tokens, check the stars, the author, and that the source is open. Prefer official vendor servers for anything that holds real credentials.</div>
         </div>
       </div>
     </article>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>The model</h4>
           <ul>
-            <li><code>MCP</code><span>USB-C for AI — one plug, every tool</span></li>
-            <li><code>server</code><span>the program that speaks to one app</span></li>
-            <li><code>tools</code><span>verbs the agent can DO (teeth)</span></li>
-            <li><code>resources</code><span>nouns the agent can READ (safe)</span></li>
-            <li><code>prompts</code><span>canned workflows the server offers</span></li>
+            <li><code>MCP</code><span>one plug, every tool</span></li>
+            <li><code>server</code><span>the program that talks to one app</span></li>
+            <li><code>tools</code><span>verbs it can do (teeth)</span></li>
+            <li><code>resources</code><span>nouns it can read (safe)</span></li>
+            <li><code>prompts</code><span>workflows the server offers</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>Setup</h4>
           <ul>
-            <li><code>hosted</code><span>OAuth click — start here</span></li>
+            <li><code>hosted</code><span>OAuth click, start here</span></li>
             <li><code>claude mcp add</code><span>local server, one line</span></li>
             <li><code>claude mcp list</code><span>see what's connected</span></li>
-            <li><code>mcpServers{}</code><span>the universal config shape</span></li>
+            <li><code>mcpServers{}</code><span>the config shape</span></li>
             <li><code>${TOKEN}</code><span>secrets via env var, never raw</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>Safety floor</h4>
+          <h4>Safety</h4>
           <ul>
             <li><code>read-only first</code><span>earn the write access</span></li>
             <li><code>confirm-first</code><span>on send / merge / deploy</span></li>
             <li><code>fine-grained</code><span>tokens over classic</span></li>
-            <li><code>one scope</code><span>least privilege, add an expiry</span></li>
-            <li><code>draft &gt; send</code><span>reversible beats instant</span></li>
+            <li><code>one scope</code><span>and an expiry date</span></li>
+            <li><code>draft &gt; send</code><span>you can take it back</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>Judgment</h4>
           <ul>
-            <li><code>ask &gt; native</code><span>exhaust the simple path first</span></li>
-            <li><code>connect ≠ free</code><span>each tool is context tax</span></li>
+            <li><code>ask &gt; native</code><span>try the simple path first</span></li>
+            <li><code>connect ≠ free</code><span>each tool costs context</span></li>
             <li><code>stack them</code><span>one prompt, many tools</span></li>
             <li><code>search registry</code><span>it probably already exists</span></li>
             <li><code>official servers</code><span>for anything holding keys</span></li>
@@ -1300,9 +1030,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-19</small>
       </div>
-      <div class="end">
-        next entry · <code>writing your own MCP server in 40 lines</code> →
-      </div>
+      <div class="end">Next: <a href="texture-layer-2026-06-21.html">The Texture Layer</a></div>
     </footer>
   </div>
 </body>

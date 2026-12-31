@@ -21,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -48,11 +48,9 @@
       --find:       oklch(0.65 0.14 68);
       --find-wash:  oklch(0.96 0.07 85);
       --find-ink:   oklch(0.42 0.13 68);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -76,13 +74,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -160,32 +152,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
-    .crumbs .home {
-      margin-left: auto;
-      color: var(--accent-ink);
-      text-decoration: none;
-      border-bottom: 1px dotted oklch(0.78 0.05 264);
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -208,7 +175,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -223,14 +190,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -302,10 +268,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -340,27 +305,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.setup    { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.read     { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.see      { background: var(--eye-wash); color: var(--eye-ink); }
-    .hack h2 .pill.cost     { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.ship     { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.gotcha   { background: var(--margin-soft); color: var(--margin); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -393,9 +337,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -410,7 +353,6 @@
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
     .term .amb { color: var(--code-accent); }
-    .term .vio { color: var(--code-violet); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
 
@@ -420,9 +362,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -442,9 +383,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -453,7 +393,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -493,10 +433,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -562,8 +500,7 @@
       position: absolute;
       top: -1.35rem; left: -2px;
       background: var(--eye); color: oklch(0.99 0 0);
-      font-family: 'Geist Mono', monospace; font-size: 0.58rem;
-      letter-spacing: 0.05em; text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       padding: 0.1em 0.45em; border-radius: 4px; white-space: nowrap;
     }
 
@@ -571,8 +508,7 @@
     .findings { padding: 1rem 1rem 1rem 0; display: grid; align-content: start; gap: 0.55rem; }
     @media (max-width: 620px) { .findings { padding: 0 1rem 1rem; } }
     .findings .fh {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       margin-bottom: 0.1rem;
     }
     .finding {
@@ -594,7 +530,7 @@
     .finding .ft { font-weight: 600; color: var(--ink); }
     .finding .fd { color: var(--ink-soft); font-size: 0.8rem; margin-top: 0.1rem; }
     .finding .reg {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       color: var(--eye-ink); margin-top: 0.18rem;
     }
     .demo .demo-foot {
@@ -628,14 +564,11 @@
       border-radius: var(--radius-sm);
       padding: 0.7rem 0.9rem;
       font-size: 0.9rem;
-      border-left: 3px solid var(--ink-mute);
-      background: var(--paper-alt);
-    }
-    .anat .blk.image { border-left-color: var(--eye); background: var(--eye-wash); }
-    .anat .blk.text  { border-left-color: var(--find); background: var(--find-wash); }
+      background: var(--paper-alt); border: 1px solid var(--ink-mute); }
+    .anat .blk.image { border-color: var(--eye); background: var(--eye-wash); }
+    .anat .blk.text  { border-color: var(--find); background: var(--find-wash); }
     .anat .blk .tag {
-      font-family: 'Geist Mono', monospace; font-size: 0.62rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem;
       display: inline-flex; align-items: center; gap: 0.4rem;
       margin-bottom: 0.3rem;
     }
@@ -664,37 +597,14 @@
       overflow-wrap: anywhere;
     }
     .ptable th {
-      font-family: 'Geist Mono', monospace; font-size: 0.64rem;
-      text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-mute);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--ink-mute);
       background: var(--paper-deep);
     }
     .ptable tr:last-child td { border-bottom: none; }
     .ptable td.trait { font-weight: 600; color: var(--ink); }
     .ptable td.yes { color: oklch(0.36 0.10 145); }
     .ptable td.no { color: var(--margin); }
-
-    /* ── ask-for chips ─────────────────────── */
-    .bank { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; margin: 1rem 0; }
     @media (max-width: 760px) { .bank { grid-template-columns: minmax(0, 1fr); } }
-    .bank .set { background: var(--paper); border: 1px solid oklch(0.88 0.02 80); border-radius: var(--radius-md); padding: 0.85rem 0.95rem; }
-    .bank .set h5 {
-      font-family: 'Geist Mono', monospace; font-size: 0.68rem;
-      text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 0.55rem;
-      display: flex; align-items: center; gap: 0.4rem;
-    }
-    .bank .set.lo h5 { color: var(--margin); }
-    .bank .set.hi h5 { color: var(--eye-ink); }
-    .bank .set h5 .dot { width: 8px; height: 8px; border-radius: 50%; }
-    .bank .set.lo h5 .dot { background: var(--margin); }
-    .bank .set.hi h5 .dot { background: var(--eye); }
-    .chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-    .chip {
-      font-family: 'Geist Mono', monospace; font-size: 0.72rem;
-      padding: 0.22em 0.6em; border-radius: 999px;
-      background: var(--paper-deep); color: var(--ink-soft);
-    }
-    .bank .set.lo .chip { background: var(--margin-soft); color: var(--margin); }
-    .bank .set.hi .chip { background: var(--eye-wash); color: var(--eye-ink); }
 
     /* ── Mobile mock (phone snapping a screenshot) ────────── */
     .phone-wrap {
@@ -733,7 +643,7 @@
       padding: 1.9rem 1.1rem 1rem; color: var(--ink);
     }
     .phone .s-head .t { font-family: 'Geist', serif; font-weight: 700; font-size: 1.05rem; line-height: 1.15; }
-    .phone .s-head .k { font-family: 'Geist Mono', monospace; font-size: 0.5rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.9; }
+    .phone .s-head .k { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.5rem; opacity: 0.9; }
     .phone .s-body { padding: 0.9rem 1rem; display: grid; gap: 0.7rem; }
     /* the snapped thumbnail */
     .phone .snap {
@@ -745,8 +655,7 @@
     .phone .snap .sh {
       display: flex; align-items: center; gap: 0.4rem;
       padding: 0.45rem 0.6rem;
-      font-family: 'Geist Mono', monospace; font-size: 0.55rem;
-      text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.55rem;
       color: var(--eye-ink);
     }
     .phone .snap .sh .cam { margin-left: auto; }
@@ -765,9 +674,8 @@
     .phone .res { display: grid; gap: 0.4rem; }
     .phone .rrow {
       display: grid; grid-template-columns: auto 1fr; gap: 0.4rem; align-items: start;
-      border-left: 3px solid var(--find); background: var(--find-wash);
-      border-radius: 6px; padding: 0.4rem 0.5rem;
-    }
+       background: var(--find-wash);
+      border-radius: 6px; padding: 0.4rem 0.5rem; border: 1px solid var(--find); }
     .phone .rrow .d { width: 7px; height: 7px; border-radius: 50%; background: var(--find); margin-top: 0.2rem; }
     .phone .rrow .rt { font-size: 0.56rem; line-height: 1.4; color: var(--ink); }
     .phone .rrow .rt b { font-weight: 700; }
@@ -805,14 +713,14 @@
       gap: 1.1rem 1.6rem;
     }
     .cheat-col h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin); margin-bottom: 0.5rem;
       border-bottom: 1px dashed oklch(0.82 0.06 27); padding-bottom: 0.35rem;
     }
     .cheat-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.4rem; }
     .cheat-col li {
-      display: flex; flex-direction: column;  gap: 0.15rem; 
+      display: flex; flex-direction: column;  gap: 0.15rem;
       font-size: 0.86rem; color: var(--ink-soft);
      min-width: 0;}
     .cheat-col li code { display: inline-block; align-self: flex-start; max-width: 100%;
@@ -836,14 +744,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.04em;
       margin-top: 0.2rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.8rem;
       color: var(--ink-mute);
       text-align: right;
@@ -857,22 +764,13 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-    .badges { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-    .chip-note { max-width: var(--measure); color: var(--ink-soft); }
-    .sbadge { font-family: 'Geist Mono', monospace; font-size: 0.68rem; letter-spacing: 0.02em;
-      background: var(--paper-alt); border: 1px solid var(--line);
-      border-left: 3px solid var(--ink-mute); border-radius: 5px;
-      padding: 0.22em 0.55em; color: var(--ink-soft); }
-    .sbadge b { color: var(--ink); font-weight: 600; }
-    .sbadge.margin { border-left-color: var(--margin); background: var(--margin-soft); }
-    .sbadge.accent { border-left-color: var(--accent); background: var(--accent-wash); }
-    .sbadge.sage { border-left-color: var(--sage); background: var(--sage-wash); }
-    .sbadge.violet { border-left-color: var(--violet); background: var(--violet-wash); }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -883,45 +781,17 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 29</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;28</span>
-        <span class="tag">vision</span>
-        <a class="home" href="../index.html">← all entries</a>
-      </div>
-
-      <h1>Show the model a <span class="accent">picture</span> &mdash; the day you stop describing the screenshot and just hand it over.</h1>
-
-      <p class="deck">
-        You've been typing paragraphs to explain a UI the model could <strong>see</strong> in one
-        attachment. Multimodal is the move: drop an image into the same <code>messages</code> call you
-        already make, then &mdash; the part most people miss &mdash; ask for a <em>typed list of findings</em>
-        instead of a wall of prose. Ten moves to attach it, point at one region, control the cost, and turn
-        a picture of a screen into a spec you can build from. The panel below is live: hover a finding and
-        watch the model's box land on the pixels.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Show the model <span class="accent">a picture</span></h1>
+      <p class="deck">Attach the screenshot and ask for a typed list of findings. Hover one in the demo to see what the model saw.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 29 · June 28, 2026 · 10 min read</span></span>
       </div>
-
-      <div class="badges" aria-label="stack badges">
-        <span class="sbadge margin"><b>Claude</b></span>
-        <span class="sbadge accent"><b>Gemini</b></span>
-        <span class="sbadge sage"><b>input</b></span>
-        <span class="sbadge violet"><b>output</b></span>
-      </div>
-      <p class="chip-note">Claude Vision. Gemini Multimodal. The input is base64 or a URL. It pairs with structured output.</p>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~10 min</span>
-        <span><b>Surface</b> · one new content block on the message</span>
-        <span><b>Assumes</b> · you can make a basic <code>messages.create</code> call</span>
-        <span><b>Pairs with</b> · Vol. 23 (typed output) · Vol. 11 (Claude Design)</span>
+        <span><b>Uses</b> one new content block on the message</span>
+        <span><b>Assumes</b> you can make a basic <code>messages.create</code> call</span>
+        <span><b>Pairs with</b> Vol. 23 (typed output) · Vol. 11 (Claude Design)</span>
       </div>
     </header>
 
@@ -929,39 +799,35 @@
       <div>
         <p class="lede">
           For the longest time I narrated screens to the model like a radio play: "there's a hero, the CTA
-          is amber, the spacing feels off in the third card." It was slow and it was lossy &mdash; I was
-          re-encoding pixels into prose and hoping the model decoded them back. Then I just attached the
-          screenshot. The narration disappeared and the answers got sharper, because the model was finally
-          looking at the same thing I was.
+          is amber, the spacing feels off in the third card." It was slow, and I lost detail turning pixels
+          into words. Then I attached the screenshot. The answers got sharper, because the model was
+          finally looking at the same thing I was.
         </p>
         <p>
-          Multimodal isn't a different API. It's one new kind of <strong>content block</strong> on the
-          message you already send &mdash; an <code>image</code> sitting right next to your <code>text</code>.
-          Send a screenshot, a photo, a chart, a receipt, a whiteboard. The model reads it and answers in
-          the same turn.
+          It takes one new kind of <strong>content block</strong> on the message you already send: an
+          <code>image</code> next to your <code>text</code>. It can be a screenshot, a photo, a chart, a
+          receipt, or a whiteboard. The model reads it and answers in the same turn.
         </p>
         <p>
-          The unlock isn't the attachment, though &mdash; it's <em>what you ask for</em>. A vague "what's
-          wrong with this?" gets you a vague paragraph. Ask for a <strong>schema-shaped list of findings</strong>
-          (this is Vol. 23 wearing sunglasses) and you get back something your code can render, sort, and act
-          on. Ten moves below: attach it, shape the answer, point at a region, tune resolution for cost, and
-          turn a picture of a UI into a build spec.
+          What you ask for matters more than the attachment. A vague "what's wrong with this?" gets you a
+          vague paragraph. Ask for a <strong>typed list of findings</strong> (the idea from Vol. 23) and
+          you get something your code can show, sort, and act on.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves ↓</h3>
+        <h3>The ten moves</h3>
         <ol>
-          <li><span class="pill setup">setup</span> <a href="#h1">Attach the image — one new content block</a></li>
-          <li><span class="pill read">read</span> <a href="#h2">Read the shape — image in, text out</a></li>
-          <li><span class="pill see">see</span> <a href="#h3">Ask for findings, not a paragraph</a></li>
-          <li><span class="pill see">see</span> <a href="#h4">Point at one region — crop the question</a></li>
-          <li><span class="pill see">see</span> <a href="#h5">Send many images — and label them</a></li>
-          <li><span class="pill cost">cost</span> <a href="#h6">Tune resolution — pixels are tokens</a></li>
-          <li><span class="pill setup">setup</span> <a href="#h7">URL or base64 — pick the right intake</a></li>
-          <li><span class="pill gotcha">gotcha</span> <a href="#h8">Know what it can't see — the honest limits</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h9">Turn a screen into a build spec</a></li>
-          <li><span class="pill ship">ship</span> <a href="#h10">Verify with the same eval harness</a></li>
+          <li><a href="#h1">Attach the image</a></li>
+          <li><a href="#h2">Image in, text out</a></li>
+          <li><a href="#h3">Ask for findings, not a paragraph</a></li>
+          <li><a href="#h4">Point at one region</a></li>
+          <li><a href="#h5">Label multiple images</a></li>
+          <li><a href="#h6">Shrink the image first</a></li>
+          <li><a href="#h7">Choose URL or base64</a></li>
+          <li><a href="#h8">Know what it can't see</a></li>
+          <li><a href="#h9">Turn a screen into a build spec</a></li>
+          <li><a href="#h10">Test it like text</a></li>
         </ol>
       </aside>
     </section>
@@ -969,13 +835,13 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="what the model sees demo">
       <div class="demo-bar">
-        <span>one screenshot · hover a finding to see where it landed</span>
-        <span class="live"><i></i> live</span>
+        <span>Hover a finding to see where it landed</span>
+        <span class="live"><i></i> Live</span>
       </div>
 
       <div class="scan">
         <div class="shot" id="shot" aria-hidden="true">
-          <div class="ui-hero"><b>Acme — get started free</b></div>
+          <div class="ui-hero"><b>Acme. Get started free</b></div>
           <div class="ui-body">
             <div class="ui-line"></div>
             <div class="ui-line s"></div>
@@ -986,25 +852,25 @@
         </div>
 
         <div class="findings">
-          <div class="fh">model output · findings[]</div>
+          <div class="fh">What the model returned</div>
           <button class="finding on" data-x="2" data-y="11" data-w="76" data-h="14" data-l="contrast">
             <span class="sev hi"></span>
-            <span><span class="ft">Hero text contrast is low</span><span class="fd">pale gray on cream sits below 4.5:1.</span><span class="reg">region · hero / headline</span></span>
+            <span><span class="ft">Hero text contrast is low</span><span class="fd">Pale gray on cream sits below 4.5:1.</span><span class="reg">Hero headline</span></span>
           </button>
           <button class="finding" data-x="2" data-y="69" data-w="44" data-h="20" data-l="cta label">
             <span class="sev med"></span>
-            <span><span class="ft">CTA label is generic</span><span class="fd">"Sign up" repeats the hero's "get started free" — pick one verb.</span><span class="reg">region · primary button</span></span>
+            <span><span class="ft">CTA label is generic</span><span class="fd">"Sign up" repeats the hero's "get started free." Pick one verb.</span><span class="reg">Primary button</span></span>
           </button>
           <button class="finding" data-x="2" data-y="38" data-w="96" data-h="28" data-l="rhythm">
             <span class="sev lo"></span>
-            <span><span class="ft">Body rhythm is even but flat</span><span class="fd">three equal lines read as filler — vary length or add hierarchy.</span><span class="reg">region · body copy</span></span>
+            <span><span class="ft">Body rhythm is even but flat</span><span class="fd">Three equal lines read as filler. Vary the length or add hierarchy.</span><span class="reg">Body copy</span></span>
           </button>
         </div>
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Three findings, each with a region.</b> Same prompt asked for prose would've buried the contrast bug in a friendly paragraph. Typed output puts it first, severity-ranked, and pinned to pixels.</span>
-        <span class="hint">hover me ↑</span>
+        <span class="verdict-line" id="verdict"><b>Three findings, each with a region.</b> In a paragraph the contrast bug would have been buried. Here it comes first, because the list is ranked by severity.</span>
+        <span class="hint">hover a finding ↑</span>
       </div>
     </div>
 
@@ -1012,16 +878,15 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Attach the image &mdash; it's one new block on the message you already send. <span class="pill setup">setup</span></h2>
+        <h2>Attach the image</h2>
         <p>
-          No new endpoint, no special model. The <code>content</code> of a message can be a <em>list</em> of
-          blocks instead of a plain string &mdash; so you put an <code>image</code> block and a
-          <code>text</code> block side by side in the same user turn. The image carries the pixels; the text
-          carries the question. The model reads both together.
+          A message's <code>content</code> can be a list of blocks instead of a plain string. Put an
+          <code>image</code> block and a <code>text</code> block side by side in the same user turn, and
+          the model reads both together. The endpoint and the model stay the same.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">see.py &mdash; an image block next to a text block</span></div>
+            <span class="label">see.py</span></div>
 <pre><span class="key">import</span> anthropic, base64, pathlib
 client = anthropic.Anthropic()
 
@@ -1044,11 +909,10 @@ response = client.messages.create(
 )</pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Screenshot any app you use daily &mdash; <kbd>⌘</kbd><kbd>⇧</kbd><kbd>4</kbd> on a Mac &mdash;
-          and run exactly that. Then do the thing you used to do: write a paragraph describing the same screen
-          and ask cold. The attached-image answer is more specific <b>every time</b>, because it isn't guessing
-          at your description.</div>
+          <span class="badge">Try it</span>
+          <div>Screenshot any app you use daily (<kbd>⌘</kbd><kbd>⇧</kbd><kbd>4</kbd> on a Mac) and run
+          that. Then describe the same screen in a paragraph and ask again without the image. The
+          attached version gets the more specific answer <b>every time</b>.</div>
         </div>
       </div>
     </article>
@@ -1057,27 +921,24 @@ response = client.messages.create(
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Read the shape &mdash; image goes in, ordinary text comes out. <span class="pill read">read</span></h2>
+        <h2>Image in, text out</h2>
         <p>
-          The request got a new block type, but the <em>response</em> doesn't. Vision is input-only: the
-          model can't draw you a picture back, it answers in words (or, if you ask, in JSON). So
-          <code>response.content</code> is the same text you're used to &mdash; the image just made that text
-          smarter. Order matters a little: put the image <strong>before</strong> the question so the model has
-          looked before it's asked.
+          The model can't draw you a picture back. It answers in words, or in JSON if you ask, so
+          <code>response.content</code> is the same text you're used to. Put the image
+          <strong>before</strong> the question, so the model has looked before it's asked.
         </p>
         <div class="anat" aria-label="anatomy of a multimodal message">
           <div class="blk image">
             <div class="tag"><span class="dot"></span>content[0].type == "image"</div>
-            <p><em>The pixels.</em> A base64 PNG or a URL. The model sees the layout, the colors, the text
-            rendered in the screenshot, the spacing &mdash; everything you'd see glancing at it.</p>
+            <p><em>The pixels.</em> A base64 PNG or a URL. The model sees the layout, the colors, the spacing, and
+            the text in the screenshot.</p>
           </div>
           <div class="blk text">
             <div class="tag"><span class="dot"></span>content[1].type == "text"</div>
             <p><em>The question.</em> "What's wrong here?" / "Extract the line items." / "Return findings as
-            JSON." This is the steering &mdash; the same image answers very differently depending on the ask.</p>
+            JSON." The same image gets very different answers depending on what you ask.</p>
           </div>
         </div>
-        <p class="scribble">image first, then the text. it reads top-to-bottom like you do.</p>
       </div>
     </article>
 
@@ -1085,17 +946,16 @@ response = client.messages.create(
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Ask for findings, not a paragraph &mdash; this is the whole game. <span class="pill see">see</span></h2>
+        <h2>Ask for findings, not a paragraph</h2>
         <p>
           A bare "what do you think?" gets you a polite essay where the real bug is sentence four of paragraph
-          two. Don't accept prose. Hand the model a <strong>schema</strong> and demand a list &mdash; each item
-          a title, a severity, a region, a fix. Now the answer is sortable, renderable, and rankable. This is
-          <a href="make-the-model-hand-you-json-2026-06-23.html">Vol. 23</a> pointed at an image: structured
-          output is what turns "looks fine to me" into a punch-list.
+          two. Hand the model a <strong>schema</strong> instead and require a list, where each item has a
+          title, a severity, a region, and a fix. Now you can sort it and show it on a screen. It's
+          <a href="make-the-model-hand-you-json-2026-06-23.html">Vol. 23</a> pointed at an image.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">findings.py &mdash; a tool schema turns the critique into data</span></div>
+            <span class="label">findings.py</span></div>
 <pre>tools = [{
     <span class="str">"name"</span>: <span class="str">"report_findings"</span>,
     <span class="str">"description"</span>: <span class="str">"Structured UX review of the screenshot."</span>,
@@ -1114,10 +974,10 @@ response = client.messages.create(
 <span class="cmt"># -> response.content[0].input["findings"] is now sortable data</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Sort the returned list by <code>severity</code> and render the high ones in red at the top &mdash;
-          exactly like the live panel above. A reviewer who sees a <b>ranked punch-list</b> trusts it more than
-          a paragraph, and your code can act on it: open a ticket per finding, diff two screens, gate a deploy.</div>
+          <span class="badge">Try it</span>
+          <div>Sort the list by <code>severity</code> and show the high ones in red at the top. People
+          trust a <b>ranked list</b> more than a paragraph, and your code can use it to open a ticket per
+          finding, compare two screens, or block a deploy.</div>
         </div>
       </div>
     </article>
@@ -1126,20 +986,18 @@ response = client.messages.create(
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Point at one region &mdash; crop the question before you ask it. <span class="pill see">see</span></h2>
+        <h2>Point at one region</h2>
         <p>
-          When you only care about the nav bar, don't send the whole 4K page and write "look at the top." Two
-          better moves: <strong>crop the image to the region</strong> before you attach it, or annotate it &mdash;
-          draw a red box, add a number &mdash; and reference the marker in your prompt. Less to look at means a
-          tighter, cheaper, more accurate answer. Models read marked-up images well; a literal red arrow is a
-          legitimate prompt.
+          If you only care about the nav bar, don't send the whole 4K page and write "look at the top."
+          <strong>Crop the image</strong> before you attach it, or draw a red box or a number on it and
+          mention that in your prompt. With less to look at, the answer is tighter, cheaper, and more
+          accurate. Models read marked-up images well, red arrows included.
         </p>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Don't ask for <b>pixel-perfect coordinates</b> — "the bug is at x=412, y=88." Vision models
-          reason about <em>regions and relationships</em> ("the right half of the hero"), not exact pixel math.
-          Ask for a named region or a crop, not a bounding box you'll trust to the pixel. Crop first; let the
-          frame <em>be</em> the coordinate.</div>
+          <span class="badge">Heads up</span>
+          <div>Don't ask for <b>exact coordinates</b> like "the bug is at x=412, y=88." Vision models are
+          good at regions ("the right half of the hero") and bad at pixel math. Ask for a named region, or
+          crop first.</div>
         </div>
       </div>
     </article>
@@ -1148,16 +1006,15 @@ response = client.messages.create(
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Send many images &mdash; and label which is which. <span class="pill see">see</span></h2>
+        <h2>Label multiple images</h2>
         <p>
-          You can stack several image blocks in one turn &mdash; perfect for before/after diffs, a flow across
-          three screens, or "which of these mockups is strongest?" The catch: the model can't read your
-          variable names. Put a <strong>text label before each image</strong> so it can refer back to them, then
-          ask the comparison question last.
+          You can stack several images in one turn, for a before and after, a flow across three screens, or
+          "which of these mockups is strongest?" The model can't see your variable names, so put a
+          <strong>text label before each image</strong> and ask the comparison question last.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">compare.py &mdash; label each image so the answer can cite it</span></div>
+            <span class="label">compare.py</span></div>
 <pre>content = [
     {<span class="str">"type"</span>: <span class="str">"text"</span>, <span class="str">"text"</span>: <span class="str">"Image A — current design:"</span>},
     {<span class="str">"type"</span>: <span class="str">"image"</span>, <span class="str">"source"</span>: a_src},
@@ -1169,11 +1026,11 @@ response = client.messages.create(
 <span class="cmt"># the model can now answer "in Image B, the CTA..." by name</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>This is the <a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a>
-          trick made literal: generate the same screen with Claude and with Gemini, screenshot both, send them
-          labeled A and B, and ask the model to <b>critique its own and its rival's output</b>. The self-review
-          is often where the best fix hides.</div>
+          <span class="badge">Try it</span>
+          <div>Make the same screen with Claude and with Gemini
+          (<a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a>), send both
+          screenshots labeled A and B, and ask the model to <b>critique its own and its rival's</b>. The
+          self-review often has the best fix.</div>
         </div>
       </div>
     </article>
@@ -1182,17 +1039,16 @@ response = client.messages.create(
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>Tune resolution &mdash; remember that pixels are tokens. <span class="pill cost">cost</span></h2>
+        <h2>Shrink the image first</h2>
         <p>
-          An image isn't free; it's billed as input tokens, and the count scales with the image's
-          <strong>area</strong>. A giant retina screenshot can quietly cost more than the prompt around it. The
-          providers resize very large images down anyway, so you gain nothing by sending a monster &mdash; you
-          just pay for pixels they throw away. Resize to roughly what the model needs to read the content, and
-          your bill drops without hurting the answer.
+          Images are billed as input tokens, and the count grows with the image's <strong>area</strong>. A
+          giant retina screenshot can cost more than the prompt around it. Providers shrink very large
+          images anyway, so the extra pixels get you nothing. Resize to what the model needs to read the
+          content and your bill drops without hurting the answer.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">resize.py &mdash; cap the long edge before you send</span></div>
+            <span class="label">resize.py</span></div>
 <pre><span class="key">from</span> PIL <span class="key">import</span> Image
 
 im = Image.open(<span class="str">"screenshot.png"</span>)
@@ -1200,15 +1056,14 @@ im.thumbnail((<span class="amb">1568</span>, <span class="amb">1568</span>))   <
 im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readable, far fewer tokens</span>
 
 <span class="cmt"># rough rule of thumb for token cost:</span>
-<span class="cmt">#   tokens ≈ (width_px × height_px) / 750</span>
-<span class="cmt"># a 1568×1568 image ≈ ~1,600 input tokens. budget per image.</span></pre>
+<span class="cmt">#   tokens ≈ (width_px / 28) × (height_px / 28)</span>
+<span class="cmt"># capped at about 1,568 per image here. Claude 4.7 and later go up to 4,784.</span></pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>This is the through-line to <a href="cost-and-latency-two-dials-2026-06-25.html">Vol. 25</a>:
-          every image is a recurring line item. One screenshot in a chat is nothing; <b>a screenshot per frame
-          of a video, or per item in a batch,</b> adds up fast. Resize at the edge, send the smallest image
-          that still reads, and measure it like you measure tokens.</div>
+          <span class="badge">Heads up</span>
+          <div>One screenshot in a chat is nothing. <b>A screenshot per video frame, or per item in a
+          batch,</b> adds up fast, so measure images the way you measure tokens
+          (<a href="cost-and-latency-two-dials-2026-06-25.html">Vol. 25</a>).</div>
         </div>
       </div>
     </article>
@@ -1217,16 +1072,16 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>URL or base64 &mdash; pick the intake that fits where the image lives. <span class="pill setup">setup</span></h2>
+        <h2>Choose URL or base64</h2>
         <p>
-          Two ways to hand over the pixels. <strong>Base64</strong> inlines the bytes right in the request &mdash;
-          best for a local file or something you generated on the fly. A <strong>URL source</strong> lets the
-          provider fetch a publicly reachable image &mdash; best when it already lives on the web and you don't
-          want to ship the bytes yourself. Same <code>image</code> block, different <code>source.type</code>.
+          <strong>Base64</strong> puts the image bytes right in the request. Use it for a local file or
+          something you generated on the fly. A <strong>URL</strong> lets the provider fetch the image. Use
+          it when the picture is already on the public web. It's the same <code>image</code> block with a
+          different <code>source.type</code>.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">intake.py &mdash; same block, two source types</span></div>
+            <span class="label">intake.py</span></div>
 <pre><span class="cmt"># A) local / generated bytes → base64</span>
 {<span class="str">"type"</span>: <span class="str">"image"</span>, <span class="str">"source"</span>: {
     <span class="str">"type"</span>: <span class="str">"base64"</span>,
@@ -1241,11 +1096,10 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
 }}</pre>
         </div>
         <div class="heads-up">
-          <span class="badge">heads up</span>
-          <div>Stick to the common formats &mdash; <code>PNG</code>, <code>JPEG</code>, <code>GIF</code>,
-          <code>WebP</code>. Set the <code>media_type</code> to <b>match the actual bytes</b>; mislabel a JPEG as
-          PNG and you'll get a decode error that reads like a mystery. The URL path needs a link the provider can
-          actually reach &mdash; a localhost or auth-walled URL won't work.</div>
+          <span class="badge">Heads up</span>
+          <div>Stick to <code>PNG</code>, <code>JPEG</code>, <code>GIF</code>, or <code>WebP</code>, and make
+          <code>media_type</code> <b>match the actual file</b>. Label a JPEG as PNG and you'll get a
+          confusing decode error. A localhost link or one behind a login won't work as a URL.</div>
         </div>
       </div>
     </article>
@@ -1254,12 +1108,12 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Know what it can't see &mdash; the honest limits beat a confident wrong answer. <span class="pill gotcha">gotcha</span></h2>
+        <h2>Know what it can't see</h2>
         <p>
-          Vision is strong, not magic. It reads UI, charts, diagrams, documents, and handwriting well. It gets
-          <strong>shaky</strong> on tiny text, exact pixel measurements, precise counts in a crowded image,
-          rotated or low-contrast scans, and anything where a small visual detail flips the meaning. The failure
-          mode is the dangerous one: it answers confidently anyway. So build the escape hatch into your prompt.
+          Vision reads UI, charts, diagrams, documents, and handwriting well. It gets
+          <strong>shaky</strong> on tiny text, exact measurements, precise counts in a crowded image,
+          rotated or low-contrast scans, and anything where one small detail flips the meaning. When it's
+          wrong it still sounds confident, so give it a way out in your prompt.
         </p>
         <table class="ptable" aria-label="what vision is good and shaky at">
           <thead>
@@ -1271,10 +1125,10 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
             <tr><td class="trait">Extract a table / receipt</td><td class="yes">strong</td><td>structure + values together</td></tr>
             <tr><td class="trait">"Exactly how many pixels…?"</td><td class="no">shaky</td><td>no precise pixel math</td></tr>
             <tr><td class="trait">Count 80 dots in a chart</td><td class="no">shaky</td><td>dense counting drifts</td></tr>
-            <tr><td class="trait">Read 6px greeked text</td><td class="no">shaky</td><td>below legibility — it'll guess</td></tr>
+            <tr><td class="trait">Read 6px greeked text</td><td class="no">shaky</td><td>too small, so it guesses</td></tr>
           </tbody>
         </table>
-        <p class="scribble">add "say 'unclear' if you can't read it" — calibrated beats confident-wrong.</p>
+        <p class="scribble">add this line: "say 'unclear' if you can't read it."</p>
       </div>
     </article>
 
@@ -1282,17 +1136,16 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Turn a screen into a build spec &mdash; the move that closes the design loop. <span class="pill ship">ship</span></h2>
+        <h2>Turn a screen into a build spec</h2>
         <p>
-          Here's where it pays off. Screenshot a design you admire (or your own mockup) and ask the model to
-          return a <strong>PageConfig</strong> &mdash; the same structured layout JSON from
-          <a href="model-driven-frontend-2026-06-03.html">Vol. 12</a> &mdash; describing what it sees: sections,
-          hierarchy, the rough token palette. Now you've gone <em>pixels → spec → code</em> without typing a
-          word of description. The image is the brief.
+          Screenshot a design you admire, or your own mockup, and ask the model to describe it as a
+          <strong>PageConfig</strong>, the structured layout JSON from
+          <a href="model-driven-frontend-2026-06-03.html">Vol. 12</a>: sections, hierarchy, rough colors.
+          You go from picture to spec to code without typing a word of description.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">spec.py &mdash; a screenshot becomes a layout config</span></div>
+            <span class="label">spec.py</span></div>
 <pre>prompt = (
     <span class="str">"Describe this screen as a PageConfig: an ordered list of "</span>
     <span class="str">"sections, each with a type, the key copy, and the dominant "</span>
@@ -1308,10 +1161,10 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
 <span class="cmt"># feed that config into your renderer from Vol. 12 → live UI</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Add the guardrail <b>"don't invent content you can't see"</b> to the prompt &mdash; it's the
-          single most useful line. Without it the model helpfully hallucinates a pricing section that was never
-          in the screenshot. With it, the spec stays honest to the pixels, and honest specs build the right thing.</div>
+          <span class="badge">Try it</span>
+          <div>Keep <b>"don't invent content you can't see"</b> in the prompt. It's the most useful line in
+          there. Without it the model will happily add a pricing section that was never in the
+          screenshot.</div>
         </div>
       </div>
     </article>
@@ -1320,17 +1173,16 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Verify with the same eval harness &mdash; pictures get graded too. <span class="pill ship">ship</span></h2>
+        <h2>Test it like text</h2>
         <p>
-          Don't trust a vision feature on vibes any more than a text one. The harness from
-          <a href="grade-it-before-they-do-evals-2026-06-24.html">Vol. 24</a> works unchanged: a golden set of
-          images, each with the answer you expect, and a judge that scores the model's output against it. This
-          is how you catch the silent regressions &mdash; the resize that made small text unreadable, the model
-          update that changed how it ranks severity. The image is just another input to grade.
+          The test setup from <a href="grade-it-before-they-do-evals-2026-06-24.html">Vol. 24</a> works
+          unchanged: a <strong>golden set</strong> of images, the answer you expect for each, and a judge
+          that scores the output. It catches the breakage nobody announces, like a resize that made small
+          text unreadable or a model update that changed how it ranks severity.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">eval_vision.py &mdash; golden images, expected findings</span></div>
+            <span class="label">eval_vision.py</span></div>
 <pre>golden = [
     {<span class="str">"img"</span>: <span class="str">"low_contrast_hero.png"</span>,
      <span class="str">"must_flag"</span>: <span class="str">"contrast"</span>},
@@ -1346,10 +1198,9 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
 <span class="out"># clean_layout.png       ✓   # didn't cry wolf on a fine screen</span></pre>
         </div>
         <div class="tryit">
-          <span class="badge">try it</span>
-          <div>Put a <b>clean screenshot with nothing wrong</b> in your golden set. A vision reviewer that
-          invents problems on a perfect screen is worse than useless &mdash; testing the no-findings case keeps
-          it from crying wolf. Grade both the catches <em>and</em> the restraint.</div>
+          <span class="badge">Try it</span>
+          <div>Put a <b>clean screenshot with nothing wrong</b> in your golden set. A reviewer that invents
+          problems on a perfect screen is worse than useless, and this is how you catch it.</div>
         </div>
       </div>
     </article>
@@ -1360,40 +1211,38 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
         <div class="screen">
           <div class="notch" aria-hidden="true"></div>
           <div class="s-head">
-            <div class="k">vision · snap → review</div>
+            <div class="k">Screen review</div>
             <div class="t">Reviewing your screen…</div>
           </div>
           <div class="s-body">
             <div class="snap">
-              <div class="sh">attached <span class="cam">📷</span></div>
+              <div class="sh">Attached <span class="cam">📷</span></div>
               <div class="thumb"><span class="mini-box"></span></div>
             </div>
             <div class="res">
               <div class="rrow"><span class="d"></span><span class="rt"><b>Hero contrast low</b>. Gray text on cream dips below AA.</span></div>
-              <div class="rrow"><span class="d"></span><span class="rt"><b>CTA label generic</b> — "Sign up" echoes the hero.</span></div>
-              <div class="rrow"><span class="d"></span><span class="rt"><b>Body flat</b> — three equal lines, add hierarchy.</span></div>
+              <div class="rrow"><span class="d"></span><span class="rt"><b>CTA label generic</b>. "Sign up" echoes the hero.</span></div>
+              <div class="rrow"><span class="d"></span><span class="rt"><b>Body flat</b>. Three equal lines, add hierarchy.</span></div>
             </div>
           </div>
         </div>
       </div>
       <div class="phone-cap">
-        <p>The pattern that ships everywhere: <strong>snap → attach → typed findings</strong>. The user grabs a
-        screenshot, the model returns a ranked punch-list pinned to regions, and the UI renders it as tappable
-        rows &mdash; not a paragraph anyone has to parse.</p>
-        <p class="scribble">the image is the input; the findings list is the product.</p>
+        <p>On a phone it's <strong>snap, attach, get findings</strong>. The user takes a screenshot, and the
+        app shows the ranked list as rows they can tap.</p>
       </div>
     </div>
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="cheat sheet">
-      <h3>The one-page cheat sheet ✂</h3>
+      <h3>Cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Attach it</h4>
           <ul>
             <li><code>content:[]</code><span>a list, not a string</span></li>
             <li><code>type:"image"</code><span>the new block</span></li>
-            <li><code>source.base64</code><span>local / generated bytes</span></li>
+            <li><code>source.base64</code><span>local or generated files</span></li>
             <li><code>source.url</code><span>already on the web</span></li>
           </ul>
         </div>
@@ -1401,27 +1250,27 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
           <h4>Shape the ask</h4>
           <ul>
             <li><code>image first</code><span>then the text</span></li>
-            <li><code>findings[]</code><span>schema, not prose</span></li>
+            <li><code>findings[]</code><span>ask for a list</span></li>
             <li><code>severity</code><span>so you can sort</span></li>
-            <li><code>region</code><span>named, not pixel coords</span></li>
+            <li><code>region</code><span>by name</span></li>
           </ul>
         </div>
         <div class="cheat-col">
           <h4>Mind the cost</h4>
           <ul>
-            <li><code>~px²/750</code><span>tokens scale with area</span></li>
+            <li><code>px ÷ 28, squared</code><span>tokens scale with area</span></li>
             <li><code>≤1568px</code><span>cap the long edge</span></li>
             <li><code>resize@edge</code><span>before you send</span></li>
             <li><code>per-image</code><span>budget it like tokens</span></li>
           </ul>
         </div>
         <div class="cheat-col">
-          <h4>Stay honest</h4>
+          <h4>Keep it accurate</h4>
           <ul>
-            <li><code>"unclear"</code><span>let it abstain</span></li>
-            <li><code>no pixel math</code><span>regions, not coords</span></li>
+            <li><code>"unclear"</code><span>let it say so</span></li>
+            <li><code>no pixel math</code><span>ask for regions</span></li>
             <li><code>don't invent</code><span>only what it sees</span></li>
-            <li><code>eval-it</code><span>golden images + no-flag case</span></li>
+            <li><code>eval-it</code><span>include a clean screen</span></li>
           </ul>
         </div>
       </div>
@@ -1433,9 +1282,7 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 29 · multimodal vision</small>
       </div>
-      <div class="end">
-        built from the <code>vision</code> cookbook<br />
-        one image block · stop describing<br /></div>
+      <div class="end">Next: <a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></div>
     </footer>
   </div>
 
@@ -1448,9 +1295,9 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
       var verdict = document.getElementById('verdict');
 
       var copy = {
-        'contrast': '<b>High severity, pinned to the hero.</b> The model put the contrast bug first because you asked for severity — a paragraph would have softened it into "you might consider…".',
-        'cta label': '<b>Medium — caught a duplicate verb.</b> Two CTAs saying the same thing is the kind of thing you skim past but the model reads cold, every time.',
-        'rhythm': '<b>Low — a taste note, not a bug.</b> Severity lets you keep these without drowning the real issues. Sort high→low and the punch-list runs itself.'
+        'contrast': '<b>High severity, pinned to the hero.</b> The contrast bug comes first because you asked for severity. A paragraph would have softened it into "you might consider…".',
+        'cta label': '<b>Medium. Two buttons say the same thing.</b> You skim past that. The model reads every word.',
+        'rhythm': '<b>Low. A matter of taste.</b> Severity lets you keep notes like this without drowning the real issues.'
       };
 
       function activate(el) {

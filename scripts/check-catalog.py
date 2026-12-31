@@ -18,8 +18,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://builtbylupo.github.io/the-field-notebook/"
 OLD_SITES = ("localwolfpackai.github.io",)
 CARD = re.compile(
-    r'<article class="entry">.*?class="date">(\d\d) · (\d\d)<.*?'
-    r'<a href="([^"]+)">(.*?)</a>.*?<p>(.*?)</p>.*?</article>',
+    r'<article class="entry">.*?<a href="([^"]+)">(.*?)</a>.*?<p>(.*?)</p>'
+    r'.*?<time datetime="(\d{4}-\d\d-\d\d)">.*?</article>',
     re.S,
 )
 MONTH = re.compile(r'<section class="month" id="[^"]+">(.*?)</section>', re.S)
@@ -32,8 +32,8 @@ def plain(text):
 def cards(index):
     """Newest first, the way the index lists them."""
     return [
-        {"date": f"{href[:4]}-{month}-{day}", "href": href, "title": plain(title), "text": plain(text)}
-        for month, day, href, title, text in CARD.findall(index)
+        {"date": date, "href": href, "title": plain(title), "text": plain(text)}
+        for href, title, text, date in CARD.findall(index)
     ]
 
 
@@ -92,13 +92,11 @@ def main():
     for block in MONTH.findall(index):
         said, real = re.search(r'class="count">(\d+)', block), len(CARD.findall(block))
         if not said or int(said.group(1)) != real:
-            errors.append(f"index.html: a month says {said and said.group(1)} entries but has {real}")
+            errors.append(f"index.html: a month says {said and said.group(1)} guides but has {real}")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     docs = (ROOT / "DOCS.md").read_text(encoding="utf-8")
     for name, text, pattern in (
         ("index.html", index, r"(\d+) step-by-step guides"),
-        ("index.html", index, r'class="tag">(\d+)<'),
-        ("index.html", index, r"(\d+) entries · \d{4}"),
         ("README.md", readme, r"(\d+) step-by-step guides"),
         ("README.md", readme, r"lists all (\d+)"),
         ("DOCS.md", docs, r"^(\d+) entries,"),

@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -39,11 +40,9 @@
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
       --code-violet:oklch(0.78 0.12 300);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -67,13 +66,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -151,26 +144,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -193,7 +167,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -208,14 +182,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -284,10 +257,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -322,26 +294,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.frontend { background: var(--accent-wash); color: var(--accent-ink); }
-    .hack h2 .pill.backend  { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.model    { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .hack h2 .pill.polish   { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
-    .hack h2 .pill.design   { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -374,9 +326,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -399,9 +350,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -421,9 +371,8 @@
       grid-template-columns: auto 1fr;
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -432,27 +381,11 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
     .heads-up b { color: var(--ink); }
-
-    /* Margin scribbles */
-    .scribble {
-      position: relative;
-      padding-left: 1.1rem;
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      max-width: 38ch;
-    }
-    .scribble::before {
-      content: '←';
-      position: absolute;
-      left: 0; top: 0.05em;
-      color: var(--margin);
-    }
 
     /* ── Live demo panel (the breathing widget) ─────────── */
     .demo {
@@ -471,10 +404,8 @@
       padding: 0.6rem 0.9rem;
       background: var(--paper-deep);
       border-bottom: 1px solid oklch(0.86 0.03 80);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
     }
     .demo .demo-bar .live {
@@ -558,13 +489,11 @@
       background: var(--paper-alt);
       position: relative;
     }
-    .vcard.claude { border-left: 3px solid var(--amber); }
-    .vcard.gemini { border-left: 3px solid var(--accent); }
+    .vcard.claude { border: 1px solid var(--amber); }
+    .vcard.gemini { border: 1px solid var(--accent); }
     .vcard h4 {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       margin-bottom: 0.55rem;
       display: flex; align-items: center; gap: 0.45rem;
     }
@@ -633,12 +562,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -646,11 +569,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -695,15 +616,13 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
     }
     footer.sig .end {
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-size: 0.78rem;
       color: var(--ink-mute);
     }
@@ -715,15 +634,16 @@
       .term, .demo { box-shadow: none; }
       .holes, .demo .demo-foot { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -732,77 +652,52 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 22</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;06&nbsp;·&nbsp;23</span>
-        <span class="tag">build</span>
-        <span class="tag">streaming</span>
-      </div>
-
-      <h1>Make it <span class="accent">feel alive</span> &mdash; nine moves for streaming an AI response into a real UI.</h1>
-
-      <p class="deck">
-        The spinner is a lie. It tells the user "wait" while the model has been
-        talking for two seconds already. This notebook is the move that flips that
-        &mdash; tokens straight from Claude or Gemini into the DOM, character by
-        character, so your app stops <em>loading</em> and starts <em>breathing</em>.
-        One contract, one reader loop, one tasteful typewriter. Mostly frontend.
-        Both models, side by side.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>Make it <span class="accent">feel alive</span></h1>
+      <p class="deck">Nine moves for streaming Claude or Gemini into the page word by word, so nobody stares at a spinner.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 22 · June 23, 2026 · 11 min read · Updated Dec 30, 2026</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~13 min</span>
-        <span><b>Surface</b> · a frontend + one API route</span>
-        <span><b>Assumes</b> · you've called a model once before</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
-        <span><b>Updated</b> · Dec 30, 2026</span>
+        <span><b>Uses</b> a frontend + one API route</span>
+        <span><b>Assumes</b> you've called a model once before</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          Here's the thing nobody tells you when you build your first AI feature:
-          the model already streams. The tokens come out one at a time, the moment
-          they're generated. The default tutorial throws all of that away &mdash;
-          it <code>await</code>s the whole answer, then drops a finished wall of text
-          in front of a spinner. You paid for a live performance and showed your
-          user a recording.
+          The model already streams. Tokens come out one at a time, the moment
+          they're generated. The default tutorial throws that away: it
+          <code>await</code>s the whole answer behind a spinner, then drops a
+          finished wall of text. You paid for a live performance and showed
+          your user a recording.
         </p>
         <p>
-          The fix is small. It's not a framework, it's not a library, it's a reader
-          loop and a few lines of state. But the <em>effect</em> is the single biggest
-          jump in perceived quality I know &mdash; the difference between a class
-          project and a product. People feel it before they can name it.
+          The fix is a reader loop and a few lines of state. For that little
+          work, it's the biggest jump in perceived quality I know. People feel
+          it before they can name it.
         </p>
         <p>
-          Below: each move gets a number, a one-line claim, the actual code, and a
-          try-it crumb. The reader at the top of this page is real &mdash; it's the
-          typewriter from move 04, running on a canned response so you can feel the
-          target before we build it.
+          There are nine moves, each with the code. The demo below is the
+          typewriter from move 04 running on a canned response, so you can
+          feel the target before we build it.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves ↓</h3>
+        <h3>The nine moves</h3>
         <ol>
-          <li><span class="pill model">model</span> <a href="#h1">Kill the spinner — why streaming wins</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h2">The stream contract (SSE, both models)</a></li>
-          <li><span class="pill frontend">frontend</span> <a href="#h3">The reader loop — the whole trick</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h4">The typewriter, done with taste</a></li>
-          <li><span class="pill model">model</span> <a href="#h5">Claude vs Gemini — same idea, two SDKs</a></li>
-          <li><span class="pill frontend">frontend</span> <a href="#h6">Stop button &amp; abort, the right way</a></li>
-          <li><span class="pill design">design</span> <a href="#h7">Stream straight into Markdown</a></li>
-          <li><span class="pill backend">backend</span> <a href="#h8">The graceful fail (streams break)</a></li>
-          <li><span class="pill polish">polish</span> <a href="#h9">The feel test — does it breathe?</a></li>
+          <li><a href="#h1">Kill the spinner</a></li>
+          <li><a href="#h2">Put one server route in between</a></li>
+          <li><a href="#h3">Read the stream in a loop</a></li>
+          <li><a href="#h4">Smooth out the typing</a></li>
+          <li><a href="#h5">Claude or Gemini, one function</a></li>
+          <li><a href="#h6">Add a stop button</a></li>
+          <li><a href="#h7">Render Markdown as it streams</a></li>
+          <li><a href="#h8">Plan for dropped streams</a></li>
+          <li><a href="#h9">Run the feel test</a></li>
         </ol>
       </aside>
     </section>
@@ -810,16 +705,16 @@
     <!-- LIVE DEMO -->
     <div class="demo" aria-label="Live streaming demo">
       <div class="demo-bar">
-        <span>the target · token-by-token render</span>
-        <span class="live"><i></i> streaming</span>
+        <span>The target, token by token</span>
+        <span class="live"><i></i> Streaming</span>
       </div>
       <div class="demo-stage">
-        <span class="stage-idle" id="stageIdle">Hit ▶ Stream it — the reply lands here token by token.</span><span class="typed" id="typed"></span><span class="caret" id="caret" aria-hidden="true">.</span>
+        <span class="stage-idle" id="stageIdle">Hit ▶ Stream it and the reply lands here.</span><span class="typed" id="typed"></span><span class="caret" id="caret" aria-hidden="true">.</span>
       </div>
       <div class="demo-foot">
         <button id="run">▶ Stream it</button>
         <button class="ghost" id="reset">Reset</button>
-        <span class="hint">this is move 04, running live ↑</span>
+        <span class="hint">Move 04, running live ↑</span>
       </div>
     </div>
 
@@ -827,34 +722,29 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Kill the spinner &mdash; streaming isn't a feature, it's the default the model already gives you. <span class="pill model">model</span></h2>
+        <h2>Kill the spinner</h2>
         <p>
-          When you call a chat model, the response is generated left to right, one
-          token at a time. A non-streaming call just <em>buffers</em> all of those
-          tokens server-side and hands you the finished string. You're not saving
-          work by waiting &mdash; you're <em>adding</em> a wait. The first token is
-          usually ready in a few hundred milliseconds; the full answer might take
-          eight seconds. Streaming shows the user something at 300ms. Buffering shows
-          them a spinner for eight seconds.
+          A chat model writes its response left to right, one token at a time.
+          A non-streaming call buffers all of it on the server and hands you
+          the finished string, so you've <em>added</em> a wait. The first
+          token is usually ready in a few hundred milliseconds. The full
+          answer might take eight seconds.
         </p>
 
         <div class="versus">
           <div class="vcard gemini">
             <h4><span class="dotc"></span> Buffered (the tutorial)</h4>
-            <p>User clicks → spinner → <b>8s of nothing</b> → wall of text appears. Feels broken even when it works.</p>
-            <p class="note">"is it frozen?"</p>
+            <p>User clicks, gets <b>8s of nothing</b>, then a wall of text. Feels broken even when it works.</p>
           </div>
           <div class="vcard claude">
-            <h4><span class="dotc"></span> Streamed (this notebook)</h4>
-            <p>User clicks → <b>first words at 300ms</b> → text grows as they read. Feels like a conversation.</p>
-            <p class="note">"oh, it's thinking out loud."</p>
+            <h4><span class="dotc"></span> Streamed</h4>
+            <p>User clicks, sees <b>first words at 300ms</b>, and reads as the text grows. Feels like a conversation.</p>
           </div>
         </div>
 
         <p>
-          That's the entire pitch. Same model, same prompt, same cost. The only
-          change is <em>when</em> you show the bytes. Everything below is how to wire
-          that up without it turning into a mess.
+          Same model, same prompt, same cost. The only change is when you show
+          the bytes.
         </p>
       </div>
     </article>
@@ -863,14 +753,14 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>The stream contract &mdash; one tiny server route both models can fill. <span class="pill backend">backend</span></h2>
+        <h2>Put one server route in between</h2>
         <p>
-          You never call the model from the browser &mdash; your API key would be
-          sitting in the page source. So there's always one server route in the
-          middle. Its job is dead simple: take the prompt, open a stream to the model,
-          and forward each chunk to the browser as it arrives. The web has a built-in
-          format for exactly this: <b>Server-Sent Events</b>. It's just a long-lived
-          response where you write <code>data: ...\n\n</code> over and over.
+          Never call the model from the browser, because your API key would be
+          sitting in the page source. Put one server route in the middle. It
+          takes the prompt, opens a stream to the model, and forwards each
+          chunk as it arrives. The web has a built-in format for this,
+          <b>Server-Sent Events</b>: a long-lived response where you write
+          <code>data: ...\n\n</code> over and over.
         </p>
 
         <div class="term">
@@ -907,19 +797,18 @@
         </div>
 
         <p>
-          That's the whole server. Notice it doesn't care <em>which</em> model
-          <code>callModel</code> talks to &mdash; Claude, Gemini, whatever. The
-          contract is "for-await over tokens, write SSE lines." Keep that boundary
-          clean and you can swap models without touching the frontend.
+          The route doesn't care which model <code>callModel</code> talks to.
+          It loops over tokens and writes SSE lines. Keep that boundary clean
+          and you can swap models without touching the frontend.
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            On Vercel, add <code>export const runtime = "edge"</code> for true
-            streaming &mdash; the default Node serverless runtime will sometimes
-            buffer the whole response before flushing, which silently undoes
-            everything you just built. Edge runtime streams for real.
+            On Vercel, add <code>export const runtime = "edge"</code>. The
+            default Node serverless runtime will sometimes buffer the whole
+            response before sending it, which undoes everything you just
+            built.
           </div>
         </div>
       </div>
@@ -929,19 +818,19 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>The reader loop &mdash; eleven lines that are the entire trick. <span class="pill frontend">frontend</span></h2>
+        <h2>Read the stream in a loop</h2>
         <p>
-          This is the heart of it, and it's smaller than people expect. The browser
-          <code>fetch</code> gives you a <code>response.body</code> that is itself a
-          stream. You grab a reader, loop until it's done, decode each chunk, and
-          append the text to a piece of state. React (or anything reactive) re-renders
-          on each append &mdash; and that re-render <em>is</em> the live typing effect.
+          This is smaller than people expect. <code>fetch</code> gives you a
+          <code>response.body</code> that is itself a stream. You grab a
+          reader, loop until it's done, decode each chunk, and append the text
+          to a piece of state. React (or anything reactive) re-renders on each
+          append, and that's your live typing effect.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the reader loop · runs in the browser</span>
+            <span class="label">The reader loop, in the browser</span>
           </div>
 <pre><span class="key">async</span> <span class="key">function</span> <span class="vio">streamPrompt</span>(prompt<span class="amb">:</span> <span class="vio">string</span>, onToken<span class="amb">:</span> (t<span class="amb">:</span> <span class="vio">string</span>) <span class="amb">=&gt;</span> <span class="vio">void</span>) {
   <span class="key">const</span> res <span class="amb">=</span> <span class="key">await</span> <span class="vio">fetch</span>(<span class="str">"/api/stream"</span>, {
@@ -966,13 +855,10 @@
         </div>
 
         <p>
-          Wire it to state and you're done. In React:
-          <code>streamPrompt(p, (t) =&gt; setText((prev) =&gt; prev + t))</code>.
-          Every token that arrives bumps the state, every bump paints. That's the
-          whole reactive loop &mdash; no websocket library, no polling, no magic.
+          Wire it to state and you're done. In React: <code>streamPrompt(p,
+          (t) =&gt; setText((prev) =&gt; prev + t))</code>. No websocket
+          library, no polling.
         </p>
-
-        <div class="scribble">the model is the engine. this loop is the throttle cable.</div>
       </div>
     </article>
 
@@ -980,20 +866,19 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>The typewriter, done with taste &mdash; tokens arrive in bursts; smooth them out. <span class="pill polish">polish</span></h2>
+        <h2>Smooth out the typing</h2>
         <p>
-          Raw token streams are lumpy. The model sends three words, pauses, sends a
-          whole sentence, pauses again. If you paint each chunk the instant it lands,
-          the text <em>stutters</em> &mdash; it looks janky, not alive. The fix is a
-          tiny render queue: buffer incoming tokens, and drain them to the screen at
-          a steady, slightly-faster-than-reading pace. That's the demo at the top of
-          this page.
+          Raw token streams are lumpy. The model sends three words, pauses,
+          sends a whole sentence, pauses again. Paint each chunk the instant
+          it lands and the text stutters. So buffer the incoming tokens and
+          drain them to the screen at a steady pace, slightly faster than
+          people read.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">smooth-drain typewriter · the trick behind the live demo</span>
+            <span class="label">The typewriter behind the live demo</span>
           </div>
 <pre><span class="cmt">// incoming tokens pile into a queue; a timer drains chars evenly</span>
 <span class="key">function</span> <span class="vio">makeTypewriter</span>(paint<span class="amb">:</span> (s<span class="amb">:</span> <span class="vio">string</span>) <span class="amb">=&gt;</span> <span class="vio">void</span>, cps <span class="amb">=</span> <span class="amb">90</span>) {
@@ -1017,19 +902,18 @@
         </div>
 
         <p>
-          Now the buffer absorbs the lumps. When the model dumps a sentence, it goes
-          into <code>queue</code> and drains out at a calm ~90 characters a second.
-          When the model stalls, the queue empties and the caret just blinks &mdash;
-          which reads as "thinking," not "frozen." Tune <code>cps</code> to taste:
+          When the model dumps a sentence, it goes into <code>queue</code> and
+          drains out at about 90 characters a second. When the model stalls,
+          the queue empties and the caret keeps blinking, which reads as
+          "thinking" instead of "frozen." Tune <code>cps</code> to taste:
           slower feels deliberate, faster feels snappy.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Scroll back up and hit <b>▶ Stream it</b> on the live panel, then watch
-            the caret during the pauses. That blinking-during-a-stall moment is the
-            whole illusion &mdash; remove it and the thing feels dead.
+            Scroll back up, hit <b>▶ Stream it</b>, and watch the caret during
+            the pauses. Take that blink away and the thing feels dead.
           </div>
         </div>
       </div>
@@ -1039,13 +923,11 @@
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Claude vs Gemini &mdash; same idea, two SDKs, one swappable function. <span class="pill model">model</span></h2>
+        <h2>Claude or Gemini, one function</h2>
         <p>
-          Remember <code>callModel</code> from move 02? Here's both versions. They're
-          almost identical &mdash; both expose an async iterable of text deltas. Pick
-          one, drop it into the route, and the rest of the stack never knows the
-          difference. This is the move the design-blog crowd loves to compare, so
-          here they are honestly, next to each other.
+          Here are both versions of <code>callModel</code> from move 02. Each
+          one gives you text deltas you can loop over. Pick one, drop it into
+          the route, and the rest of the stack never knows the difference.
         </p>
 
         <div class="versus">
@@ -1086,24 +968,22 @@
   }
 }</pre>
             </div>
-            <p class="note">fast first-token, great for data-shaped output</p>
+            <p class="note">fast first token, great for data-shaped output</p>
           </div>
         </div>
 
         <p>
-          Both are generator functions (<code>function*</code>) that <code>yield</code>
-          strings. The route's <code>for await</code> loop doesn't care which one it
-          got. That's the payoff of keeping the contract thin in move 02 &mdash;
-          model choice becomes a one-import decision, not a rewrite.
+          Both are generator functions (<code>function*</code>) that
+          <code>yield</code> strings, so the route's <code>for await</code>
+          loop works with either. Switching models means changing one import.
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            Default to the latest, most capable model for the job and check the SDK's
-            current model IDs before you ship &mdash; they rev often. The
-            <b>shape</b> of the streaming API (an async iterable of text deltas) is the
-            stable part; the exact id string is not.
+            Check the SDK's current model IDs before you ship, because they
+            change often. Default to the latest, most capable model for the
+            job. The <b>shape</b> of the API is the stable part.
           </div>
         </div>
       </div>
@@ -1113,19 +993,19 @@
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2>The stop button &mdash; let users cancel, and actually stop billing. <span class="pill frontend">frontend</span></h2>
+        <h2>Add a stop button</h2>
         <p>
-          A streaming UI without a stop button is a trap. The user asks a question,
-          realizes it was wrong, and has to sit through 800 tokens they don't want
-          &mdash; tokens you're <em>paying for</em>. An <code>AbortController</code>
-          fixes both: it kills the fetch <em>and</em> propagates upstream so the model
-          call winds down too.
+          Say the user asks a question and realizes it was wrong. Without a
+          stop button they sit through 800 tokens they don't want, and you're
+          paying for them. An <code>AbortController</code> fixes both: it
+          kills the fetch and passes the stop upstream so the model call winds
+          down too.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">abortable stream</span>
+            <span class="label">A stream you can stop</span>
           </div>
 <pre><span class="key">const</span> ctrl <span class="amb">=</span> <span class="key">new</span> <span class="vio">AbortController</span>()
 
@@ -1147,9 +1027,9 @@
         </div>
 
         <p>
-          One controller per request. New prompt &rarr; new controller. Keep a ref to
-          the current one so the Stop button always aborts the <em>live</em> stream,
-          not a stale one. Small detail, huge "this feels like a real app" payoff.
+          Use one controller per request: new prompt, new controller. Keep a
+          ref to the current one so the Stop button always aborts the live
+          stream and never a stale one.
         </p>
       </div>
     </article>
@@ -1158,20 +1038,20 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Stream straight into Markdown &mdash; render as it arrives, not after. <span class="pill design">design</span></h2>
+        <h2>Render Markdown as it streams</h2>
         <p>
-          Models love Markdown &mdash; headings, bold, lists, code fences. If you wait
-          for the stream to finish before parsing it, you've reintroduced the buffer
-          you worked to kill. Instead, re-parse the accumulated text on every token
-          and render the partial Markdown live. It handles half-finished syntax
-          gracefully &mdash; a <code>**bold</code> with no closing stars just renders
-          as plain text until the second <code>**</code> lands, then snaps bold.
+          Models love Markdown: headings, bold, lists, code fences. If you
+          wait for the stream to finish before parsing it, you've brought the
+          wait back. Re-parse the text so far on every token and render it
+          live. Half-finished syntax is fine. A <code>**bold</code> with no
+          closing stars shows as plain text until the second <code>**</code>
+          lands, then snaps bold.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">live markdown · React + a streaming-md renderer</span>
+            <span class="label">Live Markdown in React</span>
           </div>
 <pre><span class="key">import</span> Markdown <span class="key">from</span> <span class="str">"react-markdown"</span>
 
@@ -1188,13 +1068,11 @@
         </div>
 
         <p>
-          One catch worth knowing: re-parsing the full string every token is fine for
-          chat-length answers but gets expensive for very long ones. If you're
-          streaming a 5,000-word document, memoize the parse or only re-render on
-          sentence boundaries. For 99% of features, naive re-parse is perfectly fast.
+          Re-parsing every token is fast enough for chat-length answers, so
+          99% of features can stop here. For something like a 5,000-word
+          document it gets expensive. Memoize the parse, or only re-render on
+          sentence boundaries.
         </p>
-
-        <div class="scribble">this is the move that makes code blocks appear with real syntax highlighting, live.</div>
       </div>
     </article>
 
@@ -1202,19 +1080,19 @@
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>The graceful fail &mdash; streams break mid-sentence; plan for it. <span class="pill backend">backend</span></h2>
+        <h2>Plan for dropped streams</h2>
         <p>
-          A buffered call fails cleanly: you get an error, you show a message, done.
-          A <em>stream</em> can die <em>halfway</em> &mdash; the user is watching the
-          answer type out and the connection drops on word forty. If you don't handle
-          it, the text just... stops, mid-thought, with no signal. That's worse than a
-          plain error because it looks like a real (bad) answer.
+          A buffered call fails cleanly: you get an error and show a message.
+          A stream can die halfway. The user is watching the answer type out
+          and the connection drops on word forty. If you don't handle it, the
+          text just stops, and that's worse than an error because it looks
+          like a real (bad) answer.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">fail without lying to the user</span>
+            <span class="label">Fail without lying to the user</span>
           </div>
 <pre><span class="key">let</span> got <span class="amb">=</span> <span class="amb">0</span>
 <span class="key">try</span> {
@@ -1235,19 +1113,18 @@
         </div>
 
         <p>
-          Two things make this feel handled instead of broken: the
-          <code>finally</code> that always clears the streaming flag (so the caret
-          stops, signalling "this is over"), and an error message that distinguishes
-          <em>"never started"</em> from <em>"died partway."</em> A retry button on a
-          partial answer is the difference between "buggy" and "robust."
+          Two things make this feel handled. The <code>finally</code> always
+          clears the streaming flag, so the caret stops and the user knows
+          it's over. And the error message tells "never started" apart from
+          "died partway."
         </p>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            Keep the partial text on screen when a stream drops &mdash; don't blank it.
-            A half-answer plus a retry button is useful. An answer that vanishes the
-            moment it fails just makes the user re-type their prompt.
+            Keep the partial text on screen when a stream drops, and put a
+            retry button next to it. If the answer vanishes, the user has to
+            start over.
           </div>
         </div>
       </div>
@@ -1257,38 +1134,30 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>The feel test &mdash; nine checks that separate "alive" from "almost." <span class="pill polish">polish</span></h2>
+        <h2>Run the feel test</h2>
         <p>
-          Streaming is one of those things that's either <em>right</em> or
-          <em>uncanny</em>, and the gap is all small stuff. Before you call a streaming
-          UI done, run it past this. If any row fails, the user won't be able to name
-          why it feels off &mdash; but they'll feel it.
+          Before you call a streaming UI done, check it against this list. If
+          a row fails, users will feel it even if they can't say why.
         </p>
 
         <div class="rubric">
-          <div class="row"><span class="mark">✓</span><span class="what"><b>First token under ~500ms.</b> If the spinner is up longer than that, your route is buffering. Check the edge runtime.</span></div>
-          <div class="row"><span class="mark">✓</span><span class="what"><b>The caret blinks during stalls.</b> A pause with a blinking caret reads as thinking. A pause with nothing reads as frozen.</span></div>
-          <div class="row"><span class="mark">✓</span><span class="what"><b>Cadence is steady, not bursty.</b> The typewriter queue (move 04) absorbs lumpy chunks into a calm, readable pace.</span></div>
-          <div class="row"><span class="mark">✓</span><span class="what"><b>Auto-scroll follows the text</b> &mdash; but stops the moment the user scrolls up. Hijacking their scroll is rage-inducing.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>First token under ~500ms.</b> Any longer and your route is probably buffering. Check the edge runtime.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>The caret blinks during stalls.</b> It reads as thinking. An empty pause reads as frozen.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>Cadence is steady, not bursty.</b> The queue from move 04 handles this.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>Auto-scroll follows the text</b> and stops the moment the user scrolls up. Hijacked scrolling is rage-inducing.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>The stop button works instantly</b> and leaves the partial answer on screen.</span></div>
-          <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> re-layout on every token (no jumping heights). Reserve space or animate height; never let the page jolt.</span></div>
+          <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> let the page jump on every token. Reserve space or animate the height.</span></div>
           <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> show raw <code>**markdown**</code> asterisks while it types. Render live (move 07) or strip until done.</span></div>
-          <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> let a dropped stream vanish the text. Partial + retry beats blank every time.</span></div>
-          <div class="row"><span class="mark">✓</span><span class="what"><b>Respects <code>prefers-reduced-motion</code>.</b> Some users want the text to just appear. Honor it &mdash; it's two lines of CSS.</span></div>
+          <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> let a dropped stream vanish the text. Keep the partial answer and offer a retry.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>Respects <code>prefers-reduced-motion</code>.</b> Some users want the text to just appear. It's two lines of CSS.</span></div>
         </div>
 
-        <p>
-          Pass all nine and you've got the thing the polished AI apps have and the
-          weekend projects don't. It's not one big feature &mdash; it's nine small
-          ones stacked, and the user reads the stack as <em>"this feels real."</em>
-        </p>
-
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Open any AI app you admire, ask it something long, and watch <b>only the
-            caret and the cadence.</b> You'll start seeing these nine moves everywhere
-            &mdash; and noticing exactly which ones the bad ones skipped.
+            Open any AI app you admire, ask it something long, and watch
+            <b>only the caret and the cadence.</b> You'll start noticing which
+            of these nine the bad ones skipped.
           </div>
         </div>
       </div>
@@ -1296,36 +1165,35 @@
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
+      <h2>One-page recap</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>The pipeline</h4>
           <ul>
-            <li><code>1</code><span>stream &gt; buffer — same cost, better feel</span></li>
-            <li><code>2</code><span>SSE route: <code>data: …\n\n</code></span></li>
-            <li><code>3</code><span><code>getReader()</code> + while loop</span></li>
-            <li><code>4</code><span>queue tokens, drain at steady cps</span></li>
+            <li><code>1</code><span>stream it, same cost</span></li>
+            <li><code>2</code><span>one SSE route on the server</span></li>
+            <li><code>3</code><span><code>getReader()</code> in a while loop</span></li>
+            <li><code>4</code><span>queue tokens, drain steadily</span></li>
             <li><code>5</code><span><code>function*</code> yields text deltas</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>Make it robust</h4>
+          <h4>Make it hold up</h4>
           <ul>
-            <li><code>6</code><span><code>AbortController</code> → stop button</span></li>
-            <li><code>7</code><span>live Markdown, re-parse per token</span></li>
+            <li><code>6</code><span><code>AbortController</code> for the stop button</span></li>
+            <li><code>7</code><span>re-parse Markdown per token</span></li>
             <li><code>8</code><span><code>finally</code> clears the caret</span></li>
-            <li><code>8</code><span>partial + retry, never blank</span></li>
+            <li><code>8</code><span>keep the partial, offer retry</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
           <h4>The two SDKs</h4>
           <ul>
-            <li><code>claude</code><span><code>messages.stream()</code> → delta.text</span></li>
-            <li><code>gemini</code><span><code>generateContentStream()</code> → .text</span></li>
+            <li><code>claude</code><span><code>messages.stream()</code></span></li>
+            <li><code>gemini</code><span><code>generateContentStream()</code></span></li>
             <li><code>both</code><span>async iterable of strings</span></li>
             <li><code>swap</code><span>one import, frontend untouched</span></li>
           </ul>
@@ -1337,7 +1205,7 @@
             <li><code>&lt;500ms</code><span>to first token</span></li>
             <li><code>caret</code><span>blinks through stalls</span></li>
             <li><code>cadence</code><span>steady, not bursty</span></li>
-            <li><code>scroll</code><span>follows, yields to user</span></li>
+            <li><code>scroll</code><span>follows until the user scrolls</span></li>
             <li><code>motion</code><span>respect reduced-motion</span></li>
           </ul>
         </div>
@@ -1349,9 +1217,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-23</small>
       </div>
-      <div class="end">
-        next entry · <code>tool calls, streamed: showing the agent's hands move</code> →
-      </div>
+      <div class="end">Next: <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></div>
     </footer>
   </div>
 
@@ -1369,17 +1235,17 @@
       // Canned "model response" delivered in lumpy bursts, the way a real
       // stream arrives — so the smoothing in the typewriter has something to do.
       var BURSTS = [
-        "Here's the thing about ",
-        "streaming",
-        ": you're not adding speed, ",
-        "you're removing the wait. ",
+        "Streaming ",
+        "doesn't make ",
+        "the model any faster. ",
+        "It just removes the wait. ",
         "",            // a stall — caret blinks here
         "The model already ",
         "generates left to right, one token at a time. ",
         "",            // another stall
-        "All you do is forward each token the moment it lands — ",
-        "and suddenly the app stops loading ",
-        "and starts breathing.",
+        "Forward each token the moment it lands ",
+        "and people can start reading ",
+        "right away.",
       ];
 
       var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;

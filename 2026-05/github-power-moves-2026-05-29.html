@@ -13,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --line:       oklch(0.86 0.03 80);
       --ink:        oklch(0.20 0.01 60);
       --ink-soft:   oklch(0.42 0.015 60);
       --ink-mute:   oklch(0.60 0.012 60);
@@ -20,7 +21,7 @@
       --paper-alt:  oklch(0.96 0.018 85);
       --paper-deep: oklch(0.93 0.022 85);
       --rule:       oklch(0.86 0.04 230);
-      --rule-soft:  oklch(0.92 0.025 230);
+      --rule-soft:  oklch(0.952 0.018 230);
       --margin:     oklch(0.70 0.13 27);
       --margin-soft:oklch(0.92 0.06 27);
       --accent:     oklch(0.49 0.19 264);
@@ -36,11 +37,9 @@
       --code-accent:oklch(0.78 0.15 80);
       --code-blue:  oklch(0.78 0.10 240);
       --code-green: oklch(0.80 0.13 145);
-
       --radius-sm: 6px;
       --radius-md: 12px;
       --radius-lg: 18px;
-
       --ease-paper: cubic-bezier(0.22, 1, 0.36, 1);
       --measure: 68ch;
     }
@@ -64,13 +63,7 @@
           transparent 0,
           transparent 31px,
           var(--rule-soft) 31px,
-          var(--rule-soft) 32px),
-        linear-gradient(to right,
-          transparent 0,
-          transparent calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) - 1px),
-          var(--margin-soft) calc(max(2rem, 7vw) + 1px),
-          transparent calc(max(2rem, 7vw) + 1px));
+          var(--rule-soft) 32px);
       background-attachment: fixed;
       text-rendering: optimizeLegibility;
       -webkit-font-smoothing: antialiased;
@@ -149,26 +142,7 @@
       margin-bottom: 2.5rem;
       position: relative;
     }
-    .crumbs {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      display: flex;
-      gap: 0.5rem;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .crumbs span.dot { color: var(--margin); }
-    .crumbs .tag {
-      background: var(--margin-soft);
-      color: var(--margin);
-      padding: 0.15em 0.55em;
-      border-radius: 999px;
-      font-size: 0.7rem;
-      letter-spacing: 0.06em;
-    }
+
     h1 {
       font-size: clamp(2.2rem, 1.4rem + 3.6vw, 4.2rem);
       font-weight: 800;
@@ -191,7 +165,7 @@
       color: var(--margin);
       margin-top: 0.6rem;
     }
-    .byline .swatch {
+    .byline .swatch { flex-shrink: 0;
       width: 22px; height: 22px;
       background: var(--margin);
       border-radius: 50%;
@@ -206,14 +180,13 @@
     }
 
     .meta-row {
-      display: flex; flex-wrap: wrap; gap: 1.25rem;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
+      display: flex; flex-wrap: wrap; gap: 0.35rem 1.5rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
       padding-top: 1.1rem;
-      border-top: 1px dashed oklch(0.82 0.02 80);
+      border-top: 1px solid var(--line);
       margin-top: 1.4rem;
-      letter-spacing: 0.02em;
     }
     .meta-row b { color: var(--ink); font-weight: 600; }
 
@@ -282,10 +255,9 @@
     }
     .toc li::before {
       content: counter(toc, decimal-leading-zero);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.72rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--margin);
-      letter-spacing: 0.04em;
     }
     .toc a {
       color: var(--ink);
@@ -320,24 +292,6 @@
       font-size: clamp(1.35rem, 1.05rem + 1vw, 1.85rem);
       margin-bottom: 0.5rem;
     }
-    .hack h2 .pill {
-      display: inline-block;
-      vertical-align: middle;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      background: var(--accent-wash);
-      color: var(--accent-ink);
-      padding: 0.18em 0.6em;
-      border-radius: 999px;
-      margin-left: 0.5rem;
-      position: relative; top: -2px;
-    }
-    .hack h2 .pill.terminal { background: var(--paper-deep); color: var(--ink-soft); }
-    .hack h2 .pill.browser  { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .hack h2 .pill.workflow { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
 
     .hack > .body { min-width: 0; }
     .hack > .body > p { max-width: var(--measure); }
@@ -370,9 +324,8 @@
     .term .bar .label {
       margin-left: 0.6rem;
       color: var(--code-mute);
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.74rem;
-      letter-spacing: 0.04em;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
     }
     .term pre {
       margin: 0;
@@ -383,7 +336,6 @@
     .term .cmt { color: var(--code-mute); font-style: italic; }
     .term .key { color: var(--code-blue); }
     .term .str { color: var(--code-green); }
-    .term .amb { color: var(--code-accent); }
     .term .prompt { color: var(--code-green); user-select: none; }
     .term .out { color: var(--code-mute); }
 
@@ -393,9 +345,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--sage-wash);
-      border: 1px solid oklch(0.82 0.06 145);
-      border-left: 3px solid var(--sage);
+      background: var(--paper);
+      border: 1.5px dashed var(--sage);
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -415,9 +366,8 @@
       grid-template-columns: auto minmax(0, 1fr);
       gap: 0.85rem;
       align-items: start;
-      background: var(--margin-soft);
-      border: 1px solid oklch(0.82 0.08 27);
-      border-left: 3px solid var(--margin);
+      background: color-mix(in oklch, var(--margin-soft) 45%, var(--paper));
+      border: 0;
       border-radius: var(--radius-sm);
       padding: 0.85rem 1rem;
       font-size: 0.94rem;
@@ -426,7 +376,7 @@
       font-family: 'Caveat', cursive;
       font-weight: 700;
       font-size: 1.15rem;
-      color: var(--margin);
+      color: oklch(0.50 0.15 27);
       line-height: 1;
       padding-top: 2px;
     }
@@ -516,12 +466,6 @@
       font-size: 1.5rem;
       margin-bottom: 0.6rem;
     }
-    .cheat .sub {
-      font-family: 'Caveat', cursive;
-      font-size: 1.2rem;
-      color: var(--margin);
-      margin-bottom: 1.1rem;
-    }
     .cheat-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); justify-content: start;
@@ -529,11 +473,9 @@
     }
     .cheat-col h4 {
       font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
       color: var(--margin);
       margin-bottom: 0.5rem;
-      font-family: 'Geist Mono', monospace;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       font-weight: 600;
     }
     .cheat-col ul {
@@ -578,17 +520,10 @@
     }
     footer.sig .name small {
       display: block;
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.7rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
       color: var(--ink-mute);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
       margin-top: 0.3rem;
-    }
-    footer.sig .end {
-      font-family: 'Geist Mono', monospace;
-      font-size: 0.78rem;
-      color: var(--ink-mute);
     }
 
     /* Selection */
@@ -599,15 +534,16 @@
       .term { box-shadow: none; }
       .holes { display: none; }
     }
-      .toc li .pill, .toc li .entry-tag, .toc-card li .pill, .toc-card li .entry-tag {
-      font-size: 0.56rem; padding: 0.1em 0.45em; margin-right: 0.4rem; vertical-align: 0.08em;
-      text-transform: uppercase; letter-spacing: 0.05em; border-radius: 999px;
-    }
+
     .toc li a, .toc-card li a { display: inline; }
+
+    /* One quiet line of facts under the subtitle. No label above the title. */
+    .back { font-size: 0.92rem; color: var(--ink-soft); text-decoration: none; justify-self: start; }
+    .back:hover { color: var(--accent-ink); text-decoration: underline; }
+    .byline .facts { font-weight: 400; color: var(--ink-soft); }
   </style>
 </head>
 <body>
-  <div style="max-width:1180px;margin:0 auto;padding:0.9rem 1.5rem 0;"><a href="../index.html" style="font-family:'Geist Mono',ui-monospace,monospace;font-size:0.8rem;letter-spacing:0.03em;color:inherit;opacity:0.6;text-decoration:none;">&larr; all entries</a></div>
 
   <div class="page">
     <div class="holes" aria-hidden="true">
@@ -616,75 +552,48 @@
     </div>
 
     <header class="masthead">
-      <div class="crumbs">
-        <span>Field Notebook</span>
-        <span class="dot">•</span>
-        <span>Vol. 06</span>
-        <span class="dot">•</span>
-        <span>2026&nbsp;·&nbsp;05&nbsp;·&nbsp;29</span>
-        <span class="tag">github</span>
-        <span class="tag">hacks</span>
-      </div>
-
-      <h1>GitHub <span class="accent">power moves</span> &mdash; thirteen hacks I wish I knew on day one.</h1>
-
-      <p class="deck">
-        Past notebooks covered the basics: clone, branch, commit, push, PR.
-        This one is the next tier &mdash; the keyboard tricks, URL hacks, <code>gh</code>
-        extensions, and tiny CLI sleight-of-hand that turn GitHub from a website
-        into an actual workshop. Mostly browser-side. Mostly free. All learned
-        the slow way so you don't have to.
-      </p>
-
+      <a class="back" href="../index.html">&larr; All guides</a>
+      <h1>GitHub <span class="accent">power moves</span></h1>
+      <p class="deck">Thirteen hacks I wish I knew on day one: keyboard tricks, URL shortcuts, and small <code>gh</code> commands.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
-        <span>&mdash;Lupo · The Mess is the Method</span>
+        <span>&mdash;Lupo <span class="facts">· Vol. 06 · May 29, 2026 · 9 min read</span></span>
       </div>
-
       <div class="meta-row">
-        <span><b>Read</b> · ~14 min</span>
-        <span><b>Surface</b> · github.com + <code>gh</code></span>
-        <span><b>Assumes</b> · you've made one repo</span>
-        <span><b>Voice</b> · open-notebook, casual</span>
+        <span><b>Uses</b> github.com + <code>gh</code></span>
+        <span><b>Assumes</b> you've made one repo</span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          The basics get you shipping. The hacks get you fluent. Most of these are
-          one keystroke, one URL suffix, or one <code>gh extension install</code> away
-          &mdash; and once they're in your hands you can't go back. I learned almost
-          all of these by watching someone hit a key I didn't recognize and going
-          "wait, what just happened."
+          Most of these are one keystroke, one URL suffix, or one <code>gh extension install</code>
+          away. I learned almost all of them by watching someone hit a key I didn't recognize
+          and going "wait, what just happened."
         </p>
         <p>
-          This isn't a list of things you <em>should</em> know. It's the list of things
-          I picked up after the basics stopped slowing me down. Steal the ones that
-          fit how you work. Skip the rest.
-        </p>
-        <p>
-          Format below: each hack gets a number, a one-line claim, a real demo, and
-          a try-it crumb. The closer to the top, the more often I use it.
+          I picked these up after the basics stopped slowing me down. The closer to the top,
+          the more often I use it. Steal the ones that fit how you work and skip the rest.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>What's inside ↓</h3>
+        <h3>What's inside</h3>
         <ol>
-          <li><span class="pill browser">browser</span> <a href="#h1">The <kbd>.</kbd> key opens VS Code in the browser</a></li>
-          <li><span class="pill browser">browser</span> <a href="#h2">The <kbd>?</kbd> shortcut menu</a></li>
-          <li><span class="pill browser">browser</span> <a href="#h3">Fuzzy file finder with <kbd>t</kbd></a></li>
-          <li><span class="pill browser">browser</span> <a href="#h4">URL hacks (blame, raw, find)</a></li>
-          <li><span class="pill browser">browser</span> <a href="#h5">Search operators that actually work</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h6"><code>gh dash</code> — terminal dashboard</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h7"><code>gh copilot</code> — explain &amp; suggest</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h8"><code>gh extension install</code></a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h9"><code>gh alias set</code> — your shortcuts</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h10">The profile README trick</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h11">Gists as a snippet library</a></li>
-          <li><span class="pill workflow">workflow</span> <a href="#h12">Saved replies + draft PRs</a></li>
-          <li><span class="pill terminal">terminal</span> <a href="#h13"><code>gh repo view --web</code> &amp; friends</a></li>
+          <li><a href="#h1">Press <kbd>.</kbd> to open VS Code</a></li>
+          <li><a href="#h2">Press <kbd>?</kbd> to see every shortcut</a></li>
+          <li><a href="#h3">Press <kbd>t</kbd> to find a file</a></li>
+          <li><a href="#h4">Edit the URL</a></li>
+          <li><a href="#h5">Search with operators</a></li>
+          <li><a href="#h6">See your PRs with <code>gh dash</code></a></li>
+          <li><a href="#h7">Ask <code>gh copilot</code> for a command</a></li>
+          <li><a href="#h8">Add plugins to <code>gh</code></a></li>
+          <li><a href="#h9">Make your own <code>gh</code> shortcuts</a></li>
+          <li><a href="#h10">Put a README on your profile</a></li>
+          <li><a href="#h11">Keep snippets in gists</a></li>
+          <li><a href="#h12">Use saved replies and draft PRs</a></li>
+          <li><a href="#h13">Jump to the browser with <code>--web</code></a></li>
         </ol>
       </aside>
     </section>
@@ -693,18 +602,17 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Press <kbd>.</kbd> on any repo &mdash; full VS Code, in your browser. <span class="pill browser">browser</span></h2>
+        <h2>Press <kbd>.</kbd> to open VS Code</h2>
         <p>
-          This is the one I show people first because nothing else lands as fast.
-          Open any public repo &mdash; yours or someone else's &mdash; and tap the period
-          key. The whole page swaps for a real <a href="https://github.dev" target="_blank" rel="noopener">github.dev</a>
-          editor. Same shortcuts, same find-in-files, same sidebar. No clone, no install.
+          I show people this one first. Open any repo, yours or someone else's, and tap the period
+          key. The page swaps for a real <a href="https://github.dev" target="_blank" rel="noopener">github.dev</a>
+          editor with the same shortcuts, find-in-files, and sidebar as VS Code. Nothing to clone or install.
         </p>
 
         <div class="term" role="img" aria-label="Browser URL bar example">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">address bar</span>
+            <span class="label">Address bar</span>
           </div>
 <pre><span class="cmt">// before</span>
 https://<span class="key">github.com</span>/cli/cli
@@ -714,18 +622,16 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
         </div>
 
         <p>
-          I use it to read unfamiliar repos. Cmd-P, fuzzy-search for the file I'm
-          looking for, jump in, read it, close the tab. Zero footprint. For your own
-          repos you can even commit small edits straight from the browser &mdash; great
+          I use it to read unfamiliar repos. Cmd-P, search for the file, read it, close the tab.
+          On your own repos you can even commit small edits from the browser, which is great
           for fixing a typo from someone else's laptop.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            Go to <code>github.com/anthropics/anthropic-cookbook</code> right now, press
-            <kbd>.</kbd>, and open <b>README.md</b> with <kbd>⌘</kbd>+<kbd>P</kbd>. You're
-            in an IDE on a repo you didn't clone. Wild.
+            Go to <code>github.com/anthropics/anthropic-cookbook</code>, press
+            <kbd>.</kbd>, and open <b>README.md</b> with <kbd>⌘</kbd>+<kbd>P</kbd>.
           </div>
         </div>
       </div>
@@ -735,19 +641,17 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Hit <kbd>?</kbd> &mdash; every keyboard shortcut, one keystroke away. <span class="pill browser">browser</span></h2>
+        <h2>Press <kbd>?</kbd> to see every shortcut</h2>
         <p>
-          Almost every page on github.com has a hidden shortcut overlay. Press the
-          question mark and a panel slides up with every key for that context.
-          The shortcuts <em>change</em> based on where you are &mdash; the issue list has
-          different keys than a PR diff than a repo file tree. You don't need to
-          memorize them; you need to remember the question mark.
+          Almost every page on github.com has a hidden shortcut panel. The keys change based on
+          where you are, so the issue list has different ones than a PR diff. You only need to
+          remember the question mark.
         </p>
 
         <div class="shortcut-grid">
           <div class="shortcut">
             <div class="ks"><kbd>g</kbd> <kbd>c</kbd></div>
-            <div class="what"><b>go to code</b> — repo file tree</div>
+            <div class="what"><b>go to code</b>, the file tree</div>
           </div>
           <div class="shortcut">
             <div class="ks"><kbd>g</kbd> <kbd>i</kbd></div>
@@ -763,19 +667,19 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
           </div>
           <div class="shortcut">
             <div class="ks"><kbd>y</kbd></div>
-            <div class="what"><b>pin SHA</b> — locks the URL to current commit</div>
+            <div class="what"><b>pin the URL</b> to the current commit</div>
           </div>
           <div class="shortcut">
             <div class="ks"><kbd>b</kbd></div>
-            <div class="what"><b>blame view</b> — on any file</div>
+            <div class="what"><b>blame view</b> on any file</div>
           </div>
           <div class="shortcut">
             <div class="ks"><kbd>l</kbd></div>
-            <div class="what"><b>edit labels</b> — on an issue/PR</div>
+            <div class="what"><b>edit labels</b> on an issue or PR</div>
           </div>
           <div class="shortcut">
             <div class="ks"><kbd>e</kbd></div>
-            <div class="what"><b>edit this file</b> — opens the editor</div>
+            <div class="what"><b>edit this file</b></div>
           </div>
         </div>
 
@@ -787,17 +691,16 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Press <kbd>t</kbd> &mdash; fuzzy file finder, inside the repo viewer. <span class="pill browser">browser</span></h2>
+        <h2>Press <kbd>t</kbd> to find a file</h2>
         <p>
-          Same energy as Cmd-P in VS Code, just for the repo you're currently
-          looking at. You'll never click through folders again. Tap <kbd>t</kbd>,
-          type part of a filename, hit enter.
+          Like Cmd-P in VS Code, but for the repo you're looking at. Tap <kbd>t</kbd>,
+          type part of a filename, hit enter. No more clicking through folders.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">github file finder</span>
+            <span class="label">GitHub file finder</span>
           </div>
 <pre><span class="prompt">/</span> <span class="key">CLAUDE</span>
 <span class="out">CLAUDE.md</span>
@@ -810,11 +713,6 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
 <span class="cmt"># enter → file opens. arrows → move. esc → bail.</span></pre>
         </div>
 
-        <p>
-          Pairs ridiculously well with the <kbd>.</kbd> trick from #1 &mdash; press
-          <kbd>.</kbd> for VS Code in browser, then <kbd>⌘</kbd>+<kbd>P</kbd> to fuzz-find.
-          Either way you stop scrolling file lists like a tourist.
-        </p>
       </div>
     </article>
 
@@ -822,53 +720,52 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>URL hacks &mdash; <code>/blame</code>, <code>/raw</code>, <code>/find</code> and friends. <span class="pill browser">browser</span></h2>
+        <h2>Edit the URL</h2>
         <p>
-          GitHub URLs are weirdly composable. Swap a segment and you get a different
-          tool. Once you've seen the pattern you stop hunting for buttons.
+          Swap one part of a GitHub URL and you get a different tool. Once you've seen the
+          pattern you stop hunting for buttons.
         </p>
 
         <div class="url-grid">
           <div class="url-row">
             <code>/blame/main/path/to/file</code>
-            <div class="desc">Who wrote each line and when. Best context tool on the site.</div>
+            <div class="desc">Who wrote each line and when. The best way to get context on the site.</div>
           </div>
           <div class="url-row">
             <code>/raw/main/path/to/file</code>
-            <div class="desc">Plain file contents. Pipe directly into <code>curl</code> or <code>wget</code>.</div>
+            <div class="desc">Plain file contents, ready for <code>curl</code> or <code>wget</code>.</div>
           </div>
           <div class="url-row">
             <code>/find/main</code>
-            <div class="desc">Same as pressing <kbd>t</kbd> — fuzzy file finder.</div>
+            <div class="desc">Same as pressing <kbd>t</kbd>.</div>
           </div>
           <div class="url-row">
             <code>/commits/main/path/to/file</code>
-            <div class="desc">Just the commits that touched <em>this</em> file. Surgical history.</div>
+            <div class="desc">Only the commits that touched <em>this</em> file.</div>
           </div>
           <div class="url-row">
             <code>/pulse</code>
-            <div class="desc">Activity dashboard for any repo — PRs merged, contributors, churn.</div>
+            <div class="desc">Activity for any repo: merged PRs, contributors, churn.</div>
           </div>
           <div class="url-row">
             <code>/network</code>
-            <div class="desc">Visualizes all forks and where they've diverged. Beautiful and underused.</div>
+            <div class="desc">A graph of all the forks and where they split off.</div>
           </div>
           <div class="url-row">
             <code>/community</code>
-            <div class="desc">Profile completeness scorecard. Good template for your own repos.</div>
+            <div class="desc">A checklist of what a repo is missing. Try it on your own.</div>
           </div>
           <div class="url-row">
             <code>?w=1</code>
-            <div class="desc">Append to any diff URL to <b>hide whitespace changes</b>. Lifesaver.</div>
+            <div class="desc">Add to any diff URL to <b>hide whitespace changes</b>. Lifesaver.</div>
           </div>
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            For <code>/raw</code> on private repos use <code>raw.githubusercontent.com</code>
-            instead &mdash; the regular <code>github.com/.../raw</code> redirects but breaks
-            <code>curl</code> auth chains.
+            For private repos use <code>raw.githubusercontent.com</code>. The regular
+            <code>github.com/.../raw</code> link redirects and breaks <code>curl</code> logins.
           </div>
         </div>
       </div>
@@ -878,17 +775,16 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h5">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Search operators that actually work. <span class="pill browser">browser</span></h2>
+        <h2>Search with operators</h2>
         <p>
-          GitHub's search box is way more capable than the placeholder lets on.
-          The trick is the qualifiers &mdash; <code>key:value</code> pairs that filter
-          what you're scanning. These are the four I use weekly.
+          GitHub's search box takes <code>key:value</code> filters, and the placeholder text
+          barely hints at it. These are the ones I use weekly.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">github search</span>
+            <span class="label">GitHub search</span>
           </div>
 <pre><span class="cmt"># my open PRs across every repo</span>
 <span class="key">is:pr</span> <span class="key">author:@me</span> <span class="key">is:open</span>
@@ -907,18 +803,18 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
         </div>
 
         <p>
-          Two power-tips that took me embarrassingly long to learn: <b>quote phrases
-          with spaces</b>, and <b>prefix <code>-</code> for NOT</b>. So
-          <code>is:pr -label:wip review-requested:@me</code> = "ready for me, not a
-          work-in-progress". Save the URL and you've got a permanent filtered inbox.
+          Two things took me embarrassingly long to learn: <b>quote phrases with spaces</b>, and
+          put <code>-</code> in front to mean NOT. So <code>is:pr -label:wip review-requested:@me</code>
+          means "ready for me, not a work-in-progress." Save the URL and you've got a permanent
+          filtered inbox.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
             Run <code>is:pr author:@me sort:updated-desc</code> on
             <a href="https://github.com/pulls" target="_blank" rel="noopener">github.com/pulls</a>
-            and bookmark the result. That's your real PR queue.
+            and bookmark it. That's your PR queue.
           </div>
         </div>
       </div>
@@ -928,19 +824,18 @@ https://<span class="key">github.dev</span>/cli/cli   <span class="cmt">← full
     <article class="hack" id="h6">
       <div class="nbr">06</div>
       <div class="body">
-        <h2><code>gh dash</code> &mdash; a terminal dashboard for issues and PRs. <span class="pill terminal">terminal</span></h2>
+        <h2>See your PRs with <code>gh dash</code></h2>
         <p>
-          The <code>dlvhdr/gh-dash</code> extension turns your shell into a TUI
-          dashboard. Custom sections, vim keys, configurable filters. I have one
-          tab for "needs my review", one for "my open PRs", one for "issues I
-          opened". It refreshes when I hit <kbd>r</kbd>. Cheaper than checking the
-          browser fifty times a day.
+          The <code>dlvhdr/gh-dash</code> extension puts a dashboard in your terminal, with vim keys
+          and your own filters. I have one tab for "needs my review", one for "my open PRs", and
+          one for "issues I opened". <kbd>r</kbd> refreshes it. Beats checking the browser fifty
+          times a day.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">install + run</span>
+            <span class="label">Install and run</span>
           </div>
 <pre><span class="prompt">$</span> gh extension install dlvhdr/gh-dash
 <span class="prompt">$</span> gh dash
@@ -955,8 +850,8 @@ prSections:
         </div>
 
         <p>
-          Bonus: <code>gh dash</code> respects your repo context. Run it inside a repo
-          and it scopes to that one; run it from <code>~</code> and it spans everything.
+          Run it inside a repo and it only shows that one. Run it from <code>~</code> and it
+          covers everything.
         </p>
       </div>
     </article>
@@ -965,12 +860,11 @@ prSections:
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2><code>gh copilot suggest</code> + <code>explain</code> &mdash; a shell coach. <span class="pill terminal">terminal</span></h2>
+        <h2>Ask <code>gh copilot</code> for a command</h2>
         <p>
-          If you have Copilot access, this is the underrated half of it. Not
-          autocomplete &mdash; question/answer right in your terminal. <code>suggest</code>
-          gives you the command you couldn't remember. <code>explain</code> tells you
-          what the cryptic one-liner you pasted from Stack Overflow actually does.
+          If you have Copilot, you can ask it questions right in your terminal. It gives
+          you the command you couldn't remember, or explains the cryptic one-liner you pasted from
+          Stack Overflow.
         </p>
 
         <div class="term">
@@ -978,25 +872,25 @@ prSections:
             <span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">gh copilot</span>
           </div>
-<pre><span class="prompt">$</span> gh extension install github/gh-copilot
+<pre><span class="cmt"># the first run installs it</span>
+<span class="prompt">$</span> gh copilot
 
 <span class="cmt"># ask for a command</span>
-<span class="prompt">$</span> gh copilot suggest <span class="str">&quot;find all js files modified in the last 2 days&quot;</span>
+<span class="prompt">$</span> gh copilot -p <span class="str">&quot;give me the command to find all js files modified in the last 2 days&quot;</span>
 <span class="out">Suggestion: find . -name &quot;*.js&quot; -mtime -2</span>
 
 <span class="cmt"># decode a wall of flags</span>
-<span class="prompt">$</span> gh copilot explain <span class="str">&quot;tar -czvf backup.tgz --exclude='*.log' ./src&quot;</span>
+<span class="prompt">$</span> gh copilot -p <span class="str">&quot;explain: tar -czvf backup.tgz --exclude='*.log' ./src&quot;</span>
 <span class="out">Creates a gzipped tarball &#39;backup.tgz&#39; from ./src,
 excluding any files matching *.log. Flags:
   c → create  z → gzip  v → verbose  f → file</span></pre>
         </div>
 
         <div class="heads-up">
-          <span class="badge">heads up ↳</span>
+          <span class="badge">Heads up</span>
           <div>
-            Requires an active Copilot subscription. If you don't have one,
-            <code>gh copilot</code> still installs but every call returns an auth error.
-            Same vibe as <code>man</code> + Stack Overflow without the tabs.
+            You need a Copilot plan. The older <code>gh copilot -p</code> and
+            <code>explain</code> commands were retired in October 2025.
           </div>
         </div>
       </div>
@@ -1006,21 +900,19 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2><code>gh extension install</code> &mdash; the secret app store. <span class="pill terminal">terminal</span></h2>
+        <h2>Add plugins to <code>gh</code></h2>
         <p>
-          Most people don't realize <code>gh</code> has a plugin system. Anyone can ship
-          one. <code>gh extension browse</code> lists what's available (TUI). Below are
-          the ones living in my <code>~/.config/gh</code> right now.
+          Anyone can write a plugin for <code>gh</code>. <code>gh extension browse</code> lists what's
+          available. These are the ones on my machine right now.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">my installed extensions</span>
+            <span class="label">My installed extensions</span>
           </div>
 <pre><span class="prompt">$</span> gh extension list
 <span class="out">dlvhdr/gh-dash         </span><span class="cmt"># PR + issue dashboard</span>
-<span class="out">github/gh-copilot      </span><span class="cmt"># suggest + explain</span>
 <span class="out">meiji163/gh-notify     </span><span class="cmt"># TUI for notifications</span>
 <span class="out">yusukebe/gh-markdown-preview</span><span class="cmt"> # render .md in browser</span>
 <span class="out">vilmibm/gh-screensaver </span><span class="cmt"># yes, really. why not.</span>
@@ -1030,8 +922,7 @@ excluding any files matching *.log. Flags:
         </div>
 
         <p>
-          The two I'd install today if I were starting over: <code>gh-dash</code> and
-          <code>gh-notify</code>. The rest are bonus.
+          Starting over, I'd install <code>gh-dash</code> and <code>gh-notify</code> first.
         </p>
       </div>
     </article>
@@ -1040,17 +931,16 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2><code>gh alias set</code> &mdash; your personal verbs. <span class="pill terminal">terminal</span></h2>
+        <h2>Make your own <code>gh</code> shortcuts</h2>
         <p>
-          Tired of typing the same long <code>gh pr ...</code> incantations? Alias them.
-          These are real shell-level commands; they show up in
-          <code>gh --help</code> like first-class verbs.
+          Tired of typing the same long <code>gh pr ...</code> commands? Give them short names.
+          They show up in <code>gh --help</code> like the built-in ones.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">my aliases</span>
+            <span class="label">My aliases</span>
           </div>
 <pre><span class="cmt"># open the current branch&#39;s PR in the browser</span>
 <span class="prompt">$</span> gh alias set prv <span class="str">&#39;pr view --web&#39;</span>
@@ -1072,9 +962,8 @@ excluding any files matching *.log. Flags:
         </div>
 
         <p>
-          You can also pass <code>--shell</code> to drop into raw shell &mdash; useful if
-          your alias needs piping or arg substitution. Aliases sync per-machine,
-          not per-account, so back up your <code>~/.config/gh/config.yml</code>.
+          Add <code>--shell</code> if your alias needs piping or arguments. Aliases live on your
+          machine, not your account, so back up <code>~/.config/gh/config.yml</code>.
         </p>
       </div>
     </article>
@@ -1083,17 +972,17 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>The profile README trick. <span class="pill workflow">workflow</span></h2>
+        <h2>Put a README on your profile</h2>
         <p>
           Create a repo with the <em>exact same name</em> as your username, add a
-          <code>README.md</code>, and GitHub renders it on your profile. That's the
-          whole hack. Most profiles you've admired use this.
+          <code>README.md</code>, and GitHub shows it on your profile. Most profiles you've
+          admired do this.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">spin one up</span>
+            <span class="label">Make one</span>
           </div>
 <pre><span class="prompt">$</span> gh repo create <span class="key">localwolfpackai/localwolfpackai</span> \
     --public --add-readme --clone
@@ -1104,13 +993,12 @@ excluding any files matching *.log. Flags:
         </div>
 
         <p>
-          Treat it like a one-page portfolio. Mine has a one-line tagline, three
-          projects with screenshots, a contact section, and that's it. The repo
-          itself is private to most people because they don't realize it exists
-          &mdash; but anyone visiting <code>github.com/&lt;you&gt;</code> sees the README.
+          Treat it like a one-page portfolio. Mine has a one-line tagline, three projects with
+          screenshots, and a contact section. Anyone visiting <code>github.com/&lt;you&gt;</code>
+          sees it.
         </p>
 
-        <p class="scribble">embed dynamic badges, GitHub stats cards, even a now-playing widget from Spotify if you want to flex.</p>
+        <p class="scribble">you can embed badges, GitHub stats cards, even a now-playing widget from Spotify if you want to flex.</p>
       </div>
     </article>
 
@@ -1118,18 +1006,17 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h11">
       <div class="nbr">11</div>
       <div class="body">
-        <h2>Gists as a snippet library you actually keep. <span class="pill workflow">workflow</span></h2>
+        <h2>Keep snippets in gists</h2>
         <p>
-          Gists are stripped-down repos for single files. They version, they have
-          revision history, they accept comments, they're git-cloneable. I use them
-          for: shell one-liners I'll forget, prompt templates, <code>.zshrc</code>
-          fragments, and quick demos I want to share without spinning up a repo.
+          Gists are stripped-down repos for single files, with revision history and comments, and
+          you can clone them with git. I use them for shell one-liners I'll forget, prompt
+          templates, <code>.zshrc</code> pieces, and quick demos that don't need a whole repo.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">create &amp; list from CLI</span>
+            <span class="label">Create and list gists</span>
           </div>
 <pre><span class="cmt"># pipe a file straight into a private gist</span>
 <span class="prompt">$</span> gh gist create ~/scratch/oklch-helper.py --desc <span class="str">&quot;oklch &lt;-&gt; hex&quot;</span>
@@ -1143,9 +1030,8 @@ excluding any files matching *.log. Flags:
         </div>
 
         <p>
-          Star your favorites at <code>gist.github.com/&lt;you&gt;/starred</code> and they
-          become a curated, searchable second brain. Way better than a Notes app
-          for anything code-shaped.
+          Star your favorites and find them at <code>gist.github.com/&lt;you&gt;/starred</code>.
+          Way better than a Notes app for anything code-shaped.
         </p>
       </div>
     </article>
@@ -1154,21 +1040,20 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h12">
       <div class="nbr">12</div>
       <div class="body">
-        <h2>Saved replies + draft PRs &mdash; the canned-response combo. <span class="pill workflow">workflow</span></h2>
+        <h2>Use saved replies and draft PRs</h2>
         <p>
-          Two features that compound when you use them together. <b>Saved replies</b>
-          live at <a href="https://github.com/settings/replies" target="_blank" rel="noopener">github.com/settings/replies</a>
-          and let you keyboard-insert canned text into any issue or PR comment.
-          <b>Draft PRs</b> let you open the PR early without requesting review &mdash;
-          great for parking work-in-progress somewhere visible.
+          <b>Saved replies</b> live at <a href="https://github.com/settings/replies" target="_blank" rel="noopener">github.com/settings/replies</a>
+          and drop canned text into any issue or PR comment from the keyboard. <b>Draft PRs</b>
+          let you open a PR early without requesting review, so work-in-progress sits somewhere
+          visible.
         </p>
 
-        <p>The combo I run on every non-trivial PR:</p>
+        <p>I use both on every non-trivial PR:</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">flow</span>
+            <span class="label">Draft to ready</span>
           </div>
 <pre><span class="cmt"># 1. open as draft so it doesn&#39;t spam reviewers yet</span>
 <span class="prompt">$</span> gh pr create --draft --title <span class="str">&quot;feat: oklch utility&quot;</span> --body-file .pr.md
@@ -1181,9 +1066,8 @@ excluding any files matching *.log. Flags:
         </div>
 
         <p>
-          My most-used saved replies: <em>"Tested locally, screenshots in PR body"</em>,
-          <em>"Open question — see comment thread"</em>, <em>"Ready for re-review"</em>. None
-          of them are clever. They just save fifteen seconds, thirty times a week.
+          My most-used saved replies: "Tested locally, screenshots in PR body", "Open question,
+          see comment thread", "Ready for re-review". They save fifteen seconds, thirty times a week.
         </p>
       </div>
     </article>
@@ -1192,17 +1076,16 @@ excluding any files matching *.log. Flags:
     <article class="hack" id="h13">
       <div class="nbr">13</div>
       <div class="body">
-        <h2><code>gh repo view --web</code> and friends &mdash; the "open this in the browser" shortcuts. <span class="pill terminal">terminal</span></h2>
+        <h2>Jump to the browser with <code>--web</code></h2>
         <p>
-          The boring one I use the most. Half my context switches are "I want to
-          look at this in the browser." These shortcuts cut every one of them to
-          one command.
+          Boring, and I use it the most. Half my context switches are "I want to look at this in
+          the browser," and each of those is now one command.
         </p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">the --web family</span>
+            <span class="label">Open in the browser</span>
           </div>
 <pre><span class="prompt">$</span> gh repo view --web        <span class="cmt"># open current repo</span>
 <span class="prompt">$</span> gh pr view --web          <span class="cmt"># open current branch&#39;s PR</span>
@@ -1214,17 +1097,15 @@ excluding any files matching *.log. Flags:
         </div>
 
         <p>
-          The <code>gh browse src/file:42</code> form is the one nobody talks about and
-          everybody needs. Pair-coding, code-review, sharing exact lines in Slack &mdash;
-          it generates the deep link without you scrolling.
+          <code>gh browse src/file:42</code> is the one everybody needs. It opens a link to the exact
+          line, handy for pair-coding, code review, and pasting into Slack.
         </p>
 
         <div class="tryit">
-          <span class="badge">try it ↳</span>
+          <span class="badge">Try it</span>
           <div>
-            From inside any repo, run <code>gh browse README.md:1</code>. That's the same
-            URL you'd hunt for through three clicks &mdash; pinned to the line, pinned to
-            <code>HEAD</code>. Copy, paste, ship.
+            From inside any repo, run <code>gh browse README.md:1</code>. You'd need three clicks
+            to find that URL by hand.
           </div>
         </div>
       </div>
@@ -1232,20 +1113,19 @@ excluding any files matching *.log. Flags:
 
     <!-- CHEAT SHEET -->
     <section class="cheat" aria-label="Cheat sheet">
-      <h2>One-page recap.</h2>
-      <div class="sub">The whole notebook, on a sticky note.</div>
+      <h2>Cheat sheet</h2>
 
       <div class="cheat-grid">
         <div class="cheat-col">
           <h4>Browser shortcuts</h4>
           <ul>
-            <li><code>.</code><span>open in VS Code (github.dev)</span></li>
-            <li><code>?</code><span>show all shortcuts here</span></li>
+            <li><code>.</code><span>open in VS Code</span></li>
+            <li><code>?</code><span>show all shortcuts</span></li>
             <li><code>t</code><span>fuzzy file finder</span></li>
             <li><code>y</code><span>pin URL to commit SHA</span></li>
             <li><code>b</code><span>blame view on a file</span></li>
             <li><code>e</code><span>edit this file</span></li>
-            <li><code>g</code> <code>c/i/p/n</code><span>jump to code / issues / PRs / notifs</span></li>
+            <li><code>g</code> <code>c/i/p/n</code><span>go to code / issues / PRs / notifications</span></li>
           </ul>
         </div>
 
@@ -1254,7 +1134,7 @@ excluding any files matching *.log. Flags:
           <ul>
             <li><code>/blame</code><span>who wrote each line</span></li>
             <li><code>/raw</code><span>plain file contents</span></li>
-            <li><code>/find</code><span>fuzzy file finder URL</span></li>
+            <li><code>/find</code><span>file finder</span></li>
             <li><code>/commits/.../file</code><span>commits touching one file</span></li>
             <li><code>/pulse</code><span>activity dashboard</span></li>
             <li><code>?w=1</code><span>hide whitespace in diffs</span></li>
@@ -1265,24 +1145,24 @@ excluding any files matching *.log. Flags:
           <h4>Search operators</h4>
           <ul>
             <li><code>is:pr author:@me</code><span>your PRs anywhere</span></li>
-            <li><code>review-requested:@me</code><span>real review queue</span></li>
-            <li><code>org:&lt;name&gt; filename:&lt;f&gt;</code><span>find a file across org</span></li>
+            <li><code>review-requested:@me</code><span>PRs waiting on you</span></li>
+            <li><code>org:&lt;name&gt; filename:&lt;f&gt;</code><span>find a file across an org</span></li>
             <li><code>path:**/hooks "useChat"</code><span>scoped code search</span></li>
-            <li><code>-label:wip</code><span>NOT operator</span></li>
-            <li><code>merged:&gt;2026-05-22</code><span>date filters</span></li>
+            <li><code>-label:wip</code><span>leave a label out</span></li>
+            <li><code>merged:&gt;2026-05-22</code><span>filter by date</span></li>
           </ul>
         </div>
 
         <div class="cheat-col">
-          <h4>gh CLI moves</h4>
+          <h4>gh commands</h4>
           <ul>
-            <li><code>gh browse path:42</code><span>open file at line in browser</span></li>
+            <li><code>gh browse path:42</code><span>open a file at a line</span></li>
             <li><code>gh pr create --draft</code><span>park work-in-progress</span></li>
             <li><code>gh dash</code><span>terminal PR dashboard</span></li>
-            <li><code>gh copilot suggest</code><span>command from a sentence</span></li>
-            <li><code>gh extension browse</code><span>discover plugins</span></li>
-            <li><code>gh alias set shipit</code><span>your daily verbs</span></li>
-            <li><code>gh gist create -</code><span>stdin → gist</span></li>
+            <li><code>gh copilot -p</code><span>command from a sentence</span></li>
+            <li><code>gh extension browse</code><span>find plugins</span></li>
+            <li><code>gh alias set shipit</code><span>make a shortcut</span></li>
+            <li><code>gh gist create -</code><span>save input as a gist</span></li>
           </ul>
         </div>
       </div>
@@ -1291,10 +1171,7 @@ excluding any files matching *.log. Flags:
     <footer class="sig">
       <div class="name">
         —Lupo
-        <small>The Mess is the Method · Field Notebook · 2026-05-29</small>
-      </div>
-      <div class="end">
-        next entry · <code>gh actions for the lazy</code> →
+        <small>The Mess is the Method</small>
       </div>
     </footer>
   </div>
