@@ -26,7 +26,7 @@ like code, and finally handing the model real verbs with tool use.
 
 ```
 .
-├── index.html          ← landing page (start here)
+├── index.html          ← landing page: who it's for, where to start, all guides in reading order
 ├── DOCS.md             ← this file
 ├── SKILL.md            ← the scheduled-task brief that generates these
 ├── 2026-05/            ← 6 entries (GitHub for AI-era builders)
@@ -140,9 +140,15 @@ The signature is **—Lupo**, with **"The Mess is the Method"** as a secondary m
 2. Save as `your-slug-YYYY-MM-DD.html` in the matching `YYYY-MM/` folder (create it if the
    month is new).
 3. Set the title, a subtitle of 30 words or fewer, the byline (`Vol. N`, date, minutes)
-   and the `← All guides` link to `../index.html`.
+   and the `← All guides` link to `../index.html`. Under the byline, say what the reader
+   needs, what to read first and what it goes with, by title. A volume number means
+   nothing to a new reader.
 4. Sign off per the Sign-off section: `—Lupo` in the byline, the motto in the footer, motto in the `<title>`.
-5. Add a feature swap + a card to `index.html` (newest first) and bump the entry count.
+5. Add a card to `index.html`, in the chapter where a reader would need it, and bump that
+   chapter's count and the total. Write the card in plain words: what it does for the reader,
+   with no term they'd have to look up. Add the `demo` pill only if the page has one. `data-vol` and `data-date` sort the feed.
+   Then fix the "Next" link at the end of the guide before it and the new one. Run
+   `python3 scripts/check-catalog.py --write` and it tells you what's left.
 6. Update the catalog table above.
 7. Add the page to `reviewed` in `upkeep/facts.json`, with the day you checked its facts.
 

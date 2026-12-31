@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Field Notebook: Building With AI, One Move at a Time · Lupo · The Mess is the Method</title>
-  <meta name="description" content="An open-notebook collection: step-by-step field guides on building with Claude and Gemini: GitHub for AI-era operators, frontends wired to models, Claude Design, agents, MCP, structured output, evals, cost & latency, retrieval, extended thinking, multimodal vision, prompt caching, design-system tokens, shipping to production, defending a live app from prompt injection, watching it in the wild with observability, versioning the prompt that runs it all like code, and finally letting the model do tasks with tool use. Reads run on their own. Writes wait for a person. Every call is logged. Casual, visual, practical. Thirty-four entries and counting." />
-  <meta property="og:title" content="The Field Notebook: Building With AI, One Move at a Time" />
-  <meta property="og:description" content="Thirty-four open-notebook field guides on building with AI. From GitHub basics to streaming, MCP, typed model output, grading your AI on a rubric, tuning cost & latency, retrieval, vision, prompt caching, authoring a design system before the model writes a component, shipping to production, keeping a live app on-task when a stranger tries to jailbreak it, seeing what it says to everyone who isn't you, versioning the prompt that runs it all like code, and letting the model do tasks, safely, with tool use. Casual, visual, and built to actually use." />
+  <title>The Field Notebook: You Built Something With AI. Now What? · Lupo · The Mess is the Method</title>
+  <meta name="description" content="34 step-by-step guides for people who built something with AI and now have to save it, share it, pay for it, and keep it safe. Written in plain words, and 15 have a demo to play with." />
+  <meta property="og:title" content="You built something with AI. Now what?" />
+  <meta property="og:description" content="34 step-by-step guides for people who built something with AI and now have to save it, share it, pay for it, and keep it safe. Written in plain words, and 15 have a demo to play with." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://builtbylupo.github.io/the-field-notebook/" />
   <meta property="og:image" content="https://builtbylupo.github.io/the-field-notebook/readme/social-preview.png" />
@@ -112,63 +112,77 @@
     .byline .swatch { width: 22px; height: 22px; background: var(--margin); border-radius: 50%; position: relative; }
     .byline .swatch::after { content: ''; position: absolute; inset: 4px; border-radius: 50%; background: var(--paper); }
 
-    /* FEATURE (latest) */
-    #catalog { display: grid; gap: var(--space-xl); }
+    /* PAGE */
+    main { display: grid; gap: var(--space-xl); }
+    main > * { min-width: 0; }
+
+    /* WHERE TO START */
+    .start { display: grid; gap: var(--space-sm); }
+    .start h2, .path h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+    .doors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--space-sm); }
+    .door { display: grid; align-content: start; gap: 0.35rem; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 1.1rem 1.25rem; transition: border-color .2s var(--ease-paper), background .2s var(--ease-paper); }
+    .door strong { font-family: 'Geist', sans-serif; font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; color: var(--accent-ink); }
+    .door span { font-size: 0.92rem; line-height: 1.5; color: var(--ink-soft); }
+    .door:hover { border-color: var(--line-hot); background: var(--accent-wash); }
+
+    /* THE REFUND YOU CAN TRY */
     .feature { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(var(--space-md), 3vw, var(--space-lg)); align-items: stretch; background: var(--paper-alt); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: clamp(var(--space-md), 3vw, 2rem); position: relative;  }
     .feature::before { content: ''; position: absolute; top: -10px; left: 2rem; width: 72px; height: 20px; background: oklch(0.78 0.13 68 / 0.5); border-radius: 2px; transform: rotate(-2deg); }
+    .feature { grid-template-rows: 1fr auto; }
+    .feature .preview { grid-column: 2; grid-row: 1 / span 2; }
     @media (max-width: 760px) {
-      .feature { grid-template-columns: minmax(0, 1fr); }
+      .feature { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+      .feature .preview { grid-column: auto; grid-row: auto; }
       :root { --margin-x: 0.9rem; }
       body { background-attachment: scroll; }
     }
     .feature > * { min-width: 0; }
     .feature h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.3rem); font-weight: 800; letter-spacing: -0.02em; margin: 0.3rem 0 0.7rem; }
     .feature p { color: var(--ink-soft); max-width: 50ch; }
-    .feature .go { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.2rem; font-family: 'Geist', sans-serif; font-weight: 600; font-size: 0.92rem; color: var(--on-accent); background: var(--accent); padding: 0.55rem 1.2rem; border-radius: 999px; transition: transform 0.15s var(--ease-paper), filter 0.15s var(--ease-paper); }
+    .feature .go { display: inline-flex; align-items: center; gap: 0.5rem; justify-self: start; font-family: 'Geist', sans-serif; font-weight: 600; font-size: 0.92rem; color: var(--on-accent); background: var(--accent); padding: 0.55rem 1.2rem; border-radius: 999px; transition: transform 0.15s var(--ease-paper), filter 0.15s var(--ease-paper); }
     .feature .go:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .feature .preview { border-radius: var(--radius-md); overflow: hidden; border: 1px solid var(--line); min-width: 0; background: var(--paper); display: flex; align-items: center; justify-content: center; min-height: 14rem; padding: 1.2rem; }
     .gate { display: grid; gap: 0.7rem; width: 100%; max-width: min(20rem, 100%); font-size: 0.88rem; }
     .gate .step { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.5rem; color: var(--ink-soft); }
-    .gate .step code { font-size: 0.8rem; color: var(--ink); overflow-wrap: anywhere; }
     .gate .step .mark { color: var(--sage); }
     .gate .ask { display: grid; gap: 0.75rem; border-top: 1px solid var(--line); padding-top: 0.85rem; }
     .gate .ask strong { font-family: 'Geist', sans-serif; font-size: 1.15rem; line-height: 1.25; color: var(--ink); }
     .gate .tap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
-    .gate .tap span { font-family: 'Geist', sans-serif; font-weight: 600; text-align: center; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0.45rem; color: var(--ink); }
+    .gate .tap button { font-size: inherit; background: var(--paper); cursor: pointer; font-family: 'Geist', sans-serif; font-weight: 600; text-align: center; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0.45rem; color: var(--ink); }
+    .gate .tap button[aria-pressed="false"] { opacity: 0.55; }
+    .gate .after { font-size: 0.88rem; min-height: 3.2em; }
+    .gate .after.yes, .gate .after.no { color: var(--ink); }
     .gate .tap .yes { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
-    /* WHAT'S NEW */
-    .news { display: grid; gap: var(--space-sm); }
+    /* LAST CHECKED */
+    .news { display: grid; gap: 0.4rem; }
     .news h2 { font-size: 1.15rem; }
-    .news ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
-    .news li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; font-size: 0.95rem; color: var(--ink-soft); }
-    .news time { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem; line-height: 1.9; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-    .news a { border-bottom: 1px dotted; justify-self: start; font-size: 0.95rem; }
+    .news p { color: var(--ink-soft); }
+    .news a { border-bottom: 1px dotted; }
 
-    /* MONTH SECTIONS */
-    .month { scroll-margin-top: 1.5rem; }
-    .month-head { display: flex; align-items: baseline; gap: 0.8rem; border-bottom: 2px solid var(--ink); padding-bottom: 0.5rem; margin-bottom: 1.4rem; flex-wrap: wrap; }
-    .month-head h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
-    .month-head .count { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.78rem; color: var(--ink-soft); }
+    /* CHAPTERS */
+    .path { display: grid; gap: var(--space-sm); scroll-margin-top: 1.5rem; }
+    .path p { color: var(--ink-soft); max-width: 62ch; }
+    .chapter { scroll-margin-top: 1.5rem; }
+    .chapter-head { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 0.3rem 0.8rem; border-top: 2px solid var(--ink); padding-top: 0.9rem; margin-bottom: 1.2rem; }
+    .chapter-head h2 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+    .chapter-head .count { font-size: 0.8rem; color: var(--ink-soft); }
+    .chapter-head p { grid-column: 1 / -1; color: var(--ink-soft); max-width: 62ch; }
 
-    .jumps { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
-    .jumps a { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; color: var(--accent-ink); background: var(--accent-wash); padding: 0.28em 0.7em; border-radius: 999px; }
+    .jumps { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; font-size: 0.95rem; }
+    .jumps a { font-weight: 500; border-bottom: 1px dotted; }
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); justify-content: start; gap: var(--space-md); }
     .entry { display: flex; flex-direction: column; min-width: 0; background: var(--paper); border: 1px solid var(--line-strong); border-radius: var(--radius-md); padding: 1.35rem 1.4rem; box-shadow: 0 1px 0 oklch(0.90 0.02 80); transition: transform 0.18s var(--ease-paper), box-shadow 0.18s var(--ease-paper), border-color 0.18s; position: relative; }
-    .entry h4 a::after { content: ""; position: absolute; inset: 0; }
+    .entry h3 a::after { content: ""; position: absolute; inset: 0; }
     .entry:focus-within { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .entry h4 a:focus-visible { outline: none; }
+    .entry h3 a:focus-visible { outline: none; }
     .entry:hover { transform: translateY(-3px); box-shadow: 0 16px 34px -26px oklch(0.40 0.06 264 / 0.55); border-color: var(--line-hot); }
-    .entry h4 { font-size: 1.12rem; letter-spacing: -0.01em; line-height: 1.22; }
-    .entry h4 a { color: var(--ink); }
-    .entry:hover h4 a { color: var(--accent-ink); }
+    .entry h3 { font-size: 1.12rem; letter-spacing: -0.01em; line-height: 1.22; }
+    .entry h3 a { color: var(--ink); }
+    .entry:hover h3 a { color: var(--accent-ink); }
     .entry .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xs); margin-top: var(--space-sm); font-size: 0.82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
     .entry p { font-size: 0.88rem; color: var(--ink-soft); margin-top: 0.4rem; flex: 1; }
-    .pill { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; padding: 0.22em 0.65em; border-radius: 999px; background: var(--paper-deep); color: var(--ink-soft); }
-    .pill.build { background: var(--accent-wash); color: var(--accent-ink); }
-    .pill.design { background: var(--sage-wash); color: oklch(0.36 0.10 145); }
-    .pill.agent { background: var(--violet-wash); color: oklch(0.42 0.14 300); }
-    .pill.github { background: var(--amber-wash); color: oklch(0.42 0.13 68); }
+    .pill { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 0.8rem; padding: 0.22em 0.65em; border-radius: 999px; background: var(--sage-wash); color: oklch(0.36 0.10 145); }
 
     footer.sig { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: flex-end; border-top: 2px solid var(--ink); padding-top: 1.2rem; margin-top: 2rem; }
     footer.sig .name { font-family: 'Geist', sans-serif; font-weight: 800; letter-spacing: -0.01em; font-size: 1.25rem; color: var(--ink); line-height: 1.1; }
@@ -177,6 +191,10 @@
     footer.sig .end a { color: var(--accent-ink); border-bottom: 1px dotted; }
 
     ::selection { background: oklch(0.78 0.13 68 / 0.55); color: var(--ink); }
+    @media (max-width: 640px) {
+      .grid { gap: var(--space-sm); }
+      .entry { padding: 1rem 1.15rem; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       .entry { transition: none; }
@@ -191,13 +209,13 @@
       <span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <a class="skip" href="#catalog">Skip to entries</a>
+    <a class="skip" href="#guides">Skip to the guides</a>
 
     <header class="masthead">
-      <h1>The <span class="accent">Field Notebook</span> <span class="line">Building with AI, one move at a time.</span></h1>
+      <h1>The <span class="accent">Field Notebook</span> <span class="line">You built something with AI. Now what?</span></h1>
       <p class="deck">
-        34 step-by-step guides for people who learned to build with AI before they learned
-        the plumbing under it. 15 have a demo you can break.
+        The AI wrote the code and it works. Saving it, sharing it, paying for it, and keeping it
+        safe is still on you. These 34 step-by-step guides show you how.
       </p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
@@ -205,278 +223,313 @@
       </div>
     </header>
 
-    <main id="catalog">
-    <!-- FEATURE: latest -->
-    <section class="feature" aria-label="Latest entry">
-      <div>
-        <h2>Let the model do things</h2>
-        <p>
-          The newest guide lets your app look up an order or issue a refund. The model asks and
-          your code runs it. A $340 refund waits for your tap.
-        </p>
-        <a class="go" href="2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Read the newest guide</a>
+    <main>
+    <section class="start" aria-labelledby="start-title">
+      <h2 id="start-title">Which one is you?</h2>
+      <div class="doors">
+        <a class="door" href="2026-05/github-tips-for-beginners.html">
+          <strong>I've never used GitHub</strong>
+          <span>It's where your project lives, with every version saved. Learn the first ten things.</span>
+        </a>
+        <a class="door" href="2026-06/build-an-ai-app-2026-06-17.html">
+          <strong>I have an idea and no app</strong>
+          <span>Go from one sentence to a working app in an afternoon.</span>
+        </a>
+        <a class="door" href="2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">
+          <strong>My app only runs on my laptop</strong>
+          <span>Put it online without leaking a password or running up a bill.</span>
+        </a>
       </div>
-      <div class="preview" aria-hidden="true">
-        <div class="gate">
-          <div class="step"><span class="mark">✓</span><span>Looked up order 4471 with <code>lookupOrder</code></span></div>
+    </section>
+
+    <section class="feature" aria-labelledby="try-title">
+      <div>
+        <h2 id="try-title">Your app wants to give someone $340. Do you let it?</h2>
+        <p>
+          A customer asked for a refund. The AI found the order, then stopped, because money needs
+          a person. Go ahead and tap one. It's a demo, so nobody gets paid.
+        </p>
+      </div>
+      <div class="preview">
+        <div class="gate" id="gate">
+          <div class="step"><span class="mark" aria-hidden="true">✓</span><span>Found order 4471</span></div>
           <div class="ask">
             <strong>Refund $340 to this customer?</strong>
-            <div class="tap"><span class="yes">Approve</span><span>Deny</span></div>
+            <div class="tap"><button type="button" class="yes" data-tap="yes">Approve</button><button type="button" data-tap="no">Deny</button></div>
+            <p class="after" id="after" aria-live="polite">Waiting for you.</p>
           </div>
         </div>
+      </div>
+      <a class="go" href="2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Build this into your app</a>
+    </section>
+
+    <section class="path" id="guides" aria-labelledby="path-title">
+      <h2 id="path-title">All 34, in the order you'll need them</h2>
+      <p>Skip whatever you know. The ones marked demo have something to play with, and you don't need an account.</p>
+      <nav class="jumps" aria-label="Chapters">
+        <a href="#save">Save your work</a>
+        <a href="#ask">Get what you asked for</a>
+        <a href="#style">Make it look like yours</a>
+        <a href="#build">Put AI inside your app</a>
+        <a href="#act">Let it do things</a>
+        <a href="#launch">Put it in front of people</a>
+      </nav>
+    </section>
+
+    <section class="chapter" id="save" aria-labelledby="save-title">
+      <div class="chapter-head">
+        <h2 id="save-title">Save your work</h2>
+        <span class="count">6 guides</span>
+        <p>GitHub keeps every version of your project, so a bad afternoon is something you can undo. Start here if you never learned it.</p>
+      </div>
+      <div class="grid">
+
+        <article class="entry" data-vol="1" data-date="2026-05-19">
+          <h3><a href="2026-05/github-tips-for-beginners.html">GitHub Tips for Beginners</a></h3>
+          <p>The first ten things to learn, for people who started with AI.</p>
+        </article>
+
+        <article class="entry" data-vol="2" data-date="2026-05-20">
+          <h3><a href="2026-05/github-handbook-2026-05-20.html">The GitHub Handbook</a></h3>
+          <p>Set up an account and a project, then send in your first change.</p>
+        </article>
+
+        <article class="entry" data-vol="3" data-date="2026-05-28">
+          <h3><a href="2026-05/github-field-notebook-2026-05-28.html">GitHub Field Notebook</a></h3>
+          <p>Twelve daily habits for people who let Claude Code do the typing.</p>
+        </article>
+
+        <article class="entry" data-vol="7" data-date="2026-05-30">
+          <h3><a href="2026-05/github-undo-book-2026-05-30.html">The GitHub Undo Book</a></h3>
+          <p>Twelve ways Git makes you panic, and the safe way out of each.</p>
+        </article>
+
+        <article class="entry" data-vol="6" data-date="2026-05-29">
+          <h3><a href="2026-05/github-power-moves-2026-05-29.html">GitHub Power Moves</a></h3>
+          <p>Shortcuts and small commands that make GitHub faster.</p>
+        </article>
+
+        <article class="entry" data-vol="8" data-date="2026-05-31">
+          <h3><a href="2026-05/github-collaboration-loop-2026-05-31.html">The Collaboration Loop</a></h3>
+          <p>How to send a fix to somebody else's project without freezing up.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="chapter" id="ask" aria-labelledby="ask-title">
+      <div class="chapter-head">
+        <h2 id="ask-title">Get what you asked for</h2>
+        <span class="count">5 guides</span>
+        <p>The AI fills in whatever you leave out, usually with something bland. These are about giving it the right details up front.</p>
+      </div>
+      <div class="grid">
+
+        <article class="entry" data-vol="18" data-date="2026-06-18">
+          <h3><a href="2026-06/the-prompt-that-stops-guessing-2026-06-18.html">The Prompt That Stops Guessing</a></h3>
+          <p>I read 874 of my own prompts. The good ones said the limits first.</p>
+        </article>
+
+        <article class="entry" data-vol="13" data-date="2026-06-05">
+          <h3><a href="2026-06/context-driven-development-2026-06-05.html">Context Before Code</a></h3>
+          <p>How to brief an AI so it builds the right thing the first time.</p>
+        </article>
+
+        <article class="entry" data-vol="14" data-date="2026-06-07">
+          <h3><a href="2026-06/token-trap-2026-06-07.html">The Token Trap</a></h3>
+          <p>Pasting in a whole web page makes the answer worse. Paste this much instead.</p>
+        </article>
+
+        <article class="entry" data-vol="16" data-date="2026-06-09">
+          <h3><a href="2026-06/devtools-context-extractor-2026-06-09.html">The Console Is a Context Machine</a></h3>
+          <p>Shrink any web page to the parts an AI needs, right from Chrome.</p>
+        </article>
+
+        <article class="entry" data-vol="15" data-date="2026-06-08">
+          <h3><a href="2026-06/fan-out-fleet-2026-06-08.html">Fan Out the Fleet</a></h3>
+          <p>Run several AI helpers at once, and know when one is enough.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="chapter" id="style" aria-labelledby="style-title">
+      <div class="chapter-head">
+        <h2 id="style-title">Make it look like yours</h2>
+        <span class="count">5 guides</span>
+        <p>AI pages tend to look alike. Here's how to push one toward your own taste.</p>
+      </div>
+      <div class="grid">
+
+        <article class="entry" data-vol="11" data-date="2026-06-02">
+          <h3><a href="2026-06/claude-design-partner-2026-06-02.html">Designed, Not Generated</a></h3>
+          <p>Twelve ways to get Claude past the look it always reaches for.</p>
+        </article>
+
+        <article class="entry" data-vol="27" data-date="2026-06-27">
+          <h3><a href="2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Same Prompt, Two Souls</a></h3>
+          <p>Claude and Gemini get the same request. See how differently they design it.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="31" data-date="2026-06-30">
+          <h3><a href="2026-06/ship-the-tokens-first-design-systems-2026-06-30.html">Ship the Tokens First</a></h3>
+          <p>Settle the colors, type, and spacing first, and every page after that matches.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="21" data-date="2026-06-22">
+          <h3><a href="2026-06/steal-a-sites-soul-2026-06-22.html">Steal a Site's Soul</a></h3>
+          <p>Borrow how a site you love is put together, without copying it.</p>
+        </article>
+
+        <article class="entry" data-vol="20" data-date="2026-06-21">
+          <h3><a href="2026-06/texture-layer-2026-06-21.html">The Texture Layer</a></h3>
+          <p>Six effects to paste in when a page looks a little too clean.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="chapter" id="build" aria-labelledby="build-title">
+      <div class="chapter-head">
+        <h2 id="build-title">Put AI inside your app</h2>
+        <span class="count">8 guides</span>
+        <p>So far the AI helped you build. Now your app talks to one itself, and answers the people who use it.</p>
+      </div>
+      <div class="grid">
+
+        <article class="entry" data-vol="17" data-date="2026-06-17">
+          <h3><a href="2026-06/build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></h3>
+          <p>Nine steps from a one-line idea to an app that works.</p>
+        </article>
+
+        <article class="entry" data-vol="9" data-date="2026-06-01">
+          <h3><a href="2026-06/building-with-ai-field-notes-2026-06-01.html">Prompt to Product</a></h3>
+          <p>Turn one sentence into a real website, and keep it working after launch.</p>
+        </article>
+
+        <article class="entry" data-vol="22" data-date="2026-06-23">
+          <h3><a href="2026-06/make-it-feel-alive-streaming-2026-06-23.html">Make It Feel Alive</a></h3>
+          <p>Show the answer as it gets written, so nobody stares at a spinner.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="23" data-date="2026-06-23">
+          <h3><a href="2026-06/make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></h3>
+          <p>Get answers as tidy data your app can use, instead of a paragraph.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="12" data-date="2026-06-03">
+          <h3><a href="2026-06/model-driven-frontend-2026-06-03.html">Prompt → Config → UI</a></h3>
+          <p>Let the AI decide what goes on the page. Your own pieces draw it.</p>
+        </article>
+
+        <article class="entry" data-vol="29" data-date="2026-06-28">
+          <h3><a href="2026-06/show-the-model-a-picture-multimodal-2026-06-28.html">Show the Model a Picture</a></h3>
+          <p>Send it a screenshot and get back a list of what's wrong.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="28" data-date="2026-06-27">
+          <h3><a href="2026-06/show-your-work-extended-thinking-2026-06-27.html">Show Your Work</a></h3>
+          <p>Choose how hard the AI thinks, and find where more stops helping.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="26" data-date="2026-06-26">
+          <h3><a href="2026-06/retrieval-without-the-hype-2026-06-26.html">Retrieval Without the Hype</a></h3>
+          <p>Have it check your own documents before it answers, so it stops making things up.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="chapter" id="act" aria-labelledby="act-title">
+      <div class="chapter-head">
+        <h2 id="act-title">Let it do things</h2>
+        <span class="count">3 guides</span>
+        <p>An AI that takes action is called an agent. It can look up an order or send an email, so somebody has to decide what it may do alone.</p>
+      </div>
+      <div class="grid">
+
+        <article class="entry" data-vol="10" data-date="2026-06-01">
+          <h3><a href="2026-06/the-agent-loop-2026-06-01.html">The Agent Loop</a></h3>
+          <p>Build a small agent from scratch and see how little is in there.</p>
+        </article>
+
+        <article class="entry" data-vol="19" data-date="2026-06-19">
+          <h3><a href="2026-06/give-the-agent-hands-mcp-2026-06-19.html">Give the Agent Hands</a></h3>
+          <p>Connect an AI to your Gmail, GitHub, Figma, and Mac.</p>
+        </article>
+
+        <article class="entry" data-vol="36" data-date="2026-07-08">
+          <h3><a href="2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the Model Do Things</a></h3>
+          <p>It looks up orders on its own. Refunds wait for you.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="chapter" id="launch" aria-labelledby="launch-title">
+      <div class="chapter-head">
+        <h2 id="launch-title">Put it in front of people</h2>
+        <span class="count">7 guides</span>
+        <p>Strangers will type odd things, and every answer costs you money. Get these in place before the link goes out.</p>
+      </div>
+      <div class="grid">
+
+        <article class="entry" data-vol="32" data-date="2026-07-01">
+          <h3><a href="2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Ship It to the World</a></h3>
+          <p>Get it online without leaking your password or waking up to a $900 bill.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="24" data-date="2026-06-24">
+          <h3><a href="2026-06/grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></h3>
+          <p>Test the answers before your users do, and stop a bad update from going out.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="33" data-date="2026-07-05">
+          <h3><a href="2026-07/the-first-weird-input-prompt-injection-2026-07-05.html">The First Weird Input</a></h3>
+          <p>Somebody will try to talk your app into breaking its rules. Try it yourself first.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="25" data-date="2026-06-25">
+          <h3><a href="2026-06/cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a></h3>
+          <p>What each answer costs, how long people wait, and how to cut both.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="30" data-date="2026-06-29">
+          <h3><a href="2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></h3>
+          <p>Your app repeats the same instructions all day. Pay a tenth for the repeats.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="34" data-date="2026-07-06">
+          <h3><a href="2026-07/the-answer-you-never-see-observability-2026-07-06.html">The Answer You Never See</a></h3>
+          <p>Find out what your app tells people when you aren't looking.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
+        <article class="entry" data-vol="35" data-date="2026-07-07">
+          <h3><a href="2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html">The Prompt Is the Product</a></h3>
+          <p>Change your instructions without breaking the app, and undo it fast if you do.</p>
+          <div class="foot"><span class="pill">demo</span></div>
+        </article>
+
       </div>
     </section>
 
     <section class="news" aria-labelledby="news-title">
-      <h2 id="news-title">What's new</h2>
-      <ul>
-        <li><time datetime="2026-12-30">Dec 30</time><span>Five out-of-date guides are fixed, and every page got shorter and calmer.</span></li>
-        <li><time datetime="2026-12-23">Dec 23</time><span>This page got a phone pass.</span></li>
-      </ul>
-      <a href="https://github.com/builtbylupo/the-field-notebook#build-log">See the build log on GitHub</a>
-    </section>
-
-    <nav class="jumps" aria-label="Months">
-      <a href="#july">July</a>
-      <a href="#june">June</a>
-      <a href="#may">May</a>
-    </nav>
-
-    <!-- JULY 2026 -->
-    <section class="month" id="july">
-      <div class="month-head">
-        <h3>July 2026</h3>
-        <span class="count">5 guides</span>
-      </div>
-      <div class="grid">
-
-        <article class="entry">
-          <h4><a href="2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the Model Do Things</a></h4>
-          <p>Let the app look up an order or issue a refund. The model asks, your code runs it.</p>
-          <div class="foot"><span class="pill build">tools</span><span>Vol. 36 · <time datetime="2026-07-08">Jul 8</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html">The Prompt Is the Product</a></h4>
-          <p>Give your prompt version numbers, tests, and an undo. Race two versions in the live bench.</p>
-          <div class="foot"><span class="pill build">version</span><span>Vol. 35 · <time datetime="2026-07-07">Jul 7</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-07/the-answer-you-never-see-observability-2026-07-06.html">The Answer You Never See</a></h4>
-          <p>See what your live app is telling people, and turn its worst answer into a test.</p>
-          <div class="foot"><span class="pill agent">observe</span><span>Vol. 34 · <time datetime="2026-07-06">Jul 6</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-07/the-first-weird-input-prompt-injection-2026-07-05.html">The First Weird Input</a></h4>
-          <p>Someone will type "ignore your instructions." Keep the app on task, then try attacking it yourself.</p>
-          <div class="foot"><span class="pill agent">defend</span><span>Vol. 33 · <time datetime="2026-07-05">Jul 5</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Ship It to the World</a></h4>
-          <p>Get the app online without leaking your key or waking up to a $900 bill.</p>
-          <div class="foot"><span class="pill build">deploy</span><span>Vol. 32 · <time datetime="2026-07-01">Jul 1</time></span></div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- JUNE 2026 -->
-    <section class="month" id="june">
-      <div class="month-head">
-        <h3>June 2026</h3>
-        <span class="count">23 guides</span>
-      </div>
-      <div class="grid">
-
-        <article class="entry">
-          <h4><a href="2026-06/ship-the-tokens-first-design-systems-2026-06-30.html">Ship the Tokens First</a></h4>
-          <p>Have the model write the colors, type, and spacing first, then build every component from them.</p>
-          <div class="foot"><span class="pill design">system</span><span>Vol. 31 · <time datetime="2026-06-30">Jun 30</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></h4>
-          <p>Stop paying full price for the same system prompt on every call.</p>
-          <div class="foot"><span class="pill build">caching</span><span>Vol. 30 · <time datetime="2026-06-29">Jun 29</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/show-the-model-a-picture-multimodal-2026-06-28.html">Show the Model a Picture</a></h4>
-          <p>Attach the screenshot and ask for a typed list of what's wrong with it.</p>
-          <div class="foot"><span class="pill design">vision</span><span>Vol. 29 · <time datetime="2026-06-28">Jun 28</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/show-your-work-extended-thinking-2026-06-27.html">Show Your Work</a></h4>
-          <p>See Claude's thinking, set how hard it works, and find where more stops helping.</p>
-          <div class="foot"><span class="pill agent">reasoning</span><span>Vol. 28 · <time datetime="2026-06-27">Jun 27</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Same Prompt, Two Souls</a></h4>
-          <p>One prompt, two very different apps. Learn which words steer Claude and which steer Gemini.</p>
-          <div class="foot"><span class="pill design">design</span><span>Vol. 27 · <time datetime="2026-06-27">Jun 27</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/retrieval-without-the-hype-2026-06-26.html">Retrieval Without the Hype</a></h4>
-          <p>RAG in plain words: let the AI look something up before it answers.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 26 · <time datetime="2026-06-26">Jun 26</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a></h4>
-          <p>What each AI call costs, how long people wait, and how to turn both down.</p>
-          <div class="foot"><span class="pill build">cost</span><span>Vol. 25 · <time datetime="2026-06-25">Jun 25</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></h4>
-          <p>A small set of test cases, a judge, and a gate that stops a bad release.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 24 · <time datetime="2026-06-24">Jun 24</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></h4>
-          <p>Ask for an object instead of a paragraph, check it, and render it straight into the UI.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 23 · <time datetime="2026-06-23">Jun 23</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/make-it-feel-alive-streaming-2026-06-23.html">Make It Feel Alive</a></h4>
-          <p>Stream the answer in word by word so nobody stares at a spinner.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 22 · <time datetime="2026-06-23">Jun 23</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/steal-a-sites-soul-2026-06-22.html">Steal a Site's Soul</a></h4>
-          <p>Point an agent at a live site and rebuild its design, starting with the tokens.</p>
-          <div class="foot"><span class="pill design">design</span><span>Vol. 21 · <time datetime="2026-06-22">Jun 22</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/texture-layer-2026-06-21.html">The Texture Layer</a></h4>
-          <p>Six paste-in CSS effects for pages that look a little too generated.</p>
-          <div class="foot"><span class="pill design">design</span><span>Vol. 20 · <time datetime="2026-06-21">Jun 21</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/give-the-agent-hands-mcp-2026-06-19.html">Give the Agent Hands</a></h4>
-          <p>Use MCP to connect an agent to Gmail, GitHub, Figma, and your Mac.</p>
-          <div class="foot"><span class="pill agent">agent</span><span>Vol. 19 · <time datetime="2026-06-19">Jun 19</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/the-prompt-that-stops-guessing-2026-06-18.html">The Prompt That Stops Guessing</a></h4>
-          <p>What 874 of my own prompts taught me about putting the constraints first.</p>
-          <div class="foot"><span class="pill agent">prompting</span><span>Vol. 18 · <time datetime="2026-06-18">Jun 18</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></h4>
-          <p>Nine steps from an idea to a styled, streaming app. No CS degree needed.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 17 · <time datetime="2026-06-17">Jun 17</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/devtools-context-extractor-2026-06-09.html">The Console Is a Context Machine</a></h4>
-          <p>DevTools snippets that strip a live page down to what your agent can use.</p>
-          <div class="foot"><span class="pill agent">context</span><span>Vol. 16 · <time datetime="2026-06-09">Jun 9</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/fan-out-fleet-2026-06-08.html">Fan Out the Fleet</a></h4>
-          <p>Go from one chat to several agents at once without wasting money on it.</p>
-          <div class="foot"><span class="pill agent">agent</span><span>Vol. 15 · <time datetime="2026-06-08">Jun 8</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/token-trap-2026-06-07.html">The Token Trap</a></h4>
-          <p>Why pasting a whole page makes the answer worse, and three snippets that fix it.</p>
-          <div class="foot"><span class="pill agent">context</span><span>Vol. 14 · <time datetime="2026-06-07">Jun 7</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/context-driven-development-2026-06-05.html">Context Before Code</a></h4>
-          <p>Brief the AI so it builds the right thing the first time.</p>
-          <div class="foot"><span class="pill agent">workflow</span><span>Vol. 13 · <time datetime="2026-06-05">Jun 5</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/model-driven-frontend-2026-06-03.html">Prompt → Config → UI</a></h4>
-          <p>The model returns a small JSON plan and your React components draw the page.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 12 · <time datetime="2026-06-03">Jun 3</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/claude-design-partner-2026-06-02.html">Designed, Not Generated</a></h4>
-          <p>Twelve moves for getting Claude past its default look.</p>
-          <div class="foot"><span class="pill design">claude</span><span>Vol. 11 · <time datetime="2026-06-02">Jun 2</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/the-agent-loop-2026-06-01.html">The Agent Loop</a></h4>
-          <p>An agent is a while loop with tools. Build one in Python.</p>
-          <div class="foot"><span class="pill agent">agent</span><span>Vol. 10 · <time datetime="2026-06-01">Jun 1</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-06/building-with-ai-field-notes-2026-06-01.html">Prompt to Product</a></h4>
-          <p>From a one-line prompt to a working frontend, in ten moves.</p>
-          <div class="foot"><span class="pill build">build</span><span>Vol. 09 · <time datetime="2026-06-01">Jun 1</time></span></div>
-        </article>
-
-      </div>
-    </section>
-
-    <!-- MAY 2026 -->
-    <section class="month" id="may">
-      <div class="month-head">
-        <h3>May 2026</h3>
-        <span class="count">6 guides</span>
-      </div>
-      <div class="grid">
-
-        <article class="entry">
-          <h4><a href="2026-05/github-collaboration-loop-2026-05-31.html">The Collaboration Loop</a></h4>
-          <p>Fork, branch, pull request, review, merge. How to ship code with other people.</p>
-          <div class="foot"><span class="pill github">github</span><span>Vol. 08 · <time datetime="2026-05-31">May 31</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-05/github-undo-book-2026-05-30.html">The GitHub Undo Book</a></h4>
-          <p>Twelve Git panics and the safe command that gets you out of each one.</p>
-          <div class="foot"><span class="pill github">github</span><span>Vol. 07 · <time datetime="2026-05-30">May 30</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-05/github-power-moves-2026-05-29.html">GitHub Power Moves</a></h4>
-          <p>Keyboard shortcuts, URL tricks, and small commands that make GitHub faster.</p>
-          <div class="foot"><span class="pill github">github</span><span>Vol. 06 · <time datetime="2026-05-29">May 29</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-05/github-field-notebook-2026-05-28.html">GitHub Field Notebook</a></h4>
-          <p>Twelve everyday GitHub habits for people who live in Claude Code.</p>
-          <div class="foot"><span class="pill github">github</span><span>Vol. 03 · <time datetime="2026-05-28">May 28</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-05/github-handbook-2026-05-20.html">The GitHub Handbook</a></h4>
-          <p>A beginner's handbook: setup, pull requests, and your first Action.</p>
-          <div class="foot"><span class="pill github">github</span><span>Vol. 02 · <time datetime="2026-05-20">May 20</time></span></div>
-        </article>
-
-        <article class="entry">
-          <h4><a href="2026-05/github-tips-for-beginners.html">GitHub Tips for Beginners</a></h4>
-          <p>Where the notebook started. Ten GitHub moves for people who began with AI.</p>
-          <div class="foot"><span class="pill github">github</span><span>Vol. 01 · <time datetime="2026-05-19">May 19</time></span></div>
-        </article>
-
-      </div>
+      <h2 id="news-title">Still being looked after</h2>
+      <p>AI tools change fast, so the old guides get rechecked and fixed. <a href="https://github.com/builtbylupo/the-field-notebook#build-log">See what changed</a></p>
     </section>
     </main>
 
@@ -490,5 +543,22 @@
       </div>
     </footer>
   </div>
+  <script>
+    (function () {
+      var after = document.getElementById("after");
+      var taps = document.querySelectorAll("#gate [data-tap]");
+      var say = {
+        yes: "Sent. $340 is gone, and it was your call.",
+        no: "Nothing sent. The AI has to tell the customer no."
+      };
+      taps.forEach(function (b) {
+        b.addEventListener("click", function () {
+          taps.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+          after.className = "after " + b.dataset.tap;
+          after.textContent = say[b.dataset.tap];
+        });
+      });
+    })();
+  </script>
 </body>
 </html>

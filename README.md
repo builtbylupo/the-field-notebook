@@ -9,9 +9,9 @@
   &nbsp;·&nbsp; <a href="#build-log">Build log</a>
 </p>
 
-# You built it with AI. Here's the plumbing.
+# You built something with AI. Now what?
 
-34 step-by-step guides, from your first pull request to an agent that can move money. They're for people who learned to build with AI before they learned what's under it.
+The AI wrote the code and it works. Saving it, sharing it, paying for it, and keeping it safe is still on you. These 34 step-by-step guides show you how, in the order you'll need them.
 
 A scheduled Claude routine wrote and designed them. Lupo set the brief and shipped it.
 
@@ -93,7 +93,8 @@ Found something wrong? [Tell me](https://github.com/builtbylupo/the-field-notebo
 
 ## Build log
 
-- **Dec 30, 2026.** Every page got shorter and calmer. The contents list, squashed on 25 guides, is readable again.
+- **Dec 31, 2026.** The front page got a beginning. It says who this is for, asks where you are, and lists the guides in reading order instead of by month.
+- **Dec 30.** Every page got shorter and calmer. The contents list, squashed on 25 guides, is readable again.
 - **Dec 30.** The notebook started checking its own facts. The first run found five out-of-date guides, now fixed.
 - **Dec 23.** The gradient headers came off the index and 14 guides.
 - **Dec 22.** This README, with real screenshots. The old one never mentioned the demos.
