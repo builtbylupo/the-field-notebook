@@ -6,6 +6,8 @@
 - label rows above a title, chip rows, or pills inside headings and contents lists
 - a subtitle over 30 words
 - em dashes in the text (the "—Lupo" sign-off is fine)
+- slogans and slang ("in an afternoon", "ten moves", "vibes"), also in the title and link preview
+- a title or link preview that doesn't match the page's own subtitle
 
     python3 scripts/check-clutter.py
 
@@ -26,6 +28,14 @@ LABELS = re.compile(r'class="(?:[^"]* )?(crumbs|eyebrow|kicker|sbadge|badges)(?:
 PILL = r'<span class="(?:pill|tag|entry-tag)\b'
 SUBTITLE = re.compile(r'<p class="(?:deck|dek|lede)">(.*?)</p>', re.S)
 MAX_SUBTITLE = 30
+SLANG = re.compile(
+    r"in (?:an|one) (?:afternoon|weekend|evening)|(?:five|six|seven|eight|nine|ten|eleven|twelve|thirteen) moves"
+    r"|\bvibes?\b|\bslop\b|no fluff|\bhype\b|rabbit hole|over coffee|wish I knew|moves that compound|nobody tells"
+    r"|game.chang|supercharg|superpower|level up|deep dive|under the hood|\bAI tells\b|nail(?:s|ed) it|cosplay"
+    r"|adversarially|secret sauce|magic(?:al)?\b|effortless|harness\b",
+    re.I,
+)
+META = re.compile(r'<meta (?:name|property)="(description|og:description)" content="([^"]*)"')
 
 
 def visible(fragment):
@@ -49,6 +59,10 @@ def check(rel, text):
         yield "an inline style uses the code font"
     for label in sorted(set(LABELS.findall(body))):
         yield f'"{label}" is back. Start with the title and put facts in the line under it'
+    words = " ".join([visible(body), visible(" ".join(re.findall(r"<title>.*?</title>", text, re.S)))])
+    words += " " + " ".join(html.unescape(value) for _, value in META.findall(text))
+    for phrase in sorted({found.lower() for found in SLANG.findall(words)}):
+        yield f'"{phrase}" is slang or hype. Say it in plain words'
     if rel == "index.html":
         return
     if re.search(rf"<h[23][^>]*>(?:(?!</h[23]>).)*{PILL}", body, re.S):
@@ -58,6 +72,9 @@ def check(rel, text):
     subtitle = SUBTITLE.search(body)
     if subtitle and len(visible(subtitle[1]).split()) > MAX_SUBTITLE:
         yield f"the subtitle is {len(visible(subtitle[1]).split())} words. Keep it to {MAX_SUBTITLE}"
+    for name, value in META.findall(text):
+        if subtitle and " ".join(html.unescape(value).split()) != visible(subtitle[1]):
+            yield f"{name} doesn't match the subtitle. Copy the subtitle into it"
     dashes = re.findall(r".{0,30}—(?!\s?Lupo).{0,20}", visible(body))
     if dashes:
         yield f"{len(dashes)} em dashes in the text, first one: {dashes[0].strip()!r}"

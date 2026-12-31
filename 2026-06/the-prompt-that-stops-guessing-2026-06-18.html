@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Prompt That Stops the Agent From Guessing — Eight Moves for Constraint-First Prompting · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: the prompt patterns that stop coding agents from guessing — front-loaded constraints, the plan-execution lock, negative rules, and audit-first discipline. Pulled from 874 real prompts." />
-  <meta property="og:title" content="The Prompt That Stops the Agent From Guessing" />
-  <meta property="og:description" content="Beyond 'build me a thing' — the constraint-first prompt patterns that turn a guessing agent into a precise one. Learned the slow way across 874 prompts." />
+  <title>The Prompt That Stops Guessing · Lupo · The Mess is the Method</title>
+  <meta name="description" content="I read 874 of my own Cursor prompts. The ones that worked said the limits first. Here are eight habits from that pile." />
+  <meta property="og:title" content="The Prompt That Stops Guessing" />
+  <meta property="og:description" content="I read 874 of my own Cursor prompts. The ones that worked said the limits first. Here are eight habits from that pile." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -570,7 +570,7 @@
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
       <h1>The prompt that <span class="accent">stops guessing</span></h1>
-      <p class="deck">I read 874 of my own Cursor prompts. The ones that worked put the constraints first. Here are eight moves from that pile.</p>
+      <p class="deck">I read 874 of my own Cursor prompts. The ones that worked said the limits first. Here are eight habits from that pile.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 18 · June 18, 2026 · 8 min read</span></span>
@@ -585,20 +585,20 @@
       <div>
         <p class="lede">When an agent rebuilds a component you didn't ask it to touch, or "improves" a brief into something generic, or confidently describes a file it never opened, it's filling a gap <em>you</em> left open. The problem is almost always the prompt.</p>
         <p>So I went looking at my own evidence. Cursor keeps every prompt you've ever typed in a little SQLite file. I exported mine: 874 prompts, 759 unique. The most-repeated one, typed 33 times, was a set of rules. "Implement the plan. Don't edit the plan file. Don't stop until every to-do is done."</p>
-        <p>The best prompt I own is mostly a list of things the agent is <strong>not</strong> allowed to do. These eight moves came out of reading the rest, roughly most-used first.</p>
+        <p>The best prompt I own is mostly a list of things the agent is <strong>not</strong> allowed to do. These eight habits came out of reading the rest, roughly most-used first.</p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>What's inside</h3>
         <ol>
-          <li><a href="#h1">Front-load the dealbreakers</a></li>
+          <li><a href="#h1">Put the dealbreakers first</a></li>
           <li><a href="#h2">The plan-execution lock</a></li>
           <li><a href="#h3">Write a "do NOT" list</a></li>
           <li><a href="#h4">Audit first, edit later</a></li>
           <li><a href="#h5">Make it ask 3 questions</a></li>
           <li><a href="#h6">Name the file</a></li>
           <li><a href="#h7">Ask for proof it works</a></li>
-          <li><a href="#h8">Protect the danger zones</a></li>
+          <li><a href="#h8">Protect the risky files</a></li>
         </ol>
       </aside>
     </section>
@@ -614,7 +614,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Front-load the dealbreakers</h2>
+        <h2>Put the dealbreakers first</h2>
         <p>The friction that showed up most in my usage reports was <em>"wrong approach."</em> The agent picks a direction, commits to it, and now you're arguing it back out of a decision it already made. The fix is stupidly simple and I resisted it for months: say the 2&ndash;3 things that would make the result wrong <strong>before</strong> you describe the task.</p>
 
         <div class="split">
@@ -785,7 +785,7 @@ whose answers would most change your approach.</span>
               <span class="d"></span><span class="d"></span><span class="d"></span>
               <span class="label">Pointed</span>
             </div>
-<pre><span class="cmt"># coordinates, not vibes</span>
+<pre><span class="cmt"># exact files, no guessing</span>
 <span class="str">In src/components/nav.tsx,
 the mobile menu at line 40
 doesn't close on route change.
@@ -826,13 +826,13 @@ Fix only that. Touch nothing else.</span></pre>
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Protect the danger zones</h2>
+        <h2>Protect the risky files</h2>
         <p>My most expensive lessons are about losing work. Early on, agents deleted files they assumed were duplicates, wiped editor profiles, and went after gigabytes of bundles. Every one of those was a missing sentence in a prompt.</p>
 
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">The guardrail line</span>
+            <span class="label">The safety line</span>
           </div>
 <pre><span class="key">Off-limits</span>, do not read or modify:
   ~/Pictures, anything with a numbered backup

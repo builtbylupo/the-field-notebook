@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Show Your Work. Ten moves for Claude's thinking, the scratchpad you can finally see · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Field guide: Claude thinks before it answers, and one field lets you see it. Ten moves to show the thinking, set the effort, stream it, keep the blocks across tool calls, and turn it down when the task is easy." />
-  <meta property="og:title" content="Show Your Work. Claude's thinking, the scratchpad you can finally see" />
-  <meta property="og:description" content="Claude thinks before it answers, and one field lets you see it. Ten moves: show it, set the effort, stream it, keep it across tools, and turn it down when the task is easy." />
+  <title>Show Your Work · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Claude thinks before it replies. Ten steps to see that work, set how hard it tries, and turn it down when the task is easy." />
+  <meta property="og:title" content="Show Your Work" />
+  <meta property="og:description" content="Claude thinks before it replies. Ten steps to see that work, set how hard it tries, and turn it down when the task is easy." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -778,14 +778,14 @@
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
       <h1>Show your <span class="accent">work</span></h1>
-      <p class="deck">Claude thinks before it replies. Ten moves to see that work, set how hard it tries, and turn it down when the task is easy.</p>
+      <p class="deck">Claude thinks before it replies. Ten steps to see that work, set how hard it tries, and turn it down when the task is easy.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 28 · June 27, 2026 · 10 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> code that already gets one answer from Claude</span>
-        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></span>
+        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build Your First AI App</a></span>
         <span><b>Goes with</b> <a href="cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a>, <a href="grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></span>
       </div>
     </header>
@@ -811,7 +811,7 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Turn on the thinking</a></li>
           <li><a href="#h2">Read both blocks</a></li>
@@ -922,7 +922,7 @@ response = client.messages.create(
           <div class="blk thinking">
             <div class="tag"><span class="dot"></span>block.type == "thinking"</div>
             <p><em>Let me reframe.</em> The guests paid $27 total. Of that, $25 is the room and $2 is
-            the bellboy. Adding the $2 to the $27 double-counts it. The right move is $27 − $2 = $25.
+            the bellboy. Adding the $2 to the $27 double-counts it. The right answer is $27 − $2 = $25.
             There is no missing dollar; the question mis-groups the math.</p>
           </div>
           <div class="blk text">
@@ -940,7 +940,7 @@ response = client.messages.create(
     <span class="key">elif</span> block.type == <span class="str">"text"</span>:
         render_answer(block.text)     <span class="cmt"># the reply users see</span></pre>
         </div>
-        <p class="scribble">the thinking block carries a signature too. you need it in move 07.</p>
+        <p class="scribble">the thinking block carries a signature too. you need it in step 07.</p>
       </div>
     </article>
 
@@ -1180,10 +1180,10 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">1600
             <tr><td class="trait">Summarize a paragraph</td><td class="no">low</td><td>one-pass, low stakes</td></tr>
             <tr><td class="trait">Multi-step word problem</td><td class="yes">medium</td><td>has to get each step right</td></tr>
             <tr><td class="trait">Debug from a stack trace</td><td class="yes">high</td><td>needs to reason about cause</td></tr>
-            <tr><td class="trait">Plan an agent's next 5 moves</td><td class="yes">high</td><td>tradeoffs worth thinking through</td></tr>
+            <tr><td class="trait">Plan an agent's next 5 steps</td><td class="yes">high</td><td>tradeoffs worth thinking through</td></tr>
           </tbody>
         </table>
-        <p>These are starting points. Move 10 tells you if they're right for you.</p>
+        <p>These are starting points. Step 10 tells you if they're right for you.</p>
       </div>
     </article>
 
@@ -1296,7 +1296,7 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">1600
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 28 · thinking</small>
       </div>
-      <div class="end">Next: <a href="retrieval-without-the-hype-2026-06-26.html">Retrieval Without the Hype</a></div>
+      <div class="end">Next: <a href="retrieval-without-the-hype-2026-06-26.html">Let the AI Look Things Up</a></div>
     </footer>
   </div>
 
@@ -1315,7 +1315,7 @@ response = client.messages.create(model=MODEL, max_tokens=<span class="amb">1600
         { name: 'high', share: 68, thinks: 'deeply on hard problems', cost: 'higher', good: 'debugging and planning', watch: 'a bigger bill',
           say: '<b>High. For real problems.</b> Use it for debugging, planning, or constraints. You pay for the extra thinking.' },
         { name: 'xhigh', share: 80, thinks: 'more often and deeper', cost: 'much higher', good: 'long, open-ended work', watch: 'long waits',
-          say: '<b>Extra high. The long haul.</b> Try it when high falls short, and run the eval sweep in move 10 first.' },
+          say: '<b>Extra high. The long haul.</b> Try it when high falls short, and run the eval sweep in step 10 first.' },
         { name: 'max', share: 90, thinks: 'as much as it can', cost: 'highest', good: 'the hardest problems', watch: 'cost with no gain',
           say: '<b>Max. The heavy end.</b> It can use a lot more tokens for no gain. Prove it with an eval before you ship it.' }
       ];

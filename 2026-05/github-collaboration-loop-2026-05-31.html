@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Collaboration Loop — Shipping Code With Other Humans · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: the fork → branch → PR → review → merge loop, the part of GitHub nobody teaches beginners. Eleven moves for working on code with other people, every command adversarially verified." />
-  <meta property="og:title" content="The Collaboration Loop — Shipping Code With Other Humans" />
-  <meta property="og:description" content="Your first PR to someone else's repo. Forking, upstream vs origin, keeping a fork in sync, surviving review, and reviewing back. Eleven moves, calm and concrete." />
+  <title>The Collaboration Loop · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Send your first fix to someone else's project: copy it, change it, get it reviewed, and stay up to date. Eleven steps, every command checked." />
+  <meta property="og:title" content="The Collaboration Loop" />
+  <meta property="og:description" content="Send your first fix to someone else's project: copy it, change it, get it reviewed, and stay up to date. Eleven steps, every command checked." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -408,7 +408,7 @@
 
     <header class="masthead">
       <h1>The Collaboration Loop <span class="arrow">⇄</span></h1>
-      <p class="dek">Your first pull request to someone else's repo: forks, upstream, review, and catching back up. Eleven moves, every command checked.</p>
+      <p class="dek">Send your first fix to someone else's project: copy it, change it, get it reviewed, and stay up to date. Eleven steps, every command checked.</p>
       <div class="byline">
         <span>&mdash;Lupo · Vol. 08 · May 31, 2026</span>
       </div>
@@ -435,7 +435,7 @@
     </section>
 
     <div class="section-rule">
-      <span class="num">The eleven moves</span>
+      <span class="num">The eleven steps</span>
       <span class="line"></span>
     </div>
 
@@ -454,7 +454,7 @@
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>Heads up</b>A fork doesn't update itself, so it goes stale as soon as the original gets new commits. Move 04 fixes that. If you already have write access to the repo, skip the fork and branch there instead.</p>
+          <p class="footgun"><b>Heads up</b>A fork doesn't update itself, so it goes stale as soon as the original gets new commits. Step 04 fixes that. If you already have write access to the repo, skip the fork and branch there instead.</p>
           <p class="tip"><b>Claude Code</b>Say <em>"confirm my git remotes are wired right for a fork workflow."</em> It reads <code>git remote -v</code> and catches a wrong address before you waste a push.</p>
         </div>
       </article>
@@ -483,13 +483,13 @@
         <div class="terminal">
           <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Branch off main</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Start from a clean, synced main (move 04).</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Start from a clean, synced main (step 04).</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch -c fix-readme-typo</span><span class="note">-c means 'create'. Do your edits on this branch.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> add . &amp;&amp; <span class="g">git</span> commit -m <span class="s">"fix: correct install command in README"</span></span><span class="note">One small, focused commit with a clear message.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>Heads up</b>Committing to your fork's <code>main</code> works today and breaks later. The sync in move 04 wants to fast-forward main and can't, because main has diverged. Keep it as a mirror of upstream.</p>
+          <p class="footgun"><b>Heads up</b>Committing to your fork's <code>main</code> works today and breaks later. The sync in step 04 wants to fast-forward main and can't, because main has diverged. Keep it as a mirror of upstream.</p>
           <p class="tip"><b>Claude Code</b>Say <em>"branch off a clean main and commit these changes with a conventional message."</em> It names the branch, stages the files, and writes the commit.</p>
         </div>
       </article>
@@ -497,13 +497,14 @@
       <!-- 04 -->
       <article class="card" data-n="04" id="sync">
         <h3>Keep your fork up to date</h3>
-        <p class="what">While your fork sat there, the original kept moving. A stale fork is the top cause of "why is my PR full of conflicts," so pull upstream's latest into your <code>main</code> regularly. The quick way is one <code>gh</code> command. The manual version shows you what it does: fetch upstream, fast-forward your main, push that to your fork.</p>
+        <p class="what">While your fork sat there, the original kept moving. A stale fork is the top cause of "why is my PR full of conflicts," so pull upstream's latest into your <code>main</code> regularly. The quick way is one <code>gh</code> command, run once for GitHub and once for your laptop. The manual version shows you what it does: fetch upstream, fast-forward your main, push that to your fork.</p>
         <div class="terminal">
           <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Two ways to catch up</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync your-name/their-repo <span class="f">--branch</span> main</span><span class="note">The one-liner: pulls upstream/main into your fork's main, on GitHub and locally if it's clean.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync your-name/their-repo <span class="f">--branch</span> main</span><span class="note">The quick way, part one: updates your fork on GitHub.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync <span class="f">--branch</span> main</span><span class="note">Part two: with no repo name, it updates the main on your laptop.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> fetch upstream</span><span class="note">Or do it by hand. This downloads upstream's latest without changing your files yet.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main &amp;&amp; <span class="g">git</span> merge upstream/main</span><span class="note">Fast-forward your main to match upstream. Clean, because you never commit to main (move 03).</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main &amp;&amp; <span class="g">git</span> merge upstream/main</span><span class="note">Fast-forward your main to match upstream. Clean, because you never commit to main (step 03).</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push origin main</span><span class="note">Push it to your fork so GitHub shows it as current too.</span></span>
           </div>
         </div>
@@ -614,13 +615,14 @@
           <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Sync and sweep up</span></div>
           <div class="body">
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Leave the merged branch.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync</span><span class="note">Pull the merge (your change, now in upstream) into your fork's main.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync</span><span class="note">Pull the merge (your change, now in upstream) into the main on your laptop.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push origin main</span><span class="note">Send it up, so your fork on GitHub matches.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> branch <span class="f">-d</span> fix-readme-typo</span><span class="note">Delete the local branch. -d is the safe version. It refuses if the work wasn't merged.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push origin <span class="f">--delete</span> fix-readme-typo</span><span class="note">Only if GitHub didn't already delete the remote branch.</span></span>
           </div>
         </div>
         <div class="strip">
-          <p class="footgun"><b>Heads up</b>If you skip the sync and branch off a stale <code>main</code>, you walk straight back into move 08's conflicts. Use the lowercase <code>-d</code>, because <code>-D</code> will delete a branch whose work never landed.</p>
+          <p class="footgun"><b>Heads up</b>If you skip the sync and branch off a stale <code>main</code>, you walk straight back into step 08's conflicts. Use the lowercase <code>-d</code>, because <code>-D</code> will delete a branch whose work never landed.</p>
           <p class="tip"><b>Claude Code</b>Say <em>"my PR merged, clean up my fork and local branches."</em> It syncs main and removes the merged branch with the safe flag.</p>
         </div>
       </article>

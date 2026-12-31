@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Build an AI App in an Afternoon — Frontend + Model, the Non-Dev Way · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: nine steps for wiring a real frontend to a real AI model — prompt to PageConfig to a styled, streaming app. Claude and Gemini, side by side." />
-  <meta property="og:title" content="Build an AI App in an Afternoon — Frontend + Model, the Non-Dev Way" />
-  <meta property="og:description" content="Nine steps from a one-line idea to a streaming, styled AI app. The contract, the prompt, the stream, the design pass — Claude and Gemini compared." />
+  <title>Build Your First AI App · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Nine steps from a one-line idea to an app that works, for people who don't write code for a living." />
+  <meta property="og:title" content="Build Your First AI App" />
+  <meta property="og:description" content="Nine steps from a one-line idea to an app that works, for people who don't write code for a living." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -559,8 +559,8 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Build an AI app <span class="accent">in an afternoon</span></h1>
-      <p class="deck">Nine steps from a one-line idea to a styled, working app. You don't need a CS degree.</p>
+      <h1>Build your first <span class="accent">AI app</span></h1>
+      <p class="deck">Nine steps from a one-line idea to an app that works, for people who don't write code for a living.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 17 · June 17, 2026 · 10 min read</span></span>
@@ -594,7 +594,7 @@
           <li><a href="#h6">Render the shape</a></li>
           <li><a href="#h7">The design pass: Claude vs Gemini</a></li>
           <li><a href="#h8">Empty, loading and broken states</a></li>
-          <li><a href="#h9">Ship it and share the link</a></li>
+          <li><a href="#h9">Put it online and share the link</a></li>
         </ol>
       </aside>
     </section>
@@ -604,7 +604,7 @@
       <div class="nbr">01</div>
       <div class="body">
         <h2>Say it in one sentence</h2>
-        <p>Every app I've actually finished started as a sentence I could say out loud. "A page where I paste a job description and it spits back three resume bullet points." That names <b>one input, one model call, and one shaped output</b>, which is about an afternoon.</p>
+        <p>Every app I've actually finished started as a sentence I could say out loud. "A page where I paste a job description and it spits back three resume bullet points." That names <b>one input, one model call, and one shaped output</b>, which is small enough to finish.</p>
         <p>The version that never ships sounds like "a career platform with profiles and saved history and a dashboard." Same idea, fifty times the surface. For a first build, if your sentence has the word "and" twice, delete one.</p>
 
         <div class="term">
@@ -706,22 +706,36 @@ Return ONLY valid JSON matching this shape:</span>
             <span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">app/api/draft/route.ts</span>
           </div>
-<pre><span class="key">import</span> { NextRequest } <span class="key">from</span> <span class="str">"next/server"</span>;
+<pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">"@anthropic-ai/sdk"</span>;   <span class="cmt">// npm install @anthropic-ai/sdk</span>
+<span class="key">import</span> { PROMPT } <span class="key">from</span> <span class="str">"./prompt"</span>;             <span class="cmt">// the text from step 3</span>
 
-<span class="key">export async function</span> <span class="amb">POST</span>(req: NextRequest) {
+<span class="key">const</span> client = <span class="key">new</span> Anthropic();   <span class="cmt">// reads ANTHROPIC_API_KEY, stays server-side</span>
+
+<span class="key">export async function</span> <span class="amb">POST</span>(req: Request) {
   <span class="key">const</span> { idea, platform } = <span class="key">await</span> req.json();
 
-  <span class="key">const</span> res = <span class="key">await</span> fetch(<span class="str">"https://api.anthropic.com/v1/messages"</span>, {
-    method: <span class="str">"POST"</span>,
-    headers: {
-      <span class="str">"x-api-key"</span>: process.env.<span class="key">ANTHROPIC_API_KEY</span>!,  <span class="cmt">// stays server-side</span>
-      <span class="str">"anthropic-version"</span>: <span class="str">"2023-06-01"</span>,
-      <span class="str">"content-type"</span>: <span class="str">"application/json"</span>,
-    },
-    body: JSON.stringify({ model: <span class="str">"claude-..."</span>, max_tokens: 1024, messages: [...] }),
+  <span class="key">const</span> reply = client.messages.stream({
+    model: <span class="str">"claude-opus-5-6"</span>,
+    max_tokens: 4000,
+    system: PROMPT,
+    messages: [{ role: <span class="str">"user"</span>, content: <span class="str">`${platform}: ${idea}`</span> }],
   });
 
-  <span class="key">return new</span> Response(res.body);  <span class="cmt">// hand the stream straight back</span>
+  <span class="cmt">// the model sends events. pass on only the words.</span>
+  <span class="key">const</span> enc = <span class="key">new</span> TextEncoder();
+  <span class="key">const</span> words = <span class="key">new</span> ReadableStream({
+    <span class="key">async</span> start(out) {
+      <span class="key">for await</span> (<span class="key">const</span> e <span class="key">of</span> reply) {
+        <span class="key">if</span> (e.type === <span class="str">"content_block_delta"</span> &amp;&amp; e.delta.type === <span class="str">"text_delta"</span>) {
+          out.enqueue(enc.encode(e.delta.text));
+        }
+      }
+      out.close();
+    },
+    cancel() { reply.abort(); },   <span class="cmt">// tab closed? stop the model too</span>
+  });
+
+  <span class="key">return new</span> Response(words);
 }</pre>
         </div>
 
@@ -756,16 +770,16 @@ Return ONLY valid JSON matching this shape:</span>
 <span class="key">while</span> (<span class="key">true</span>) {
   <span class="key">const</span> { done, value } = <span class="key">await</span> reader.read();
   <span class="key">if</span> (done) <span class="key">break</span>;
-  buffer += decoder.decode(value);
+  buffer += decoder.decode(value, { stream: <span class="key">true</span> });
   setRawText(buffer);   <span class="cmt">// paint partial output live</span>
 }</pre>
         </div>
 
-        <p>Half-streamed JSON isn't valid JSON yet. So while it streams I show the raw text in a "thinking" panel, and only parse it into the real shape once <code>done</code> is true.</p>
+        <p>Half-streamed JSON isn't valid JSON yet. So while it streams I show the raw text in a "thinking" panel, and only run <code>JSON.parse(buffer)</code> after the loop ends.</p>
 
         <div class="tryit">
           <span class="badge">Try it</span>
-          <div>Before building any UI, steal Cal's open-notebook move: <code>console.log(buffer)</code> on every chunk and watch the text assemble itself. It's weirdly satisfying, and it tells you exactly what your render code has to handle.</div>
+          <div>Before building any UI, do what Cal does: <code>console.log(buffer)</code> on every chunk and watch the text assemble itself. It's weirdly satisfying, and it tells you exactly what your render code has to handle.</div>
         </div>
       </div>
     </article>
@@ -821,7 +835,7 @@ Return ONLY valid JSON matching this shape:</span>
           </div>
         </div>
 
-        <p>Give either one the guardrails I keep in my own design notes: a 4px spacing grid (8 / 16 / 32 / 64), a 1200px max content width, body text contrast at 4.5:1, and 44px touch targets. With those numbers in the prompt, "make it nicer" stops being a coin flip.</p>
+        <p>Give either one the limits I keep in my own design notes: a 4px spacing grid (8 / 16 / 32 / 64), a 1200px max content width, body text contrast at 4.5:1, and 44px touch targets. With those numbers in the prompt, "make it nicer" stops being a coin flip.</p>
 
         <div class="term">
           <div class="bar">
@@ -876,7 +890,7 @@ Return ONLY valid JSON matching this shape:</span>
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Ship it and share the link</h2>
+        <h2>Put it online and share the link</h2>
         <p>Most people never get to this last 10%. Push to GitHub, point Vercel at the repo, and paste your key into their environment variables UI. You get a live URL in about two minutes. Keep the key out of the code, same as step 4, and the repo stays clean enough to make public.</p>
 
         <div class="term">
@@ -951,7 +965,7 @@ Return ONLY valid JSON matching this shape:</span>
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-17</small>
       </div>
-      <div class="end">Next: <a href="building-with-ai-field-notes-2026-06-01.html">Prompt to Product</a></div>
+      <div class="end">Next: <a href="building-with-ai-field-notes-2026-06-01.html">Turn One Sentence Into a Website</a></div>
     </footer>
   </div>
 </body>

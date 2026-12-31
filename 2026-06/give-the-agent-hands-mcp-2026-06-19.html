@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Give the Agent Hands — Eleven Moves for Wiring MCP Into Your Real Tools · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: MCP is the layer that lets your AI agent reach into Gmail, GitHub, Figma, Vercel, and your own Mac instead of just talking about them. The mental model, the setup, the guardrails — learned by actually running a dozen connectors." />
-  <meta property="og:title" content="Give the Agent Hands — Wiring MCP Into Your Real Tools" />
-  <meta property="og:description" content="Your agent can plan and build. MCP is what lets it act. Eleven moves for connecting tools the safe way." />
+  <title>Connect an AI to Your Tools · Lupo · The Mess is the Method</title>
+  <meta name="description" content="MCP is a standard plug between an AI and your tools. Eleven steps for connecting real ones, plus the safety rules I use." />
+  <meta property="og:title" content="Connect an AI to Your Tools" />
+  <meta property="og:description" content="MCP is a standard plug between an AI and your tools. Eleven steps for connecting real ones, plus the safety rules I use." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -615,15 +615,15 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Give the agent <span class="accent">hands</span></h1>
-      <p class="deck">MCP is a standard plug between an AI and your tools. Eleven moves for connecting real ones, plus the guardrails I use.</p>
+      <h1>Connect an AI to <span class="accent">your tools</span></h1>
+      <p class="deck">MCP is a standard plug between an AI and your tools. Eleven steps for connecting real ones, plus the safety rules I use.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 19 · June 19, 2026 · 11 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> Claude or Cursor, and a tool you want it to reach</span>
-        <span><b>Goes with</b> <a href="../2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the Model Do Things</a></span>
+        <span><b>Goes with</b> <a href="../2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the AI Do Things</a></span>
       </div>
     </header>
 
@@ -631,19 +631,19 @@
       <div>
         <p class="lede">For months I treated my AI like a brilliant intern with no badge. I'd ask it to draft a reply, then copy-paste from Gmail. I'd ask it to check a PR, then alt-tab to GitHub and read the diff back to it like a bedtime story. I was the agent's hands.</p>
         <p>MCP, the Model Context Protocol, ends that. It's a small, boring standard with a huge payoff: one common plug so an agent can reach into a real tool, read what's there, and act. Once a connector is plugged in, the model stops asking you to fetch things and just&hellip; fetches them.</p>
-        <p>As I write this, my agent has live connectors into GitHub, Figma, Sanity, Gmail, Calendar, Vercel, Box, and my actual Mac. These eleven moves run from "what even is this" to "don't let it email your boss by accident."</p>
+        <p>As I write this, my agent has live connectors into GitHub, Figma, Sanity, Gmail, Calendar, Vercel, Box, and my actual Mac. These eleven steps run from "what even is this" to "don't let it email your boss by accident."</p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
         <h3>What's inside</h3>
         <ol>
-          <li><a href="#h1">MCP is USB-C for AI</a></li>
+          <li><a href="#h1">One plug for every tool</a></li>
           <li><a href="#h2">Tools, resources and prompts</a></li>
           <li><a href="#h3">Your first connector</a></li>
           <li><a href="#h4">Local servers with <code>claude mcp add</code></a></li>
           <li><a href="#h5">What's in the config file</a></li>
           <li><a href="#h6">Start read-only</a></li>
-          <li><a href="#h7">Write actions that bite</a></li>
+          <li><a href="#h7">Be careful with write actions</a></li>
           <li><a href="#h8">Scope the keys</a></li>
           <li><a href="#h9">Chain connectors into a workflow</a></li>
           <li><a href="#h10">When to skip MCP</a></li>
@@ -680,7 +680,7 @@
     <article class="hack" id="h1">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>MCP is USB-C for AI</h2>
+        <h2>One plug for every tool</h2>
         <p>Before USB-C, your camera, your phone and your mouse each had their own cable. USB-C made one shape work for everything, and MCP does the same for AI tools.</p>
         <p>Without it, every "let my AI use tool X" integration was a brittle one-off. With it, anyone can ship a connector once, and <em>any</em> MCP-aware agent can use it: Claude, Cursor, VS Code, whatever comes next. The protocol is open, which is why the ecosystem went from a handful of servers to thousands in about a year.</p>
         <p>You don't need to understand the wire format. You need this: <b>an MCP server exposes a tool's abilities, and your agent calls them.</b></p>
@@ -711,7 +711,7 @@
             <div class="does">Workflows the server <b>suggests</b>. Recipes like "review this PR" that you trigger by name.</div>
           </div>
         </div>
-        <p><b>Resources are safe, tools have teeth.</b> Reading your calendar changes nothing. A tool named <code>delete_event</code> does. Moves 6 and 7 cover how to handle those.</p>
+        <p><b>Resources are safe, tools have teeth.</b> Reading your calendar changes nothing. A tool named <code>delete_event</code> does. Steps 6 and 7 cover how to handle those.</p>
       </div>
     </article>
 
@@ -839,7 +839,7 @@
     <article class="hack" id="h7">
       <div class="nbr">07</div>
       <div class="body">
-        <h2>Write actions that bite</h2>
+        <h2>Be careful with write actions</h2>
         <p>You're already careful with <code>delete</code>. The bites come from the <em>helpful-sounding</em> tools the agent reaches for a little too eagerly.</p>
         <div class="url-grid">
           <div class="url-row">
@@ -848,7 +848,7 @@
           </div>
           <div class="url-row">
             <code>merge_pull_request</code>
-            <div class="desc">Changes shared state. One wrong merge can ruin an afternoon for a team.</div>
+            <div class="desc">Changes shared state. One wrong merge can break the project for a team.</div>
           </div>
           <div class="url-row">
             <code>deploy_to_vercel</code>
@@ -1030,7 +1030,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-19</small>
       </div>
-      <div class="end">Next: <a href="../2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the Model Do Things</a></div>
+      <div class="end">Next: <a href="../2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html">Let the AI Do Things</a></div>
     </footer>
   </div>
 </body>

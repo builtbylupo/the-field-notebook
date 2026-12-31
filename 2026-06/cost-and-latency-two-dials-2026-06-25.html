@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Two Dials — Ten Moves for Shipping an AI Feature That Doesn't Cost a Fortune or Make People Wait · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: every AI feature ships with two dials nobody tells beginners about — cost and latency. Here are ten moves to read them, route around them, cache them, and stream them, before the bill or the spinner kills your launch. Claude and Gemini, move for move." />
-  <meta property="og:title" content="The Two Dials — Cost & Latency, the Two Numbers Every AI Feature Ships With" />
-  <meta property="og:description" content="Your AI feature has two hidden dials: what each call costs and how long it makes someone wait. Here's the smallest set of moves to keep both honest — model tiers, caching, token budgets, streaming, and a routing rule. Casual, visual, both models." />
+  <title>The Two Dials · Lupo · The Mess is the Method</title>
+  <meta name="description" content="What each AI call costs, how long it makes people wait, and ten ways to turn both down." />
+  <meta property="og:title" content="The Two Dials" />
+  <meta property="og:description" content="What each AI call costs, how long it makes people wait, and ten ways to turn both down." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -746,7 +746,7 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> an app that already gets answers from an AI</span>
-        <span><b>Goes with</b> <a href="make-it-feel-alive-streaming-2026-06-23.html">Make It Feel Alive</a>, <a href="grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></span>
+        <span><b>Goes with</b> <a href="make-it-feel-alive-streaming-2026-06-23.html">Show the Answer as It's Written</a>, <a href="grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></span>
       </div>
     </header>
 
@@ -769,14 +769,14 @@
           appear.
         </p>
         <p>
-          These ten moves turn one dial or the other down without making the
+          These ten steps turn one dial or the other down without making the
           output worse, each with real code. In the panel below, pick a model
           for the job and watch both dials move.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Read the price of a call</a></li>
           <li><a href="#h2">Use small models for simple jobs</a></li>
@@ -803,27 +803,27 @@
         <div class="q">Job: <b id="jobName">classify a support email into one of 6 buckets</b></div>
         <div class="tiers" id="tiers">
           <button class="tier on" data-tier="cheap">
-            <div class="nm">Haiku · Flash</div>
+            <div class="nm">Haiku · Flash-Lite</div>
             <div class="ds">cheap and fast</div>
-            <div class="chips"><span class="chip fast">fast</span><span class="chip cheap">~1×</span></div>
+            <div class="chips"><span class="chip fast">fast</span><span class="chip cheap">1×</span></div>
           </button>
           <button class="tier" data-tier="mid">
-            <div class="nm">Sonnet · Flash-2.5</div>
+            <div class="nm">Sonnet · Flash</div>
             <div class="ds">balanced</div>
-            <div class="chips"><span class="chip smart">smarter</span><span class="chip cheap">~4×</span></div>
+            <div class="chips"><span class="chip smart">smarter</span><span class="chip cheap">20×</span></div>
           </button>
           <button class="tier" data-tier="top">
-            <div class="nm">Opus · Gemini Pro</div>
+            <div class="nm">Opus · Gemini Carbon</div>
             <div class="ds">heavy reasoning</div>
-            <div class="chips"><span class="chip smart">smartest</span><span class="chip cheap">~20×</span></div>
+            <div class="chips"><span class="chip smart">smartest</span><span class="chip cheap">40×</span></div>
           </button>
         </div>
       </div>
 
       <div class="meters">
         <div class="meter-box cost">
-          <div class="ml"><span>Cost per 1k requests</span><span id="costPct">low</span></div>
-          <div class="mv" id="costVal">$0.30</div>
+          <div class="ml"><span>Claude cost per 1k requests</span><span id="costPct">low</span></div>
+          <div class="mv" id="costVal">$0.03</div>
           <div class="track"><i id="costBar"></i></div>
           <div class="sub" id="costSub">a rounding error at this volume.</div>
         </div>
@@ -836,7 +836,7 @@
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Right call.</b> A 6-bucket classification is a clerk's job, and the cheap tier nails it for pennies.</span>
+        <span class="verdict-line" id="verdict"><b>Right call.</b> A 6-bucket classification is a clerk's job, and the cheap tier gets it right for pennies.</span>
         <span class="hint">Now try the heavy one ↑</span>
       </div>
     </div>
@@ -862,18 +862,18 @@
 console.log(msg.usage);
 <span class="out">// { input_tokens: 1840, output_tokens: 215 }</span>
 
-<span class="cmt">// Claude Haiku 4.5 list price (per million tokens):</span>
-<span class="key">const</span> IN = <span class="amb">1.00</span> / <span class="amb">1_000_000</span>;   <span class="cmt">// $1.00 / Mtok in</span>
-<span class="key">const</span> OUT = <span class="amb">5.00</span> / <span class="amb">1_000_000</span>;  <span class="cmt">// $5.00 / Mtok out</span>
+<span class="cmt">// Claude Haiku 5.5 list price (per million tokens):</span>
+<span class="key">const</span> IN = <span class="amb">0.10</span> / <span class="amb">1_000_000</span>;   <span class="cmt">// $0.10 / Mtok in</span>
+<span class="key">const</span> OUT = <span class="amb">0.50</span> / <span class="amb">1_000_000</span>;  <span class="cmt">// $0.50 / Mtok out</span>
 
 <span class="key">const</span> cost = msg.usage.input_tokens  * IN
            + msg.usage.output_tokens * OUT;
 console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</span>)}`</span>);
-<span class="out">// this call: $0.00292  ← times a million requests, that's $2,920</span></pre>
+<span class="out">// this call: $0.00029  ← times a million requests, that's $292</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Output tokens almost always cost more than input, often <b>4–5×</b>. A chatty model that pads every answer is an expensive one. Move 05 deals with that.</div>
+          <div>Output tokens almost always cost more than input, often <b>4–5×</b>. A chatty model that pads every answer is an expensive one. Step 05 deals with that.</div>
         </div>
       </div>
     </article>
@@ -894,34 +894,34 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         <div class="ptable-wrap">
         <table class="ptable" aria-label="rough model tiers">
           <thead>
-            <tr><th>Tier</th><th>Claude</th><th>Gemini</th><th>Good at</th><th class="num">Rel. cost</th></tr>
+            <tr><th>Tier</th><th>Claude</th><th>Gemini</th><th>Good at</th><th class="num">Claude cost</th></tr>
           </thead>
           <tbody>
             <tr>
               <td class="badge-cheap">cheap, fast</td>
-              <td class="model">Haiku 4.5</td>
-              <td class="model">2.5 Flash</td>
+              <td class="model">Haiku 5.5</td>
+              <td class="model">3.5 Flash-Lite</td>
               <td>classify, extract, format, FAQ</td>
-              <td class="num">~1×</td>
+              <td class="num">1×</td>
             </tr>
             <tr>
               <td class="badge-mid">balanced</td>
-              <td class="model">Sonnet 4.6</td>
-              <td class="model">2.5 Flash</td>
+              <td class="model">Sonnet 5.6</td>
+              <td class="model">3.8 Flash</td>
               <td>drafting, summaries, tool use</td>
-              <td class="num">~4×</td>
+              <td class="num">20×</td>
             </tr>
             <tr>
               <td class="badge-top">heavy</td>
-              <td class="model">Opus / Fable</td>
-              <td class="model">2.5 Pro</td>
+              <td class="model">Opus 5.6</td>
+              <td class="model">Gemini Carbon</td>
               <td>multi-step reasoning, hard code</td>
-              <td class="num">~20×</td>
+              <td class="num">40×</td>
             </tr>
           </tbody>
         </table>
         </div>
-        <p class="scribble">"relative cost" is a feel, not a quote. prices move, so check the current pricing page.</p>
+        <p class="scribble">list prices from December 2026, for prompts under 100k tokens. they move, so check the pricing page before you pick.</p>
         <div class="tryit">
           <span class="badge">Try it</span>
           <div>List every model call your app makes and write <b>clerk</b> or <b>thinker</b> next to each. Drop every clerk that's on a frontier model down a tier, and check that nothing got worse.</div>
@@ -949,8 +949,8 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
 <span class="key">type</span> Tier = <span class="str">"cheap"</span> | <span class="str">"heavy"</span>;
 
 <span class="key">const</span> MODELS = {
-  cheap: <span class="str">"claude-haiku-4-5"</span>,    <span class="cmt">// fast clerk</span>
-  heavy: <span class="str">"claude-sonnet-4-6"</span>,   <span class="cmt">// bring it out only when needed</span>
+  cheap: <span class="str">"claude-haiku-5-5"</span>,    <span class="cmt">// fast clerk</span>
+  heavy: <span class="str">"claude-sonnet-5-6"</span>,   <span class="cmt">// bring it out only when needed</span>
 };
 
 <span class="key">function</span> route(task: Task): Tier {
@@ -962,13 +962,13 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
 
 <span class="key">const</span> answer = <span class="key">await</span> client.messages.create({
   model: MODELS[route(task)],   <span class="cmt">// ← the dial, set per request</span>
-  max_tokens: <span class="amb">400</span>,
+  max_tokens: <span class="amb">2000</span>,             <span class="cmt">// these models think first, and that counts</span>
   messages: [{ role: <span class="str">"user"</span>, content: task.input }],
 });</pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Routing can send a hard job to the cheap tier and ship a worse answer to save a cent. <b>Vol. 24's eval harness</b> catches that. Run both tiers against your golden cases and let the score tell you where "cheap" stops being safe.</div>
+          <div>Routing can send a hard job to the cheap tier and ship a worse answer to save a cent. <b>The test setup from Vol. 24</b> catches that. Run both tiers against your golden cases and let the score tell you where "cheap" stops being safe.</div>
         </div>
       </div>
     </article>
@@ -991,7 +991,8 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
             <span class="label">cache.ts</span></div>
 <pre><span class="cmt">// Claude: cache_control on the block that doesn't change.</span>
 <span class="key">await</span> client.messages.create({
-  model: <span class="str">"claude-sonnet-4-6"</span>,
+  model: <span class="str">"claude-sonnet-5-6"</span>,
+  max_tokens: <span class="amb">2000</span>,
   system: [
     {
       type: <span class="str">"text"</span>,
@@ -1002,7 +1003,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
   messages: [{ role: <span class="str">"user"</span>, content: userQuestion }],  <span class="cmt">// the only fresh part</span>
 });
 <span class="cmt">// first call: writes the cache (small surcharge).</span>
-<span class="cmt">// every call after: reads it ~10× cheaper + faster, within the TTL.</span></pre>
+<span class="cmt">// every call after: reads it 20× cheaper on Sonnet 5.6, if it comes within 5 minutes.</span></pre>
         </div>
         <div class="compare">
           <div class="col claude">
@@ -1011,7 +1012,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
           </div>
           <div class="col gemini">
             <h4><span class="dot"></span>Gemini</h4>
-            <p style="font-size:0.92rem;color:var(--ink-soft);">Create the cached content once, get a name back, and reference that name on later calls.</p>
+            <p style="font-size:0.92rem;color:var(--ink-soft);">On the Flash models, create the cached content once, get a name back, and use that name on later calls. Gemini Carbon caches repeats by itself.</p>
           </div>
         </div>
         <p class="scribble">send a 20k-token prefix 1,000 times and you've paid for 20M tokens. cache it and that bill nearly vanishes.</p>
@@ -1035,7 +1036,8 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
             <span class="label">brief.ts</span></div>
 <pre><span class="cmt">// A 1-word category does not need 1,024 tokens of headroom.</span>
 <span class="key">await</span> client.messages.create({
-  model: <span class="str">"claude-haiku-4-5"</span>,
+  model: <span class="str">"claude-haiku-5-5"</span>,
+  thinking: { type: <span class="str">"disabled"</span> },  <span class="cmt">// or it spends the cap thinking</span>
   max_tokens: <span class="amb">8</span>,          <span class="cmt">// ← the answer is one of six words. cap it.</span>
   system: <span class="str">"Reply with ONLY the category name. No preamble, no punctuation."</span>,
   messages: [{ role: <span class="str">"user"</span>, content: email }],
@@ -1065,18 +1067,18 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">stream.ts</span></div>
 <pre><span class="key">const</span> stream = <span class="key">await</span> client.messages.stream({
-  model: <span class="str">"claude-sonnet-4-6"</span>,
-  max_tokens: <span class="amb">400</span>,
+  model: <span class="str">"claude-sonnet-5-6"</span>,
+  max_tokens: <span class="amb">2000</span>,
   messages: [{ role: <span class="str">"user"</span>, content: prompt }],
 });
 
 stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
   process.stdout.write(chunk);   <span class="cmt">// paint each token the instant it lands</span>
-});                              <span class="cmt">// TTFT ~0.4s — the wait is over before it began</span></pre>
+});                              <span class="cmt">// the wait ends at the first word, not the last</span></pre>
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Streaming doesn't lower cost or true latency. It lowers <b>perceived</b> latency, the one your users rate. Pair it with Move 02: on almost any screen where someone's waiting, a cheap model that streams beats a smart one behind a spinner.</div>
+          <div>Streaming doesn't lower cost or true latency. It lowers <b>perceived</b> latency, the one your users rate. Pair it with Step 02: on almost any screen where someone's waiting, a cheap model that streams beats a smart one behind a spinner.</div>
         </div>
       </div>
     </article>
@@ -1091,7 +1093,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
           bulk tagging, re-embedding a corpus and backfilling data can all
           wait, so don't pay the real-time price for them. Both providers
           offer a <em>batch</em> mode that runs jobs in the background, within
-          a time window, at a steep discount (often ~50%).
+          a time window, at half price.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1101,7 +1103,8 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
   requests: products.map((p) =&gt; ({
     custom_id: p.id,
     params: {
-      model: <span class="str">"claude-haiku-4-5"</span>,   <span class="cmt">// cheap tier + batch = floor price</span>
+      model: <span class="str">"claude-haiku-5-5"</span>,   <span class="cmt">// cheap tier + batch = floor price</span>
+      thinking: { type: <span class="str">"disabled"</span> },
       max_tokens: <span class="amb">40</span>,
       messages: [{ role: <span class="str">"user"</span>, content: tagPrompt(p) }],
     },
@@ -1121,8 +1124,8 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
           Wrap every model call so it records the model, the token counts, the
           latency, and the cost, one row per request. Now "the AI is
           expensive" becomes "the summarizer is 80% of the bill and it's on
-          the heavy tier for no reason." If you only do one move here, do this
-          one. Every other move is a guess without it.
+          the heavy tier for no reason." If you only do one step here, do this
+          one. Every other step is a guess without it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1137,7 +1140,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
     in_tok:  res.usage.input_tokens,
     out_tok: res.usage.output_tokens,
     cached:  res.usage.cache_read_input_tokens ?? <span class="amb">0</span>,
-    cost:    price(model, res.usage),   <span class="cmt">// Move 01's math, reused</span>
+    cost:    price(model, res.usage),   <span class="cmt">// Step 01's math, reused</span>
     latency_ms: Math.round(ms),
     route:   params._route,             <span class="cmt">// which tier the router picked</span>
   });
@@ -1175,7 +1178,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
   <span class="key">if</span> (spent &gt;= DAILY_CAP) {
     <span class="key">throw new</span> Error(<span class="str">`budget hit: ${params.feature} spent $${spent.toFixed(<span class="amb">2</span>)}`</span>);
   }
-  <span class="key">const</span> res = <span class="key">await</span> metered(model, params);      <span class="cmt">// Move 08's wrapper</span>
+  <span class="key">const</span> res = <span class="key">await</span> metered(model, params);      <span class="cmt">// Step 08's wrapper</span>
   <span class="key">await</span> today.add(params.feature, price(model, res.usage));
   <span class="key">return</span> res;
 }
@@ -1290,7 +1293,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 25 · 2026-06-25</small>
       </div>
-      <div class="end">Next: <a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></div>
+      <div class="end">Next: <a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">Pay Less for Repeated Prompts</a></div>
     </footer>
   </div>
 
@@ -1315,17 +1318,17 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
       // the point is that the cheap tier is the right call here.
       var TIERS = {
         cheap: {
-          cost: "$0.30",  costW: 8,   costTag: "low",      costSub: "a rounding error at this volume.",
+          cost: "$0.03",  costW: 4,   costTag: "low",      costSub: "a rounding error at this volume.",
           speed: "0.4s",  speedW: 92, speedTag: "snappy",  speedSub: "feels instant, no spinner needed.",
-          verdict: '<b>Right call.</b> A 6-bucket classification is a clerk’s job, and the cheap tier nails it for pennies.'
+          verdict: '<b>Right call.</b> A 6-bucket classification is a clerk’s job, and the cheap tier gets it right for pennies.'
         },
         mid: {
-          cost: "$1.20",  costW: 30,  costTag: "4×",   costSub: "4× the price for the same right answer.",
+          cost: "$0.60",  costW: 50,  costTag: "20×",  costSub: "20× the price for the same right answer.",
           speed: "0.9s",  speedW: 72, speedTag: "fine",    speedSub: "still fast, but you gained nothing here.",
           verdict: '<b>Overkill.</b> The balanced model gets the same label, slower and pricier. Save it for drafting.'
         },
         top: {
-          cost: "$6.00",  costW: 100, costTag: "20×",  costSub: "20× the bill to put one word in a box.",
+          cost: "$1.20",  costW: 100, costTag: "40×",  costSub: "40× the bill to put one word in a box.",
           speed: "2.4s",  speedW: 28, speedTag: "sluggish", speedSub: "a human is now waiting on a trivial task.",
           verdict: '<b>The $400 mistake.</b> Frontier reasoning on a clerical job. You pay the most, wait the longest, and get the same label.'
         }

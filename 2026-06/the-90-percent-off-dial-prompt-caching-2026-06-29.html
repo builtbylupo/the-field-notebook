@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The 90%-Off Dial — Ten Moves for Prompt Caching, the Day Your Bill Stops Scaling With Repetition · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: stop re-paying full price for the same system prompt, the same docs, the same few-shot examples on every call. Ten moves to mark the stable part of your prompt as cacheable, read a cache hit, order your blocks so the cache actually lands, and turn a long, expensive context into a near-free read." />
-  <meta property="og:title" content="The 90%-Off Dial — Prompt Caching, the Day Your Bill Stops Scaling With Repetition" />
-  <meta property="og:description" content="You're paying full freight to re-read the same context on every turn. One marker tells the model to remember it. Ten moves: cache the stable prefix, read the hit, order your blocks, watch cost and latency fall off a cliff." />
+  <title>Pay Less for Repeated Prompts · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Your app sends the same long instructions with every question. Mark them once and the repeats cost about a tenth. Flip the ledger to watch the bill drop." />
+  <meta property="og:title" content="Pay Less for Repeated Prompts" />
+  <meta property="og:description" content="Your app sends the same long instructions with every question. Mark them once and the repeats cost about a tenth. Flip the ledger to watch the bill drop." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -778,7 +778,7 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>The <span class="accent">90%-off</span> dial</h1>
+      <h1>Pay less for <span class="accent">repeated prompts</span></h1>
       <p class="deck">Your app sends the same long instructions with every question. Mark them once and the repeats cost about a tenth. Flip the ledger to watch the bill drop.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
@@ -786,8 +786,8 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> code that already gets one answer from Claude</span>
-        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></span>
-        <span><b>Goes with</b> <a href="cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a>, <a href="retrieval-without-the-hype-2026-06-26.html">Retrieval Without the Hype</a></span>
+        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build Your First AI App</a></span>
+        <span><b>Goes with</b> <a href="cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a>, <a href="retrieval-without-the-hype-2026-06-26.html">Let the AI Look Things Up</a></span>
       </div>
     </header>
 
@@ -813,7 +813,7 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Mark the stable part</a></li>
           <li><a href="#h2">Write once, read cheap</a></li>
@@ -934,7 +934,7 @@ response = client.messages.create(
         <p>
           Caching has <strong>two prices</strong>. The first call pays a little more than normal to store the
           chunk. That's a cache write. Every call after that reuses it for about a tenth of the normal price.
-          That's a cache read. It pays off fast (Move 9 does the math).
+          That's a cache read. It pays off fast (Step 9 does the math).
         </p>
         <div class="anat" aria-label="the two prices of caching">
           <div class="blk volatile">
@@ -1012,7 +1012,7 @@ response = client.messages.create(
           <span class="badge">Try it</span>
           <div>Print a one-line <b>hit ratio</b>: <code>read / (read + fresh + creation)</code>. Above about 0.8
           on steady traffic is healthy. Stuck near 0 means something in your prefix keeps changing, so go back
-          to Move 3.</div>
+          to Step 3.</div>
         </div>
       </div>
     </article>
@@ -1102,7 +1102,7 @@ ask(<span class="str">"Summarize the payment terms."</span>)    <span class="cmt
           for a bigger write premium.
         </p>
         <table class="ptable" aria-label="cache lifetime cheatsheet">
-          <thead><tr><th>Situation</th><th>What the cache does</th><th>Move</th></tr></thead>
+          <thead><tr><th>Situation</th><th>What the cache does</th><th>What to do</th></tr></thead>
           <tbody>
             <tr><td class="trait">Steady traffic</td><td>stays warm</td><td class="yes">just cache it</td></tr>
             <tr><td class="trait">Bursty, then idle</td><td>goes cold, then writes again</td><td class="no">consider a longer TTL</td></tr>

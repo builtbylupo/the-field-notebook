@@ -11,6 +11,7 @@ Agents operating within this repository must adhere strictly to these structural
 - **Adhere to `DESIGN.md`:** All color values must use the defined OKLCH `:root` variables. Do not use hex codes or standard CSS colors (e.g., `red`, `#FFFFFF`) unless unavoidable.
 - **Typography:** You must respect the established font families: `Geist` (headings), `Inter` (body), `Geist Mono` (code only), and `Caveat` (accents).
 - **Calm pages:** No colored stripe down the left of a box, no code font outside code, no label row above a title, no em dashes in copy. `scripts/check-clutter.py` fails on these. The reasons are in `.cursor/rules/calm-pages.mdc`.
+- **Plain words:** A title says what the reader gets. No time promises, hype, or slang ("in an afternoon", "moves", "vibes", "slop", "wish I knew"). The same script fails on the common ones. The rule is in the Voice section of `DOCS.md`.
 - **Density Rules:** Badges, tags, and pills must contain exactly ONE word, number, or category. Do not insert phrases into pills (e.g., `<span class="pill">machine learning</span>` is invalid; it should be `<span class="pill">ml</span>`).
 
 ## 3. Creating New Entries

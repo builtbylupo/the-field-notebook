@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Let Your AI Do Things, Not Just Talk · Tool Use · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: so far your app only answers. Tool use lets it ask your code to look something up, call an API, book a table, or issue a refund. You list the actions in JSON. The model asks for one. Your code runs it. The model never gets your keys. Lookups can run on their own. Refunds and other writes wait for a person to tap yes. A live approve or deny demo you can drive." />
-  <meta property="og:title" content="Let Your AI Do Things, Not Just Talk" />
-  <meta property="og:description" content="Your app only answers until you give it actions. The model asks your code to look up, book, or refund. Your code runs the action. Lookups can run on their own. Writes wait for a person. Every call is logged." />
+  <title>Let the AI Do Things · Lupo · The Mess is the Method</title>
+  <meta name="description" content="The AI asks for an action and your code runs it. Lookups happen on their own. Refunds wait for your tap." />
+  <meta property="og:title" content="Let the AI Do Things" />
+  <meta property="og:description" content="The AI asks for an action and your code runs it. Lookups happen on their own. Refunds wait for your tap." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -829,7 +829,7 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Let the model <span class="accent">do things</span></h1>
+      <h1>Let the AI <span class="accent">do things</span></h1>
       <p class="deck">The AI asks for an action and your code runs it. Lookups happen on their own. Refunds wait for your tap.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
@@ -837,8 +837,8 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> code that already gets an answer from an AI</span>
-        <span><b>Read first</b> <a href="../2026-06/build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a>, <a href="../2026-06/make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></span>
-        <span><b>Goes with</b> <a href="../2026-06/the-agent-loop-2026-06-01.html">The Agent Loop</a>, <a href="../2026-06/give-the-agent-hands-mcp-2026-06-19.html">Give the Agent Hands</a>, <a href="the-first-weird-input-prompt-injection-2026-07-05.html">The First Weird Input</a></span>
+        <span><b>Read first</b> <a href="../2026-06/build-an-ai-app-2026-06-17.html">Build Your First AI App</a>, <a href="../2026-06/make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a></span>
+        <span><b>Goes with</b> <a href="../2026-06/the-agent-loop-2026-06-01.html">The Agent Loop</a>, <a href="../2026-06/give-the-agent-hands-mcp-2026-06-19.html">Connect an AI to Your Tools</a>, <a href="the-first-weird-input-prompt-injection-2026-07-05.html">The First Weird Input</a></span>
       </div>
     </header>
 
@@ -856,7 +856,7 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">A model that can only talk</a></li>
           <li><a href="#h2">Describe a tool as JSON</a></li>
@@ -865,7 +865,7 @@
           <li><a href="#h5">Loop until the model stops asking</a></li>
           <li><a href="#h6">Split read tools from write tools</a></li>
           <li><a href="#h7">Only allow the actions you listed</a></li>
-          <li><a href="#h8">Put a human in front of writes</a></li>
+          <li><a href="#h8">Ask a person before any write</a></li>
           <li><a href="#h9">Dry-run, then cap the loop</a></li>
           <li><a href="#h10">Log every call the model made</a></li>
         </ol>
@@ -1001,7 +1001,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
       <div class="body">
         <h2>Loop until the model stops asking</h2>
         <p>
-          One tool call is rarely enough. To answer “did my refund go through?” the model might look up the order, then the payment, then answer. So Moves 03 and 04 become a <strong>loop.</strong> Ask the model. If it wants a tool, run it, feed the result back, and ask again, until it replies with plain text. This is the agent loop from Vol. 10 with real actions attached.
+          One tool call is rarely enough. To answer “did my refund go through?” the model might look up the order, then the payment, then answer. So Steps 03 and 04 become a <strong>loop.</strong> Ask the model. If it wants a tool, run it, feed the result back, and ask again, until it replies with plain text. This is the agent loop from Vol. 10 with real actions attached.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1010,7 +1010,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
 
 <span class="key">while</span> (res.stop_reason === <span class="str">'tool_use'</span>) {
   <span class="key">const</span> call    = res.content.find(b =&gt; b.type === <span class="str">'tool_use'</span>);
-  <span class="key">const</span> result  = <span class="key">await</span> runTool(call);        <span class="cmt">// move 6+ lives inside here</span>
+  <span class="key">const</span> result  = <span class="key">await</span> runTool(call);        <span class="cmt">// step 6+ lives inside here</span>
   messages.push({ role: <span class="str">'assistant'</span>, content: res.content });
   messages.push({ role: <span class="str">'user'</span>, content: [result] });
   res = <span class="key">await</span> ask(messages);                    <span class="cmt">// ask again with the new fact</span>
@@ -1020,7 +1020,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>An uncapped <code>while</code> loop is a <b>runaway meter.</b> A confused model can call the same tool forever, and you pay for every turn. Cap it (Move 09) before it goes to production.</div>
+          <div>An uncapped <code>while</code> loop is a <b>runaway meter.</b> A confused model can call the same tool forever, and you pay for every turn. Cap it (Step 09) before it goes to production.</div>
         </div>
       </div>
     </article>
@@ -1046,7 +1046,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </table>
         <div class="tryit">
           <span class="badge">Try it</span>
-          <div>Add one field to every tool: <code>mutates: true|false</code>. The human OK (Move 08) and the log (Move 10) both just check it.</div>
+          <div>Add one field to every tool: <code>mutates: true|false</code>. The human OK (Step 08) and the log (Step 10) both just check it.</div>
         </div>
       </div>
     </article>
@@ -1085,7 +1085,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
     <article class="hack" id="h8">
       <div class="nbr">08</div>
       <div class="body">
-        <h2>Put a human in front of writes</h2>
+        <h2>Ask a person before any write</h2>
         <p>
           Read tools run themselves. Write tools stop and ask. When the model requests a <code>mutates: true</code> tool, <em>pause the loop</em>, show what it wants to do in plain language, and wait for a human to approve or deny. If they approve, run it and feed the result back. If they deny, hand the model a “the user declined” result and let it respond.
         </p>
@@ -1199,7 +1199,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>When an injection tries a bad action, the allow-list (Move 07) bounces it and the log catches the attempt. Turn that entry into a Vol. 24 eval case so you know it stays blocked.</div>
+          <div>When an injection tries a bad action, the allow-list (Step 07) bounces it and the log catches the attempt. Turn that entry into a Vol. 24 eval case so you know it stays blocked.</div>
         </div>
       </div>
     </article>
@@ -1299,7 +1299,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 36 · tool use</small>
       </div>
-      <div class="end">Next: <a href="ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Ship It to the World</a></div>
+      <div class="end">Next: <a href="ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html">Put Your App Online</a></div>
     </footer>
   </div>
 
@@ -1348,7 +1348,7 @@ messages.push({ role: <span class="str">'user'</span>, content: [{
           onApprove: {
             step: { cls: 'result', ico: '✓', txt: '<b>approved</b> → ran <code>cancelOrder(4480)</code> → <code>{ cancelled: true }</code>, logged with your name.' },
             answer: { cls: 'answer', ico: '💬', txt: '<b>Model:</b> &ldquo;Done. Order 4480 is cancelled. You&rsquo;ll see it drop off within a minute.&rdquo;' },
-            done: '<b>Approved.</b> The write only ran <em>after</em> a human said yes, and every detail is in the log (Move 10).'
+            done: '<b>Approved.</b> The write only ran <em>after</em> a human said yes, and every detail is in the log (Step 10).'
           },
           onDeny: {
             step: { cls: 'deny', ico: '✕', txt: '<b>denied</b> → handed the model <code>{"error":"user declined"}</code>. Nothing changed.' },
