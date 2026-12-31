@@ -497,11 +497,12 @@
       <!-- 04 -->
       <article class="card" data-n="04" id="sync">
         <h3>Keep your fork up to date</h3>
-        <p class="what">While your fork sat there, the original kept moving. A stale fork is the top cause of "why is my PR full of conflicts," so pull upstream's latest into your <code>main</code> regularly. The quick way is one <code>gh</code> command. The manual version shows you what it does: fetch upstream, fast-forward your main, push that to your fork.</p>
+        <p class="what">While your fork sat there, the original kept moving. A stale fork is the top cause of "why is my PR full of conflicts," so pull upstream's latest into your <code>main</code> regularly. The quick way is one <code>gh</code> command, run once for GitHub and once for your laptop. The manual version shows you what it does: fetch upstream, fast-forward your main, push that to your fork.</p>
         <div class="terminal">
           <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Two ways to catch up</span></div>
           <div class="body">
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync your-name/their-repo <span class="f">--branch</span> main</span><span class="note">The one-liner: pulls upstream/main into your fork's main, on GitHub and locally if it's clean.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync your-name/their-repo <span class="f">--branch</span> main</span><span class="note">The quick way, part one: updates your fork on GitHub.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync <span class="f">--branch</span> main</span><span class="note">Part two: with no repo name, it updates the main on your laptop.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> fetch upstream</span><span class="note">Or do it by hand. This downloads upstream's latest without changing your files yet.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main &amp;&amp; <span class="g">git</span> merge upstream/main</span><span class="note">Fast-forward your main to match upstream. Clean, because you never commit to main (move 03).</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push origin main</span><span class="note">Push it to your fork so GitHub shows it as current too.</span></span>
@@ -614,7 +615,8 @@
           <div class="bar"><i class="r"></i><i class="y"></i><i class="g"></i><span class="title">Sync and sweep up</span></div>
           <div class="body">
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> switch main</span><span class="note">Leave the merged branch.</span></span>
-            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync</span><span class="note">Pull the merge (your change, now in upstream) into your fork's main.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">gh</span> repo sync</span><span class="note">Pull the merge (your change, now in upstream) into the main on your laptop.</span></span>
+            <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push origin main</span><span class="note">Send it up, so your fork on GitHub matches.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> branch <span class="f">-d</span> fix-readme-typo</span><span class="note">Delete the local branch. -d is the safe version. It refuses if the work wasn't merged.</span></span>
             <span class="ln"><span class="cmd"><span class="p">$ </span><span class="g">git</span> push origin <span class="f">--delete</span> fix-readme-typo</span><span class="note">Only if GitHub didn't already delete the remote branch.</span></span>
           </div>

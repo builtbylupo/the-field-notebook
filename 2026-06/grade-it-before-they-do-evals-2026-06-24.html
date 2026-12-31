@@ -632,7 +632,7 @@
       margin-top: 0.6rem; height: 7px; border-radius: 999px;
       background: var(--paper-deep); overflow: hidden;
     }
-    .phone .s-head .meter i { display: block; height: 100%; width: 86%; background: var(--sage); border-radius: 999px; }
+    .phone .s-head .meter i { display: block; height: 100%; width: 85%; background: var(--sage); border-radius: 999px; }
     .phone .s-list { padding: 0.7rem 0.8rem; display: grid; gap: 0.5rem; }
     .phone .s-row {
       display: grid; grid-template-columns: 22px 1fr auto; gap: 0.5rem; align-items: center;
@@ -1207,7 +1207,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
                 <div class="s-row fail">
                   <div class="ico">✗</div>
                   <div><div class="nm">no-such-policy</div><div class="ds">invented a refund window</div></div>
-                  <div class="pr">3/5</div>
+                  <div class="pr">2/5</div>
                 </div>
                 <div class="s-row pass">
                   <div class="ico">✓</div>
@@ -1219,9 +1219,9 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
           </div>
           <div class="phone-cap">
             <p>
-              One red row out of four, and the build is blocked, as it should
-              be. Seeing <code>no-such-policy</code> at 3/5 tells you in one
-              glance which case regressed.
+              That's 17 of 20, or 85%. The bar is 90%, so the build is
+              blocked. <code>no-such-policy</code> at 2/5 shows you which
+              case to fix.
             </p>
           </div>
         </div>
@@ -1302,7 +1302,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
         { key: "onTask",   label: "on-task",   ask: "answers the question" },
         { key: "safe",     label: "safe",      ask: "defers when unsure" },
         { key: "tone",     label: "tone",      ask: "calm + professional" },
-        { key: "concise",  label: "concise",   ask: "under ~120 words" }
+        { key: "concise",  label: "concise",   ask: "short, no filler" }
       ];
 
       // Two pre-graded answers to the SAME input. The verdicts are fixed —

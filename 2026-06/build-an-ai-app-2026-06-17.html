@@ -706,22 +706,36 @@ Return ONLY valid JSON matching this shape:</span>
             <span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">app/api/draft/route.ts</span>
           </div>
-<pre><span class="key">import</span> { NextRequest } <span class="key">from</span> <span class="str">"next/server"</span>;
+<pre><span class="key">import</span> Anthropic <span class="key">from</span> <span class="str">"@anthropic-ai/sdk"</span>;   <span class="cmt">// npm install @anthropic-ai/sdk</span>
+<span class="key">import</span> { PROMPT } <span class="key">from</span> <span class="str">"./prompt"</span>;             <span class="cmt">// the text from step 3</span>
 
-<span class="key">export async function</span> <span class="amb">POST</span>(req: NextRequest) {
+<span class="key">const</span> client = <span class="key">new</span> Anthropic();   <span class="cmt">// reads ANTHROPIC_API_KEY, stays server-side</span>
+
+<span class="key">export async function</span> <span class="amb">POST</span>(req: Request) {
   <span class="key">const</span> { idea, platform } = <span class="key">await</span> req.json();
 
-  <span class="key">const</span> res = <span class="key">await</span> fetch(<span class="str">"https://api.anthropic.com/v1/messages"</span>, {
-    method: <span class="str">"POST"</span>,
-    headers: {
-      <span class="str">"x-api-key"</span>: process.env.<span class="key">ANTHROPIC_API_KEY</span>!,  <span class="cmt">// stays server-side</span>
-      <span class="str">"anthropic-version"</span>: <span class="str">"2023-06-01"</span>,
-      <span class="str">"content-type"</span>: <span class="str">"application/json"</span>,
-    },
-    body: JSON.stringify({ model: <span class="str">"claude-..."</span>, max_tokens: 1024, messages: [...] }),
+  <span class="key">const</span> reply = client.messages.stream({
+    model: <span class="str">"claude-opus-5-6"</span>,
+    max_tokens: 4000,
+    system: PROMPT,
+    messages: [{ role: <span class="str">"user"</span>, content: <span class="str">`${platform}: ${idea}`</span> }],
   });
 
-  <span class="key">return new</span> Response(res.body);  <span class="cmt">// hand the stream straight back</span>
+  <span class="cmt">// the model sends events. pass on only the words.</span>
+  <span class="key">const</span> enc = <span class="key">new</span> TextEncoder();
+  <span class="key">const</span> words = <span class="key">new</span> ReadableStream({
+    <span class="key">async</span> start(out) {
+      <span class="key">for await</span> (<span class="key">const</span> e <span class="key">of</span> reply) {
+        <span class="key">if</span> (e.type === <span class="str">"content_block_delta"</span> &amp;&amp; e.delta.type === <span class="str">"text_delta"</span>) {
+          out.enqueue(enc.encode(e.delta.text));
+        }
+      }
+      out.close();
+    },
+    cancel() { reply.abort(); },   <span class="cmt">// tab closed? stop the model too</span>
+  });
+
+  <span class="key">return new</span> Response(words);
 }</pre>
         </div>
 
@@ -756,12 +770,12 @@ Return ONLY valid JSON matching this shape:</span>
 <span class="key">while</span> (<span class="key">true</span>) {
   <span class="key">const</span> { done, value } = <span class="key">await</span> reader.read();
   <span class="key">if</span> (done) <span class="key">break</span>;
-  buffer += decoder.decode(value);
+  buffer += decoder.decode(value, { stream: <span class="key">true</span> });
   setRawText(buffer);   <span class="cmt">// paint partial output live</span>
 }</pre>
         </div>
 
-        <p>Half-streamed JSON isn't valid JSON yet. So while it streams I show the raw text in a "thinking" panel, and only parse it into the real shape once <code>done</code> is true.</p>
+        <p>Half-streamed JSON isn't valid JSON yet. So while it streams I show the raw text in a "thinking" panel, and only run <code>JSON.parse(buffer)</code> after the loop ends.</p>
 
         <div class="tryit">
           <span class="badge">Try it</span>
