@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Prompt Is the Product — Ten Moves to Version, Diff, A/B and Roll Back the One File That Runs Your Whole App · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: your app is shipped, defended, and watched — but the thing that decides every answer is a 400-line prompt you edit live in a text box and pray. This volume treats that prompt as the product it is. Ten moves: pull it out of the code, give it a version number, diff two versions, run both against your evals before you pick one, ship it behind a flag, watch the metric move, and roll back in one line when it doesn't. Stop editing the most important file in your app by feel." />
-  <meta property="og:title" content="The Prompt Is the Product — Version, Diff, A/B and Roll Back Your Prompt Like Code" />
-  <meta property="og:description" content="The 400-line prompt is the most important file in your app — and the only one you edit by feel with no version, no diff, no undo. Ten moves to treat it like code: pull it out, version it, A/B two of them against your evals, ship behind a flag, roll back in one line. A live prompt-diff bench you can run." />
+  <title>Keep Every Version of Your Prompt · Lupo · The Mess is the Method</title>
+  <meta name="description" content="One set of instructions, the prompt, runs your whole app. Ten steps to keep old versions, test a change, and roll back fast." />
+  <meta property="og:title" content="Keep Every Version of Your Prompt" />
+  <meta property="og:description" content="One set of instructions, the prompt, runs your whole app. Ten steps to keep old versions, test a change, and roll back fast." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -806,8 +806,8 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>The prompt is <span class="accent">the product</span></h1>
-      <p class="deck">One set of instructions, the prompt, runs your whole app. Ten moves to keep old versions, test a change, and roll back fast.</p>
+      <h1>Keep every version <span class="accent">of your prompt</span></h1>
+      <p class="deck">One set of instructions, the prompt, runs your whole app. Ten steps to keep old versions, test a change, and roll back fast.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 35 · July 7, 2026 · 12 min read</span></span>
@@ -815,25 +815,25 @@
       <div class="meta-row">
         <span><b>You need</b> an app that people are already using</span>
         <span><b>Read first</b> <a href="../2026-06/grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a>, <a href="the-answer-you-never-see-observability-2026-07-06.html">The Answer You Never See</a></span>
-        <span><b>Goes with</b> <a href="../2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></span>
+        <span><b>Goes with</b> <a href="../2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html">Pay Less for Repeated Prompts</a></span>
       </div>
     </header>
 
     <section class="intro">
       <div>
         <p class="lede">
-          One piece of text decides every answer your app gives. For most beginners it’s a giant backtick string wedged between two functions, edited live, tweaked by vibe, and shipped with a commit message that says <code>fix prompt</code>. You treat it worse than a CSS margin.
+          One piece of text decides every answer your app gives. For most beginners it’s a giant backtick string wedged between two functions, edited live, tweaked by feel, and shipped with a commit message that says <code>fix prompt</code>. You treat it worse than a CSS margin.
         </p>
         <p>
           Say you catch a bad answer in the logs from Vol. 34. You add a line to the prompt, “always confirm the order number before cancelling,” and redeploy. It fixes that one case, but you have <em>no idea</em> what it did to the other forty things the prompt was handling well. A week later a different answer gets worse, and you can’t tell which edit caused it because there was never a version to compare against. Every non-dev builder plays this whack-a-mole.
         </p>
         <p>
-          The boring fix works: <strong>treat the prompt like code.</strong> Code gets version control, diffs, tests, and one-command rollback, so you can see a change, measure it, and undo it. The ten moves give your prompt all four.
+          The boring fix works: <strong>treat the prompt like code.</strong> Code gets version control, diffs, tests, and one-command rollback, so you can see a change, measure it, and undo it. The ten steps give your prompt all four.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Stop editing the prompt by feel</a></li>
           <li><a href="#h2">Pull the prompt out of the code</a></li>
@@ -930,7 +930,7 @@
       <div class="body">
         <h2>Pull the prompt out of the code</h2>
         <p>
-          This takes five minutes, and every later move depends on it. A string wedged in <code>api/chat.js</code> can’t be diffed cleanly, can’t be swapped without redeploying the logic, and can’t have a version number. A standalone file can. It’s Ashi’s modular instinct again: keep the words, which change often, apart from the plumbing, which rarely does.
+          This takes five minutes, and every later step depends on it. A string wedged in <code>api/chat.js</code> can’t be diffed cleanly, can’t be swapped without redeploying the logic, and can’t have a version number. A standalone file can. It’s Ashi’s modular instinct again: keep the words, which change often, apart from the code, which rarely does.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1044,7 +1044,7 @@ say so — never invent a policy. Keep replies concise.`</span>;
       <div class="body">
         <h2>Score both versions against evals</h2>
         <p>
-          Take the eval harness you built in Vol. 24 (golden cases, a judge, a pass bar) and point it at <em>both</em> versions. Run v2 through the ten cases, run v3 through the same ten, and compare. You might get <code>v3: 9/10 vs v2: 8/10</code>. You might get <code>v3: 7/10</code>, which is just as useful, because it tells you the improvement broke something.
+          Take the tests you built in Vol. 24 (golden cases, a judge, a pass bar) and point it at <em>both</em> versions. Run v2 through the ten cases, run v3 through the same ten, and compare. You might get <code>v3: 9/10 vs v2: 8/10</code>. You might get <code>v3: 7/10</code>, which is just as useful, because it tells you the improvement broke something.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1094,7 +1094,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
         </div>
         <div class="tryit">
           <span class="badge">Try it</span>
-          <div>Start the challenger slice <b>small</b>, 5 to 10%. If v3 has a problem your evals missed, only a handful of users hit it, and your per-version 👎-rate (Move 04) shows it fast. Then roll the winner out wide.</div>
+          <div>Start the challenger slice <b>small</b>, 5 to 10%. If v3 has a problem your evals missed, only a handful of users hit it, and your per-version 👎-rate (Step 04) shows it fast. Then roll the winner out wide.</div>
         </div>
       </div>
     </article>
@@ -1192,7 +1192,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           <tbody>
             <tr><td class="trait">Added / removed a rule</td><td class="yes">yes</td><td>Changes what it does. Score it against evals before it ships.</td></tr>
             <tr><td class="trait">Reworded a rule for clarity</td><td class="yes">yes</td><td>With an LLM the wording is the behaviour. A subtle reword can move the metric.</td></tr>
-            <tr><td class="trait">Changed tone / persona</td><td class="yes">yes</td><td>Users feel tone immediately. A/B it (Move 07) before going wide.</td></tr>
+            <tr><td class="trait">Changed tone / persona</td><td class="yes">yes</td><td>Users feel tone immediately. A/B it (Step 07) before going wide.</td></tr>
             <tr><td class="trait">Fixed a typo in a comment</td><td class="no">no</td><td>Nothing the model sees changed. Just commit it.</td></tr>
             <tr><td class="trait">Bumped the model or temperature</td><td class="no">no</td><td>A real change, but a different knob (Vol. 25). Version it separately so the diff stays clean.</td></tr>
           </tbody>
@@ -1318,7 +1318,7 @@ console.log(JSON.stringify({ rid, promptVersion: version }));  <span class="hit"
           tag: 'v3', name: 'cancel-confirm',
           B: [true, true, true, false, true],    // fixes cancel, but dropped "concise" → fails c4
           a: 4, b: 4, win: 'tie',
-          line: '<b>A wash.</b> v3 fixed the cancel case, but dropping “be concise” broke the length check. Net <code>4–4</code>. The eval caught a regression the diff (Move 05) would’ve warned you about. Add the concise line back and re-run.'
+          line: '<b>A wash.</b> v3 fixed the cancel case, but dropping “be concise” broke the length check. Net <code>4–4</code>. The eval caught a regression the diff (Step 05) would’ve warned you about. Add the concise line back and re-run.'
         },
         'v3-tone': {
           tag: "v3'", name: 'warmer tone',

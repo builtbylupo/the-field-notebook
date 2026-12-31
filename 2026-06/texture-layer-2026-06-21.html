@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Texture Layer — Six CSS Moves That Make an AI Artifact Stop Looking Generated · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: six paste-in CSS effects — progressive blur, gradient borders, scroll-fade, edge masks, liquid glass — that turn a flat AI-built page into something that reads like a real product." />
-  <meta property="og:title" content="The Texture Layer — Six CSS Moves That Make an AI Artifact Stop Looking Generated" />
-  <meta property="og:description" content="The model nails layout. It does not nail texture. Here are six copy-paste effects that close the gap between 'AI-generated' and 'designed.'" />
+  <title>The Texture Layer · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Six paste-in CSS effects for an AI-built page that looks a little too clean." />
+  <meta property="og:title" content="The Texture Layer" />
+  <meta property="og:description" content="Six paste-in CSS effects for an AI-built page that looks a little too clean." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -746,7 +746,7 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> one page an AI built for you</span>
-        <span><b>Goes with</b> <a href="claude-design-partner-2026-06-02.html">Designed, Not Generated</a></span>
+        <span><b>Goes with</b> <a href="claude-design-partner-2026-06-02.html">Get Past Claude's Default Look</a></span>
       </div>
     </header>
 
@@ -984,7 +984,7 @@ mask-image: linear-gradient(to bottom,
             <span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">animation-keyframe.css + observer.js</span>
           </div>
-<pre><span class="cmt">/* the move: fade + rise + focus */</span>
+<pre><span class="cmt">/* fade + rise + focus */</span>
 @keyframes animationIn {
   0%   { opacity: 0; transform: <span class="key">translateY(30px)</span>; filter: <span class="key">blur(8px)</span>; }
   100% { opacity: 1; transform: translateY(0);    filter: blur(0); }
@@ -1016,7 +1016,7 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
       <div class="nbr">05</div>
       <div class="body">
         <h2>Noise overlay</h2>
-        <p>Pure flat fills are the most reliable AI-slop tell. Real surfaces have grain. A faint field of noise over a solid color turns "default Tailwind card" into "frosted glass with a matte finish." You can do a quick version with a tiling PNG. The <a href="https://www.cssscript.com/liquid-glass-noise-fxfilter/">FxFilterJS</a> script (free, MIT license) generates it on a <code>&lt;canvas&gt;</code> and blends it through an SVG filter, so it scales to any element size without a texture asset.</p>
+        <p>Pure flat fills are the surest sign an AI made the page. Real surfaces have grain. A faint field of noise over a solid color turns "default Tailwind card" into "frosted glass with a matte finish." You can do a quick version with a tiling PNG. The <a href="https://www.cssscript.com/liquid-glass-noise-fxfilter/">FxFilterJS</a> script (free, MIT license) generates it on a <code>&lt;canvas&gt;</code> and blends it through an SVG filter, so it scales to any element size without a texture asset.</p>
 
         <div class="term">
           <div class="bar">
@@ -1053,7 +1053,7 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
       <div class="nbr">06</div>
       <div class="body">
         <h2>Liquid glass</h2>
-        <p>This is the deep end, and I reserve it for one hero element, like a card or a nav bar. Standard <code>backdrop-filter: blur()</code> smears what's behind. Real glass <em>bends</em> light at its edges. The free <a href="https://www.cssscript.com/liquid-glass-noise-fxfilter/">FxFilterJS</a> script draws a displacement map on a canvas, feeds it to an SVG <code>&lt;feDisplacementMap&gt;</code>, and warps the backdrop the way a thick pane of glass would, chromatic aberration and all.</p>
+        <p>This one is heavy, so I save it for one main element, like a card or a nav bar. Standard <code>backdrop-filter: blur()</code> smears what's behind. Real glass <em>bends</em> light at its edges. The free <a href="https://www.cssscript.com/liquid-glass-noise-fxfilter/">FxFilterJS</a> script draws a displacement map on a canvas, feeds it to an SVG <code>&lt;feDisplacementMap&gt;</code>, and warps the backdrop the way a thick pane of glass would, chromatic aberration and all.</p>
 
         <div class="term">
           <div class="bar">
@@ -1173,7 +1173,7 @@ document.querySelectorAll(<span class="str">".animate-on-scroll"</span>).forEach
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-21</small>
       </div>
-      <div class="end">Next: <a href="build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></div>
+      <div class="end">Next: <a href="build-an-ai-app-2026-06-17.html">Build Your First AI App</a></div>
     </footer>
   </div>
 

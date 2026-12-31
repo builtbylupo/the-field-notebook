@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Show the Model a Picture — Ten Moves for Multimodal, the Day You Give the Model Eyes · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: stop describing the screenshot and just hand it over. Ten moves to send an image to Claude or Gemini, ask for a typed critique instead of a paragraph, point at one region, control resolution and cost, and turn a picture of a UI into a spec you can build from." />
-  <meta property="og:title" content="Show the Model a Picture — Multimodal, the Day You Give the Model Eyes" />
-  <meta property="og:description" content="A screenshot is worth a thousand tokens of bad description. Ten moves: attach an image, ask for structured findings, point at a region, tune resolution, and turn a picture of a UI into a build spec." />
+  <title>Show the AI a Picture · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Attach a screenshot and get back a list of what's wrong with it. Hover one in the demo to see what the AI saw." />
+  <meta property="og:title" content="Show the AI a Picture" />
+  <meta property="og:description" content="Attach a screenshot and get back a list of what's wrong with it. Hover one in the demo to see what the AI saw." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -782,7 +782,7 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Show the model <span class="accent">a picture</span></h1>
+      <h1>Show the AI <span class="accent">a picture</span></h1>
       <p class="deck">Attach a screenshot and get back a list of what's wrong with it. Hover one in the demo to see what the AI saw.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
@@ -790,8 +790,8 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> code that already gets one answer from Claude</span>
-        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></span>
-        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a>, <a href="claude-design-partner-2026-06-02.html">Designed, Not Generated</a></span>
+        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build Your First AI App</a></span>
+        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a>, <a href="claude-design-partner-2026-06-02.html">Get Past Claude's Default Look</a></span>
       </div>
     </header>
 
@@ -800,7 +800,7 @@
         <p class="lede">
           For the longest time I narrated screens to the model like a radio play: "there's a hero, the CTA
           is amber, the spacing feels off in the third card." It was slow, and I lost detail turning pixels
-          into words. Then I attached the screenshot. The answers got sharper, because the model was
+          into words. Then I attached the screenshot. The answers got better, because the model was
           finally looking at the same thing I was.
         </p>
         <p>
@@ -816,11 +816,11 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Attach the image</a></li>
           <li><a href="#h2">Image in, text out</a></li>
-          <li><a href="#h3">Ask for findings, not a paragraph</a></li>
+          <li><a href="#h3">Ask for a list of findings</a></li>
           <li><a href="#h4">Point at one region</a></li>
           <li><a href="#h5">Label multiple images</a></li>
           <li><a href="#h6">Shrink the image first</a></li>
@@ -946,7 +946,7 @@ response = client.messages.create(
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Ask for findings, not a paragraph</h2>
+        <h2>Ask for a list of findings</h2>
         <p>
           A bare "what do you think?" gets you a polite essay where the real bug is sentence four of paragraph
           two. Hand the model a <strong>schema</strong> instead and require a list, where each item has a
@@ -1190,7 +1190,7 @@ im.save(<span class="str">"small.png"</span>)        <span class="cmt"># readabl
      <span class="str">"must_flag"</span>: <span class="amb">None</span>},   <span class="cmt"># should find nothing — no false alarms</span>
 ]
 <span class="key">for</span> case <span class="key">in</span> golden:
-    out = review(case[<span class="str">"img"</span>])             <span class="cmt"># the move-3 findings call</span>
+    out = review(case[<span class="str">"img"</span>])             <span class="cmt"># the findings call from step 3</span>
     ok = flagged(out, case[<span class="str">"must_flag"</span>])
     print(case[<span class="str">"img"</span>], <span class="str">"✓"</span> <span class="key">if</span> ok <span class="key">else</span> <span class="str">"✗"</span>)
 

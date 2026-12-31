@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Retrieval Without the Hype — Nine Moves to Give Your AI a Memory Without Drowning It · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: 'RAG' is just letting your AI look something up before it answers. Nine moves to do it without the hype — chunk, embed, search, rank, stuff the context, and cite — so the model stops guessing and starts knowing. Claude and Gemini, move for move." />
-  <meta property="og:title" content="Retrieval Without the Hype — When Your AI Actually Needs a Database" />
-  <meta property="og:description" content="Stop cramming your whole knowledge base into the prompt. RAG in plain language: chunk your docs, embed them, search by meaning, hand the model only the relevant bits, and make it cite. Nine moves, real code, both models." />
+  <title>Let the AI Look Things Up · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Your AI checks your own documents before it answers. People call this RAG. Nine steps to set it up." />
+  <meta property="og:title" content="Let the AI Look Things Up" />
+  <meta property="og:description" content="Your AI checks your own documents before it answers. People call this RAG. Nine steps to set it up." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -759,15 +759,15 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Retrieval <span class="accent">without the hype</span></h1>
-      <p class="deck">Let the AI look something up in your own documents before it answers. People call this RAG. Nine moves to wire it up.</p>
+      <h1>Let the AI <span class="accent">look things up</span></h1>
+      <p class="deck">Your AI checks your own documents before it answers. People call this RAG. Nine steps to set it up.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 26 · June 26, 2026 · 10 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> an app whose AI keeps making things up</span>
-        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a>, <a href="cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a></span>
+        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a>, <a href="cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a></span>
       </div>
     </header>
 
@@ -791,14 +791,14 @@
           paragraphs each question needs.
         </p>
         <p>
-          There are nine moves, with real code. In the panel below, ask a
+          There are nine steps, with real code. In the panel below, ask a
           question and watch it pull matching chunks out of a tiny knowledge
           base by <em>meaning</em>.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves</h3>
+        <h3>The nine steps</h3>
         <ol>
           <li><a href="#h1">Check if you need it</a></li>
           <li><a href="#h2">Cut your docs into chunks</a></li>
@@ -855,13 +855,13 @@
           Retrieval is another pipeline to build, store, and keep fresh. So
           first ask whether all your knowledge fits comfortably in one prompt.
           If it's a 4-page policy doc, paste it into the system prompt, cache
-          it (Vol. 25, Move 04), and you're done. Retrieval is worth it when
+          it (Vol. 25, Step 04), and you're done. Retrieval is worth it when
           you have too much to send every time, or it changes too often to
           hard-code.
         </p>
         <table class="ptable" aria-label="do you need retrieval">
           <thead>
-            <tr><th>Your situation</th><th>The right move</th><th class="num">RAG?</th></tr>
+            <tr><th>Your situation</th><th>What to do</th><th class="num">RAG?</th></tr>
           </thead>
           <tbody>
             <tr>
@@ -966,9 +966,9 @@
 <span class="key">const</span> index = <span class="key">await</span> Promise.all(
   chunks.map(<span class="key">async</span> (text) =&gt; ({ text, vector: <span class="key">await</span> embed(<span class="str">`title: none | text: ${text}`</span>) }))
 );
-<span class="cmt">// `index` is now your searchable memory. Save it (Move 04).</span>
+<span class="cmt">// `index` is now your searchable memory. Save it (Step 04).</span>
 
-<span class="cmt">// Google asks for a different label on the question (you'll need it in Move 05):</span>
+<span class="cmt">// Google asks for a different label on the question (you'll need it in Step 05):</span>
 <span class="key">const</span> q = <span class="key">await</span> embed(<span class="str">`task: question answering | query: ${question}`</span>);</pre>
         </div>
         <div class="compare">
@@ -1049,7 +1049,7 @@
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Try the founder question in the <b>panel above</b>. Every score is low, because nothing in the docs is close. Move 07 turns that signal into "I don't know."</div>
+          <div>Try the founder question in the <b>panel above</b>. Every score is low, because nothing in the docs is close. Step 07 turns that signal into "I don't know."</div>
         </div>
       </div>
     </article>
@@ -1069,7 +1069,7 @@
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
             <span class="label">answer.ts</span></div>
-<pre><span class="key">const</span> hits = <span class="key">await</span> search(question, { k: <span class="amb">5</span> });   <span class="cmt">// Move 05</span>
+<pre><span class="key">const</span> hits = <span class="key">await</span> search(question, { k: <span class="amb">5</span> });   <span class="cmt">// Step 05</span>
 <span class="key">const</span> context = hits.map((h) =&gt; h.body).join(<span class="str">"\n\n---\n\n"</span>);
 
 <span class="key">const</span> answer = <span class="key">await</span> client.messages.create({
@@ -1158,7 +1158,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           the outdated chunk with total confidence. So re-index whenever a
           source doc is created or edited: re-chunk and re-embed just that
           doc, then replace its chunks. If nobody's waiting on it, batch it
-          overnight (Vol. 25, Move 07).
+          overnight (Vol. 25, Step 07).
         </p>
         <div class="phone-wrap">
           <div class="phone" aria-label="mobile preview of a grounded answer with citations">
@@ -1287,7 +1287,7 @@ If the context doesn't answer it, reply exactly: "I don't have that in my docs."
           ]
         },
         ceo: {
-          verdict: '<b>No match.</b> Nothing in the docs is about founders, so every score is low. That\'s the cue to answer <em>"I don\'t have that"</em> (Move 07).',
+          verdict: '<b>No match.</b> Nothing in the docs is about founders, so every score is low. That\'s the cue to answer <em>"I don\'t have that"</em> (Step 07).',
           rows: [
             { src: "policy.md",   txt: "We'll return your money in full within 30 days of purchase.", score: 0.27, faint: true },
             { src: "hours.md",    txt: "Monday through Friday, 9am to 6pm Pacific. Closed on holidays.", score: 0.22, faint: true },

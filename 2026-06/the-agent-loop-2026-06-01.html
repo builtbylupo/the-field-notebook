@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Agent Loop — Build Your First Tool-Using AI From Scratch · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: an AI agent is just a while loop with tools. Build one from a single API call up to a streaming CLI — in plain developer language, with code you can paste." />
-  <meta property="og:title" content="The Agent Loop — Build Your First Tool-Using AI From Scratch" />
-  <meta property="og:description" content="Strip away the mystique: an agent is a while loop that can call functions. Here's the whole thing, step by step, from one API call to a working CLI." />
+  <title>The Agent Loop · Lupo · The Mess is the Method</title>
+  <meta name="description" content="An agent is a loop: the AI asks for something, your code does it, and around it goes. Build one in Python, starting from a single call." />
+  <meta property="og:title" content="The Agent Loop" />
+  <meta property="og:description" content="An agent is a loop: the AI asks for something, your code does it, and around it goes. Build one in Python, starting from a single call." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -609,7 +609,7 @@
           <li><a href="#s3">Define a tool</a></li>
           <li><a href="#s4">Run the tool, hand it back</a></li>
           <li><a href="#s5">Turn the if into a while</a></li>
-          <li><a href="#s6">Stop runaway loops</a></li>
+          <li><a href="#s6">Set a limit on the loop</a></li>
           <li><a href="#s7">Get JSON you can parse</a></li>
           <li><a href="#s8">Keep a test script open</a></li>
           <li><a href="#s9">Stream the answer</a></li>
@@ -894,10 +894,10 @@ resp = client.messages.<span class="fn">create</span>(
     <article class="hack" id="s6">
       <div class="nbr">05</div>
       <div class="body">
-        <h2>Stop runaway loops</h2>
+        <h2>Set a limit on the loop</h2>
         <p>
-        An unbounded loop plus a confused model is a meter that spins forever. Three
-        guardrails make it safe to leave running: a hard step cap, a check for unknown
+        A loop with no limit plus a confused model runs up your bill. Three
+        limits make it safe to leave running: a hard step cap, a check for unknown
         tool names so a typo doesn't crash you, and a try/except so a broken tool
         sends back feedback instead of a stack trace.
         </p>
@@ -905,7 +905,7 @@ resp = client.messages.<span class="fn">create</span>(
         <div class="term">
           <div class="bar">
             <span class="d"></span><span class="d"></span><span class="d"></span>
-            <span class="label">Guardrails</span>
+            <span class="label">Safety checks</span>
           </div>
 <pre><span class="key">def</span> <span class="fn">run_agent</span>(task: str, system: str = <span class="str">"You are a helpful assistant."</span>,
               max_steps: int = <span class="amb">10</span>) -> str:
@@ -1183,7 +1183,7 @@ SYSTEM = (
         </div>
 
         <div class="cheat-col">
-          <h4>Guardrails</h4>
+          <h4>Safety checks</h4>
           <ul>
             <li><code>max_steps</code><span>cap the loop</span></li>
             <li><code>try/except</code><span>errors become feedback</span></li>
@@ -1211,7 +1211,7 @@ SYSTEM = (
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-01</small>
       </div>
-      <div class="end">Next: <a href="give-the-agent-hands-mcp-2026-06-19.html">Give the Agent Hands</a></div>
+      <div class="end">Next: <a href="give-the-agent-hands-mcp-2026-06-19.html">Connect an AI to Your Tools</a></div>
     </footer>
   </div>
 </body>

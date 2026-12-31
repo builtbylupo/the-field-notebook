@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GitHub Field Notebook — Twelve Habits That Actually Stick · Lupo · The Mess is the Method</title>
-  <meta name="description" content="An open-notebook walkthrough of GitHub for AI-era beginners: gh CLI, branches, PRs, Claude Code workflows. Step-by-step, casual, no fluff." />
-  <meta property="og:title" content="GitHub Field Notebook — Twelve Habits That Actually Stick" />
-  <meta property="og:description" content="Open-notebook style. Twelve GitHub habits walked through with the gh CLI and Claude Code, written for AI-era beginners." />
+  <title>GitHub Field Notebook · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Twelve everyday GitHub habits, with the exact commands, for people who live in Claude Code and don't write code for a living." />
+  <meta property="og:title" content="GitHub Field Notebook" />
+  <meta property="og:description" content="Twelve everyday GitHub habits, with the exact commands, for people who live in Claude Code and don't write code for a living." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -482,9 +482,9 @@
     <!-- ─── intro ─── -->
     <section class="intro-grid">
       <div class="intro-body">
-        <p>I'm not a developer. I orchestrate. The first time I opened the GitHub dashboard I saw seventeen tabs and closed it. That was 2024. Now I push code daily, and the only command I type by hand is <code>gh pr create</code>. Everything else gets delegated.</p>
+        <p>I'm not a developer. I tell AI what to build. The first time I opened the GitHub dashboard I saw seventeen tabs and closed it. That was 2024. Now I push code daily, and the only command I type by hand is <code>gh pr create</code>. Everything else gets delegated.</p>
         <p>These twelve habits took me from refusing to look at GitHub to shipping pull requests in a week. Each one is short and comes with the exact command.</p>
-        <p>I learned this from Cal's open notebooks, Ashi's modular breakdowns, and Bailey's step-by-step prototyping. Steal what works.</p>
+        <p>I learned this from Cal's open notebooks, Ashi's modular breakdowns, and Bailey's step-by-step prototyping. Use what works for you.</p>
       </div>
 
       <aside class="toc-card" aria-label="Table of contents">
@@ -500,7 +500,7 @@
           <li><a href="#h8">Let Claude write the PR body</a></li>
           <li><a href="#h9">Add .gitignore before your first push</a></li>
           <li><a href="#h10">Stash when you get interrupted</a></li>
-          <li><a href="#h11">Aliases for the lazy</a></li>
+          <li><a href="#h11">Aliases for long commands</a></li>
           <li><a href="#h12">Read the diff before you ship</a></li>
         </ol>
       </aside>
@@ -533,7 +533,7 @@
         <span class="entry-tag">setup</span>
       </header>
       <div class="entry-body">
-        <p>Personal access tokens, SSH keys, and browser logins are three different rabbit holes. <code>gh auth login</code> bundles them into one walkthrough.</p>
+        <p>Personal access tokens, SSH keys, and browser logins are three different things to learn. <code>gh auth login</code> bundles them into one walkthrough.</p>
         <div class="term">
 <pre><span class="prompt">$</span> gh auth login
 <span class="out">? Where do you use GitHub?</span>  GitHub.com
@@ -610,7 +610,7 @@
         <span class="entry-tag sage">daily</span>
       </header>
       <div class="entry-body">
-        <p>A commit is a save point in a video game. Saving costs nothing. Not having a save when something breaks costs you the rest of the afternoon.</p>
+        <p>A commit is a save point in a video game. Saving costs nothing. Not having a save when something breaks means doing it over.</p>
         <div class="diff">
           <div class="col before">
             <span class="label" aria-hidden="true">Don't do this</span>
@@ -761,7 +761,7 @@ build/
 Changes not staged for commit:
   modified: site/index.html</span></pre>
         </div>
-        <p>Anything you weren't ready to commit goes on the shelf. Switch branches, do the fix, then pop it back exactly where you were. It has saved me more afternoons than coffee.</p>
+        <p>Anything you weren't ready to commit goes on the shelf. Switch branches, do the fix, then pop it back exactly where you were. I use it every week.</p>
       </div>
     </article>
 
@@ -769,7 +769,7 @@ Changes not staged for commit:
     <article class="entry" id="h11">
       <header class="entry-head">
         <span class="entry-num">11</span>
-        <h2>Aliases for the lazy</h2>
+        <h2>Aliases for long commands</h2>
         <span class="entry-tag">setup</span>
       </header>
       <div class="entry-body">

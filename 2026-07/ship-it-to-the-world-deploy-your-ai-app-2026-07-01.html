@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ship It to the World. Ten moves from a localhost AI app to a live one that will not bankrupt you · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Field guide: your AI app works on localhost. Put it on the internet without leaking the API key, without a stranger running up a $900 bill, and without it falling over on the first real user. Ten moves: move the key server-side, add a rate limit, cap the spend, set a timeout, and deploy in one command." />
-  <meta property="og:title" content="Ship It to the World. Deploy your AI app without getting wrecked" />
-  <meta property="og:description" content="Everything so far builds. This one ships. Move the key off the browser, rate-limit the endpoint, cap the daily spend, add a timeout, deploy in one command. Ten moves and a live deploy readiness gate you can flip green." />
+  <title>Put Your App Online · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Ten steps to get your AI app online without leaking the key or waking up to a $900 bill." />
+  <meta property="og:title" content="Put Your App Online" />
+  <meta property="og:description" content="Ten steps to get your AI app online without leaking the key or waking up to a $900 bill." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -776,15 +776,15 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Ship it <span class="accent">to the world</span></h1>
-      <p class="deck">Ten moves to get your AI app online without leaking the key or waking up to a $900 bill.</p>
+      <h1>Put your app <span class="accent">online</span></h1>
+      <p class="deck">Ten steps to get your AI app online without leaking the key or waking up to a $900 bill.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 32 · July 1, 2026 · 11 min read</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> an app that works on your own computer</span>
-        <span><b>Read first</b> <a href="../2026-06/build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></span>
+        <span><b>Read first</b> <a href="../2026-06/build-an-ai-app-2026-06-17.html">Build Your First AI App</a></span>
         <span><b>Goes with</b> <a href="../2026-06/cost-and-latency-two-dials-2026-06-25.html">The Two Dials</a></span>
       </div>
     </header>
@@ -798,17 +798,17 @@
           Locally, you are the only user and you trust yourself. Publicly, every request comes from a stranger, and some of those strangers are bots. So you put four boring guards between them and your wallet. Each one is a two-minute change.
         </p>
         <p>
-          The ten moves are in the order you would do them. You don’t need to be a backend engineer. You need a checklist.
+          The ten steps are in the order you would do them. You don’t need to be a backend engineer. You need a checklist.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">See the key in the browser</a></li>
           <li><a href="#h2">Move the call to a serverless route</a></li>
           <li><a href="#h3">Put the key in an env var</a></li>
-          <li><a href="#h4">Rate-limit the door</a></li>
+          <li><a href="#h4">Limit how often people can ask</a></li>
           <li><a href="#h5">Cap the spend</a></li>
           <li><a href="#h6">Add a timeout and token ceiling</a></li>
           <li><a href="#h7">Deploy in one command</a></li>
@@ -882,7 +882,7 @@
         <div class="anat" aria-label="exposed versus shipped">
           <div class="blk bad">
             <div class="tag"><span class="dot"></span>Exposed</div>
-            <p><em>The browser calls the model.</em> <code>fetch(anthropic, { headers: { key }})</code> in frontend code puts the secret in the bundle. It is free to steal and impossible to un-ship. This is the default, and the one thing you must never deploy.</p>
+            <p><em>The browser calls the model.</em> <code>fetch(anthropic, { headers: { key }})</code> in frontend code puts the secret in the bundle. Anyone can copy it, and you can't take it back. This is the default, and the one thing you must never deploy.</p>
           </div>
           <div class="blk good">
             <div class="tag"><span class="dot"></span>Shipped</div>
@@ -959,7 +959,7 @@
     <article class="hack" id="h4">
       <div class="nbr">04</div>
       <div class="body">
-        <h2>Rate-limit the door</h2>
+        <h2>Limit how often people can ask</h2>
         <p>
           The key is safe now, but the <em>route</em> is wide open. Anyone can hit <code>/api/chat</code> in a loop, and each hit costs you money. A <strong>rate limit</strong> is the bouncer: each visitor gets N requests per minute, and the next one gets a polite <code>429</code> instead of a model call. As Dray puts it, you only call the model on <em>allowed</em> requests, and you decide what allowed means.
         </p>
@@ -1084,7 +1084,7 @@ spentToday += estimateCost(msg.usage);
       <div class="body">
         <h2>Set the secret in the dashboard</h2>
         <p>
-          Your <code>.env.local</code> stays on your machine (Move 03), so the deployed function has no key until you give it one. Every host has an <strong>Environment Variables</strong> panel in the project dashboard. The production key goes there. It is encrypted, it stays out of the code, and you can rotate it without touching a line.
+          Your <code>.env.local</code> stays on your machine (Step 03), so the deployed function has no key until you give it one. Every host has an <strong>Environment Variables</strong> panel in the project dashboard. The production key goes there. It is encrypted, it stays out of the code, and you can rotate it without touching a line.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Make It Feel Alive — Nine Moves for Streaming an AI Response Into a Real UI · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: the difference between an app that waits and an app that breathes. Stream Claude and Gemini token-by-token into a frontend — the contract, the reader loop, the typewriter, the graceful fail. Side by side." />
-  <meta property="og:title" content="Make It Feel Alive — Nine Moves for Streaming an AI Response Into a Real UI" />
-  <meta property="og:description" content="The spinner is a lie. Here's how to wire a model's tokens straight into the DOM so your app breathes — Claude and Gemini, compared move for move." />
+  <title>Show the Answer as It's Written · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Nine steps for streaming Claude or Gemini into the page word by word, so nobody stares at a spinner." />
+  <meta property="og:title" content="Show the Answer as It's Written" />
+  <meta property="og:description" content="Nine steps for streaming Claude or Gemini into the page word by word, so nobody stares at a spinner." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -653,16 +653,16 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Make it <span class="accent">feel alive</span></h1>
-      <p class="deck">Nine moves for streaming Claude or Gemini into the page word by word, so nobody stares at a spinner.</p>
+      <h1>Show the answer <span class="accent">as it's written</span></h1>
+      <p class="deck">Nine steps for streaming Claude or Gemini into the page word by word, so nobody stares at a spinner.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 22 · June 23, 2026 · 11 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> an app that already gets one answer from an AI</span>
-        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build an AI App in an Afternoon</a></span>
-        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></span>
+        <span><b>Read first</b> <a href="build-an-ai-app-2026-06-17.html">Build Your First AI App</a></span>
+        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a></span>
       </div>
     </header>
 
@@ -681,16 +681,16 @@
           it before they can name it.
         </p>
         <p>
-          There are nine moves, each with the code. The demo below is the
-          typewriter from move 04 running on a canned response, so you can
+          There are nine steps, each with the code. The demo below is the
+          typewriter from step 04 running on a canned response, so you can
           feel the target before we build it.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves</h3>
+        <h3>The nine steps</h3>
         <ol>
-          <li><a href="#h1">Kill the spinner</a></li>
+          <li><a href="#h1">Replace the spinner</a></li>
           <li><a href="#h2">Put one server route in between</a></li>
           <li><a href="#h3">Read the stream in a loop</a></li>
           <li><a href="#h4">Smooth out the typing</a></li>
@@ -698,7 +698,7 @@
           <li><a href="#h6">Add a stop button</a></li>
           <li><a href="#h7">Render Markdown as it streams</a></li>
           <li><a href="#h8">Plan for dropped streams</a></li>
-          <li><a href="#h9">Run the feel test</a></li>
+          <li><a href="#h9">Test how it feels</a></li>
         </ol>
       </aside>
     </section>
@@ -715,7 +715,7 @@
       <div class="demo-foot">
         <button id="run">▶ Stream it</button>
         <button class="ghost" id="reset">Reset</button>
-        <span class="hint">Move 04, running live ↑</span>
+        <span class="hint">Step 04, running live ↑</span>
       </div>
     </div>
 
@@ -723,7 +723,7 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Kill the spinner</h2>
+        <h2>Replace the spinner</h2>
         <p>
           A chat model writes its response left to right, one token at a time.
           A non-streaming call buffers all of it on the server and hands you
@@ -773,7 +773,7 @@
   <span class="key">const</span> { prompt } <span class="amb">=</span> <span class="key">await</span> req.<span class="vio">json</span>()
 
   <span class="cmt">// ask the model for a stream, not a string</span>
-  <span class="key">const</span> modelStream <span class="amb">=</span> <span class="vio">callModel</span>(prompt, req.signal)   <span class="cmt">// move 05 fills this in</span>
+  <span class="key">const</span> modelStream <span class="amb">=</span> <span class="vio">callModel</span>(prompt, req.signal)   <span class="cmt">// step 05 fills this in</span>
 
   <span class="cmt">// hand the browser a readable stream of SSE chunks</span>
   <span class="key">const</span> stream <span class="amb">=</span> <span class="key">new</span> <span class="vio">ReadableStream</span>({
@@ -930,7 +930,7 @@
       <div class="body">
         <h2>Claude or Gemini, one function</h2>
         <p>
-          Here are both versions of <code>callModel</code> from move 02. Each
+          Here are both versions of <code>callModel</code> from step 02. Each
           one gives you text deltas you can loop over. Pick one, drop it into
           the route, and the rest of the stack never knows the difference.
         </p>
@@ -1006,7 +1006,7 @@
           stop button they sit through 800 tokens they don't want, and you're
           paying for them. An <code>AbortController</code> cancels the request
           from the browser. Your route sees that on <code>req.signal</code>,
-          which moves 02 and 05 already hand to the model call.
+          which steps 02 and 05 already hand to the model call.
         </p>
 
         <div class="term">
@@ -1027,7 +1027,7 @@
 <span class="vio">onClick</span><span class="amb">=</span>{() <span class="amb">=&gt;</span> ctrl.<span class="vio">abort</span>()}
 
 <span class="cmt">// wrap the read loop so an abort exits cleanly, not as a crash</span>
-<span class="key">try</span> { <span class="cmt">/* reader loop from move 03 */</span> }
+<span class="key">try</span> { <span class="cmt">/* reader loop from step 03 */</span> }
 <span class="key">catch</span> (e) {
   <span class="key">if</span> (e.name <span class="amb">!==</span> <span class="str">"AbortError"</span>) <span class="key">throw</span> e   <span class="cmt">// expected on stop</span>
 }</pre>
@@ -1152,7 +1152,7 @@
     <article class="hack" id="h9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Run the feel test</h2>
+        <h2>Test how it feels</h2>
         <p>
           Before you call a streaming UI done, check it against this list. If
           a row fails, users will feel it even if they can't say why.
@@ -1161,11 +1161,11 @@
         <div class="rubric">
           <div class="row"><span class="mark">✓</span><span class="what"><b>First token under ~500ms.</b> Any longer and your route is probably waiting for the whole answer before it sends any.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>The caret blinks during stalls.</b> It reads as thinking. An empty pause reads as frozen.</span></div>
-          <div class="row"><span class="mark">✓</span><span class="what"><b>Cadence is steady, not bursty.</b> The queue from move 04 handles this.</span></div>
+          <div class="row"><span class="mark">✓</span><span class="what"><b>Cadence is steady, not bursty.</b> The queue from step 04 handles this.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>Auto-scroll follows the text</b> and stops the moment the user scrolls up. Hijacked scrolling is rage-inducing.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>The stop button works instantly</b> and leaves the partial answer on screen.</span></div>
           <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> let the page jump on every token. Reserve space or animate the height.</span></div>
-          <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> show raw <code>**markdown**</code> asterisks while it types. Render live (move 07) or strip until done.</span></div>
+          <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> show raw <code>**markdown**</code> asterisks while it types. Render live (step 07) or strip until done.</span></div>
           <div class="row fail"><span class="mark">✕</span><span class="what"><b>Don't</b> let a dropped stream vanish the text. Keep the partial answer and offer a retry.</span></div>
           <div class="row"><span class="mark">✓</span><span class="what"><b>Respects <code>prefers-reduced-motion</code>.</b> Some users want the text to just appear. It's two lines of CSS.</span></div>
         </div>
@@ -1235,12 +1235,12 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-23</small>
       </div>
-      <div class="end">Next: <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></div>
+      <div class="end">Next: <a href="make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a></div>
     </footer>
   </div>
 
   <script>
-    // ── Live typewriter demo (move 04, running for real) ──────────────
+    // ── Live typewriter demo (step 04, running for real) ──────────────
     (function () {
       var typed = document.getElementById("typed");
       var caret = document.getElementById("caret");

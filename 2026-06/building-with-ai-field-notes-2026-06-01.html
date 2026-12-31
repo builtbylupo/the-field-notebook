@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prompt to Product — Ten Moves for Building Real Frontends with Claude &amp; Gemini · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: going from a one-line prompt to a designed, working AI frontend — Artifacts, the design knobs, PageConfig JSON, streaming with the AI SDK, and the eval loop that keeps it honest." />
-  <meta property="og:title" content="Prompt to Product — Ten Moves for Building Real Frontends with Claude & Gemini" />
-  <meta property="og:description" content="From a sentence to a shipped app — Artifacts as a canvas, Claude vs Gemini design, wiring a model into a React frontend, and testing it like an engineer." />
+  <title>Turn One Sentence Into a Website · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Ten steps with Claude and Gemini, from the first sentence to keeping the site working after launch." />
+  <meta property="og:title" content="Turn One Sentence Into a Website" />
+  <meta property="og:description" content="Ten steps with Claude and Gemini, from the first sentence to keeping the site working after launch." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -564,8 +564,8 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1><span class="accent">Prompt to product</span></h1>
-      <p class="deck">Ten moves for turning one sentence into a real frontend with Claude and Gemini, and keeping it working after launch.</p>
+      <h1>Turn one sentence into <span class="accent">a website</span></h1>
+      <p class="deck">Ten steps with Claude and Gemini, from the first sentence to keeping the site working after launch.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 09 · June 1, 2026 · 13 min read</span></span>
@@ -578,7 +578,7 @@
     <section class="intro">
       <div>
         <p class="lede">
-        I am not a developer. I orchestrate. I describe what I want, watch a model
+        I am not a developer. I describe what I want, watch a model
         build it, and learn just enough to wire it together and ship. In 2026 that&rsquo;s
         a great seat to build from. The gap between &ldquo;I have an idea&rdquo; and
         &ldquo;it&rsquo;s on the internet&rdquo; has never been thinner.
@@ -589,13 +589,13 @@
         again. The fast people have just done it enough times that it&rsquo;s muscle memory.
         </p>
         <p>
-        Each move below has a real demo and most have something you can try in ten
+        Each one below has a real demo and most have something you can try in ten
         minutes. Start at the top. By the bottom you&rsquo;re shipping.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#m1">Pick your partner</a></li>
           <li><a href="#m2">Write the prompt like a spec</a></li>
@@ -606,7 +606,7 @@
           <li><a href="#m7">Write a throwaway script first</a></li>
           <li><a href="#m8">Iterate by screenshot</a></li>
           <li><a href="#m9">Run checks on every prompt change</a></li>
-          <li><a href="#m10">Ship the thing</a></li>
+          <li><a href="#m10">Put it online</a></li>
         </ol>
       </aside>
     </section>
@@ -619,7 +619,7 @@
         <p>
         Choosing the right model first saves you an hour of fighting the output. They
         have personalities, and after a few dozen builds you reach for them like
-        different pens. This is the breakdown I&rsquo;d give a friend over coffee.
+        different pens. This is how I&rsquo;d explain it to a friend.
         </p>
 
         <div class="compare">
@@ -628,7 +628,7 @@
             <ul>
               <li>You want it to <b>look designed</b>: padding, warmth, editorial type</li>
               <li>It&rsquo;s an Artifact, a landing page, or a polished component</li>
-              <li>Taste matters more than data plumbing</li>
+              <li>Taste matters more than wiring up data</li>
               <li>You&rsquo;re iterating on feel: &ldquo;softer,&rdquo; &ldquo;more whitespace,&rdquo; &ldquo;less corporate&rdquo;</li>
             </ul>
           </div>
@@ -662,7 +662,7 @@
         The biggest upgrade to my output came from writing the ask like a brief.
         &ldquo;Make me a dashboard&rdquo; gets you a generic dashboard, because a model can
         only be as specific as you are. So I put four things up front: <b>what it is,
-        who it&rsquo;s for, the constraints, and the vibe</b>. Then I let it build.
+        who it&rsquo;s for, the constraints, and the feel</b>. Then I let it build.
         </p>
 
         <div class="term" role="img" aria-label="A structured build prompt">
@@ -682,7 +682,7 @@ Mobile-first. Glanceable in under 2 seconds.
 - State in useState, no backend. Persist to localStorage.
 - Tap a habit to toggle. Long streaks get a subtle flame.
 
-<span class="cmt"># VIBE</span>
+<span class="cmt"># FEEL</span>
 Warm, calm, light mode. Generous whitespace. Rounded.
 Think paper journal, not SaaS dashboard. One accent color.</pre>
         </div>
@@ -690,7 +690,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         <p>
         There&rsquo;s no code in that prompt. I describe where we&rsquo;re going and the model
         picks the route, because it&rsquo;s better at the route than I am. Don&rsquo;t skip the
-        vibe line. Most people do, then wonder why everything looks like a default
+        feel line. Most people do, then wonder why everything looks like a default
         Bootstrap template.
         </p>
 
@@ -698,7 +698,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
           <span class="badge">Try it</span>
           <div>
           Take any &ldquo;build me X&rdquo; idea and force it through those four headers before
-          you hit enter: <b>WHAT / WHO / CONSTRAINTS / VIBE.</b> The first build will
+          you hit enter: <b>WHAT / WHO / CONSTRAINTS / FEEL.</b> The first build will
           land 80% closer.
           </div>
         </div>
@@ -743,7 +743,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
 
         <p>
         Four turns, four one-sentence asks, and the thing is real. When it&rsquo;s right,
-        the &ldquo;copy code&rdquo; button hands you the whole file, and moves 6 through 10 pick
+        the &ldquo;copy code&rdquo; button hands you the whole file, and steps 6 through 10 pick
         up from there.
         </p>
 
@@ -815,7 +815,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         When the job is mostly data, I ask for a <b>config</b> instead of a component.
         The model returns structured JSON that describes the page, and code I control
         renders it. The content stays flexible and the layout stays predictable. This is
-          Roma Armstrong&rsquo;s move, and it scales beautifully.
+          Roma Armstrong&rsquo;s habit, and it scales beautifully.
         </p>
 
         <div class="term">
@@ -938,7 +938,7 @@ Think paper journal, not SaaS dashboard. One accent color.</pre>
         <p>
         Before I wire a model into a UI, I sit with it in a plain script: one file, run
         from the terminal, read the output. It&rsquo;s Cal&rsquo;s open-notebook habit, and the
-        most underrated move in here. You learn how the model behaves on <em>your</em>
+        most underrated step in here. You learn how the model behaves on <em>your</em>
         task before you build anything around it.
         </p>
 
@@ -1024,7 +1024,7 @@ five seven five, done.</span></pre>
 
         <p>
         You can fix problems you couldn&rsquo;t put into words, and the model names them for
-        you, which teaches you the vocabulary from move 4. The screenshots are also
+        you, which teaches you the vocabulary from step 4. The screenshots are also
         content. A before/after filmstrip of a layout coming together is one of the
         most-shared things you can post, because it shows the work.
         </p>
@@ -1095,12 +1095,12 @@ console.log(<span class="str">`\n${pass}/${cases.length} passing`</span>)</pre>
     <article class="hack" id="m10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Ship the thing</h2>
+        <h2>Put it online</h2>
         <p>
         Deployment used to be the hardest part. Now a Next.js app with the AI SDK goes
         live in one command, with your env keys set in the dashboard. What holds people
         back is putting a v1 in front of someone, so ship the embarrassing version. The
-        screenshots from move 8 are your launch post.
+        screenshots from step 8 are your launch post.
         </p>
 
         <div class="term">
@@ -1137,7 +1137,7 @@ console.log(<span class="str">`\n${pass}/${cases.length} passing`</span>)</pre>
           <ul>
             <li><code>claude</code><span>warmth, layout, Artifacts</span></li>
             <li><code>gemini</code><span>data, configs, structure</span></li>
-            <li><code>spec first</code><span>WHAT / WHO / CONSTRAINTS / VIBE</span></li>
+            <li><code>spec first</code><span>WHAT / WHO / CONSTRAINTS / FEEL</span></li>
             <li><code>one ask</code><span>change one thing per turn</span></li>
           </ul>
         </div>
@@ -1180,7 +1180,7 @@ console.log(<span class="str">`\n${pass}/${cases.length} passing`</span>)</pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-01</small>
       </div>
-      <div class="end">Next: <a href="make-it-feel-alive-streaming-2026-06-23.html">Make It Feel Alive</a></div>
+      <div class="end">Next: <a href="make-it-feel-alive-streaming-2026-06-23.html">Show the Answer as It's Written</a></div>
     </footer>
   </div>
 </body>

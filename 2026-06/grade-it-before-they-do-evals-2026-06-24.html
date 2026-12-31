@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Grade It Before They Do — Ten Moves for Putting Your AI Feature on a Rubric · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: stop shipping AI output on vibes. Build a tiny eval harness that grades the model against a rubric — golden cases, an LLM judge, a pass bar, and a CI gate — before your users do it for you. Claude and Gemini, move for move." />
-  <meta property="og:title" content="Grade It Before They Do — Ten Moves for Putting Your AI Feature on a Rubric" />
-  <meta property="og:description" content="An AI feature with no eval is a feature you're testing in production on real users. Here's the smallest harness that grades it first — golden cases, a judge, a score, a gate. Casual, visual, both models." />
+  <title>Grade It Before They Do · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Ten steps for testing your AI feature before users do: example questions, a grader, a passing score, and a stop on bad releases." />
+  <meta property="og:title" content="Grade It Before They Do" />
+  <meta property="og:description" content="Ten steps for testing your AI feature before users do: example questions, a grader, a passing score, and a stop on bad releases." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -755,14 +755,14 @@
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
       <h1>Grade it <span class="accent">before they do</span></h1>
-      <p class="deck">Ten moves for testing your AI feature before users do: example cases, a judge, a pass bar, and a gate on bad releases.</p>
+      <p class="deck">Ten steps for testing your AI feature before users do: example questions, a grader, a passing score, and a stop on bad releases.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 24 · June 24, 2026 · 11 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> an app that shows people something an AI wrote</span>
-        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></span>
+        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a></span>
       </div>
     </header>
 
@@ -785,17 +785,17 @@
           number that drops when you break something.
         </p>
         <p>
-          Ten moves get you from zero to a gate, each with real code. To see
+          Ten steps get you from zero to a gate, each with real code. To see
           the loop first, pick a model answer in the panel below and watch the
           rubric grade it, one criterion at a time.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
-          <li><a href="#h1">Write down your gut check</a></li>
-          <li><a href="#h2">Start with five golden cases</a></li>
+          <li><a href="#h1">Write down what good looks like</a></li>
+          <li><a href="#h2">Start with five test cases</a></li>
           <li><a href="#h3">Turn "good" into a rubric</a></li>
           <li><a href="#h4">Run the free checks first</a></li>
           <li><a href="#h5">Claude as judge</a></li>
@@ -803,7 +803,7 @@
           <li><a href="#h7">Score the set, set a bar</a></li>
           <li><a href="#h8">Block bad releases in CI</a></li>
           <li><a href="#h9">Turn every bug into a case</a></li>
-          <li><a href="#h10">Would you ship it unread?</a></li>
+          <li><a href="#h10">Would you send it unread?</a></li>
         </ol>
       </aside>
     </section>
@@ -836,7 +836,7 @@
     <article class="hack" id="h1" style="margin-top:3rem;">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Write down your gut check</h2>
+        <h2>Write down what good looks like</h2>
         <p>
           Every time you read a model's output and think "yeah, ship it," you
           ran an eval. But you did it once, on one example, from memory, with
@@ -844,7 +844,7 @@
           you made it better or broke the thing that worked.
         </p>
         <p>
-          An eval harness is that same judgment, written down and repeatable.
+          An eval is that same judgment, written down so you can repeat it.
           The inputs stay fixed (the cases), the standard stays fixed (the
           rubric), and a script produces a score you can compare across
           versions.
@@ -860,7 +860,7 @@
     <article class="hack" id="h2">
       <div class="nbr">02</div>
       <div class="body">
-        <h2>Start with five golden cases</h2>
+        <h2>Start with five test cases</h2>
         <p>
           You don't need a thousand examples. Start with five to ten
           <em>golden cases</em>, each one an input and a note on what a great
@@ -927,7 +927,7 @@
 ];
 <span class="cmt">// each one is independently true/false. that's the whole design.</span></pre>
         </div>
-        <p class="scribble">one fuzzy score hides failures. five sharp ones show you which part broke.</p>
+        <p class="scribble">one fuzzy score hides failures. five yes-or-no ones show you which part broke.</p>
       </div>
     </article>
 
@@ -1025,7 +1025,7 @@
           usually the right call when you're running it across every case on
           every commit. Gemini takes the rubric as a
           <code>responseSchema</code> that forces one boolean per criterion.
-          Pick whichever judge you trust. The harness around it stays the
+          Pick whichever judge you trust. The code around it stays the
           same.
         </p>
         <div class="term">
@@ -1115,7 +1115,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
       <div class="body">
         <h2>Block bad releases in CI</h2>
         <p>
-          The harness only protects you if it runs without you remembering.
+          The tests only protect you if they run without you remembering.
           Wire it in where your tests live, as a GitHub Actions step on every
           pull request. <code>run-evals</code> exits with an error below the
           bar, so a regression turns the check red and can block the merge.
@@ -1176,7 +1176,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
     <article class="hack" id="h10">
       <div class="nbr">10</div>
       <div class="body">
-        <h2>Would you ship it unread?</h2>
+        <h2>Would you send it unread?</h2>
         <p>
           If your golden set covers the ways it fails, your rubric grades what
           matters, and the gate blocks bad scores, you can let the feature run
@@ -1233,7 +1233,7 @@ console.log(<span class="str">`score: ${(score*100).toFixed(1)}%`</span>);
       <h3>One-page cheat sheet</h3>
       <div class="cheat-grid">
         <div class="cheat-col">
-          <h4>The harness</h4>
+          <h4>The test setup</h4>
           <ul>
             <li><code>1</code><span>5 to 10 golden cases</span></li>
             <li><code>2</code><span>a yes/no rubric</span></li>

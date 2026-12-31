@@ -20,7 +20,7 @@ Open `social-card.html` in a browser. The page scales the 1200×630 board to the
 >
 > It came back with 34 issues of a field guide to building with AI — one consistent design system, one voice, from GitHub basics all the way to tool use and prompt injection. I set the brief, curated, and shipped it.
 >
-> This is what "directing AI" actually looks like now: you design the system, it does the volume, you own the taste and the final call.
+> My part was the rules, the picks, and the final call. The routine did the writing.
 >
 > Live → builtbylupo.github.io/the-field-notebook
 >

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Prompt → Config → UI — Let a Model Drive Your Frontend · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook build guide: wire Claude or Gemini into a real React frontend by having the model return a structured PageConfig JSON that renders into components. Nine modular moves, real code, a local test harness." />
-  <meta property="og:title" content="Prompt → Config → UI — Let a Model Drive Your Frontend" />
-  <meta property="og:description" content="Stop bolting a chatbot onto your app. Have the model return structured JSON your renderer turns into UI — nine steps, Next.js + Claude/Gemini, with a scratch script at every stop." />
+  <title>Let the AI Lay Out the Page · Lupo · The Mess is the Method</title>
+  <meta name="description" content="The AI picks what goes on the page and writes a short plan. Your own components draw it. Nine steps, start to finish." />
+  <meta property="og:title" content="Let the AI Lay Out the Page" />
+  <meta property="og:description" content="The AI picks what goes on the page and writes a short plan. Your own components draw it. Nine steps, start to finish." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -645,15 +645,15 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Prompt → <span class="accent">config</span> → UI</h1>
-      <p class="deck">The AI picks what goes on the page and writes a short plan. Your own components draw it. Nine moves, start to finish.</p>
+      <h1>Let the AI <span class="accent">lay out the page</span></h1>
+      <p class="deck">The AI picks what goes on the page and writes a short plan. Your own components draw it. Nine steps, start to finish.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
         <span>&mdash;Lupo <span class="facts">· Vol. 12 · June 3, 2026 · 13 min read · Updated Dec 30, 2026</span></span>
       </div>
       <div class="meta-row">
         <span><b>You need</b> Node.js, and a React project you can run</span>
-        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Make the Model Hand You JSON</a></span>
+        <span><b>Goes with</b> <a href="make-the-model-hand-you-json-2026-06-23.html">Get Answers Your App Can Use</a></span>
       </div>
     </header>
 
@@ -680,7 +680,7 @@
       <aside class="toc" aria-label="Table of contents">
         <h3>The build order</h3>
         <ol>
-          <li><a href="#s1">Treat the model like a JSON backend</a></li>
+          <li><a href="#s1">Ask the model for data</a></li>
           <li><a href="#s2">Design the schema first</a></li>
           <li><a href="#s3">One route, one job</a></li>
           <li><a href="#s4">Force valid JSON</a></li>
@@ -688,7 +688,7 @@
           <li><a href="#s6">Wire the prompt box to the route</a></li>
           <li><a href="#s7">Test it from a scratch script</a></li>
           <li><a href="#s8">Swap Claude and Gemini</a></li>
-          <li><a href="#s9">Guardrails for ship day</a></li>
+          <li><a href="#s9">Safety checks before launch</a></li>
         </ol>
       </aside>
     </section>
@@ -732,7 +732,7 @@
     <article class="hack" id="s1b">
       <div class="nbr">01</div>
       <div class="body">
-        <h2>Treat the model like a JSON backend</h2>
+        <h2>Ask the model for data</h2>
         <p>
         A chatbot answers in prose. A backend answers in a shape you defined, and we
         want the second one. So instead of "write me a landing page," you tell the
@@ -1075,8 +1075,7 @@
 
         <p>
         That's all the user sees. The interesting work already happened on the server
-        and in the renderer, so the client stays thin enough to rewrite in an
-        afternoon.
+        and in the renderer, so the client stays small enough to rewrite.
         </p>
       </div>
     </article>
@@ -1248,7 +1247,7 @@
     <article class="hack" id="s9">
       <div class="nbr">09</div>
       <div class="body">
-        <h2>Guardrails for ship day</h2>
+        <h2>Safety checks before launch</h2>
         <p>
         Shipping means handling three things demos skip: the model fails, the model is
         slow, and the model returns something almost valid. Each one has a short fix if
@@ -1303,7 +1302,7 @@
 
         <p>
         You designed a schema, the model fills it, and your renderer owns the look.
-        With these guardrails, a bad response is a non-event.
+        With these checks, a bad response doesn't break anything.
         </p>
       </div>
     </article>
@@ -1360,7 +1359,7 @@
         —Lupo
         <small>The Mess is the Method · Field Notebook · 2026-06-03</small>
       </div>
-      <div class="end">Next: <a href="show-the-model-a-picture-multimodal-2026-06-28.html">Show the Model a Picture</a></div>
+      <div class="end">Next: <a href="show-the-model-a-picture-multimodal-2026-06-28.html">Show the AI a Picture</a></div>
     </footer>
   </div>
 </body>

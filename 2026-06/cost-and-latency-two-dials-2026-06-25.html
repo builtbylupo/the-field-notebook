@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Two Dials — Ten Moves for Shipping an AI Feature That Doesn't Cost a Fortune or Make People Wait · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: every AI feature ships with two dials nobody tells beginners about — cost and latency. Here are ten moves to read them, route around them, cache them, and stream them, before the bill or the spinner kills your launch. Claude and Gemini, move for move." />
-  <meta property="og:title" content="The Two Dials — Cost & Latency, the Two Numbers Every AI Feature Ships With" />
-  <meta property="og:description" content="Your AI feature has two hidden dials: what each call costs and how long it makes someone wait. Here's the smallest set of moves to keep both honest — model tiers, caching, token budgets, streaming, and a routing rule. Casual, visual, both models." />
+  <title>The Two Dials · Lupo · The Mess is the Method</title>
+  <meta name="description" content="What each AI call costs, how long it makes people wait, and ten ways to turn both down." />
+  <meta property="og:title" content="The Two Dials" />
+  <meta property="og:description" content="What each AI call costs, how long it makes people wait, and ten ways to turn both down." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -746,7 +746,7 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> an app that already gets answers from an AI</span>
-        <span><b>Goes with</b> <a href="make-it-feel-alive-streaming-2026-06-23.html">Make It Feel Alive</a>, <a href="grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></span>
+        <span><b>Goes with</b> <a href="make-it-feel-alive-streaming-2026-06-23.html">Show the Answer as It's Written</a>, <a href="grade-it-before-they-do-evals-2026-06-24.html">Grade It Before They Do</a></span>
       </div>
     </header>
 
@@ -769,14 +769,14 @@
           appear.
         </p>
         <p>
-          These ten moves turn one dial or the other down without making the
+          These ten steps turn one dial or the other down without making the
           output worse, each with real code. In the panel below, pick a model
           for the job and watch both dials move.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Read the price of a call</a></li>
           <li><a href="#h2">Use small models for simple jobs</a></li>
@@ -836,7 +836,7 @@
       </div>
 
       <div class="demo-foot">
-        <span class="verdict-line" id="verdict"><b>Right call.</b> A 6-bucket classification is a clerk's job, and the cheap tier nails it for pennies.</span>
+        <span class="verdict-line" id="verdict"><b>Right call.</b> A 6-bucket classification is a clerk's job, and the cheap tier gets it right for pennies.</span>
         <span class="hint">Now try the heavy one ↑</span>
       </div>
     </div>
@@ -873,7 +873,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Output tokens almost always cost more than input, often <b>4–5×</b>. A chatty model that pads every answer is an expensive one. Move 05 deals with that.</div>
+          <div>Output tokens almost always cost more than input, often <b>4–5×</b>. A chatty model that pads every answer is an expensive one. Step 05 deals with that.</div>
         </div>
       </div>
     </article>
@@ -968,7 +968,7 @@ console.log(<span class="str">`this call: $${cost.toFixed(<span class="amb">5</s
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Routing can send a hard job to the cheap tier and ship a worse answer to save a cent. <b>Vol. 24's eval harness</b> catches that. Run both tiers against your golden cases and let the score tell you where "cheap" stops being safe.</div>
+          <div>Routing can send a hard job to the cheap tier and ship a worse answer to save a cent. <b>The test setup from Vol. 24</b> catches that. Run both tiers against your golden cases and let the score tell you where "cheap" stops being safe.</div>
         </div>
       </div>
     </article>
@@ -1078,7 +1078,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         </div>
         <div class="heads-up">
           <span class="badge">Heads up</span>
-          <div>Streaming doesn't lower cost or true latency. It lowers <b>perceived</b> latency, the one your users rate. Pair it with Move 02: on almost any screen where someone's waiting, a cheap model that streams beats a smart one behind a spinner.</div>
+          <div>Streaming doesn't lower cost or true latency. It lowers <b>perceived</b> latency, the one your users rate. Pair it with Step 02: on almost any screen where someone's waiting, a cheap model that streams beats a smart one behind a spinner.</div>
         </div>
       </div>
     </article>
@@ -1124,8 +1124,8 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
           Wrap every model call so it records the model, the token counts, the
           latency, and the cost, one row per request. Now "the AI is
           expensive" becomes "the summarizer is 80% of the bill and it's on
-          the heavy tier for no reason." If you only do one move here, do this
-          one. Every other move is a guess without it.
+          the heavy tier for no reason." If you only do one step here, do this
+          one. Every other step is a guess without it.
         </p>
         <div class="term">
           <div class="bar"><span class="d"></span><span class="d"></span><span class="d"></span>
@@ -1140,7 +1140,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
     in_tok:  res.usage.input_tokens,
     out_tok: res.usage.output_tokens,
     cached:  res.usage.cache_read_input_tokens ?? <span class="amb">0</span>,
-    cost:    price(model, res.usage),   <span class="cmt">// Move 01's math, reused</span>
+    cost:    price(model, res.usage),   <span class="cmt">// Step 01's math, reused</span>
     latency_ms: Math.round(ms),
     route:   params._route,             <span class="cmt">// which tier the router picked</span>
   });
@@ -1178,7 +1178,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
   <span class="key">if</span> (spent &gt;= DAILY_CAP) {
     <span class="key">throw new</span> Error(<span class="str">`budget hit: ${params.feature} spent $${spent.toFixed(<span class="amb">2</span>)}`</span>);
   }
-  <span class="key">const</span> res = <span class="key">await</span> metered(model, params);      <span class="cmt">// Move 08's wrapper</span>
+  <span class="key">const</span> res = <span class="key">await</span> metered(model, params);      <span class="cmt">// Step 08's wrapper</span>
   <span class="key">await</span> today.add(params.feature, price(model, res.usage));
   <span class="key">return</span> res;
 }
@@ -1293,7 +1293,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 25 · 2026-06-25</small>
       </div>
-      <div class="end">Next: <a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">The 90%-Off Dial</a></div>
+      <div class="end">Next: <a href="the-90-percent-off-dial-prompt-caching-2026-06-29.html">Pay Less for Repeated Prompts</a></div>
     </footer>
   </div>
 
@@ -1320,7 +1320,7 @@ stream.on(<span class="str">"text"</span>, (chunk) =&gt; {
         cheap: {
           cost: "$0.03",  costW: 4,   costTag: "low",      costSub: "a rounding error at this volume.",
           speed: "0.4s",  speedW: 92, speedTag: "snappy",  speedSub: "feels instant, no spinner needed.",
-          verdict: '<b>Right call.</b> A 6-bucket classification is a clerk’s job, and the cheap tier nails it for pennies.'
+          verdict: '<b>Right call.</b> A 6-bucket classification is a clerk’s job, and the cheap tier gets it right for pennies.'
         },
         mid: {
           cost: "$0.60",  costW: 50,  costTag: "20×",  costSub: "20× the price for the same right answer.",

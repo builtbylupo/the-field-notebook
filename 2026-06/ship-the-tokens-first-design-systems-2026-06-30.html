@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Ship the Tokens First — Ten Moves for Getting the Model to Author a Design System Before It Writes a Single Component · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: stop asking the model for a 'nice landing page' and getting AI slop. Make it author the design tokens first — a color scale, a type ramp, spacing, radius, motion — as one JSON contract, then build every component against that contract. Ten moves to a UI that looks made, not auto-spat." />
-  <meta property="og:title" content="Ship the Tokens First — Author the Design System Before the Components" />
-  <meta property="og:description" content="A 'nice landing page' prompt returns AI slop because the model is inventing style per-div. Hand it a token contract first — scale, ramp, spacing, radius — and every component snaps to the same grid. Ten moves, a live knob you can drag." />
+  <title>Pick Your Colors and Type First · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Settle the colors, type, and spacing before the AI builds anything. Designers call those tokens. Drag the knob below to see why." />
+  <meta property="og:title" content="Pick Your Colors and Type First" />
+  <meta property="og:description" content="Settle the colors, type, and spacing before the AI builds anything. Designers call those tokens. Drag the knob below to see why." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -769,7 +769,7 @@
 
     <header class="masthead">
       <a class="back" href="../index.html">&larr; All guides</a>
-      <h1>Ship the <span class="accent">tokens</span> first</h1>
+      <h1>Pick your <span class="accent">colors and type</span> first</h1>
       <p class="deck">Settle the colors, type, and spacing before the AI builds anything. Designers call those tokens. Drag the knob below to see why.</p>
       <div class="byline">
         <span class="swatch" aria-hidden="true"></span>
@@ -777,7 +777,7 @@
       </div>
       <div class="meta-row">
         <span><b>You need</b> Claude or Gemini, and a prompt box to paste into</span>
-        <span><b>Goes with</b> <a href="claude-design-partner-2026-06-02.html">Designed, Not Generated</a>, <a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Same Prompt, Two Souls</a></span>
+        <span><b>Goes with</b> <a href="claude-design-partner-2026-06-02.html">Get Past Claude's Default Look</a>, <a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">How Claude and Gemini Design</a></span>
       </div>
     </header>
 
@@ -803,7 +803,7 @@
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The ten moves</h3>
+        <h3>The ten steps</h3>
         <ol>
           <li><a href="#h1">Spot the disagreement</a></li>
           <li><a href="#h2">Ask for tokens first</a></li>
@@ -846,7 +846,7 @@
           </div>
           <div class="tk">
             <label>Preset</label>
-            <div class="swatches" role="group" aria-label="preset vibe">
+            <div class="swatches" role="group" aria-label="preset style">
               <button data-p="calm"  class="on" title="calm / editorial" style="background:oklch(0.55 0.16 264)"></button>
               <button data-p="fresh" title="fresh / product" style="background:oklch(0.6 0.13 200)"></button>
               <button data-p="warm"  title="warm / human" style="background:oklch(0.62 0.15 40)"></button>
@@ -881,7 +881,7 @@
       <div class="body">
         <h2>Spot the disagreement</h2>
         <p>
-          In AI slop, each element usually looks fine by itself. Together they <strong>don't agree</strong>: three
+          On a generic AI page, each element usually looks fine by itself. Together they <strong>don't agree</strong>: three
           shades of the &ldquo;same&rdquo; blue, four unrelated radii, spacing that lands on 11px and 19px and 26px
           like it was scattered. Your eye reads that as cheap long before you can say why.
         </p>
@@ -891,9 +891,9 @@
           The ones that feel &ldquo;designed&rdquo; are consistent about warmth, padding, and grid. You get that from
           a shared set of values. Asking for &ldquo;polish&rdquo; won't do it.
         </p>
-        <div class="anat" aria-label="slop versus system">
+        <div class="anat" aria-label="generic versus system">
           <div class="blk bad">
-            <div class="tag"><span class="dot"></span>Slop</div>
+            <div class="tag"><span class="dot"></span>Generic</div>
             <p><em>Every element picks its own values.</em> Button blue ≠ hero blue. Card radius 16, input radius
             8. Gaps at 12 / 14 / 20 with no rule.</p>
           </div>
@@ -934,7 +934,7 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
         <div class="tryit">
           <span class="badge">Try it</span>
           <div>Don't skip <b>&ldquo;output only the JSON&rdquo;</b> and &ldquo;wait for my approval.&rdquo; Without
-          them the model builds the whole page in one shot, and that's where slop comes from.</div>
+          them the model builds the whole page in one shot, and that's where the generic look comes from.</div>
         </div>
       </div>
     </article>
@@ -977,7 +977,7 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
       <div class="body">
         <h2>Build a full color scale</h2>
         <p>
-          The most common sign of slop is a lonely accent color with no relatives. Real systems have a
+          The most common giveaway is one accent color with no lighter or darker versions. Real systems have a
           <strong>scale</strong>, the same hue at several lightness steps, so a hover state, a pale background, a
           border, and a pressed state all look like the same color. Ask for the scale, or the model gives you one
           blue and improvises the rest.
@@ -1105,7 +1105,7 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
           (<a href="same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html">Vol. 27</a>), so the same words
           land differently. These reliably move the tokens:
         </p>
-        <table class="ptable" aria-label="vibe words and what they change">
+        <table class="ptable" aria-label="style words and what they change">
           <thead>
             <tr><th>Say this</th><th>What changes</th><th>Result</th></tr>
           </thead>
@@ -1114,7 +1114,7 @@ Output ONLY the JSON. No components yet. Wait for my approval."</span></pre>
             <tr><td class="trait">&ldquo;dense, technical&rdquo;</td><td>tight spacing steps, small ramp ratio, mono accents, cooler neutrals</td><td class="yes">data-forward</td></tr>
             <tr><td class="trait">&ldquo;punchy, product&rdquo;</td><td>high-chroma accent, bigger ratio, larger radius, bold weights</td><td class="yes">energetic</td></tr>
             <tr><td class="trait">&ldquo;quiet, premium&rdquo;</td><td>near-neutral accent, wide spacing, subtle shadows</td><td class="yes">expensive</td></tr>
-            <tr><td class="trait">&ldquo;modern &amp; clean&rdquo;</td><td>nothing, the model ignores it</td><td class="no">slop</td></tr>
+            <tr><td class="trait">&ldquo;modern &amp; clean&rdquo;</td><td>nothing, the model ignores it</td><td class="no">generic</td></tr>
           </tbody>
         </table>
       </div>
@@ -1252,7 +1252,7 @@ Match the visual language of the landing page exactly."</span></pre>
           <ul>
             <li><code>OKLCH</code><span>even lightness steps</span></li>
             <li><code>lock hue</code><span>vary lightness only</span></li>
-            <li><code>vibe words</code><span>editorial / dense / punchy</span></li>
+            <li><code>style words</code><span>editorial / dense / punchy</span></li>
             <li><code>not "clean"</code><span>it changes nothing</span></li>
           </ul>
         </div>
@@ -1274,7 +1274,7 @@ Match the visual language of the landing page exactly."</span></pre>
         —Lupo
         <small>The Mess is the Method · Field Notebook · Vol. 31 · tokens before components</small>
       </div>
-      <div class="end">Next: <a href="steal-a-sites-soul-2026-06-22.html">Steal a Site's Soul</a></div>
+      <div class="end">Next: <a href="steal-a-sites-soul-2026-06-22.html">Borrow a Site's Design</a></div>
     </footer>
   </div>
 

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Context Before Code — How I Stopped Re-Prompting and Started Directing · Lupo · The Mess is the Method</title>
-  <meta name="description" content="Open-notebook field guide: the context-driven development workflow that gets AI to build the right thing the first time. Nine moves, real files, the operating-to-directing shift." />
-  <meta property="og:title" content="Context Before Code — How I Stopped Re-Prompting and Started Directing" />
-  <meta property="og:description" content="The setup that turns an AI from a clever intern into a teammate who already read the brief. Context files, specs, the directing shift — nine practical moves." />
+  <title>Context Before Code · Lupo · The Mess is the Method</title>
+  <meta name="description" content="Nine ways to brief an AI so it builds the right thing the first time. From five months of session logs." />
+  <meta property="og:title" content="Context Before Code" />
+  <meta property="og:description" content="Nine ways to brief an AI so it builds the right thing the first time. From five months of session logs." />
   <meta property="og:type" content="article" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -594,22 +594,22 @@
         <p>
         What changed my output was <em>context</em>: what I'm building, who it's for,
         what stack, what's already decided. The model was missing all of it, so I
-        re-explained the project every session like a goldfish with a keyboard.
+        re-explained the project every session from zero.
         </p>
         <p>
         Context-Driven Development is a big name for a small idea. <b>Write down the
         durable stuff once, in files the model reads automatically</b>, and spend your
-        prompts on the work. These are the nine moves that got me there, starting where
+        prompts on the work. These are the nine steps that got me there, starting where
         I'd start again from zero.
         </p>
       </div>
 
       <aside class="toc" aria-label="Table of contents">
-        <h3>The nine moves</h3>
+        <h3>The nine steps</h3>
         <ol>
           <li><a href="#h1">Context before code</a></li>
           <li><a href="#h2">Write three context files</a></li>
-          <li><a href="#h3">Write a spec, not a prompt</a></li>
+          <li><a href="#h3">Write a short spec</a></li>
           <li><a href="#h4">Plan in phases</a></li>
           <li><a href="#h5">Keep the files current</a></li>
           <li><a href="#h6">Greenfield vs. brownfield</a></li>
@@ -694,7 +694,7 @@
     <article class="hack" id="h3">
       <div class="nbr">03</div>
       <div class="body">
-        <h2>Write a spec, not a prompt</h2>
+        <h2>Write a short spec</h2>
         <p>
         A prompt says "build the thing." A spec says "build the thing, and here's what
         done looks like." That checklist, the acceptance criteria, tells the model and
@@ -816,7 +816,7 @@ Visitors can submit an email; it persists; they see confirmation.
       <div class="body">
         <h2>Greenfield vs. brownfield</h2>
         <p>
-        Starting fresh and inheriting a codebase need opposite first moves. Mixing them
+        Starting fresh and inheriting a codebase need opposite first steps. Mixing them
         up causes a lot of frustration.
         </p>
 
@@ -921,7 +921,7 @@ Drop: asking for the whole plan AND code in one message — it ignores the pause
         <div class="tryit">
           <span class="badge">Try it</span>
           <div>
-          Start the file today, even if the experiment is just trying move 2. Four lines:
+          Start the file today, even if the experiment is just trying step 2. Four lines:
           <code>Tried / Result / Keep / Drop.</code>
           </div>
         </div>
