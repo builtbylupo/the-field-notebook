@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
   <title>The Field Notebook</title>
-  <subtitle>Building with AI, one move at a time.</subtitle>
+  <subtitle>You built something with AI. Now what?</subtitle>
   <link href="https://builtbylupo.github.io/the-field-notebook/" />
   <link rel="self" href="https://builtbylupo.github.io/the-field-notebook/feed.xml" />
   <id>https://builtbylupo.github.io/the-field-notebook/</id>
@@ -12,237 +12,237 @@
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-07/when-the-model-gets-a-verb-tool-use-2026-07-08.html</id>
     <updated>2026-07-08T00:00:00Z</updated>
-    <summary>Let the app look up an order or issue a refund. The model asks, your code runs it.</summary>
+    <summary>It looks up orders on its own. Refunds wait for you.</summary>
   </entry>
   <entry>
     <title>The Prompt Is the Product</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-07/the-prompt-is-the-product-version-your-prompt-2026-07-07.html</id>
     <updated>2026-07-07T00:00:00Z</updated>
-    <summary>Give your prompt version numbers, tests, and an undo. Race two versions in the live bench.</summary>
+    <summary>Change your instructions without breaking the app, and undo it fast if you do.</summary>
   </entry>
   <entry>
     <title>The Answer You Never See</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-answer-you-never-see-observability-2026-07-06.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-07/the-answer-you-never-see-observability-2026-07-06.html</id>
     <updated>2026-07-06T00:00:00Z</updated>
-    <summary>See what your live app is telling people, and turn its worst answer into a test.</summary>
+    <summary>Find out what your app tells people when you aren't looking.</summary>
   </entry>
   <entry>
     <title>The First Weird Input</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-07/the-first-weird-input-prompt-injection-2026-07-05.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-07/the-first-weird-input-prompt-injection-2026-07-05.html</id>
     <updated>2026-07-05T00:00:00Z</updated>
-    <summary>Someone will type "ignore your instructions." Keep the app on task, then try attacking it yourself.</summary>
+    <summary>Somebody will try to talk your app into breaking its rules. Try it yourself first.</summary>
   </entry>
   <entry>
     <title>Ship It to the World</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-07/ship-it-to-the-world-deploy-your-ai-app-2026-07-01.html</id>
     <updated>2026-07-01T00:00:00Z</updated>
-    <summary>Get the app online without leaking your key or waking up to a $900 bill.</summary>
+    <summary>Get it online without leaking your password or waking up to a $900 bill.</summary>
   </entry>
   <entry>
     <title>Ship the Tokens First</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/ship-the-tokens-first-design-systems-2026-06-30.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/ship-the-tokens-first-design-systems-2026-06-30.html</id>
     <updated>2026-06-30T00:00:00Z</updated>
-    <summary>Have the model write the colors, type, and spacing first, then build every component from them.</summary>
+    <summary>Settle the colors, type, and spacing first, and every page after that matches.</summary>
   </entry>
   <entry>
     <title>The 90%-Off Dial</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/the-90-percent-off-dial-prompt-caching-2026-06-29.html</id>
     <updated>2026-06-29T00:00:00Z</updated>
-    <summary>Stop paying full price for the same system prompt on every call.</summary>
+    <summary>Your app repeats the same instructions all day. Pay a tenth for the repeats.</summary>
   </entry>
   <entry>
     <title>Show the Model a Picture</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-the-model-a-picture-multimodal-2026-06-28.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/show-the-model-a-picture-multimodal-2026-06-28.html</id>
     <updated>2026-06-28T00:00:00Z</updated>
-    <summary>Attach the screenshot and ask for a typed list of what's wrong with it.</summary>
+    <summary>Send it a screenshot and get back a list of what's wrong.</summary>
   </entry>
   <entry>
     <title>Show Your Work</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/show-your-work-extended-thinking-2026-06-27.html</id>
     <updated>2026-06-27T00:00:00Z</updated>
-    <summary>See Claude's thinking, set how hard it works, and find where more stops helping.</summary>
+    <summary>Choose how hard the AI thinks, and find where more stops helping.</summary>
   </entry>
   <entry>
     <title>Same Prompt, Two Souls</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/same-prompt-two-souls-claude-vs-gemini-design-2026-06-27.html</id>
     <updated>2026-06-27T00:00:00Z</updated>
-    <summary>One prompt, two very different apps. Learn which words steer Claude and which steer Gemini.</summary>
+    <summary>Claude and Gemini get the same request. See how differently they design it.</summary>
   </entry>
   <entry>
     <title>Retrieval Without the Hype</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/retrieval-without-the-hype-2026-06-26.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/retrieval-without-the-hype-2026-06-26.html</id>
     <updated>2026-06-26T00:00:00Z</updated>
-    <summary>RAG in plain words: let the AI look something up before it answers.</summary>
+    <summary>Have it check your own documents before it answers, so it stops making things up.</summary>
   </entry>
   <entry>
     <title>The Two Dials</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/cost-and-latency-two-dials-2026-06-25.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/cost-and-latency-two-dials-2026-06-25.html</id>
     <updated>2026-06-25T00:00:00Z</updated>
-    <summary>What each AI call costs, how long people wait, and how to turn both down.</summary>
+    <summary>What each answer costs, how long people wait, and how to cut both.</summary>
   </entry>
   <entry>
     <title>Grade It Before They Do</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/grade-it-before-they-do-evals-2026-06-24.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/grade-it-before-they-do-evals-2026-06-24.html</id>
     <updated>2026-06-24T00:00:00Z</updated>
-    <summary>A small set of test cases, a judge, and a gate that stops a bad release.</summary>
+    <summary>Test the answers before your users do, and stop a bad update from going out.</summary>
   </entry>
   <entry>
     <title>Make the Model Hand You JSON</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/make-the-model-hand-you-json-2026-06-23.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/make-the-model-hand-you-json-2026-06-23.html</id>
     <updated>2026-06-23T00:00:00Z</updated>
-    <summary>Ask for an object instead of a paragraph, check it, and render it straight into the UI.</summary>
+    <summary>Get answers as tidy data your app can use, instead of a paragraph.</summary>
   </entry>
   <entry>
     <title>Make It Feel Alive</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/make-it-feel-alive-streaming-2026-06-23.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/make-it-feel-alive-streaming-2026-06-23.html</id>
     <updated>2026-06-23T00:00:00Z</updated>
-    <summary>Stream the answer in word by word so nobody stares at a spinner.</summary>
+    <summary>Show the answer as it gets written, so nobody stares at a spinner.</summary>
   </entry>
   <entry>
     <title>Steal a Site's Soul</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/steal-a-sites-soul-2026-06-22.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/steal-a-sites-soul-2026-06-22.html</id>
     <updated>2026-06-22T00:00:00Z</updated>
-    <summary>Point an agent at a live site and rebuild its design, starting with the tokens.</summary>
+    <summary>Borrow how a site you love is put together, without copying it.</summary>
   </entry>
   <entry>
     <title>The Texture Layer</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/texture-layer-2026-06-21.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/texture-layer-2026-06-21.html</id>
     <updated>2026-06-21T00:00:00Z</updated>
-    <summary>Six paste-in CSS effects for pages that look a little too generated.</summary>
+    <summary>Six effects to paste in when a page looks a little too clean.</summary>
   </entry>
   <entry>
     <title>Give the Agent Hands</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/give-the-agent-hands-mcp-2026-06-19.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/give-the-agent-hands-mcp-2026-06-19.html</id>
     <updated>2026-06-19T00:00:00Z</updated>
-    <summary>Use MCP to connect an agent to Gmail, GitHub, Figma, and your Mac.</summary>
+    <summary>Connect an AI to your Gmail, GitHub, Figma, and Mac.</summary>
   </entry>
   <entry>
     <title>The Prompt That Stops Guessing</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/the-prompt-that-stops-guessing-2026-06-18.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/the-prompt-that-stops-guessing-2026-06-18.html</id>
     <updated>2026-06-18T00:00:00Z</updated>
-    <summary>What 874 of my own prompts taught me about putting the constraints first.</summary>
+    <summary>I read 874 of my own prompts. The good ones said the limits first.</summary>
   </entry>
   <entry>
     <title>Build an AI App in an Afternoon</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/build-an-ai-app-2026-06-17.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/build-an-ai-app-2026-06-17.html</id>
     <updated>2026-06-17T00:00:00Z</updated>
-    <summary>Nine steps from an idea to a styled, streaming app. No CS degree needed.</summary>
+    <summary>Nine steps from a one-line idea to an app that works.</summary>
   </entry>
   <entry>
     <title>The Console Is a Context Machine</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/devtools-context-extractor-2026-06-09.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/devtools-context-extractor-2026-06-09.html</id>
     <updated>2026-06-09T00:00:00Z</updated>
-    <summary>DevTools snippets that strip a live page down to what your agent can use.</summary>
+    <summary>Shrink any web page to the parts an AI needs, right from Chrome.</summary>
   </entry>
   <entry>
     <title>Fan Out the Fleet</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/fan-out-fleet-2026-06-08.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/fan-out-fleet-2026-06-08.html</id>
     <updated>2026-06-08T00:00:00Z</updated>
-    <summary>Go from one chat to several agents at once without wasting money on it.</summary>
+    <summary>Run several AI helpers at once, and know when one is enough.</summary>
   </entry>
   <entry>
     <title>The Token Trap</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/token-trap-2026-06-07.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/token-trap-2026-06-07.html</id>
     <updated>2026-06-07T00:00:00Z</updated>
-    <summary>Why pasting a whole page makes the answer worse, and three snippets that fix it.</summary>
+    <summary>Pasting in a whole web page makes the answer worse. Paste this much instead.</summary>
   </entry>
   <entry>
     <title>Context Before Code</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/context-driven-development-2026-06-05.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/context-driven-development-2026-06-05.html</id>
     <updated>2026-06-05T00:00:00Z</updated>
-    <summary>Brief the AI so it builds the right thing the first time.</summary>
+    <summary>How to brief an AI so it builds the right thing the first time.</summary>
   </entry>
   <entry>
     <title>Prompt → Config → UI</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/model-driven-frontend-2026-06-03.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/model-driven-frontend-2026-06-03.html</id>
     <updated>2026-06-03T00:00:00Z</updated>
-    <summary>The model returns a small JSON plan and your React components draw the page.</summary>
+    <summary>Let the AI decide what goes on the page. Your own pieces draw it.</summary>
   </entry>
   <entry>
     <title>Designed, Not Generated</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/claude-design-partner-2026-06-02.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/claude-design-partner-2026-06-02.html</id>
     <updated>2026-06-02T00:00:00Z</updated>
-    <summary>Twelve moves for getting Claude past its default look.</summary>
+    <summary>Twelve ways to get Claude past the look it always reaches for.</summary>
   </entry>
   <entry>
     <title>The Agent Loop</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/the-agent-loop-2026-06-01.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/the-agent-loop-2026-06-01.html</id>
     <updated>2026-06-01T00:00:00Z</updated>
-    <summary>An agent is a while loop with tools. Build one in Python.</summary>
+    <summary>Build a small agent from scratch and see how little is in there.</summary>
   </entry>
   <entry>
     <title>Prompt to Product</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-06/building-with-ai-field-notes-2026-06-01.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-06/building-with-ai-field-notes-2026-06-01.html</id>
     <updated>2026-06-01T00:00:00Z</updated>
-    <summary>From a one-line prompt to a working frontend, in ten moves.</summary>
+    <summary>Turn one sentence into a real website, and keep it working after launch.</summary>
   </entry>
   <entry>
     <title>The Collaboration Loop</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-05/github-collaboration-loop-2026-05-31.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-05/github-collaboration-loop-2026-05-31.html</id>
     <updated>2026-05-31T00:00:00Z</updated>
-    <summary>Fork, branch, pull request, review, merge. How to ship code with other people.</summary>
+    <summary>How to send a fix to somebody else's project without freezing up.</summary>
   </entry>
   <entry>
     <title>The GitHub Undo Book</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-05/github-undo-book-2026-05-30.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-05/github-undo-book-2026-05-30.html</id>
     <updated>2026-05-30T00:00:00Z</updated>
-    <summary>Twelve Git panics and the safe command that gets you out of each one.</summary>
+    <summary>Twelve ways Git makes you panic, and the safe way out of each.</summary>
   </entry>
   <entry>
     <title>GitHub Power Moves</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-05/github-power-moves-2026-05-29.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-05/github-power-moves-2026-05-29.html</id>
     <updated>2026-05-29T00:00:00Z</updated>
-    <summary>Keyboard shortcuts, URL tricks, and small commands that make GitHub faster.</summary>
+    <summary>Shortcuts and small commands that make GitHub faster.</summary>
   </entry>
   <entry>
     <title>GitHub Field Notebook</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-05/github-field-notebook-2026-05-28.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-05/github-field-notebook-2026-05-28.html</id>
     <updated>2026-05-28T00:00:00Z</updated>
-    <summary>Twelve everyday GitHub habits for people who live in Claude Code.</summary>
+    <summary>Twelve daily habits for people who let Claude Code do the typing.</summary>
   </entry>
   <entry>
     <title>The GitHub Handbook</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-05/github-handbook-2026-05-20.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-05/github-handbook-2026-05-20.html</id>
     <updated>2026-05-20T00:00:00Z</updated>
-    <summary>A beginner's handbook: setup, pull requests, and your first Action.</summary>
+    <summary>Set up an account and a project, then send in your first change.</summary>
   </entry>
   <entry>
     <title>GitHub Tips for Beginners</title>
     <link href="https://builtbylupo.github.io/the-field-notebook/2026-05/github-tips-for-beginners.html" />
     <id>https://builtbylupo.github.io/the-field-notebook/2026-05/github-tips-for-beginners.html</id>
     <updated>2026-05-19T00:00:00Z</updated>
-    <summary>Where the notebook started. Ten GitHub moves for people who began with AI.</summary>
+    <summary>The first ten things to learn, for people who started with AI.</summary>
   </entry>
 </feed>

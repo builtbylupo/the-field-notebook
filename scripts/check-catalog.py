@@ -10,6 +10,7 @@ The cards on index.html are the source. Python 3 standard library only.
 
 import html
 import pathlib
+import posixpath
 import re
 import sys
 from xml.sax.saxutils import escape
@@ -18,11 +19,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 SITE = "https://builtbylupo.github.io/the-field-notebook/"
 OLD_SITES = ("localwolfpackai.github.io",)
 CARD = re.compile(
-    r'<article class="entry">.*?<a href="([^"]+)">(.*?)</a>.*?<p>(.*?)</p>'
-    r'.*?<time datetime="(\d{4}-\d\d-\d\d)">.*?</article>',
+    r'<article class="entry" data-vol="(\d+)" data-date="(\d{4}-\d\d-\d\d)">.*?<a href="([^"]+)">(.*?)</a>'
+    r'.*?<p>(.*?)</p>.*?</article>',
     re.S,
 )
-MONTH = re.compile(r'<section class="month" id="[^"]+">(.*?)</section>', re.S)
+CHAPTER = re.compile(r'<section class="chapter" id="[^"]+"[^>]*>(.*?)</section>', re.S)
 
 
 def plain(text):
@@ -30,11 +31,12 @@ def plain(text):
 
 
 def cards(index):
-    """Newest first, the way the index lists them."""
-    return [
-        {"date": date, "href": href, "title": plain(title), "text": plain(text)}
-        for href, title, text, date in CARD.findall(index)
+    """Newest first for the feed. The index lists them in reading order."""
+    found = [
+        {"date": date, "vol": int(vol), "href": href, "title": plain(title), "text": plain(text)}
+        for vol, date, href, title, text in CARD.findall(index)
     ]
+    return sorted(found, key=lambda i: (i["date"], i["vol"]), reverse=True)
 
 
 def feed(items):
@@ -42,7 +44,7 @@ def feed(items):
         '<?xml version="1.0" encoding="utf-8"?>',
         '<feed xmlns="http://www.w3.org/2005/Atom">',
         "  <title>The Field Notebook</title>",
-        "  <subtitle>Building with AI, one move at a time.</subtitle>",
+        "  <subtitle>You built something with AI. Now what?</subtitle>",
         f'  <link href="{SITE}" />',
         f'  <link rel="self" href="{SITE}feed.xml" />',
         f"  <id>{SITE}</id>",
@@ -60,6 +62,11 @@ def feed(items):
             "  </entry>",
         ]
     return "\n".join(out + ["</feed>", ""])
+
+
+def items_in_order(index):
+    """The guides in the order the index lists them."""
+    return [match[2] for match in CARD.findall(index)]
 
 
 def sitemap(items):
@@ -89,10 +96,16 @@ def main():
         if stamp and stamp.group() != item["date"]:
             errors.append(f"index.html: card says {item['date']} but the file is {item['href']}")
 
-    for block in MONTH.findall(index):
+    for block in CHAPTER.findall(index):
         said, real = re.search(r'class="count">(\d+)', block), len(CARD.findall(block))
         if not said or int(said.group(1)) != real:
-            errors.append(f"index.html: a month says {said and said.group(1)} guides but has {real}")
+            errors.append(f"index.html: a chapter says {said and said.group(1)} guides but has {real}")
+    for item, after in zip(items_in_order(index), items_in_order(index)[1:] + ["index.html"]):
+        page = (ROOT / item).read_text(encoding="utf-8") if (ROOT / item).exists() else ""
+        link = re.search(r'class="end">(?:Next: )?<a href="([^"]+)"', page)
+        got = posixpath.normpath(posixpath.join(posixpath.dirname(item), link.group(1))) if link else "nothing"
+        if got != after:
+            errors.append(f"{item}: the link at the end goes to {got}, the index says {after} is next")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     docs = (ROOT / "DOCS.md").read_text(encoding="utf-8")
     for name, text, pattern in (

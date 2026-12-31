@@ -61,7 +61,7 @@ Name the step, then use it. The index defines the scale. Older entry pages still
 - `--space-sm`: `0.8rem` — tight stacks inside a card
 - `--space-md`: `1.25rem` — the catalog grid
 - `--space-lg`: `2.5rem` — a feature column gap
-- `--space-xl`: `3rem` — space between month sections
+- `--space-xl`: `3rem` — space between chapters
 
 Other rhythm that stays:
 - **Global Page Padding:** Fluid. `clamp(1.25rem, 2vw + 1rem, 3rem) clamp(1rem, 7vw, 5rem) clamp(2rem, 5vw, 5rem)`.
@@ -82,7 +82,7 @@ Other rhythm that stays:
 
 ## 5. Specific Components
 - **`.toc` (Table of Contents):** Styled like an attached sticky note, complete with a pseudo-element "tape" (`.toc::before`) and a slight rotation (`transform: rotate(-0.4deg)`). The list inside breathes at `0.6rem` and holds links only, no pills.
-- **Masthead:** A back link, the title, one subtitle (`.deck`, 30 words or fewer), a byline with the volume, date and reading time, then what the guide uses and assumes. No label row above the title and no chip row.
+- **Masthead:** A back link, the title, one subtitle (`.deck`, 30 words or fewer), a byline with the volume, date and reading time, then `.meta-row`: You need, Read first, Goes with. Other guides are linked by title. No label row above the title and no chip row.
 
 ## 6. Keyboard focus
 Every page includes this, placed with the reset so a tab stop is visible on cream paper:

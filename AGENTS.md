@@ -68,7 +68,7 @@ Use only these. If none fits, say so in the description instead of making a new 
 - Deploys: GitHub Pages serves `main` at https://builtbylupo.github.io/the-field-notebook/. Merging to `main` publishes. Only Lupo merges, or the agent he runs under the 24-hour rule (section 7). Any other agent never merges.
 
 ## 10. Where things live
-- `index.html`: the landing page and catalog.
+- `index.html`: the landing page. It opens with who this is for and where to start, then lists every guide in six chapters, in the order a reader needs them. Not by date.
 - `2026-05/`, `2026-06/`, `2026-07/`: the 34 guides, one HTML file each, named `kebab-slug-YYYY-MM-DD.html`.
 - `drafts/`: unpublished guides. Not linked from the index.
 - `feed.xml`, `sitemap.xml`: made from the index cards by `scripts/check-catalog.py --write`. `404.html` is the "not found" page. `icon.svg` is the browser tab icon.
